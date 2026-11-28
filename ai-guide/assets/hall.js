@@ -496,33 +496,33 @@
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
     var target = new THREE.Vector3(0, 0.92, 0);
-    var view = { az: 0.26, pol: 1.16, dist: 8.5 };
-    var tv = { az: 0.26, pol: 1.16, dist: 8.5 };
+    var view = { az: 0.26, pol: 1.14, dist: 7.2 };
+    var tv = { az: 0.26, pol: 1.14, dist: 7.2 };
 
-    scene.add(new THREE.HemisphereLight(0xfffdf8, 0xE7C9B4, 0.86));
-    var dir = new THREE.DirectionalLight(0xfff4e6, 0.95); dir.position.set(3.4, 6.5, 4.2); scene.add(dir);
-    var fill = new THREE.DirectionalLight(0xcfe0ff, 0.34); fill.position.set(-4.5, 3.2, -3.4); scene.add(fill);
-    var warm = new THREE.PointLight(0xffd2ac, 0.22, 14); warm.position.set(0, 2.4, 2.6); scene.add(warm);
+    scene.add(new THREE.HemisphereLight(0xfffdf8, 0xE2C2AC, 0.5));
+    var dir = new THREE.DirectionalLight(0xfff4e6, 0.62); dir.position.set(3.4, 6.5, 4.2); scene.add(dir);
+    var fill = new THREE.DirectionalLight(0xcfe0ff, 0.18); fill.position.set(-4.5, 3.2, -3.4); scene.add(fill);
+    var warm = new THREE.PointLight(0xffd2ac, 0.18, 12); warm.position.set(0, 2.4, 2.6); scene.add(warm);
 
     /* ── 무대 ── */
-    var plat = mesh(new THREE.CylinderGeometry(3.6, 3.72, 0.36, 64), 0xF3D4BC, { roughness: 0.94 }, 0, -0.18, 0);
+    var plat = mesh(new THREE.CylinderGeometry(3.0, 3.12, 0.34, 64), 0xF0CBB0, { roughness: 0.94 }, 0, -0.17, 0);
     scene.add(plat);
-    var topDisc = new THREE.Mesh(geo(new THREE.CircleGeometry(3.6, 64)), basic(0xFCEBDA));
+    var topDisc = new THREE.Mesh(geo(new THREE.CircleGeometry(3.0, 64)), basic(0xFAE5CF));
     topDisc.rotation.x = -Math.PI / 2;
     topDisc.position.y = 0.002;
     scene.add(topDisc);
 
-    var rim = new THREE.Mesh(geo(new THREE.TorusGeometry(3.64, 0.05, 10, 76)), mat(0x8CC9AE, { roughness: 0.55 }));
+    var rim = new THREE.Mesh(geo(new THREE.TorusGeometry(3.04, 0.05, 10, 76)), mat(0x7FC4A6, { roughness: 0.55 }));
     rim.rotation.x = -Math.PI / 2; rim.position.y = 0.03; scene.add(rim);
 
-    var grass = new THREE.Mesh(geo(new THREE.CircleGeometry(1.06, 36)), mat(0xCBE6C4, { roughness: 1 }));
-    grass.rotation.x = -Math.PI / 2; grass.position.set(0, 0.006, -2.28); scene.add(grass);
+    var grass = new THREE.Mesh(geo(new THREE.CircleGeometry(0.95, 36)), mat(0xBEE0B4, { roughness: 1 }));
+    grass.rotation.x = -Math.PI / 2; grass.position.set(0, 0.006, -1.95); scene.add(grass);
 
-    var rug = new THREE.Mesh(geo(new THREE.CircleGeometry(1.32, 40)), mat(0xF7DFC9, { roughness: 1 }));
-    rug.rotation.x = -Math.PI / 2; rug.position.set(0, 0.004, 0.18); scene.add(rug);
+    var rug = new THREE.Mesh(geo(new THREE.CircleGeometry(1.12, 40)), mat(0xF3D6BC, { roughness: 1 }));
+    rug.rotation.x = -Math.PI / 2; rug.position.set(0, 0.004, 0.16); scene.add(rug);
 
     /* ── AI 비서 ── */
-    var bot = new THREE.Group(); bot.scale.set(1.16, 1.16, 1.16); scene.add(bot);
+    var bot = new THREE.Group(); bot.scale.set(1.34, 1.34, 1.34); scene.add(bot);
     var botBody = new THREE.Group(); bot.add(botBody);
     var bodyMat = mat(0xFFF4E8, { roughness: 0.88 });
     var body = new THREE.Mesh(geo(new THREE.SphereGeometry(0.46, 32, 24)), bodyMat);
@@ -612,7 +612,7 @@
       var w = 520, h = 168;
       var ref = canvasTex(w, h, function () {});
       var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: ref.tex, transparent: true, depthWrite: false }));
-      sp.scale.set(1.42, 0.46, 1);
+      sp.scale.set(1.18, 0.38, 1);
       sp.userData = { id: id, cv: ref.cv, tex: ref.tex };
       M.push(sp.material);
       labelRefs.push(sp);
@@ -679,7 +679,7 @@
       node.traverse(function (o) { o.userData.propId = id; });
       scene.add(node);
       var lab = labelSprite(id);
-      lab.position.set(node.position.x * 1.06, labelY, node.position.z * 1.06);
+      lab.position.set(node.position.x * 1.16, labelY, node.position.z * 1.16);
       scene.add(lab);
 
       var ring = new THREE.Mesh(geo(new THREE.TorusGeometry(0.5, 0.035, 8, 34)), basic(0xFFC79E, { transparent: true, opacity: 0 }));
@@ -687,12 +687,12 @@
       ring.position.set(node.position.x, 0.02, node.position.z);
       scene.add(ring);
 
-      props.push({ id: id, node: node, label: lab, ring: ring, labelY: labelY, pulse: 0 });
+      props.push({ id: id, node: node, label: lab, ring: ring, labelY: labelY, pulse: 0, base: node.scale.x || 1 });
     }
 
     /* 카페 */
     (function () {
-      var g = new THREE.Group(); g.position.set(-2.16, 0, 0.92);
+      var g = new THREE.Group(); g.position.set(-1.78, 0, 0.78); g.scale.setScalar(1.12);
       g.add(mesh(new THREE.CylinderGeometry(0.44, 0.42, 0.06, 24), 0xEAC9A9, {}, 0, 0.41, 0));
       g.add(mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.4, 12), 0xCE9F78, {}, 0, 0.2, 0));
       g.add(mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.014, 22), 0xFFFCF7, {}, 0.11, 0.449, 0.07));
@@ -713,7 +713,7 @@
 
     /* 사무실 책상 (서류 · 메모) */
     (function () {
-      var g = new THREE.Group(); g.position.set(2.16, 0, 0.92); g.rotation.y = -0.42;
+      var g = new THREE.Group(); g.position.set(1.78, 0, 0.78); g.rotation.y = -0.42; g.scale.setScalar(1.12);
       g.add(mesh(new THREE.BoxGeometry(1.22, 0.07, 0.68), 0xEED8BF, {}, 0, 0.5, 0));
       [[-0.53, -0.28], [0.53, -0.28], [-0.53, 0.28], [0.53, 0.28]].forEach(function (p) {
         g.add(mesh(new THREE.BoxGeometry(0.06, 0.5, 0.06), 0xD9BE9F, {}, p[0], 0.25, p[1]));
@@ -758,19 +758,19 @@
         var lab = labelSprite(it[0]);
         var p = new THREE.Vector3();
         it[1].getWorldPosition(p);
-        lab.position.set(p.x * 1.14 + (it[0] === 'memo' ? 0.3 : 0.05), it[2], p.z * 1.14);
+        lab.position.set(p.x * 1.2 + (it[0] === 'memo' ? 0.18 : 0), it[2], p.z * 1.2);
         scene.add(lab);
         var ring = new THREE.Mesh(geo(new THREE.TorusGeometry(0.34, 0.03, 8, 30)), basic(0xFFC79E, { transparent: true, opacity: 0 }));
         ring.rotation.x = -Math.PI / 2;
         ring.position.set(p.x, it[0] === 'memo' ? 0.58 : 0.55, p.z);
         scene.add(ring);
-        props.push({ id: it[0], node: it[1], label: lab, ring: ring, labelY: it[2], pulse: 0 });
+        props.push({ id: it[0], node: it[1], label: lab, ring: ring, labelY: it[2], pulse: 0, base: it[1].scale.x || 1 });
       });
     })();
 
     /* 농장 */
     (function () {
-      var g = new THREE.Group(); g.position.set(0, 0, -2.26);
+      var g = new THREE.Group(); g.position.set(0, 0, -1.92); g.scale.setScalar(1.1);
       g.add(mesh(new THREE.CylinderGeometry(0.3, 0.23, 0.32, 22), 0xE7A987, {}, 0, 0.16, 0));
       g.add(mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.022, 22), 0x6E5A47, {}, 0, 0.325, 0));
       for (var i = 0; i < 7; i++) {
@@ -798,7 +798,7 @@
 
     /* 우체통 */
     (function () {
-      var g = new THREE.Group(); g.position.set(-1.42, 0, -1.84); g.rotation.y = 0.4;
+      var g = new THREE.Group(); g.position.set(-1.2, 0, -1.56); g.rotation.y = 0.4; g.scale.setScalar(1.1);
       g.add(mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.98, 10), 0xCBAE90, {}, 0, 0.49, 0));
       g.add(mesh(new THREE.BoxGeometry(0.42, 0.3, 0.26), 0xEE9480, {}, 0, 1.02, 0));
       var roof = mesh(new THREE.CylinderGeometry(0.215, 0.215, 0.42, 16, 1, false, 0, Math.PI), 0xE27D68, {}, 0, 1.17, 0);
@@ -814,7 +814,7 @@
 
     /* 책 더미 */
     (function () {
-      var g = new THREE.Group(); g.position.set(1.42, 0, -1.84); g.rotation.y = -0.35;
+      var g = new THREE.Group(); g.position.set(1.2, 0, -1.56); g.rotation.y = -0.35; g.scale.setScalar(1.1);
       [0xB7A6DC, 0xF3D08A, 0x9CC3E6].forEach(function (col, i) {
         var b = mesh(new THREE.BoxGeometry(0.56, 0.095, 0.38), col, { roughness: 0.85 }, 0, 0.05 + i * 0.1, 0);
         b.rotation.y = (i - 1) * 0.14;
@@ -902,7 +902,7 @@
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pts.size >= 2) {
         var d = dist2();
-        if (lastDist) tv.dist = clamp(tv.dist - (d - lastDist) * 0.02, 5.6, 12.4);
+        if (lastDist) tv.dist = clamp(tv.dist - (d - lastDist) * 0.02, 4.8, 10.5);
         lastDist = d;
         return;
       }
@@ -927,7 +927,7 @@
     canvas.addEventListener('pointercancel', endPtr, sig);
     canvas.addEventListener('wheel', function (e) {
       e.preventDefault();
-      tv.dist = clamp(tv.dist + e.deltaY * 0.004, 5.6, 12.4);
+      tv.dist = clamp(tv.dist + e.deltaY * 0.004, 4.8, 10.5);
       stopAuto();
     }, { passive: false, signal: ac.signal });
 
@@ -1002,7 +1002,7 @@
       view.dist += (tv.dist - view.dist) * Math.min(1, dt * 6);
 
       var aspect = camera.aspect || 1;
-      var needV = 2 * Math.atan(3.72 / (view.dist * aspect)) * 180 / Math.PI;
+      var needV = 2 * Math.atan(3.12 / (view.dist * aspect)) * 180 / Math.PI;
       var fov = clamp(Math.max(42, needV * 1.06), 42, 70);
       if (Math.abs(camera.fov - fov) > 0.15) { camera.fov = fov; camera.updateProjectionMatrix(); }
 
@@ -1052,15 +1052,15 @@
         if (p.pulse > 0) {
           p.pulse = Math.max(0, p.pulse - dt / 0.72);
           var k = Math.sin((1 - p.pulse) * Math.PI);
-          var sc = 1 + k * 0.13;
+          var sc = (p.base || 1) * (1 + k * 0.13);
           p.node.scale.set(sc, sc, sc);
           p.ring.material.opacity = k * 0.85;
           p.ring.scale.setScalar(0.85 + (1 - p.pulse) * 0.7);
-          p.label.scale.set(1.42 * (1 + k * 0.06), 0.46 * (1 + k * 0.06), 1);
-        } else if (p.node.scale.x !== 1) {
-          p.node.scale.set(1, 1, 1);
+          p.label.scale.set(1.18 * (1 + k * 0.06), 0.38 * (1 + k * 0.06), 1);
+        } else if (Math.abs(p.node.scale.x - (p.base || 1)) > 0.001) {
+          p.node.scale.setScalar(p.base || 1);
           p.ring.material.opacity = 0;
-          p.label.scale.set(1.42, 0.46, 1);
+          p.label.scale.set(1.18, 0.38, 1);
         }
         p.label.position.y = p.labelY + Math.sin(tsec * 1.4 + i) * 0.02;
       }
@@ -1116,8 +1116,8 @@
 
     return {
       focus: focus,
-      zoom: function (d) { tv.dist = clamp(tv.dist + d, 5.6, 12.4); stopAuto(); },
-      reset: function () { tv.az = 0.26; tv.pol = 1.16; tv.dist = 8.5; },
+      zoom: function (d) { tv.dist = clamp(tv.dist + d, 4.8, 10.5); stopAuto(); },
+      reset: function () { tv.az = 0.26; tv.pol = 1.14; tv.dist = 7.2; },
       setAuto: function (v) { auto = !!v; updateRotBtn(auto); },
       setLang: function (l) { lang_now = l; labelRefs.forEach(drawLabel); },
       destroy: function () {
