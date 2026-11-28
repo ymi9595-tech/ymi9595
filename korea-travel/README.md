@@ -13,6 +13,11 @@ Ten Korean destinations, each with one practical one-day course that starts at t
   → `tools/i18n_override.json` 에서 관리합니다.
 - `assets/practical.js` — 코스마다의 1인 예상 예산과 귀환 안내 (`city:<id>` · `theme:<id>`)
 - `../danbi-guide-bar.js` — 세 사이트 공통 하단 연결 띠 (`DanbiGuide.render('ko'|'en')`)
+- `assets/map3d.js` · `assets/map3d.css` · `assets/map3d-geo.js` — 표지 아래 **360° 3D 입체 한반도 지도**.
+  남한 10곳을 실제 위·경도에 세우고, 손가락/마우스로 돌리고(자동 회전), 도시 핀을 누르면 그 도시로 날아가
+  정보 카드(명소·코스·테마 링크)를 엽니다. 낮/밤 조명, KR·EN·JP·CN 연동, WebGL이 없는 기기는 SVG 지도로 대체합니다.
+  three.js는 `assets/vendor/three.min.js`(MIT)에 두고 필요할 때만 불러옵니다. 해안선은 Natural Earth(public domain)이며
+  `tools/geo_build.py`로 다시 만들 수 있습니다.
 - `assets/style.css` — 파스텔 스티커 스타일
 - `images/` — 위키미디어 공용에서 내려받아 로컬에 둔 실제 촬영 사진 (외부 핫링크 없음)
 - `CREDITS.md` / 사이트 하단 '사진 출처' — 촬영자와 라이선스

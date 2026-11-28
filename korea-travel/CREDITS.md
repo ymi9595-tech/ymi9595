@@ -105,3 +105,12 @@
 | `images/yeosu-p4.jpg` | Expo 2012 Night view.jpg | NHD-INFO | CC BY 2.0 |
 
 각 파일의 원본 페이지는 https://commons.wikimedia.org/wiki/File:파일명 에서 확인할 수 있습니다.
+
+## 3D 입체 지도 (assets/map3d.js)
+
+| 자료 | 쓰임 | 라이선스 |
+|---|---|---|
+| Natural Earth 1:10m Admin 0 Countries (`ne_10m_admin_0_countries.geojson`) → `assets/map3d-geo.js` | 한반도·제주·울릉도 해안선 좌표. `tools/geo_build.py`가 단순화해 만듭니다 | Public domain (naturalearthdata.com) |
+| three.js r149 (`assets/vendor/three.min.js`) | 입체 지도 렌더링 | MIT © 2010-2023 three.js authors |
+
+지형의 산줄기·고도는 실제 측량값이 아니라 지도용으로 지어낸 모양입니다. 도시 위치(위도·경도)만 실제 좌표입니다.
