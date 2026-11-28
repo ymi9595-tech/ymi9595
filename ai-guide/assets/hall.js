@@ -710,7 +710,7 @@
       var stool = mesh(new THREE.CylinderGeometry(0.17, 0.15, 0.06, 16), 0xF3D9C0, {}, 0.55, 0.28, 0.28);
       g.add(stool);
       g.add(mesh(new THREE.CylinderGeometry(0.03, 0.035, 0.26, 10), 0xD8B394, {}, 0.55, 0.14, 0.28));
-      addProp('cafe', g, 1.2);
+      addProp('cafe', g, 1.34);
     })();
 
     /* 사무실 책상 (서류 · 메모) */
@@ -737,7 +737,7 @@
         var ln = mesh(new THREE.PlaneGeometry(0.34 - (i % 2) * 0.09, 0.013), 0xC9C0D2, {}, -0.04, 0.004, -0.1 + i * 0.05);
         ln.rotation.x = -Math.PI / 2; paperG.add(ln);
       }
-      addProp('doc', paperG, 1.0);
+      addProp('doc', paperG, 1.62);
 
       /* 메모판 — 책상 옆에 세운 화이트보드, 누르는 소품 */
       var mg = new THREE.Group(); mg.position.set(2.62, 0, -0.32); mg.rotation.y = -0.55;
@@ -751,7 +751,7 @@
       mg.add(mesh(new THREE.BoxGeometry(0.05, 0.5, 0.05), 0xD9BE9F, {}, -0.2, 0.25, 0));
       mg.add(mesh(new THREE.BoxGeometry(0.05, 0.5, 0.05), 0xD9BE9F, {}, 0.2, 0.25, 0));
       mg.add(mesh(new THREE.BoxGeometry(0.5, 0.04, 0.2), 0xD9BE9F, {}, 0, 0.02, 0));
-      addProp('memo', mg, 1.2);
+      addProp('memo', mg, 1.02);
     })();
 
     /* 농장 */
@@ -779,7 +779,7 @@
       crate.add(mesh(new THREE.BoxGeometry(0.42, 0.22, 0.32), 0xE9D2B4, {}, 0, 0.11, 0));
       crate.add(mesh(new THREE.BoxGeometry(0.44, 0.02, 0.34), 0xD8BC9F, {}, 0, 0.22, 0));
       g.add(crate);
-      addProp('plant', g, 1.12);
+      addProp('plant', g, 1.3);
     })();
 
     /* 우체통 */
@@ -795,7 +795,7 @@
       var fl = mesh(new THREE.PlaneGeometry(0.28, 0.1), 0xF3E2D2, {}, 0, 0.045, 0.003);
       fl.rotation.x = 0.02; env.add(fl);
       g.add(env);
-      addProp('mail', g, 1.5);
+      addProp('mail', g, 1.56);
     })();
 
     /* 책 더미 */
@@ -810,7 +810,7 @@
       lean.rotation.z = -1.02; lean.rotation.y = 0.2;
       g.add(lean);
       g.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.06, 12), 0xCBB7A0, {}, -0.3, 0.03, 0.26));
-      addProp('book', g, 1.06);
+      addProp('book', g, 1.12);
     })();
 
     /* ── 불꽃 ── */
