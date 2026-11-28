@@ -169,7 +169,7 @@
 .hp-title { margin: 0; font-size: 16px; letter-spacing: -.02em; line-height: 1.4; }
 
 .hall-chat {
-  max-height: 330px; overflow-y: auto; overscroll-behavior: contain;
+  max-height: 424px; overflow-y: auto; overscroll-behavior: contain;
   padding-right: 2px; scrollbar-width: thin;
 }
 .msg { margin-bottom: 9px; }
