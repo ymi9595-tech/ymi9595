@@ -2824,7 +2824,11 @@
     var sSec = mk('div', 'rc-sec');
     sSec.appendChild(mk('h4', '', '🌐 웹사이트 조회수'));
     var sK = mk('p', 'rc-kpi');
-    sK.innerHTML = '활성 사용자 <b>' + fmtNum(users) + '</b>명 · 조회수 <b>' + fmtNum(views) + '</b>회';
+    if (users === null && views === null) {
+      sK.textContent = '조회수 기록 아직 없음';
+    } else {
+      sK.innerHTML = '활성 사용자 <b>' + fmtNum(users) + '</b>명 · 조회수 <b>' + fmtNum(views) + '</b>회';
+    }
     sSec.appendChild(sK);
     if (sItems.length) {
       sSec.appendChild(makeTable(['사이트', '활성', '조회'], sItems.map(function (x) {
@@ -2853,8 +2857,12 @@
     var wSec = mk('div', 'rc-sec');
     wSec.appendChild(mk('h4', '', '📚 전자책·디지털 판매'));
     var wK = mk('p', 'rc-kpi');
-    wK.innerHTML = '판매 <b>' + fmtNum(sCount) + '</b>건' +
-      (sAmount !== null ? ' · <b>' + fmtNum(sAmount) + '</b>원' : '');
+    if (sCount === null && sAmount === null) {
+      wK.textContent = '판매 수치 아직 없음';
+    } else {
+      wK.innerHTML = '판매 <b>' + fmtNum(sCount) + '</b>건' +
+        (sAmount !== null ? ' · <b>' + fmtNum(sAmount) + '</b>원' : '');
+    }
     wSec.appendChild(wK);
     if (wItems.length) {
       wSec.appendChild(makeTable(['상품', '판매', '금액'], wItems.map(function (x) {
