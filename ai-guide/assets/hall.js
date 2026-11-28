@@ -222,7 +222,7 @@
       note.textContent = U(st.lang).fallbackNote;
       stage.appendChild(note);
       st.two = build2D(stage, st.lang, onPick);
-      if (!st.scene) st.boot = setTimeout(function () { if (st && !st.scene) playScene(HALL.scenes[0].id); }, 500);
+      if (!st.scene) st.boot = setTimeout(function () { if (st && !st.scene) playScene(HALL.scenes[0].id, null, true); }, 500);
     };
 
     if (!hasWebGL()) { fail(); }
@@ -235,7 +235,7 @@
         var l = $('#hallLoading', st.root);
         if (l) l.remove();
         st.api = api;
-        if (!st.scene) st.boot = setTimeout(function () { if (st && !st.scene) playScene(HALL.scenes[0].id); }, 650);
+        if (!st.scene) st.boot = setTimeout(function () { if (st && !st.scene) playScene(HALL.scenes[0].id, null, true); }, 650);
       }, fail);
     }
   }
@@ -249,7 +249,7 @@
   }
   function withLine(p, text) { return String(p).replace(/\[[^\]]*\]\s*$/, text); }
 
-  function playScene(id, textOverride) {
+  function playScene(id, textOverride, noScroll) {
     if (!st) return;
     var lang = st.lang, u = U(lang);
     var gen = id === 'generic';
@@ -293,7 +293,7 @@
       if (reduced()) { if (dots) dots.hidden = true; if (skipBtn) skipBtn.hidden = true; }
     }, reduced() ? 0 : 760);
 
-    if (window.innerWidth < 880) {
+    if (!noScroll && window.innerWidth < 880) {
       setTimeout(function () {
         if (!st) return;
         var r = panel.getBoundingClientRect();
