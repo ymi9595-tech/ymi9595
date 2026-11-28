@@ -78,7 +78,7 @@
 
 .hall-stage {
   position: relative; overflow: hidden;
-  aspect-ratio: 1 / 1; min-height: 320px;
+  aspect-ratio: 1.28 / 1; min-height: 320px;
   border-radius: var(--r-lg);
   border: 1px solid #F2DFD2;
   background:
@@ -276,7 +276,7 @@
 /* ───────── 반응형 ───────── */
 @media (max-width: 980px) {
   .hall-wrap { grid-template-columns: 1fr; }
-  .hall-stage { aspect-ratio: 4 / 3.4; min-height: 300px; }
+  .hall-stage { aspect-ratio: 1.3 / 1; min-height: 300px; }
   .hall-chat { max-height: 300px; }
 }
 @media (max-width: 760px) {
@@ -292,7 +292,7 @@
   .ht-p5 { transform: rotate(308deg) translate(72px) rotate(-308deg); }
 }
 @media (max-width: 560px) {
-  .hall-stage { aspect-ratio: 1 / 1.02; min-height: 280px; }
+  .hall-stage { aspect-ratio: 1.12 / 1; min-height: 280px; }
   .hall-panel { padding: 13px 12px 12px; border-radius: 20px; }
   .h2d-prop { width: 62px; transform: translate(-50%, -50%) rotate(var(--a)) translateY(-92px) rotate(calc(-1 * var(--a))); }
   .h2d-prop .h2d-em { font-size: 18px; }
