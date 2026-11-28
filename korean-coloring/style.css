@@ -66,7 +66,7 @@ p{margin:0 0 14px}
 .head-nav a{font-size:13.5px;font-weight:500;color:var(--ink-2);text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}
 .head-nav a:hover{color:var(--clay-2);border-bottom-color:rgba(196,113,90,.5)}
 @media (max-width:860px){.head-nav{display:none}}
-@media (max-width:520px){.danbi-back-tx{display:none}.danbi-back{padding:8px;width:34px;height:34px;justify-content:center}}
+@media (max-width:520px){.danbi-back-tx{display:none}.danbi-back{padding:8px;width:34px;height:34px;justify-content:center}.head-in .btn-sm{display:none}}
 
 /* ------------------------------------------------------------- buttons */
 .btn{
@@ -345,7 +345,7 @@ h1 .h1-em{color:var(--clay);font-family:var(--serif);font-style:italic;font-weig
 @media (max-width:640px){
   .tools{grid-template-columns:repeat(4,1fr)}
   .palette{grid-template-columns:repeat(8,1fr)}
-  .stage{height:min(58vh,480px)}
+  .stage{height:min(50vh,430px)}
   .pagetab{padding:6px 12px 6px 6px}
   .pt-thumb{width:34px;height:44px}
   .pt-txt b{font-size:12px}

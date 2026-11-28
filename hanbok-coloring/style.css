@@ -129,6 +129,11 @@ p{margin:0 0 14px}
 @media (max-width:980px){
   .studio-body{grid-template-columns:minmax(0,1fr)}
   .panel{order:2}
+  .stage{height:min(54vh,470px)}
+}
+@media (max-width:640px){
+  .stage{height:min(48vh,420px)}
+  .studio-head{padding-top:10px}
 }
 .stagecol{display:flex;flex-direction:column;gap:10px;min-width:0}
 .stage{

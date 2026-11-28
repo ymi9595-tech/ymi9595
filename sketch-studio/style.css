@@ -93,7 +93,7 @@ p{margin:0 0 14px}
 @media (max-width:1000px){.studio-body{grid-template-columns:minmax(0,1fr)}}
 .stagecol{display:flex;flex-direction:column;gap:9px;min-width:0}
 .stage{
-  position:relative;width:100%;height:clamp(380px,62vh,640px);
+  position:relative;width:100%;height:clamp(340px,54vh,620px);
   border-radius:14px;overflow:hidden;background:#E7DDCB;
   border:1px solid var(--line-2);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 24px 50px -46px rgba(50,36,20,.9);
   touch-action:none;
