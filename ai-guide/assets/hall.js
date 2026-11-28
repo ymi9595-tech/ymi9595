@@ -538,16 +538,16 @@
     badge.position.set(0.0, 0.30, 0.315); badge.rotation.x = -0.15; botBody.add(badge);
 
     var eyeMat = mat(0x342D3A, { roughness: 0.3 });
-    var eyeGeo = geo(new THREE.SphereGeometry(0.074, 18, 14));
-    var eyeL = new THREE.Mesh(eyeGeo, eyeMat); eyeL.position.set(-0.152, 0.62, 0.386); botBody.add(eyeL);
-    var eyeR = new THREE.Mesh(eyeGeo, eyeMat); eyeR.position.set(0.152, 0.62, 0.386); botBody.add(eyeR);
+    var eyeGeo = geo(new THREE.SphereGeometry(0.082, 18, 14));
+    var eyeL = new THREE.Mesh(eyeGeo, eyeMat); eyeL.position.set(-0.152, 0.68, 0.382); botBody.add(eyeL);
+    var eyeR = new THREE.Mesh(eyeGeo, eyeMat); eyeR.position.set(0.152, 0.68, 0.382); botBody.add(eyeR);
     var hlGeo = geo(new THREE.SphereGeometry(0.024, 10, 8));
     var hlMat = basic(0xffffff);
-    var hlL = new THREE.Mesh(hlGeo, hlMat); hlL.position.set(-0.128, 0.648, 0.452); botBody.add(hlL);
-    var hlR = new THREE.Mesh(hlGeo, hlMat); hlR.position.set(0.176, 0.648, 0.452); botBody.add(hlR);
+    var hlL = new THREE.Mesh(hlGeo, hlMat); hlL.position.set(-0.128, 0.706, 0.446); botBody.add(hlL);
+    var hlR = new THREE.Mesh(hlGeo, hlMat); hlR.position.set(0.176, 0.706, 0.446); botBody.add(hlR);
 
     var mouth = new THREE.Mesh(geo(new THREE.SphereGeometry(0.052, 14, 10)), eyeMat);
-    mouth.scale.set(1.3, 0.6, 0.5); mouth.position.set(0, 0.48, 0.425); botBody.add(mouth);
+    mouth.scale.set(1.3, 0.6, 0.5); mouth.position.set(0, 0.575, 0.418); botBody.add(mouth);
 
     var blushMat = basic(0xFFB4A6, { transparent: true, opacity: 0.55 });
     var blushGeo = geo(new THREE.CircleGeometry(0.062, 16));
@@ -561,8 +561,8 @@
       botBody.add(m);
       return m;
     }
-    blushAt(-0.255, 0.515);
-    blushAt(0.255, 0.515);
+    blushAt(-0.258, 0.575);
+    blushAt(0.258, 0.575);
 
     var ant = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.012, 0.012, 0.17, 8)), mat(0xE8CDAC, { roughness: 0.7 }));
     ant.position.set(0, 1.06, 0); botBody.add(ant);
@@ -1033,8 +1033,8 @@
 
       /* 소품 쪽을 바라보되, 몸은 카메라 쪽으로 55° 안에서만 돌립니다(등을 보이지 않게). */
       var base = view.az;
-      var want = (tsec - lastPick < 4.4) ? pickYaw : base;
-      tYaw = base + clamp(shortest(base, want), -0.95, 0.95);
+      var want = (tsec - lastPick < 3.6) ? pickYaw : base;
+      tYaw = base + clamp(shortest(base, want), -0.55, 0.55);
       yaw += shortest(yaw, tYaw) * Math.min(1, dt * 4.2);
       bot.rotation.y = yaw;
 
