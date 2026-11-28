@@ -530,10 +530,10 @@
     var belly = new THREE.Mesh(geo(new THREE.SphereGeometry(0.33, 24, 18)), mat(0xFFFCF7, { roughness: 0.95 }));
     belly.scale.set(1, 0.92, 0.5); belly.position.set(0, 0.46, 0.24); botBody.add(belly);
 
-    var scarf = new THREE.Mesh(geo(new THREE.TorusGeometry(0.352, 0.055, 10, 34)), mat(0xF0997B, { roughness: 0.85 }));
-    scarf.rotation.x = Math.PI / 2 + 0.12; scarf.position.set(0, 0.73, 0.01); botBody.add(scarf);
-    var knot = new THREE.Mesh(geo(new THREE.SphereGeometry(0.055, 12, 10)), mat(0xF0997B, { roughness: 0.85 }));
-    knot.position.set(0.1, 0.66, 0.33); botBody.add(knot);
+    var scarf = new THREE.Mesh(geo(new THREE.TorusGeometry(0.437, 0.05, 10, 34)), mat(0xF0997B, { roughness: 0.85 }));
+    scarf.rotation.x = Math.PI / 2; scarf.position.set(0, 0.40, 0.005); botBody.add(scarf);
+    var knot = new THREE.Mesh(geo(new THREE.BoxGeometry(0.1, 0.12, 0.06)), mat(0xF0997B, { roughness: 0.85 }));
+    knot.position.set(0.06, 0.33, 0.4); knot.rotation.z = 0.2; botBody.add(knot);
     var badge = new THREE.Mesh(geo(new THREE.BoxGeometry(0.13, 0.09, 0.02)), mat(0x9FD3BE, { roughness: 0.7 }));
     badge.position.set(0.0, 0.30, 0.315); badge.rotation.x = -0.15; botBody.add(badge);
 
@@ -681,7 +681,7 @@
       node.traverse(function (o) { o.userData.propId = id; });
       scene.add(node);
       var lab = labelSprite(id);
-      lab.position.set(node.position.x * 1.16, labelY, node.position.z * 1.16);
+      lab.position.set(node.position.x * 1.06, labelY, node.position.z * 1.06);
       scene.add(lab);
 
       var ring = new THREE.Mesh(geo(new THREE.TorusGeometry(0.5, 0.035, 8, 34)), basic(0xFFC79E, { transparent: true, opacity: 0 }));
@@ -1008,7 +1008,7 @@
       view.dist += (tv.dist - view.dist) * Math.min(1, dt * 6);
 
       var aspect = camera.aspect || 1;
-      var needV = 2 * Math.atan(4.0 / (view.dist * aspect)) * 180 / Math.PI;
+      var needV = 2 * Math.atan(4.45 / (view.dist * aspect)) * 180 / Math.PI;
       var fov = clamp(Math.max(42, needV * 1.06), 42, 70);
       if (Math.abs(camera.fov - fov) > 0.15) { camera.fov = fov; camera.updateProjectionMatrix(); }
 
