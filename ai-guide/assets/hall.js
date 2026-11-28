@@ -475,7 +475,6 @@
       return null;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    if (THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.setClearAlpha(0);
 
     var G = [], M = [], TX = [];
@@ -497,12 +496,12 @@
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 60);
     var target = new THREE.Vector3(0, 0.92, 0);
-    var view = { az: 0.26, pol: 1.1, dist: 8.5 };
-    var tv = { az: 0.26, pol: 1.1, dist: 8.5 };
+    var view = { az: 0.26, pol: 1.16, dist: 8.5 };
+    var tv = { az: 0.26, pol: 1.16, dist: 8.5 };
 
-    scene.add(new THREE.HemisphereLight(0xfffaf4, 0xEFD3C0, 0.74));
-    var dir = new THREE.DirectionalLight(0xfff0de, 0.78); dir.position.set(3.4, 6.5, 4.2); scene.add(dir);
-    var fill = new THREE.DirectionalLight(0xd6e4ff, 0.26); fill.position.set(-4.5, 3.2, -3.4); scene.add(fill);
+    scene.add(new THREE.HemisphereLight(0xfffdf8, 0xE7C9B4, 0.86));
+    var dir = new THREE.DirectionalLight(0xfff4e6, 0.95); dir.position.set(3.4, 6.5, 4.2); scene.add(dir);
+    var fill = new THREE.DirectionalLight(0xcfe0ff, 0.34); fill.position.set(-4.5, 3.2, -3.4); scene.add(fill);
     var warm = new THREE.PointLight(0xffd2ac, 0.22, 14); warm.position.set(0, 2.4, 2.6); scene.add(warm);
 
     /* ── 무대 ── */
@@ -530,6 +529,11 @@
     body.scale.set(1, 0.98, 0.93); body.position.y = 0.54; botBody.add(body);
     var belly = new THREE.Mesh(geo(new THREE.SphereGeometry(0.33, 24, 18)), mat(0xFFFCF7, { roughness: 0.95 }));
     belly.scale.set(1, 0.92, 0.5); belly.position.set(0, 0.46, 0.24); botBody.add(belly);
+
+    var scarf = new THREE.Mesh(geo(new THREE.TorusGeometry(0.235, 0.052, 10, 30)), mat(0xF0A184, { roughness: 0.85 }));
+    scarf.rotation.x = Math.PI / 2 - 0.18; scarf.position.set(0, 0.79, 0.02); botBody.add(scarf);
+    var badge = new THREE.Mesh(geo(new THREE.BoxGeometry(0.13, 0.09, 0.02)), mat(0x9FD3BE, { roughness: 0.7 }));
+    badge.position.set(0.0, 0.30, 0.315); badge.rotation.x = -0.15; botBody.add(badge);
 
     var eyeMat = mat(0x342D3A, { roughness: 0.3 });
     var eyeGeo = geo(new THREE.SphereGeometry(0.074, 18, 14));
@@ -587,7 +591,6 @@
       cv.width = w; cv.height = h;
       draw(cv.getContext('2d'), w, h);
       var t = new THREE.CanvasTexture(cv);
-      if (THREE.sRGBEncoding) t.encoding = THREE.sRGBEncoding;
       t.anisotropy = 4;
       TX.push(t);
       return { tex: t, cv: cv };
@@ -609,7 +612,7 @@
       var w = 520, h = 168;
       var ref = canvasTex(w, h, function () {});
       var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: ref.tex, transparent: true, depthWrite: false }));
-      sp.scale.set(1.62, 0.52, 1);
+      sp.scale.set(1.42, 0.46, 1);
       sp.userData = { id: id, cv: ref.cv, tex: ref.tex };
       M.push(sp.material);
       labelRefs.push(sp);
@@ -676,7 +679,7 @@
       node.traverse(function (o) { o.userData.propId = id; });
       scene.add(node);
       var lab = labelSprite(id);
-      lab.position.set(node.position.x * 0.92, labelY, node.position.z * 0.92);
+      lab.position.set(node.position.x * 1.06, labelY, node.position.z * 1.06);
       scene.add(lab);
 
       var ring = new THREE.Mesh(geo(new THREE.TorusGeometry(0.5, 0.035, 8, 34)), basic(0xFFC79E, { transparent: true, opacity: 0 }));
@@ -755,7 +758,7 @@
         var lab = labelSprite(it[0]);
         var p = new THREE.Vector3();
         it[1].getWorldPosition(p);
-        lab.position.set(p.x + (it[0] === 'memo' ? 0.42 : -0.5), it[2], p.z + (it[0] === 'memo' ? 0.22 : 0.62));
+        lab.position.set(p.x * 1.14 + (it[0] === 'memo' ? 0.3 : 0.05), it[2], p.z * 1.14);
         scene.add(lab);
         var ring = new THREE.Mesh(geo(new THREE.TorusGeometry(0.34, 0.03, 8, 30)), basic(0xFFC79E, { transparent: true, opacity: 0 }));
         ring.rotation.x = -Math.PI / 2;
@@ -1053,11 +1056,11 @@
           p.node.scale.set(sc, sc, sc);
           p.ring.material.opacity = k * 0.85;
           p.ring.scale.setScalar(0.85 + (1 - p.pulse) * 0.7);
-          p.label.scale.set(1.62 * (1 + k * 0.06), 0.52 * (1 + k * 0.06), 1);
+          p.label.scale.set(1.42 * (1 + k * 0.06), 0.46 * (1 + k * 0.06), 1);
         } else if (p.node.scale.x !== 1) {
           p.node.scale.set(1, 1, 1);
           p.ring.material.opacity = 0;
-          p.label.scale.set(1.62, 0.52, 1);
+          p.label.scale.set(1.42, 0.46, 1);
         }
         p.label.position.y = p.labelY + Math.sin(tsec * 1.4 + i) * 0.02;
       }
@@ -1114,7 +1117,7 @@
     return {
       focus: focus,
       zoom: function (d) { tv.dist = clamp(tv.dist + d, 5.6, 12.4); stopAuto(); },
-      reset: function () { tv.az = 0.26; tv.pol = 1.1; tv.dist = 8.5; },
+      reset: function () { tv.az = 0.26; tv.pol = 1.16; tv.dist = 8.5; },
       setAuto: function (v) { auto = !!v; updateRotBtn(auto); },
       setLang: function (l) { lang_now = l; labelRefs.forEach(drawLabel); },
       destroy: function () {
