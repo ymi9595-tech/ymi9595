@@ -271,6 +271,8 @@
     var panel = $('#hallPanel', st.root);
     if (!panel) return;
     panel.innerHTML = panelHTML(s, lang, st.userText);
+    var chatBox = $('#hallChat', panel);
+    if (chatBox) chatBox.scrollTop = 0;
 
     var think = $('#hallThink', panel);
     var typed = $('#hallTyped', panel);
