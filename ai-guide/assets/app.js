@@ -243,6 +243,7 @@
     html += '</ul>';
     html += '<p class="side-group"><span aria-hidden="true">🧭</span>' + esc(t.navPractice) +
       ' <em>' + esc(t.navPracticeCount) + '</em></p><ul class="side-list">';
+    html += sideItem('hall', '🏛️', t.hallNav || '3D AI 체험관', t.hallSub || '', state.route === 'hall');
     html += sideItem('pick', '🧭', t.pickNav, t.pickSub, state.route === 'pick');
     html += sideItem('prompts', '📚', t.promptsNav, t.promptsSub, state.route === 'prompts');
     html += sideItem('course', '🎓', t.courseNav, t.courseSub, state.route === 'course');
@@ -330,6 +331,7 @@
       '</section>' +
 
       searchBlock() +
+      (window.DanbiHall ? window.DanbiHall.teaser(state.lang) : '') +
       pickSection() +
       promptsHome() +
       quickCards() +
@@ -610,7 +612,8 @@
       'p:prompts': { emoji: '📚', href: '#prompts', title: t.promptsNav, sub: t.promptsSub, c: '#FFEEDC' },
       'p:course': { emoji: '🎓', href: '#course', title: t.courseNav, sub: t.courseSub, c: '#E6F3E9' },
       'p:lab': { emoji: '⚖️', href: '#lab', title: t.labNav, sub: t.labSub, c: '#E9E4F7' },
-      'p:troubleshoot': { emoji: '🛠️', href: '#troubleshoot', title: t.fixNav, sub: t.fixSub, c: '#FBE4E7' }
+      'p:troubleshoot': { emoji: '🛠️', href: '#troubleshoot', title: t.fixNav, sub: t.fixSub, c: '#FBE4E7' },
+      'p:hall': { emoji: '🏛️', href: '#hall', title: t.hallNav || '3D AI 체험관', sub: t.hallSub || '', c: '#FBE8DC' }
     };
     if (it) {
       return '<a class="minicard" href="#' + it.id + '" style="--c1:' + it.c1 + '">' +
@@ -1068,6 +1071,8 @@
     var t = T();
     document.documentElement.lang = t.htmlLang;
     var view = $('#view');
+    /* 3D 체험관에서 다른 화면으로 넘어가면 3D 자원을 정리합니다. */
+    if (window.DanbiHall) window.DanbiHall.unmount();
 
     if (state.route === 'home') {
       view.innerHTML = renderHome();
@@ -1097,6 +1102,17 @@
         '<div class="pick-standalone">' + pickSection() + '</div></article>';
       document.title = t.pickNav + ' · ' + t.brand;
       pushRecent('p:pick');
+    } else if (state.route === 'hall') {
+      var hallTitle = (window.DanbiHall && window.DanbiHall.title(state.lang)) || '🏛️ 3D AI 체험관';
+      view.innerHTML = '<article class="detail wide hall-page">' +
+        '<a class="back" href="#home">← ' + esc(t.back) + '</a>' +
+        '<header class="detail-head"><span class="d-em" aria-hidden="true">🏛️</span>' +
+          '<div class="d-tx"><p class="d-group">' + esc(t.navPractice) + '</p>' +
+          '<h1>' + esc(hallTitle.replace('🏛️ ', '')) + '</h1>' +
+          '<p class="d-sub">' + esc(t.hallSub || '') + '</p></div></header>' +
+        '<div id="hallRoot"></div></article>';
+      document.title = hallTitle.replace('🏛️ ', '') + ' · ' + t.brand;
+      pushRecent('p:hall');
     } else if (state.route === 'prompts') {
       view.innerHTML = renderPrompts();
       document.title = t.promptsNav + ' · ' + t.brand;
@@ -1135,6 +1151,7 @@
     var barLang = state.lang === 'ko' ? 'ko' : 'en';
     if (dg) dg.setAttribute('data-lang', barLang);
     if (window.DanbiGuide) window.DanbiGuide.render(barLang);
+    if (window.DanbiHall && state.route === 'hall') window.DanbiHall.mount('#hallRoot', state.lang);
     var stx = $('.share-tx');
     if (stx) stx.textContent = t.share;
     var shr = $('.share');
@@ -1142,7 +1159,7 @@
     if (push !== false) {
       var crumb = $('#crumb');
       if (crumb) {
-        var pageName = { pick: t.pickNav, prompts: t.promptsNav, course: t.courseNav, lab: t.labNav, troubleshoot: t.fixNav };
+        var pageName = { pick: t.pickNav, prompts: t.promptsNav, course: t.courseNav, lab: t.labNav, troubleshoot: t.fixNav, hall: t.hallNav || '3D AI 체험관' };
         crumb.textContent = state.route === 'home' ? '' : (state.route === 'books' ? t.bookshelfTitle : (pageName[state.route] || (byId[state.route] ? byId[state.route].name[state.lang] : '')));
       }
     }
