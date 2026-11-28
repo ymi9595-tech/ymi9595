@@ -813,6 +813,26 @@
       addProp('book', g, 1.12);
     })();
 
+    /* 앞쪽 장식 (누를 수 없는 소품) — 빈 바닥을 채워 공간처럼 보이게 */
+    (function () {
+      var matF = new THREE.Mesh(geo(new THREE.CircleGeometry(0.6, 28)), mat(0xE2D2F0, { roughness: 1 }));
+      matF.rotation.x = -Math.PI / 2; matF.position.set(0.04, 0.005, 1.24); scene.add(matF);
+      var cupF = mesh(new THREE.CylinderGeometry(0.09, 0.075, 0.12, 16), 0xFFFCF7, {}, 0.34, 0.065, 1.16);
+      scene.add(cupF);
+      scene.add(mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.01, 16), 0x8B5E43, {}, 0.34, 0.13, 1.16));
+      var potF = mesh(new THREE.CylinderGeometry(0.1, 0.08, 0.14, 14), 0xE7A987, {}, -0.3, 0.07, 1.32);
+      scene.add(potF);
+      for (var i = 0; i < 3; i++) {
+        var fl = mesh(new THREE.SphereGeometry(0.06, 10, 8), i === 0 ? 0xF3B5C4 : 0xBFE0B0, { roughness: 0.9 },
+          -0.3 + (i - 1) * 0.05, 0.19 + (i % 2) * 0.04, 1.32);
+        scene.add(fl);
+      }
+      var stoolF = new THREE.Group(); stoolF.position.set(-1.0, 0, 0.9);
+      stoolF.add(mesh(new THREE.CylinderGeometry(0.2, 0.18, 0.07, 16), 0xF3D9C0, {}, 0, 0.3, 0));
+      stoolF.add(mesh(new THREE.CylinderGeometry(0.035, 0.045, 0.28, 10), 0xD8B394, {}, 0, 0.15, 0));
+      scene.add(stoolF);
+    })();
+
     /* ── 불꽃 ── */
     var SPK = 34;
     var spkGeo = new THREE.BufferGeometry();
