@@ -541,15 +541,15 @@
 
     var eyeMat = mat(0x342D3A, { roughness: 0.3 });
     var eyeGeo = geo(new THREE.SphereGeometry(0.082, 18, 14));
-    var eyeL = new THREE.Mesh(eyeGeo, eyeMat); eyeL.position.set(-0.152, 0.68, 0.382); botBody.add(eyeL);
-    var eyeR = new THREE.Mesh(eyeGeo, eyeMat); eyeR.position.set(0.152, 0.68, 0.382); botBody.add(eyeR);
+    var eyeL = new THREE.Mesh(eyeGeo, eyeMat); eyeL.position.set(-0.152, 0.76, 0.348); botBody.add(eyeL);
+    var eyeR = new THREE.Mesh(eyeGeo, eyeMat); eyeR.position.set(0.152, 0.76, 0.348); botBody.add(eyeR);
     var hlGeo = geo(new THREE.SphereGeometry(0.024, 10, 8));
     var hlMat = basic(0xffffff);
-    var hlL = new THREE.Mesh(hlGeo, hlMat); hlL.position.set(-0.128, 0.706, 0.446); botBody.add(hlL);
-    var hlR = new THREE.Mesh(hlGeo, hlMat); hlR.position.set(0.176, 0.706, 0.446); botBody.add(hlR);
+    var hlL = new THREE.Mesh(hlGeo, hlMat); hlL.position.set(-0.126, 0.784, 0.412); botBody.add(hlL);
+    var hlR = new THREE.Mesh(hlGeo, hlMat); hlR.position.set(0.178, 0.784, 0.412); botBody.add(hlR);
 
     var mouth = new THREE.Mesh(geo(new THREE.SphereGeometry(0.052, 14, 10)), eyeMat);
-    mouth.scale.set(1.3, 0.6, 0.5); mouth.position.set(0, 0.575, 0.418); botBody.add(mouth);
+    mouth.scale.set(1.3, 0.6, 0.5); mouth.position.set(0, 0.655, 0.40); botBody.add(mouth);
 
     var blushMat = basic(0xFFB4A6, { transparent: true, opacity: 0.55 });
     var blushGeo = geo(new THREE.CircleGeometry(0.062, 16));
@@ -563,8 +563,8 @@
       botBody.add(m);
       return m;
     }
-    blushAt(-0.258, 0.575);
-    blushAt(0.258, 0.575);
+    blushAt(-0.252, 0.695);
+    blushAt(0.252, 0.695);
 
     var ant = new THREE.Mesh(geo(new THREE.CylinderGeometry(0.012, 0.012, 0.17, 8)), mat(0xE8CDAC, { roughness: 0.7 }));
     ant.position.set(0, 1.06, 0); botBody.add(ant);
