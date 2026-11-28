@@ -69,6 +69,7 @@
 .ht-cta:hover { filter: brightness(1.04); }
 
 /* ───────── 체험관 화면 ───────── */
+.hall-wrap [hidden] { display: none !important; }
 .hall-page .detail-head { margin-bottom: 14px; }
 .hall-wrap {
   display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);

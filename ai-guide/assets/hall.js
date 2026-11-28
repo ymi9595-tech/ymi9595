@@ -870,7 +870,7 @@
 
     /* ── 시점 · 조작 ── */
     var auto = true, autoOff = 0;
-    var yaw = 0, tYaw = 0, hop = 0, tsec = 0, blinkP = 0, blinkT = 2.2, lastPick = -9999;
+    var yaw = 0, tYaw = 0, pickYaw = 0, hop = 0, tsec = 0, blinkP = 0, blinkT = 2.2, lastPick = -9999;
     var dragging = false;
 
     function shortest(a, b) {
@@ -975,7 +975,7 @@
         lastPick = tsec;
         var wp = new THREE.Vector3();
         p.node.getWorldPosition(wp);
-        tYaw = Math.atan2(wp.x, wp.z);
+        pickYaw = Math.atan2(wp.x, wp.z);
         hop = 1;
         burst(new THREE.Vector3(wp.x, wp.y + 0.35, wp.z));
         return;
@@ -1031,8 +1031,10 @@
       var open = blinkP > 0 ? Math.max(0.12, Math.abs(blinkP - 0.08) / 0.08) : 1;
       eyeL.scale.y = eyeR.scale.y = open;
 
-      if (tsec - lastPick < 4.6) { /* 소품을 바라보는 중 */ }
-      else tYaw = view.az;
+      /* 소품 쪽을 바라보되, 몸은 카메라 쪽으로 55° 안에서만 돌립니다(등을 보이지 않게). */
+      var base = view.az;
+      var want = (tsec - lastPick < 4.4) ? pickYaw : base;
+      tYaw = base + clamp(shortest(base, want), -0.95, 0.95);
       yaw += shortest(yaw, tYaw) * Math.min(1, dt * 4.2);
       bot.rotation.y = yaw;
 
