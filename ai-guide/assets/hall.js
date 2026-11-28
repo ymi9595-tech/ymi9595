@@ -522,7 +522,7 @@
     rug.rotation.x = -Math.PI / 2; rug.position.set(0, 0.004, 0.16); scene.add(rug);
 
     /* ── AI 비서 ── */
-    var bot = new THREE.Group(); bot.scale.set(1.7, 1.7, 1.7); scene.add(bot);
+    var bot = new THREE.Group(); bot.scale.set(1.46, 1.46, 1.46); scene.add(bot);
     var botBody = new THREE.Group(); bot.add(botBody);
     var bodyMat = mat(0xFFF4E8, { roughness: 0.88 });
     var body = new THREE.Mesh(geo(new THREE.SphereGeometry(0.46, 32, 24)), bodyMat);
@@ -1072,6 +1072,7 @@
         }
         p.label.position.y = p.labelY + Math.sin(tsec * 1.4 + i) * 0.02;
       }
+      declutterLabels();
 
       /* 불꽃 */
       if (spkLife > 0) {
@@ -1086,6 +1087,33 @@
         spkGeo.attributes.position.needsUpdate = true;
         spkMat.opacity = Math.max(0, spkLife);
         if (spkLife <= 0) spk.visible = false;
+      }
+    }
+
+    /* 이름표가 서로 겹치면(어느 각도에서든) 가까운 것만 남깁니다. */
+    var _pv = new THREE.Vector3();
+    function declutterLabels() {
+      var H2 = canvas.clientHeight || 300;
+      var W2 = canvas.clientWidth || 300;
+      if (!H2 || !W2) return;
+      var ppw = H2 / (2 * Math.tan((camera.fov * Math.PI) / 360));
+      var list = props.slice().sort(function (a, b) {
+        return camera.position.distanceTo(a.label.position) - camera.position.distanceTo(b.label.position);
+      });
+      var placed = [];
+      for (var i = 0; i < list.length; i++) {
+        var p = list[i];
+        var d = camera.position.distanceTo(p.label.position) || 1;
+        var w = (1.18 * ppw) / d, h = (0.38 * ppw) / d;
+        _pv.copy(p.label.position).project(camera);
+        var sx = (_pv.x * 0.5 + 0.5) * W2, sy = (-_pv.y * 0.5 + 0.5) * H2;
+        var clash = _pv.z > 1 || sx < -w || sx > W2 + w;
+        for (var j = 0; j < placed.length && !clash; j++) {
+          var q = placed[j];
+          if (Math.abs(q.x - sx) < (q.w + w) / 2 + 8 && Math.abs(q.y - sy) < (q.h + h) / 2 + 5) clash = true;
+        }
+        p.label.visible = !clash;
+        if (!clash) placed.push({ x: sx, y: sy, w: w, h: h });
       }
     }
 
