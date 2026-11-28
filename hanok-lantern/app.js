@@ -396,8 +396,8 @@
     g.closePath();
     g.fill();
     /* a hairline of moonlight along the eave */
-    g.strokeStyle = 'rgba(150,170,205,.22)';
-    g.lineWidth = Math.max(1, h * 0.018);
+    g.strokeStyle = 'rgba(160,180,215,.38)';
+    g.lineWidth = Math.max(1.2, h * 0.022);
     g.beginPath();
     g.moveTo(x - w * 0.66, y - h * 0.69);
     g.quadraticCurveTo(x - w * 0.42, y - h * 0.765, x, y - h * 0.765);
@@ -482,11 +482,11 @@
 
     /* the hanok village along the water */
     var villageY = waterY + 3;
-    drawHanok(g, vw * 0.12, villageY + vh * 0.002, vw * 0.2, vh * 0.075, 'rgba(5,9,16,1)', false);
-    drawHanok(g, vw * 0.34, villageY + vh * 0.002, vw * 0.16, vh * 0.062, 'rgba(5,9,16,1)', true);
-    drawHanok(g, vw * 0.53, villageY + vh * 0.002, vw * 0.17, vh * 0.066, 'rgba(5,9,16,1)', true);
-    drawHanok(g, vw * 0.72, villageY + vh * 0.002, vw * 0.22, vh * 0.08, 'rgba(5,9,16,1)', true);
-    drawHanok(g, vw * 0.9, villageY + vh * 0.002, vw * 0.15, vh * 0.058, 'rgba(5,9,16,1)', false);
+    drawHanok(g, vw * 0.12, villageY + vh * 0.002, vw * 0.2, vh * 0.075, 'rgba(10,17,30,1)', false);
+    drawHanok(g, vw * 0.34, villageY + vh * 0.002, vw * 0.16, vh * 0.062, 'rgba(10,17,30,1)', true);
+    drawHanok(g, vw * 0.53, villageY + vh * 0.002, vw * 0.17, vh * 0.066, 'rgba(10,17,30,1)', true);
+    drawHanok(g, vw * 0.72, villageY + vh * 0.002, vw * 0.22, vh * 0.08, 'rgba(10,17,30,1)', true);
+    drawHanok(g, vw * 0.9, villageY + vh * 0.002, vw * 0.15, vh * 0.058, 'rgba(10,17,30,1)', false);
     /* a low stone wall between the houses */
     g.fillStyle = 'rgba(6,10,18,1)';
     g.fillRect(0, waterY - vh * 0.006, vw, vh * 0.012);

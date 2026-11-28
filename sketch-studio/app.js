@@ -142,8 +142,8 @@
     { id: 'dark', base: '#221F1B', grain: '#3A342C', dark: true }
   ];
   var BRUSHES = {
-    sumi: { tool: 'sumi', size: 34, color: '#1C1A18' },
-    watercolor: { tool: 'watercolor', size: 44, color: '#3F5E9B' },
+    sumi: { tool: 'sumi', size: 26, color: '#1C1A18' },
+    watercolor: { tool: 'watercolor', size: 46, color: '#3F5E9B' },
     pencil: { tool: 'pencil', size: 8, color: '#4A443C' },
     gold: { tool: 'glitter', size: 13, color: '#C79A3F' },
     pen: { tool: 'solid', size: 6, color: '#2B2A28' },
@@ -582,7 +582,11 @@
       c.fillText('SLOW SEOUL SKETCH STUDIO', cv.width - 64, 80);
       c.textAlign = 'left';
 
-      var aw = 860, ax = (cv.width - aw) / 2, ay = 130;
+      var topY = 138, botY = cv.height - 420;
+      var maxH = botY - topY;
+      var aw = 860;
+      if (aw > maxH) aw = maxH;
+      var ax = (cv.width - aw) / 2, ay = topY + (maxH - aw) / 2;
       c.save();
       c.shadowColor = 'rgba(70,52,30,.3)'; c.shadowBlur = 30; c.shadowOffsetY = 12;
       c.fillStyle = '#fff'; c.fillRect(ax - 12, ay - 12, aw + 24, aw + 24);
@@ -596,7 +600,7 @@
       c.drawImage(inner, ax, ay, aw, aw);
       c.strokeStyle = 'rgba(42,36,32,.09)'; c.strokeRect(ax - 12.5, ay - 12.5, aw + 25, aw + 25);
 
-      var ty = ay + aw + 66;
+      var ty = cv.height - 330;
       c.fillStyle = '#191512';
       c.font = '600 42px "Fraunces", Georgia, serif';
       c.fillText(LANG === 'ko' ? d.title_kr : d.title_en, 64, ty);

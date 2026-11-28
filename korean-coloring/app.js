@@ -431,9 +431,11 @@
     c.fillText('COZY KOREAN COUNTRYSIDE · FREE SAMPLE', W - 64, 82);
     c.textAlign = 'left';
 
-    var aw = 720, ah = aw * (art.height / art.width);
-    if (ah > 1150) { ah = 1150; aw = ah * (art.width / art.height); }
-    var ax = (W - aw) / 2, ay = 122;
+    var topY = 118, botY = H - 400;
+    var maxH = botY - topY;
+    var aw = 780, ah = aw * (art.height / art.width);
+    if (ah > maxH) { ah = maxH; aw = ah * (art.width / art.height); }
+    var ax = (W - aw) / 2, ay = topY + (maxH - ah) / 2;
     c.save();
     c.shadowColor = 'rgba(70,52,30,.32)'; c.shadowBlur = 30; c.shadowOffsetY = 12;
     c.fillStyle = '#fff'; c.fillRect(ax - 12, ay - 12, aw + 24, ah + 24);
@@ -442,7 +444,7 @@
     c.strokeStyle = 'rgba(42,36,32,.09)'; c.lineWidth = 1;
     c.strokeRect(ax - 12.5, ay - 12.5, aw + 25, ah + 25);
 
-    var ty = ay + ah + 62;
+    var ty = H - 320;
     c.fillStyle = '#191512';
     c.font = '700 40px "Fraunces", Georgia, serif';
     c.fillText(PAGES[cur].title, 64, ty);
