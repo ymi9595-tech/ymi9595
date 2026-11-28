@@ -713,59 +713,43 @@
 
     /* 사무실 책상 (서류 · 메모) */
     (function () {
-      var g = new THREE.Group(); g.position.set(1.78, 0, 0.78); g.rotation.y = -0.42; g.scale.setScalar(1.12);
-      g.add(mesh(new THREE.BoxGeometry(1.22, 0.07, 0.68), 0xEED8BF, {}, 0, 0.5, 0));
+      var g = new THREE.Group(); g.position.set(2.08, 0, 0.42); g.rotation.y = -0.42; g.scale.setScalar(1.1);
+      g.add(mesh(new THREE.BoxGeometry(1.22, 0.07, 0.68), 0xE9C9A6, {}, 0, 0.5, 0));
       [[-0.53, -0.28], [0.53, -0.28], [-0.53, 0.28], [0.53, 0.28]].forEach(function (p) {
-        g.add(mesh(new THREE.BoxGeometry(0.06, 0.5, 0.06), 0xD9BE9F, {}, p[0], 0.25, p[1]));
+        g.add(mesh(new THREE.BoxGeometry(0.06, 0.5, 0.06), 0xC9A583, {}, p[0], 0.25, p[1]));
       });
-      g.add(mesh(new THREE.BoxGeometry(0.16, 0.13, 0.07), 0xB9B2C4, {}, 0, 0.6, -0.14));
-      g.add(mesh(new THREE.BoxGeometry(0.64, 0.4, 0.035), 0x8F889C, {}, 0, 0.85, -0.16));
+      g.add(mesh(new THREE.BoxGeometry(0.16, 0.13, 0.07), 0x8F889C, {}, 0, 0.6, -0.14));
+      g.add(mesh(new THREE.BoxGeometry(0.64, 0.4, 0.035), 0x6E6878, {}, 0, 0.85, -0.16));
       var scr = new THREE.Mesh(geo(new THREE.PlaneGeometry(0.58, 0.34)), basic(0xffffff, { map: screenTex.tex }));
       scr.position.set(0, 0.85, -0.14); g.add(scr);
+      /* 책상 위 소품 */
+      g.add(mesh(new THREE.CylinderGeometry(0.055, 0.05, 0.1, 14), 0xE98F72, {}, -0.42, 0.58, 0.22));
+      g.add(mesh(new THREE.BoxGeometry(0.22, 0.02, 0.16), 0xCBB7A0, {}, 0.44, 0.545, 0.16));
+      scene.add(g);
 
-      /* 서류 — 누르는 소품 */
-      var paperG = new THREE.Group(); paperG.position.set(-0.2, 0.545, 0.12); paperG.rotation.y = 0.18;
-      var sheet = mesh(new THREE.PlaneGeometry(0.46, 0.3), 0xFFFDF9, { roughness: 0.95 }, 0, 0, 0);
+      /* 서류 — 책상 위, 누르는 소품 */
+      var paperG = new THREE.Group(); paperG.position.set(1.86, 0.548, 0.66); paperG.rotation.y = 0.22;
+      var sheet = mesh(new THREE.PlaneGeometry(0.5, 0.33), 0xFFFDF9, { roughness: 0.95 }, 0, 0, 0);
       sheet.rotation.x = -Math.PI / 2; paperG.add(sheet);
       for (var i = 0; i < 5; i++) {
-        var ln = mesh(new THREE.PlaneGeometry(0.32 - (i % 2) * 0.08, 0.013), 0xCFC7D6, {}, -0.03, 0.004, -0.09 + i * 0.045);
+        var ln = mesh(new THREE.PlaneGeometry(0.34 - (i % 2) * 0.09, 0.013), 0xC9C0D2, {}, -0.04, 0.004, -0.1 + i * 0.05);
         ln.rotation.x = -Math.PI / 2; paperG.add(ln);
       }
-      g.add(paperG);
-      paperG.userData.propId = 'doc';
-      paperG.traverse(function (o) { o.userData.propId = 'doc'; });
+      addProp('doc', paperG, 1.18);
 
-      /* 메모판 — 누르는 소품 */
-      var mg = new THREE.Group(); mg.position.set(0.36, 0.75, -0.26);
-      mg.add(mesh(new THREE.BoxGeometry(0.44, 0.36, 0.02), 0xFDFDFB, {}, 0, 0, 0));
+      /* 메모판 — 책상 옆에 세운 화이트보드, 누르는 소품 */
+      var mg = new THREE.Group(); mg.position.set(2.62, 0, -0.32); mg.rotation.y = -0.55;
+      mg.add(mesh(new THREE.BoxGeometry(0.56, 0.44, 0.03), 0xFBF7F1, {}, 0, 0.72, 0));
+      mg.add(mesh(new THREE.BoxGeometry(0.6, 0.48, 0.02), 0xE4B58F, {}, 0, 0.72, -0.025));
       [0xFFE08A, 0xFFC5D0, 0xA9D9C4].forEach(function (col, i) {
-        var nt = mesh(new THREE.BoxGeometry(0.11, 0.11, 0.008), col, {}, -0.12 + i * 0.12, 0.03 - (i % 2) * 0.06, 0.016);
-        nt.rotation.z = (i - 1) * 0.1;
+        var nt = mesh(new THREE.BoxGeometry(0.13, 0.13, 0.008), col, {}, -0.16 + i * 0.16, 0.78 - (i % 2) * 0.12, 0.02);
+        nt.rotation.z = (i - 1) * 0.12;
         mg.add(nt);
       });
-      mg.add(mesh(new THREE.BoxGeometry(0.04, 0.19, 0.04), 0xD9BE9F, {}, 0, -0.27, 0));
-      mg.userData.propId = 'memo';
-      mg.traverse(function (o) { o.userData.propId = 'memo'; });
-      g.add(mg);
-
-      scene.add(g);
-      scene.updateMatrixWorld(true);
-      /* 책상 어디를 눌러도 '서류' 체험이 열리도록 넓게 잡아 둡니다. */
-      g.traverse(function (o) { o.userData.propId = 'doc'; });
-      mg.traverse(function (o) { o.userData.propId = 'memo'; });
-      /* 책상은 두 소품을 함께 담고 있습니다. */
-      [['doc', paperG, 1.34], ['memo', mg, 1.72]].forEach(function (it) {
-        var lab = labelSprite(it[0]);
-        var p = new THREE.Vector3();
-        it[1].getWorldPosition(p);
-        lab.position.set(p.x * 1.2 + (it[0] === 'memo' ? 0.18 : 0), it[2], p.z * 1.2);
-        scene.add(lab);
-        var ring = new THREE.Mesh(geo(new THREE.TorusGeometry(0.34, 0.03, 8, 30)), basic(0xFFC79E, { transparent: true, opacity: 0 }));
-        ring.rotation.x = -Math.PI / 2;
-        ring.position.set(p.x, it[0] === 'memo' ? 0.58 : 0.55, p.z);
-        scene.add(ring);
-        props.push({ id: it[0], node: it[1], label: lab, ring: ring, labelY: it[2], pulse: 0, base: it[1].scale.x || 1 });
-      });
+      mg.add(mesh(new THREE.BoxGeometry(0.05, 0.5, 0.05), 0xD9BE9F, {}, -0.2, 0.25, 0));
+      mg.add(mesh(new THREE.BoxGeometry(0.05, 0.5, 0.05), 0xD9BE9F, {}, 0.2, 0.25, 0));
+      mg.add(mesh(new THREE.BoxGeometry(0.5, 0.04, 0.2), 0xD9BE9F, {}, 0, 0.02, 0));
+      addProp('memo', mg, 1.42);
     })();
 
     /* 농장 */
