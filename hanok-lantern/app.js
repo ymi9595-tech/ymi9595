@@ -382,10 +382,11 @@
   function drawHanok(g, x, y, w, h, color, lit) {
     /* a low hanok house: plaster wall, wide tiled roof with upturned tips, paper windows */
     g.save();
-    g.fillStyle = color;
     /* wall */
+    g.fillStyle = color;
     g.fillRect(x - w * 0.38, y - h * 0.72, w * 0.76, h * 0.74);
-    /* roof — a shallow curved band, tips turned up */
+    /* roof — a shallow curved band, tips turned up (a shade lighter so it reads against the sky) */
+    g.fillStyle = 'rgba(24,36,56,1)';
     g.beginPath();
     g.moveTo(x - w * 0.68, y - h * 0.68);
     g.quadraticCurveTo(x - w * 0.64, y - h * 0.8, x - w * 0.42, y - h * 0.86);
