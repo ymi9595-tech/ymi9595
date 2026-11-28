@@ -74,6 +74,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/style.css?v=33">
+<link rel="stylesheet" href="assets/map3d.css?v=1">
 </head>
 <body>
 <a class="skip" href="#view" data-t="skip">본문으로 건너뛰기</a>
@@ -194,6 +195,29 @@
         </div>
       </section>
 
+      <section class="m3d" id="map3d" aria-labelledby="m3dTitle">
+        <div class="m3d-head">
+          <span class="m3d-kicker"><b aria-hidden="true">🧭</b><span data-m3d="kicker">360° 3D 지도</span></span>
+          <h2 id="m3dTitle" data-m3d="title">입체 한반도 위에서, 열 곳을 손으로 돌려 보세요</h2>
+          <p data-m3d="sub">남한 열 곳 여행지를 실제 위도·경도 그대로 세운 입체 지도입니다. 옆으로 밀어 360°로 돌리고, 벌려 확대하고, 도시를 누르면 그 동네 하루 코스가 열립니다.</p>
+        </div>
+        <div class="m3d-stage" id="m3dStage">
+          <canvas id="m3dCanvas" tabindex="0" role="application" aria-label="입체 한반도 지도"></canvas>
+          <div class="m3d-vig" aria-hidden="true"></div>
+          <div class="m3d-labels" id="m3dLabels"></div>
+          <div class="m3d-tools">
+            <button class="m3d-tool" type="button" data-m3d-daynight aria-pressed="false"><span class="em" aria-hidden="true">🌙</span><span class="tx">밤</span></button>
+            <button class="m3d-tool" type="button" data-m3d-orbit aria-pressed="true"><span class="em" aria-hidden="true">🔄</span><span class="tx">자동 회전</span></button>
+            <button class="m3d-tool" type="button" data-m3d-reset><span class="em" aria-hidden="true">🗺️</span><span class="tx">전체 보기</span></button>
+          </div>
+          <div class="m3d-hint"></div>
+          <div class="m3d-card" id="m3dCard" aria-live="polite" hidden></div>
+          <div class="m3d-load"><span><i aria-hidden="true"></i><span data-m3d="loading">입체 지도를 세우는 중…</span></span></div>
+          <div class="m3d-fallback"></div>
+        </div>
+        <div class="m3d-chips" id="m3dChips" role="group" aria-label="도시 바로가기"></div>
+      </section>
+
       <section class="finder" id="finder" aria-labelledby="findTitle">
         <div class="find-head">
           <div>
@@ -303,6 +327,8 @@
 <script src="assets/ui-ja-zh.js?v=1"></script>
 <script src="assets/legal.js?v=1"></script>
 <script src="assets/app.js?v=29"></script>
+<script src="assets/map3d-geo.js?v=1"></script>
+<script src="assets/map3d.js?v=1"></script>
 <script src="assets/pwa.js?v=2" defer></script>
 <script src="../danbi-guide-bar.js?v=2" defer></script>
 </body>
