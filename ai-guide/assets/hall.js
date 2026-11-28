@@ -522,7 +522,7 @@
     rug.rotation.x = -Math.PI / 2; rug.position.set(0, 0.004, 0.16); scene.add(rug);
 
     /* ── AI 비서 ── */
-    var bot = new THREE.Group(); bot.scale.set(1.34, 1.34, 1.34); scene.add(bot);
+    var bot = new THREE.Group(); bot.scale.set(1.7, 1.7, 1.7); scene.add(bot);
     var botBody = new THREE.Group(); bot.add(botBody);
     var bodyMat = mat(0xFFF4E8, { roughness: 0.88 });
     var body = new THREE.Mesh(geo(new THREE.SphereGeometry(0.46, 32, 24)), bodyMat);
@@ -581,10 +581,10 @@
     var ftL = new THREE.Mesh(footGeo, bodyMat); ftL.scale.set(1, 0.6, 1.3); ftL.position.set(-0.15, 0.055, 0.08); botBody.add(ftL);
     var ftR = new THREE.Mesh(footGeo, bodyMat); ftR.scale.set(1, 0.6, 1.3); ftR.position.set(0.15, 0.055, 0.08); botBody.add(ftR);
 
-    var shadow = new THREE.Mesh(geo(new THREE.CircleGeometry(0.76, 28)), basic(0x7A5238, { transparent: true, opacity: 0.15 }));
+    var shadow = new THREE.Mesh(geo(new THREE.CircleGeometry(0.92, 28)), basic(0x7A5238, { transparent: true, opacity: 0.15 }));
     shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.008; scene.add(shadow);
 
-    var halo = new THREE.Mesh(geo(new THREE.TorusGeometry(0.82, 0.012, 8, 54)), basic(0x9FD3BE, { transparent: true, opacity: 0.7 }));
+    var halo = new THREE.Mesh(geo(new THREE.TorusGeometry(0.98, 0.013, 8, 54)), basic(0x9FD3BE, { transparent: true, opacity: 0.7 }));
     halo.rotation.x = -Math.PI / 2; halo.position.y = 0.02; scene.add(halo);
 
     /* ── 캔버스 그림(라벨 · 칠판 · 화면) ── */
@@ -1008,7 +1008,7 @@
       view.dist += (tv.dist - view.dist) * Math.min(1, dt * 6);
 
       var aspect = camera.aspect || 1;
-      var needV = 2 * Math.atan(4.05 / (view.dist * aspect)) * 180 / Math.PI;
+      var needV = 2 * Math.atan(3.6 / (view.dist * aspect)) * 180 / Math.PI;
       var fov = clamp(Math.max(42, needV * 1.06), 42, 70);
       if (Math.abs(camera.fov - fov) > 0.15) { camera.fov = fov; camera.updateProjectionMatrix(); }
 
