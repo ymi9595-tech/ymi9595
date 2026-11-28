@@ -132,7 +132,7 @@
     var clipC = null;
     var bgDraw = null;
 
-    var scale = 1, tx = 0, ty = 0;
+    var scale = 1, tx = 0, ty = 0, zoomed = false;
     var dpr = 1, vw = 1, vh = 1;
     var fitBase = 1;
 
@@ -218,7 +218,7 @@
       view.height = Math.round(vh * dpr);
       view.style.width = vw + 'px';
       view.style.height = vh + 'px';
-      if (W) { if (first) fit(); else clampView(); }
+      if (W) { if (first || !zoomed) fit(); else clampView(); }
       render();
     }
 
@@ -228,6 +228,7 @@
     }
     function fit() {
       if (!W) return;
+      zoomed = false;
       fitBase = fitScaleFor();
       scale = fitBase;
       tx = (vw - W * scale) / 2;
@@ -245,6 +246,7 @@
     }
     function zoomAt(factor, cx, cy) {
       if (!W) return;
+      zoomed = true;
       if (cx === undefined) { cx = vw / 2; cy = vh / 2; }
       var lo = Math.min(fitBase * 0.8, 0.9), hi = Math.max(6, fitBase * 12);
       var next = clamp(scale * factor, lo, hi);
