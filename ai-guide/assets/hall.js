@@ -786,18 +786,18 @@
 
     /* 우체통 */
     (function () {
-      var g = new THREE.Group(); g.position.set(-1.07, 0, -1.28); g.rotation.y = 0.4; g.scale.setScalar(1.18);
-      g.add(mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.98, 10), 0xCBAE90, {}, 0, 0.49, 0));
-      g.add(mesh(new THREE.BoxGeometry(0.42, 0.3, 0.26), 0xEE9480, {}, 0, 1.02, 0));
-      var roof = mesh(new THREE.CylinderGeometry(0.215, 0.215, 0.42, 16, 1, false, 0, Math.PI), 0xE27D68, {}, 0, 1.17, 0);
+      var g = new THREE.Group(); g.position.set(-1.16, 0, -1.34); g.rotation.y = 0.4; g.scale.setScalar(1.05);
+      g.add(mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.72, 10), 0xCBAE90, {}, 0, 0.36, 0));
+      g.add(mesh(new THREE.BoxGeometry(0.38, 0.26, 0.24), 0xEE9480, {}, 0, 0.79, 0));
+      var roof = mesh(new THREE.CylinderGeometry(0.195, 0.195, 0.38, 16, 1, false, 0, Math.PI), 0xE27D68, {}, 0, 0.92, 0);
       roof.rotation.z = Math.PI / 2; roof.rotation.y = Math.PI / 2; g.add(roof);
-      g.add(mesh(new THREE.BoxGeometry(0.2, 0.03, 0.02), 0xFDF0E7, {}, 0, 1.02, 0.135));
-      var env = new THREE.Group(); env.position.set(0.02, 1.44, 0.02); env.rotation.x = -0.28;
+      g.add(mesh(new THREE.BoxGeometry(0.18, 0.03, 0.02), 0xFDF0E7, {}, 0, 0.79, 0.125));
+      var env = new THREE.Group(); env.position.set(0.02, 1.12, 0.02); env.rotation.x = -0.28;
       env.add(mesh(new THREE.PlaneGeometry(0.28, 0.19), 0xFFFDF8, { roughness: 0.9 }, 0, 0, 0));
       var fl = mesh(new THREE.PlaneGeometry(0.28, 0.1), 0xF3E2D2, {}, 0, 0.045, 0.003);
       fl.rotation.x = 0.02; env.add(fl);
       g.add(env);
-      addProp('mail', g, 1.56);
+      addProp('mail', g, 1.34);
     })();
 
     /* 책 더미 */
