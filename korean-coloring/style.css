@@ -136,7 +136,7 @@ h1 .h1-em{color:var(--clay);font-family:var(--serif);font-style:italic;font-weig
 }
 
 /* ------------------------------------------------------------- sections */
-.section{padding:clamp(46px,7vw,88px) 0}
+.section{padding:clamp(46px,7vw,88px) 0;scroll-margin-top:76px}
 .section-tint{background:linear-gradient(180deg,rgba(246,238,223,.75),rgba(246,238,223,.4))}
 .section-tight{padding:clamp(34px,5vw,60px) 0}
 .section-head{max-width:44em;margin-bottom:clamp(22px,3vw,34px)}
