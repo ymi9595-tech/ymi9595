@@ -740,7 +740,7 @@
     plank(W, H, TW, 0, yMid, -D / 2 + TW / 2);
 
     /* --- front wall (solid, or a window for the cutaway) --- */
-    var winW = 0.80, winTop = -0.008, winBot = -0.315;
+    var winW = 0.80, winTop = -0.002, winBot = -0.315;
     if (!root) {
       plank(W, H, TW, 0, yMid, D / 2 - TW / 2);
     } else {
@@ -792,7 +792,7 @@
     mats.push(soilM, soilM2);
     var soilH = H - 0.06;
     var soilX = -D / 2 + TW;
-    var zSection = root ? 0.30 : 0;
+    var zSection = root ? (D / 2 - TW - 0.004) : 0;
     var soilBack = -D / 2 + TW;
     var soilFrontZ = root ? zSection : (D / 2 - TW);
     var soilD = soilFrontZ - soilBack;
@@ -802,9 +802,11 @@
     g.add(soil);
     /* the thin surface layer that overhangs the cutaway recess */
     if (root) {
-      var lid = new T.Mesh(new T.BoxGeometry(soilW, 0.042, (D / 2 - TW) - zSection), soilM);
-      lid.position.set(0, -0.022, (zSection + (D / 2 - TW)) / 2);
-      g.add(lid);
+      if ((D / 2 - TW) - zSection > 0.02) {
+        var lid = new T.Mesh(new T.BoxGeometry(soilW, 0.042, (D / 2 - TW) - zSection), soilM);
+        lid.position.set(0, -0.022, (zSection + (D / 2 - TW)) / 2);
+        g.add(lid);
+      }
       /* the section face: the soil slice seen through the window */
       var sec = new T.Mesh(new T.PlaneGeometry(winW + 0.30, (winTop - winBot) + 0.30),
         new T.MeshStandardMaterial({ map: sectionTexture(), roughness: 0.97 }));
@@ -891,7 +893,7 @@
       group: g, mats: mats, soilM: soilM, soilM2: soilM2,
       W: W, D: D, H: H,
       surface: root ? zSection + 0.035 : 0,
-      zCut: root ? zSection + 0.035 : 0,
+      zCut: root ? zSection + 0.010 : 0,
       plateAt: [W / 2 - 0.30, -D / 2 + 0.18],
       soilTop: 0
     };
@@ -1796,7 +1798,7 @@
     var top = o.top;
     var root = rootBody(o.rootKind, o.root || {});
     /* the crown sits at the soil line, so the root's shoulder shows there */
-    root.group.position.y = o.rootLift == null ? 0.045 : o.rootLift;
+    root.group.position.y = o.rootLift == null ? 0.02 : o.rootLift;
     outer.add(root.group);
     outer.add(top.group);
     return {
