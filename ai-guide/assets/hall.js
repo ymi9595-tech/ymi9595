@@ -836,6 +836,7 @@
       var m = new THREE.Mesh(LEAF_G, leafMat(k));
       m.position.set(x, y, z);
       m.quaternion.setFromUnitVectors(UP, dir.clone().normalize());
+      m.rotateY(((k || 0) * 1.7) % 6.283);
       m.scale.setScalar(sc || 1);
       p.add(m);
       return m;
@@ -1937,7 +1938,7 @@
 
     /* ── AI 비서 ── */
     var bot = new THREE.Group();
-    bot.scale.setScalar(1.34);
+    bot.scale.setScalar(1.22);
     scene.add(bot);
     var botBody = new THREE.Group();
     bot.add(botBody);
@@ -2415,9 +2416,11 @@
           p.halo.material.opacity += ((p.sel ? 0.34 : (p.hover ? 0.2 : 0)) - p.halo.material.opacity) * Math.min(1, dt * 6);
           p.ring.scale.setScalar(0.86);
         }
-        var bs = lit ? 0.4 : 0.33;
+        var kd = Math.pow(HOME.dist / view.dist, 0.72);
+        var bs = (lit ? 0.4 : 0.32) * kd;
         p.badge.scale.x += (bs - p.badge.scale.x) * Math.min(1, dt * 9);
         p.badge.scale.y = p.badge.scale.x;
+        p.pill.scale.set(1.18 * kd, 0.315 * kd, 1);
         p.badge.position.y = p.baseY + Math.sin(tsec * 1.3 + i) * 0.018;
         p.pill.visible = lit;
         if (lit !== p.pill.userData.was) { p.pill.userData.was = lit; }
