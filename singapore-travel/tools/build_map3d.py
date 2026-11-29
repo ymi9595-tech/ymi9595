@@ -36,11 +36,11 @@ s = re.sub(r"/\* =+\n   assets/map3d\.js.*?\n\(function \(\) \{", lambda m: head
 # ---------------------------------------------------------------- 1. places
 places = """  var PLACES = [
     { id: 'marina',    lat: 1.2834, lon: 103.8607, model: 'marina',   off: [-1.05,  0.55], rot:  0.22, lbl: [ 30, -12] },
-    { id: 'sentosa',   lat: 1.2492, lon: 103.8300, model: 'sentosa',  off: [-0.55,  0.95], rot: -0.25, lbl: [-30,  10] },
-    { id: 'chinatown', lat: 1.2815, lon: 103.8443, model: 'chinatown', off: [-1.00, -0.70], rot:  0.42, lbl: [-32,  -6] },
+    { id: 'sentosa',   lat: 1.2492, lon: 103.8300, model: 'sentosa',  off: [-0.15,  0.10], rot: -0.25, ms: 0.86, lbl: [-30,  10] },
+    { id: 'chinatown', lat: 1.2815, lon: 103.8443, model: 'chinatown', off: [-0.98,  0.18], rot:  0.42, lbl: [-32,  -6] },
     { id: 'kampong',   lat: 1.3050, lon: 103.8540, model: 'kampong',  off: [ 0.95,  0.70], rot: -0.36, lbl: [ 30,  10] },
     { id: 'orchard',   lat: 1.3040, lon: 103.8320, model: 'orchard',  off: [-0.95,  0.65], rot:  0.28, lbl: [-30,   8] },
-    { id: 'changi',    lat: 1.3560, lon: 103.9880, model: 'jewel',    off: [ 0.85,  0.50], rot: -0.30, lbl: [ 26, -10] }
+    { id: 'changi',    lat: 1.3560, lon: 103.9880, model: 'jewel',    off: [-0.62,  0.35], rot: -0.30, lbl: [ 26, -10] }
   ];"""
 swap(r"  var PLACES = \[.*?\n  \];", places)
 
@@ -142,8 +142,8 @@ hills = """  /* 낮은 구릉 — 부킷 티마(163m)와 중앙 집수림, 마�
 swap(r"  /\* 지형을 만드는 산줄기.*?var HALLASAN = \{ lat: 33\.3617, lon: 126\.5292, h: 3\.55, w: 2\.45 \};", hills, flags=re.S)
 
 band = """  var BAND = [
-    [0.055, 0xF2E7C8], [0.115, 0xE4E6BF], [0.175, 0xD3DFAC], [0.245, 0xC2D399],
-    [0.330, 0xB3C888], [0.450, 0xA2BB79], [0.620, 0x91AE6C], [0.820, 0x82A062]
+    [0.060, 0xE9DEC2], [0.090, 0xD3DFA9], [0.120, 0xBBD194], [0.165, 0xA6C07F],
+    [0.230, 0x94B272], [0.330, 0x84A665], [0.470, 0x769A5B], [0.700, 0x6B8D52]
   ];"""
 swap(r"  var BAND = \[.*?\n  \];", band)
 
@@ -400,7 +400,7 @@ swap(r"  var MODELS = \{.*?\n  \};\n\n  function buildProps", models + "\n\n  fu
 
 # scale of models
 s = s.replace("mg.scale.setScalar((narrow() ? 2.30 : 2.62) * (p.ms || 1));",
-              "mg.scale.setScalar((narrow() ? 1.15 : 1.38) * (p.ms || 1));")
+              "mg.scale.setScalar((narrow() ? 1.24 : 1.52) * (p.ms || 1));")
 
 # extra landmark props (Merlion) after buildProps loop
 extra = """      world.pins[p.id] = { group: grp, ring: ring, beam: beam, head: head, halo: halo, base: y, x: x, z: z, tint: tint };
@@ -497,5 +497,6 @@ s = s.replace("""    if (world.jeju) {
     }
 """, "")
 
+s = s.replace("    HOME.radius = need;", "    HOME.radius = need * 0.90;")
 open(DST, "w", encoding="utf-8").write(s)
 print("wrote", DST, len(s) // 1024, "KB")

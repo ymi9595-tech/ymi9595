@@ -104,7 +104,7 @@
     const tabCity = $('#tabCityCount');
     const tabTheme = $('#tabThemeCount');
     if (tabCity) tabCity.textContent = t.sideCount(CITIES.length);
-    if (tabTheme) tabTheme.textContent = t.sideCount(THEMES.length);
+    if (tabTheme) tabTheme.textContent = t.themeCount(THEMES.length);
     const trustTheme = $('#trustTheme');
     if (trustTheme) trustTheme.textContent = t.themeCount(THEMES.length);
     const themeCount = $('#themeCount');

@@ -21,11 +21,11 @@
   /* off: 조형물을 핀에서 얼마나 비껴 둘지(지도 단위), lbl: 라벨을 어느 쪽에 붙일지(px) */
   var PLACES = [
     { id: 'marina',    lat: 1.2834, lon: 103.8607, model: 'marina',   off: [-1.05,  0.55], rot:  0.22, lbl: [ 30, -12] },
-    { id: 'sentosa',   lat: 1.2492, lon: 103.8300, model: 'sentosa',  off: [-0.55,  0.95], rot: -0.25, lbl: [-30,  10] },
-    { id: 'chinatown', lat: 1.2815, lon: 103.8443, model: 'chinatown', off: [-1.00, -0.70], rot:  0.42, lbl: [-32,  -6] },
+    { id: 'sentosa',   lat: 1.2492, lon: 103.8300, model: 'sentosa',  off: [-0.15,  0.10], rot: -0.25, ms: 0.86, lbl: [-30,  10] },
+    { id: 'chinatown', lat: 1.2815, lon: 103.8443, model: 'chinatown', off: [-0.98,  0.18], rot:  0.42, lbl: [-32,  -6] },
     { id: 'kampong',   lat: 1.3050, lon: 103.8540, model: 'kampong',  off: [ 0.95,  0.70], rot: -0.36, lbl: [ 30,  10] },
     { id: 'orchard',   lat: 1.3040, lon: 103.8320, model: 'orchard',  off: [-0.95,  0.65], rot:  0.28, lbl: [-30,   8] },
-    { id: 'changi',    lat: 1.3560, lon: 103.9880, model: 'jewel',    off: [ 0.85,  0.50], rot: -0.30, lbl: [ 26, -10] }
+    { id: 'changi',    lat: 1.3560, lon: 103.9880, model: 'jewel',    off: [-0.62,  0.35], rot: -0.30, lbl: [ 26, -10] }
   ];
 
   /* 바다 이름 — 지도 여백을 채우는 지명 (동·서·남) */
@@ -477,7 +477,7 @@
       }
       if (hi > need) need = hi;
     }
-    HOME.radius = need;
+    HOME.radius = need * 0.90;
     if (!state.anim) {
       state.cam.theta = HOME.theta; state.cam.phi = HOME.phi;
       state.cam.radius = HOME.radius; state.cam.tx = HOME.tx; state.cam.ty = HOME.ty; state.cam.tz = HOME.tz;
@@ -687,8 +687,8 @@
 
   /* 고도 → 색 — 해안 모래 · 평야 · 구릉 · 산 · 바위 · 눈, 경사면은 바위빛 */
   var BAND = [
-    [0.055, 0xF2E7C8], [0.115, 0xE4E6BF], [0.175, 0xD3DFAC], [0.245, 0xC2D399],
-    [0.330, 0xB3C888], [0.450, 0xA2BB79], [0.620, 0x91AE6C], [0.820, 0x82A062]
+    [0.060, 0xE9DEC2], [0.090, 0xD3DFA9], [0.120, 0xBBD194], [0.165, 0xA6C07F],
+    [0.230, 0x94B272], [0.330, 0x84A665], [0.470, 0x769A5B], [0.700, 0x6B8D52]
   ];
   var tmpCol = null, cA = null, cB = null, cC = null, sandCol = null, rockCol = null;
   function terrainColor(h, d, slope, n, x, z) {
@@ -1250,7 +1250,7 @@
         var mgY = groundAt(x + p.off[0], z + p.off[1]) - y;
         mg.position.set(p.off[0], Math.max(mgY, -0.22), p.off[1]);
         mg.castShadow = false; mg.receiveShadow = true;   /* 모형 그림자는 그림자 지도에서 자국을 남겨 끕니다 */
-        mg.scale.setScalar((narrow() ? 1.15 : 1.38) * (p.ms || 1));
+        mg.scale.setScalar((narrow() ? 1.24 : 1.52) * (p.ms || 1));
         mg.rotation.y = p.rot !== undefined ? p.rot : -0.25;
         (world.modelMats || (world.modelMats = [])).push(mg.material);
         grp.add(mg);
