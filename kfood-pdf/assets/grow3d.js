@@ -970,7 +970,7 @@
         { n: 4, len: 0.60, asp: 0.42, tilt: 1.25, kind: 'lobed', lobes: 3, color: '#8cc062', curl: 0.34, cup: 0.22, petiole: 0.28, pcolor: '#bcd792', a0: 0.62, dur: 0.30 }
       ] }) },
 
-    { id: 'yeolmu', ko: '열무', en: 'Yeolmu Radish Greens', e: '🥗', cat: 'leaf',
+    { id: 'yeolmu', ko: '열무', en: 'Yeolmu Radish Greens', e: '🥗', cat: 'leaf', root: true,
       L: ['씨앗', '떡잎', '잎', '뿌리', '수확'], LE: ['Seed', 'Cotyledon', 'Leaves', 'Root', 'Harvest'],
       D: ['열무는 씨를 줄뿌림하고 흙을 얇게 덮습니다.', '떡잎이 벌어지면 5cm 간격으로 솎아 주세요.', '잎이 크게 펼쳐지고 잎자루가 연한 초록입니다.', '땅속에 작은 무가 생깁니다. 단면으로 보세요.', '30일 전후 잎이 연할 때 뿌리째 뽑아 열무김치에.'],
       DE: ['Sow yeolmu in shallow rows and cover lightly.', 'Thin to 5 cm as the cotyledons open.', 'Big leaves spread on pale green stems.', 'A small radish forms underground — see the cutaway.', 'At about 30 days pull roots and all for yeolmu kimchi.'],
@@ -1219,7 +1219,7 @@
         { kind: 'umbel', color: '#fdfcf5', x: 0.14, y: 0.44, z: 0.10, size: 0.040, a: 0.82, b: 1.00, stemLen: 0.14 }
       ] }) },
 
-    { id: 'dallae', ko: '달래', en: 'Dallae (Wild Chive)', e: '🧄', cat: 'namul',
+    { id: 'dallae', ko: '달래', en: 'Dallae (Wild Chive)', e: '🧄', cat: 'namul', root: true,
       L: ['알뿌리', '싹', '잎', '꽃', '수확'], LE: ['Bulb', 'Shoot', 'Leaves', 'Flower', 'Harvest'],
       D: ['달래는 알뿌리로 심습니다. 중부는 봄에 심어요.', '가느다란 잎 싹이 올라옵니다.', '잎이 두세 장으로 늘어지고 알뿌리가 통통해집니다.', '분홍 꽃이 알뿌리 옆에서 피어납니다.', '꽃이 피기 전 알뿌리째 캐 양념장에 무칩니다.'],
       DE: ['Plant dallae from small bulbs in spring.', 'Thread-thin leaves come up.', 'Two or three leaves arch over and the bulb plumps.', 'Pink flowers open beside the bulb.', 'Dig before the flowers open, wash and season — the scent peaks.'],
