@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>World Playground — cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  html,body{margin:0;background:#EEE;font-family:'Plus Jakarta Sans','Pretendard',sans-serif}
+  .card{
+    position:relative;width:1200px;height:630px;overflow:hidden;
+    background:
+      radial-gradient(700px 420px at 8% -10%,#FFE9DA 0%,rgba(255,233,218,0) 60%),
+      radial-gradient(600px 400px at 96% 4%,#E4F1FB 0%,rgba(228,241,251,0) 60%),
+      linear-gradient(160deg,#FFFCF7,#FFF2E6);
+  }
+  .dots{position:absolute;inset:0;opacity:.5;
+    background-image:radial-gradient(circle at 18% 82%,#FFD9C6 3px,transparent 3.5px),
+      radial-gradient(circle at 74% 12%,#CFE7F7 3px,transparent 3.5px),
+      radial-gradient(circle at 88% 72%,#E2D6F7 2.5px,transparent 3px);}
+  .inner{position:absolute;left:70px;top:74px;width:560px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;background:rgba(255,222,204,.85);
+    font-size:14px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#D9563A}
+  h1{margin:22px 0 0;font-size:76px;line-height:.98;letter-spacing:-.045em;font-weight:800;color:#3E3346}
+  h1 em{font-style:normal;background:linear-gradient(100deg,#F4704C,#E0559B 60%,#7B6BE0);-webkit-background-clip:text;background-clip:text;color:transparent}
+  p{margin:18px 0 0;font-size:21px;line-height:1.55;color:#6E6178;font-weight:500}
+  .pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+  .pill{font-size:15px;font-weight:700;color:#5A4A56;background:#fff;border:1px solid rgba(94,64,96,.1);
+    border-radius:999px;padding:9px 16px;box-shadow:0 10px 18px -16px rgba(120,80,110,.7)}
+  .stage{position:absolute;right:26px;bottom:-16px;width:640px;height:600px}
+  .doll{position:absolute;bottom:0;filter:drop-shadow(0 26px 34px rgba(120,80,110,.22))}
+  .doll span{display:block;background:#fff;border-radius:26px 26px 8px 8px;padding:10px 10px 0;box-shadow:0 20px 40px -30px rgba(120,80,110,.8)}
+  .d1{right:230px;transform:rotate(-6deg)}
+  .d2{right:110px;bottom:26px;transform:rotate(3deg);z-index:2}
+  .d3{right:-6px;transform:rotate(8deg)}
+  .brand{position:absolute;left:70px;bottom:44px;font-size:15px;color:#A08D99;font-weight:600;letter-spacing:.02em}
+  .brand b{color:#7A6874}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="dots"></div>
+  <div class="inner">
+    <span class="eyebrow">6 corners · 8 countries</span>
+    <h1>World<br><em>Playground</em></h1>
+    <p>Dress a hanbok, cook bibimbap, colour Gyeongbokgung, write your name in nine scripts — free, no sign-up.</p>
+    <div class="pills"><span class="pill">Dress-Up</span><span class="pill">Kitchen</span><span class="pill">Coloring</span><span class="pill">Name Studio</span><span class="pill">Quiz</span><span class="pill">Souvenir</span></div>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="brand"><b>단비랩 Danbi Lab</b> · ymi9595-tech.github.io/ymi9595/world-playground</div>
+</div>
+<script src="js/art-dress.js"></script>
+<script>
+(function(){
+  var A = window.WPArtDress, DRESS = A.DRESS;
+  var HAIR = { kr:'#3B2A26', jp:'#2E2422', vn:'#2B2222', tw:'#2A2220', in:'#2A1F1C', uk:'#96552F', ma:'#3A2A24', mx:'#3B2A22' };
+  function fig(code, pal, scene, skin){
+    var d = DRESS[code], c = d.palettes[pal], sk = A.SKINS[skin].hex;
+    var hs = A.hair(d.hairStyle, HAIR[code]), parts = d.art(c, sk);
+    var out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 620" width="230" height="356">';
+    out += A.scene(scene, c.c) + hs.back + (parts.back||'') + parts.main + parts.front + A.head(sk) + hs.front + d.headwear(c) + d.prop(c, sk);
+    return out + '</svg>';
+  }
+  var stage = document.getElementById('stage');
+  [['kr',0,'palace',1],['jp',0,'garden',0],['mx',0,'studio',1]].forEach(function(p,i){
+    var div = document.createElement('div');
+    div.className = 'doll d' + (i+1);
+    div.innerHTML = '<span>' + fig(p[0], p[1], p[2], p[3]) + '</span>';
+    if (i === 1) { var s = div.querySelector('svg'); s.setAttribute('width','264'); s.setAttribute('height','410'); }
+    if (i === 2) { var s2 = div.querySelector('svg'); s2.setAttribute('width','208'); s2.setAttribute('height','322'); }
+    stage.appendChild(div);
+  });
+  document.documentElement.setAttribute('data-ready','1');
+})();
+</script>
+</body>
+</html>

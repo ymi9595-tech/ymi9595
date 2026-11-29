@@ -275,11 +275,12 @@
         '</g>';
     },
     prop: function (c) {
-      return '<g transform="translate(272 316)">' +
-        '<path d="M0 0a64 64 0 0 1 64 0z" fill="' + c.b + '" opacity=".95"/>' +
-        '<path d="M0 0a64 64 0 0 1 64 0" fill="none" stroke="' + shade(c.b, -30) + '" stroke-width="2"/>' +
-        '<path d="M32 0v4" stroke="' + shade(c.b, -30) + '" stroke-width="2.6"/>' +
-        '<path d="M6 0l4-14M58 0l-4-14M18 0l2-16M46 0l-2-16M32 0v-18" stroke="' + shade(c.b, -18) + '" stroke-width="1.5" opacity=".7"/>' +
+      return '<g transform="translate(298 292)">' +
+        '<path d="M0 0v78" stroke="' + shade(c.b, -32) + '" stroke-width="3.2" stroke-linecap="round"/>' +
+        '<path d="M-52 0a52 52 0 0 1 104 0z" fill="' + c.b + '" opacity=".96"/>' +
+        '<path d="M-52 0a52 52 0 0 1 104 0" fill="none" stroke="' + shade(c.b, -30) + '" stroke-width="2"/>' +
+        '<path d="M-52 0L0-52M-26 0L0-52M0 0v-52M26 0L0-52M52 0L0-52" stroke="' + shade(c.b, -16) + '" stroke-width="1.4" opacity=".6" fill="none"/>' +
+        '<circle cx="0" cy="-52" r="3" fill="' + shade(c.b, -32) + '"/>' +
         '</g>';
     }
   };
@@ -310,10 +311,10 @@
     },
     headwear: function () {
       return '<g>' +
-        '<path d="M200 44c-23 10-45 40-56 70h112c-11-30-33-60-56-70z" fill="#F7EBCB"/>' +
-        '<ellipse cx="200" cy="114" rx="57" ry="9" fill="#F1DFB4"/>' +
-        '<path d="M200 50v62M172 62l-9 50M228 62l9 50M186 54l-3 58M214 54l3 58" stroke="#D8C08A" stroke-width="1.6" opacity=".65" fill="none"/>' +
-        '<path d="M144 114h112" stroke="#D8C08A" stroke-width="2.4"/>' +
+        '<path d="M200 46c-27 12-52 40-62 68h124c-10-28-35-56-62-68z" fill="#F7EBCB"/>' +
+        '<ellipse cx="200" cy="114" rx="66" ry="10" fill="#F1DFB4"/>' +
+        '<path d="M200 52v60M168 66l-9 48M232 66l9 48" stroke="#D8C08A" stroke-width="1.6" opacity=".5" fill="none"/>' +
+        '<path d="M136 114h128" stroke="#D8C08A" stroke-width="2.4"/>' +
         '</g>';
     },
     prop: function (c) {
