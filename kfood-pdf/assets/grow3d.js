@@ -740,7 +740,7 @@
     plank(W, H, TW, 0, yMid, -D / 2 + TW / 2);
 
     /* --- front wall (solid, or a window for the cutaway) --- */
-    var winW = 0.80, winTop = -0.002, winBot = -0.315;
+    var winW = 0.80, winTop = -0.006, winBot = -0.315;
     if (!root) {
       plank(W, H, TW, 0, yMid, D / 2 - TW / 2);
     } else {
@@ -792,7 +792,7 @@
     mats.push(soilM, soilM2);
     var soilH = H - 0.06;
     var soilX = -D / 2 + TW;
-    var zSection = root ? (D / 2 - TW - 0.004) : 0;
+    var zSection = root ? 0.30 : 0;
     var soilBack = -D / 2 + TW;
     var soilFrontZ = root ? zSection : (D / 2 - TW);
     var soilD = soilFrontZ - soilBack;
@@ -893,7 +893,7 @@
       group: g, mats: mats, soilM: soilM, soilM2: soilM2,
       W: W, D: D, H: H,
       surface: root ? zSection + 0.035 : 0,
-      zCut: root ? zSection + 0.010 : 0,
+      zCut: root ? (D / 2 - TW + 0.012) : 0,
       plateAt: [W / 2 - 0.30, -D / 2 + 0.18],
       soilTop: 0
     };
