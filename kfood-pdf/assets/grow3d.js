@@ -1410,7 +1410,8 @@
       var cluster = new T.Group();
       g.add(cluster);
       var mat = new T.MeshStandardMaterial({
-        color: fc.color || '#6faa3a', roughness: fc.rough == null ? 0.34 : fc.rough, metalness: 0.0
+        color: fc.color || '#6faa3a', roughness: fc.rough == null ? 0.44 : fc.rough, metalness: 0.0,
+        envMapIntensity: 0.30
       });
       var calyxM = smat(fc.calyx || '#4e8a3a', { rough: 0.78, side: T.DoubleSide });
       var n = fc.n || 4, members = [];
@@ -1568,7 +1569,7 @@
     }
 
     var cherries = [];
-    var cherryMat = new T.MeshStandardMaterial({ color: o.cherryColor || '#b8232f', roughness: 0.24, metalness: 0.0 });
+    var cherryMat = new T.MeshStandardMaterial({ color: o.cherryColor || '#a81f2c', roughness: 0.36, metalness: 0.0, envMapIntensity: 0.30 });
     var calyxM = smat('#5f8a45', { rough: 0.8 });
     if (o.cherry) {
       tips.forEach(function (tp) {
@@ -2116,10 +2117,10 @@
     feather: { base: '#c9dc9c', mid: '#6ba549', tip: '#3f7633', rib: 'rgba(226,242,196,0.55)', ribW: 0.020, ribFade: 0.35, vein: 'rgba(220,240,190,0.26)', veinN: 6 },
     allium: { base: '#d5e3a2', mid: '#74a848', tip: '#4a7d34', rib: 'rgba(228,242,196,0.45)', ribW: 0.018, ribFade: 0.30, vein: 'rgba(222,240,190,0.22)', veinN: 4 },
     chive: { base: '#bcd49a', mid: '#5f9e63', tip: '#3d6f45', rib: 'rgba(214,234,198,0.40)', ribW: 0.016, ribFade: 0.28, vein: 'rgba(210,232,196,0.20)', veinN: 4 },
-    tomato: { base: '#bcd693', mid: '#4f8a3c', tip: '#2f6329', rib: 'rgba(214,234,184,0.60)', ribW: 0.020, ribFade: 0.38, vein: 'rgba(206,228,178,0.26)', veinN: 9 },
-    chili: { base: '#c3d99a', mid: '#4b8a3c', tip: '#2b5c26', rib: 'rgba(214,234,182,0.56)', ribW: 0.020, ribFade: 0.36, vein: 'rgba(204,228,176,0.24)', veinN: 8 },
-    cucumber: { base: '#c6da9c', mid: '#568f3c', tip: '#31622a', rib: 'rgba(216,236,186,0.54)', ribW: 0.022, ribFade: 0.36, vein: 'rgba(208,230,180,0.24)', veinN: 8 },
-    eggplant: { base: '#b9cf93', mid: '#4a7f45', tip: '#2a5229', rib: 'rgba(196,214,168,0.52)', ribW: 0.022, ribFade: 0.36, vein: 'rgba(198,220,172,0.24)', veinN: 8 },
+    tomato: { base: '#d2e2ac', mid: '#6da84a', tip: '#3d7a30', rib: 'rgba(214,234,184,0.60)', ribW: 0.020, ribFade: 0.38, vein: 'rgba(206,228,178,0.26)', veinN: 9 },
+    chili: { base: '#d0e0a8', mid: '#5f9c44', tip: '#33662a', rib: 'rgba(214,234,182,0.56)', ribW: 0.020, ribFade: 0.36, vein: 'rgba(204,228,176,0.24)', veinN: 8 },
+    cucumber: { base: '#d2e2a8', mid: '#639c46', tip: '#3a6b2e', rib: 'rgba(216,236,186,0.54)', ribW: 0.022, ribFade: 0.36, vein: 'rgba(208,230,180,0.24)', veinN: 8 },
+    eggplant: { base: '#c9dca2', mid: '#588c4c', tip: '#325c2c', rib: 'rgba(196,214,168,0.52)', ribW: 0.022, ribFade: 0.36, vein: 'rgba(198,220,172,0.24)', veinN: 8 },
     cherry: { base: '#c8dc9e', mid: '#5c9440', tip: '#356330', rib: 'rgba(220,238,190,0.60)', ribW: 0.018, ribFade: 0.34, vein: 'rgba(214,234,184,0.26)', veinN: 8 }
   };
 
@@ -2484,8 +2485,8 @@
         { kind: 'star', color: '#ffe27a', center: '#e8b93a', size: 0.040, y: 0.72, az: 4.2, a: 0.66, b: 0.78, fade: 0.82 }
       ],
       fruit: [
-        { y: 0.62, az: 1.5, n: 5, r: 0.050, sy: 0.92, color: '#8fbe4a', ripe: '#d3372a', reach: 0.13, drop: 0.24, fan: 0.30, rough: 0.26, calyx: '#3f7a34', a: 0.72, b: 0.94, ra: 0.78, rb: 1.0 },
-        { y: 0.98, az: 4.0, n: 4, r: 0.046, sy: 0.92, color: '#9cc654', ripe: '#dc4030', reach: 0.12, drop: 0.22, fan: 0.30, rough: 0.26, calyx: '#3f7a34', a: 0.76, b: 0.96, ra: 0.82, rb: 1.0 }
+        { y: 0.62, az: 1.5, n: 5, r: 0.055, sy: 0.94, color: '#93c052', ripe: '#cf2f22', reach: 0.14, drop: 0.26, fan: 0.32, rough: 0.40, calyx: '#3f7a34', a: 0.72, b: 0.94, ra: 0.78, rb: 1.0 },
+        { y: 0.98, az: 4.0, n: 4, r: 0.050, sy: 0.94, color: '#9cc654', ripe: '#d63a28', reach: 0.13, drop: 0.24, fan: 0.32, rough: 0.40, calyx: '#3f7a34', a: 0.76, b: 0.96, ra: 0.82, rb: 1.0 }
       ]
     });
   });
