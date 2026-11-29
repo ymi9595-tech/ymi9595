@@ -505,7 +505,7 @@ body.menu-open{overflow:hidden}
 .cal-crop{font-size:12.5px;color:var(--gold);margin-top:10px;line-height:1.5}
 .cal-txt{font-size:12px;color:rgba(250,247,240,.6);margin-top:7px;line-height:1.7}
 .cal li.is-current{
-  background:rgba(250,247,240,.06);
+  background:rgba(250,247,240,.095);
   box-shadow:inset 0 2px 0 var(--gold);
 }
 .cal li.is-current .cal-m{color:var(--gold)}
