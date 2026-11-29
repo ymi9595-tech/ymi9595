@@ -120,7 +120,8 @@
       pwaAdd: 'ホーム画面に追加',
       countryKR: '韓国',
       countryJP: '日本',
-      countrySG: 'シンガポール'
+      countrySG: 'シンガポール',
+      ariaCountry: '国を選ぶ'
     },
     zh: {
       brand: '现在就去？',
@@ -234,7 +235,8 @@
       pwaAdd: '添加到主屏幕',
       countryKR: '韩国',
       countryJP: '日本',
-      countrySG: '新加坡'
+      countrySG: '新加坡',
+      ariaCountry: '选择国家'
     }
   });
 })();

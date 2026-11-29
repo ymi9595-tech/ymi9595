@@ -32,7 +32,7 @@
   const HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
   const T = () => UI[state.lang] || UI.ko;
   /* a second line under a name: English for Korean readers, Korean for everyone else */
-  const alt = (o) => (state.lang === 'ko' ? o.en : o.ko);
+  const alt = (o) => (state.lang === 'ko' ? (o.en || '') : '');
   const cityById = (id) => CITIES.find((c) => c.id === id);
   const themeById = (id) => THEMES.find((t) => t.id === id);
   const themeHash = (id) => '#t-' + id;
@@ -135,6 +135,12 @@
     if (pwa) pwa.setAttribute('aria-label', t.pwaAdd || t.navOpen);
     const findBox = $('#findq');
     if (findBox) findBox.setAttribute('aria-label', t.findTitle);
+    const shareBtn = $('[data-share]');
+    if (shareBtn) shareBtn.setAttribute('aria-label', t.share);
+    const cbar = $('.countrybar');
+    if (cbar) cbar.setAttribute('aria-label', t.ariaCountry || '나라 선택');
+    const findLabel = document.querySelector('label[for="findq"]');
+    if (findLabel) findLabel.textContent = t.findTitle;
     const legalBtn = $('#legalOpen');
     if (legalBtn) legalBtn.hidden = !(state.lang === 'ja' || state.lang === 'zh');
 
