@@ -66,7 +66,7 @@
     en: {
       kicker: 'DanbiLab · K-Guide',
       lead: 'Five free sites, one line apart — press the one you want and you are there.',
-      philosophy: 'Free · no sign-up · no ads — three free sites made by DanbiLab',
+      philosophy: 'Free · no sign-up · no ads — five free sites made by DanbiLab',
       here: 'You are here',
       langNote: 'English',
       legalLine: 'Free · no sign-up · anonymous visit counts only · an independent guide · affiliate links included (Klook, Amazon)',
