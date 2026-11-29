@@ -65,6 +65,8 @@ window.WP_LANG = {
 
     "ui.save": "PNG 저장",
     "ui.share": "공유",
+    "ui.install": "홈 화면 추가",
+    "ui.sharePage": "공유하기",
     "ui.surprise": "랜덤으로",
     "ui.reset": "처음부터",
     "ui.undo": "되돌리기",

@@ -59,11 +59,19 @@
 </script>
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FF7E5F'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23FFF7F0'/%3E%3Cpath d='M32 15c-6 5-9 11-9 17s3 12 9 17c6-5 9-11 9-17s-3-12-9-17z' fill='%237BC8B8'/%3E%3Cpath d='M15 32h34' stroke='%23FF7E5F' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="World Play">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__wpInstall=e;});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261130d">
+<link rel="stylesheet" href="style.css?v=20261130f">
 </head>
 <body>
 
@@ -78,6 +86,14 @@
     </span>
   </a>
   <div class="top-actions">
+    <button class="top-btn top-btn--install" id="pwaBtn" type="button" aria-haspopup="dialog" aria-label="Add to home screen — World Playground">
+      <span class="top-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6.6" y="2.6" width="10.8" height="18.8" rx="2.7"/><path d="M12 7.1v6.3M9.3 11l2.7 2.7 2.7-2.7M10.4 18.5h3.2"/></svg></span>
+      <span class="top-btn-tx" data-i18n="ui.install">Add to Home</span>
+    </button>
+    <button class="top-btn top-btn--share" id="shareBtn" type="button" aria-label="Share this page — World Playground">
+      <span class="top-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.8" cy="5.2" r="2.5"/><circle cx="6.2" cy="12" r="2.5"/><circle cx="17.8" cy="18.8" r="2.5"/><path d="M8.45 10.8 15.55 6.4M8.45 13.2l7.1 4.4"/></svg></span>
+      <span class="top-btn-tx" data-i18n="ui.sharePage">Share</span>
+    </button>
     <a class="danbi-back" href="../playground/" aria-label="Back to Danbi K-Culture Playground">
       <span class="danbi-back-ar" aria-hidden="true">←</span><span class="danbi-back-tx">Playground</span>
     </a>
@@ -332,7 +348,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/lang.js?v=20261130d"></script>
+<div class="app-modal" id="appModal" role="dialog" aria-modal="true" aria-labelledby="appModalTitle" hidden></div>
+
+<script src="js/lang.js?v=20261130f"></script>
 <script src="js/core.js?v=20261129k"></script>
 <script src="js/art-food.js?v=20261129k"></script>
 <script src="js/art-city.js?v=20261129k"></script>
@@ -344,6 +362,7 @@
 <script src="js/names-ui.js?v=20261129k"></script>
 <script src="js/quiz.js?v=20261129k"></script>
 <script src="js/souvenir.js?v=20261129k"></script>
+<script src="js/pwa.js?v=20261130f"></script>
 <script src="/ymi9595/playground/danbi-nav.js"></script>
 </body>
 </html>

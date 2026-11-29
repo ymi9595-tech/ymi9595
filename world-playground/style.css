@@ -84,6 +84,26 @@ img,svg{display:block;max-width:100%}
 .lang button[aria-pressed="true"]{color:#fff;background:linear-gradient(145deg,#FFA98A,#F4704C);box-shadow:0 4px 10px -6px rgba(240,100,60,.9)}
 .lang button:focus-visible{outline:2px solid rgba(255,126,95,.55);outline-offset:1px}
 
+/* ------------------------------------------- home-screen + share buttons */
+.top-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 10px;border-radius:999px;
+  border:1px solid var(--line-2);background:rgba(255,255,255,.72);cursor:pointer;
+  font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:.01em;color:var(--ink-2);
+  white-space:nowrap;line-height:1;transition:background .18s,border-color .18s,transform .18s,box-shadow .18s,color .18s;
+}
+.top-btn:hover{background:#fff;border-color:rgba(255,126,95,.45);color:var(--ink);transform:translateY(-1px)}
+.top-btn:active{transform:translateY(0)}
+.top-btn:focus-visible{outline:2px solid rgba(255,126,95,.55);outline-offset:2px}
+.top-btn-ico{display:grid;place-items:center;width:15px;height:15px;flex:none;color:currentColor;opacity:.9}
+.top-btn-ico svg{width:15px;height:15px}
+.top-btn--install{
+  color:#fff;border-color:transparent;
+  background:linear-gradient(145deg,#FFA98A,#F4704C);
+  box-shadow:0 10px 18px -14px rgba(240,100,60,.95);
+  padding:7px 13px 7px 11px;
+}
+.top-btn--install .top-btn-ico{opacity:1}
+.top-btn--install:hover{color:#fff;background:linear-gradient(145deg,#FFB79C,#F26B47);border-color:transparent;box-shadow:0 12px 22px -14px rgba(240,100,60,.95)}
 /* ------------------------------------------------------------------ hero */
 main{max-width:1240px;margin:0 auto;padding:0 clamp(14px,3vw,34px)}
 .hero{padding:clamp(30px,5.4vw,60px) 0 clamp(20px,3vw,30px);text-align:center;max-width:760px;margin:0 auto}
@@ -469,6 +489,71 @@ label.ctrl-title{margin-bottom:8px}
   max-width:calc(100vw - 40px);text-align:center;
 }
 .toast.is-on{opacity:1;transform:translate(-50%,0)}
+/* our toast sits above the shared danbi bar at the bottom */
+.toast--up{bottom:calc(94px + env(safe-area-inset-bottom,0px));z-index:2147483250}
+.toast--up.is-on{transform:translate(-50%,0)}
+
+/* --------------------------------------------- add-to-home sheet (pwa.js) */
+.app-modal{position:fixed;inset:0;z-index:2147483400;display:flex;align-items:flex-end;justify-content:center}
+.app-backdrop{
+  position:absolute;inset:0;border:0;padding:0;cursor:pointer;
+  background:rgba(62,51,70,.40);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  animation:appFade .22s ease both;
+}
+.app-sheet{
+  position:relative;width:100%;max-width:452px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(180deg,#FFFDFA,#FFF6EC);
+  border-radius:26px 26px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -26px 60px -34px rgba(90,40,60,.65);
+  animation:appRise .34s var(--ease) both;
+}
+@keyframes appFade{from{opacity:0}to{opacity:1}}
+@keyframes appRise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+body.app-lock{overflow:hidden}
+.app-x{
+  position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,255,255,.8);display:grid;place-items:center;cursor:pointer;color:var(--ink-2);
+}
+.app-x svg{width:14px;height:14px}
+.app-x:hover{background:#fff;color:var(--ink)}
+.app-x:focus-visible{outline:2px solid rgba(255,126,95,.5);outline-offset:2px}
+.app-head{display:flex;align-items:center;gap:14px;padding-right:34px}
+.app-ic{
+  width:62px;height:62px;flex:none;border-radius:17px;
+  box-shadow:0 14px 26px -18px rgba(200,70,40,.9),0 0 0 1px rgba(94,64,96,.05);
+}
+.app-hd-tx{min-width:0}
+.app-kicker{margin:0;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--coral-deep);opacity:.85}
+.app-hd-tx h2{margin:3px 0 2px;font-size:19px;letter-spacing:-.03em}
+.app-sub{margin:0;font-size:11.5px;color:var(--ink-3);letter-spacing:.01em}
+.app-lead{margin:14px 0 0;font-size:12.8px;line-height:1.62;color:var(--ink-2)}
+.app-now{
+  display:block;width:100%;margin:14px 0 0;padding:11px 16px;border:0;border-radius:14px;cursor:pointer;
+  font-family:inherit;font-size:13px;font-weight:800;color:#fff;
+  background:linear-gradient(145deg,#FFA98A,#F4704C);box-shadow:0 16px 26px -20px rgba(240,100,60,1);
+}
+.app-now:hover{filter:brightness(1.03)}
+.app-steps{list-style:none;margin:14px 0 0;padding:0}
+.app-step{padding:10px 0;border-top:1px solid var(--line)}
+.app-step-k{display:flex;flex-direction:column;gap:2px}
+.app-step-k em{
+  align-self:flex-start;margin-bottom:3px;padding:2px 8px;border-radius:999px;font-style:normal;
+  font-size:9.4px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--coral-deep);background:rgba(255,126,95,.12);
+}
+.app-step-k b{font-size:12.6px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.app-step-k span{font-size:12px;line-height:1.55;color:var(--ink-2)}
+.app-step.is-you{background:linear-gradient(90deg,rgba(255,126,95,.07),rgba(255,126,95,0));border-radius:12px;padding:10px 10px;margin:0 -10px}
+.app-step.is-you .app-step-k b{color:var(--coral-deep)}
+.app-note{margin:12px 0 0;font-size:10.8px;line-height:1.55;color:var(--ink-3)}
+
+@media (min-width:640px){
+  .app-modal{align-items:center;padding:24px}
+  .app-sheet{border-radius:28px;padding:26px 26px 24px;max-height:86vh;box-shadow:0 40px 80px -40px rgba(90,40,60,.6)}
+}
+@media (prefers-reduced-motion:reduce){
+  .app-sheet,.app-backdrop{animation:none}
+}
 
 /* ---------------------------------------------------- colouring regions */
 #colorStage svg .rg{cursor:pointer;transition:fill .12s ease;touch-action:none}
@@ -499,6 +584,9 @@ html[lang="ko"] .brand-text small{letter-spacing:-.01em}
   .brand-text small{display:none}
   .danbi-back .danbi-back-tx{display:none}
   .danbi-back{padding:8px;width:34px;height:34px;justify-content:center;border-radius:50%}
+  .top-btn{padding:0;width:34px;height:34px;justify-content:center;border-radius:50%}
+  .top-btn--install{padding:0}
+  .top-btn .top-btn-tx{display:none}
   .tabs{top:59px;gap:6px;padding:8px 0 10px}
   .tab{padding:6px 11px 6px 7px;gap:7px}
   .tab-ico{width:26px;height:26px;border-radius:9px}
@@ -515,6 +603,12 @@ html[lang="ko"] .brand-text small{letter-spacing:-.01em}
   .ctrl-block{padding:12px 13px}
 }
 @media (max-width:430px){
+  .top{gap:8px}
+  .top-actions{gap:6px}
+  .brand{gap:9px}
+  .brand-mark{width:32px;height:32px;border-radius:11px}
+  .brand-mark svg{width:19px;height:19px}
+  .brand-text b{font-size:13px}
   .tab-tx small{display:none}
   .tab-tx b{font-size:10.8px}
   .chip{font-size:11px;padding:6px 9px}

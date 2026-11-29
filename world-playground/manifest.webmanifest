@@ -1,0 +1,39 @@
+{
+  "name": "World Playground · 단비 세계 놀이터",
+  "short_name": "World Play",
+  "description": "Six free corners to play with the whole world — dress eight traditional outfits, cook six street dishes, colour six cities, write your name in nine scripts, take a culture quiz and keep a travel souvenir. No sign-up, nothing to buy.",
+  "id": "/ymi9595/world-playground/",
+  "start_url": "/ymi9595/world-playground/",
+  "scope": "/ymi9595/world-playground/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF7F0",
+  "theme_color": "#FFF7F0",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "games",
+    "education",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
