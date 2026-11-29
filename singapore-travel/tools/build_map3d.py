@@ -492,6 +492,7 @@ s = s.replace("""    if (world.jeju) {
 """, "")
 
 s = s.replace("    HOME.radius = need;", "    HOME.radius = homeRadius();")
+s = s.replace("var snapR = 0.62 * cellW;", "var snapR = 0.85 * cellW;")
 s = s.replace("  function homeTarget() {", """  function homeRadius() {
     var fr = camera.fov * Math.PI / 360;
     var hw = 12.6, hd = 8.4;

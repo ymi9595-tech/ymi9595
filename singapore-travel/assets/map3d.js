@@ -754,7 +754,7 @@
         var inside = (ci % 2) === 1;
         var d = dist(x, z);
         /* 해안선에 딱 붙은 점은 고리 위로 스냅 — 격자 계단을 없앱니다 */
-        var snapR = 0.62 * cellW;
+        var snapR = 0.85 * cellW;
         var h, vx = x, vz = z;
         if (d < snapR) {
           h = 0.05; inside = true;
