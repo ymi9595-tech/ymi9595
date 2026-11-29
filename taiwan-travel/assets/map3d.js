@@ -1440,6 +1440,12 @@
     };
   }
 
+  function homeRadius() {
+    var fr = camera.fov * Math.PI / 360;
+    var hw = 13.2, hd = 21.6;
+    return Math.max(hw / (Math.tan(fr) * camera.aspect), hd / Math.tan(fr)) * (narrow() ? 1.02 : 1.0);
+  }
+
   function homeTarget() {
     return {
       theta: HOME.theta, phi: HOME.phi,
