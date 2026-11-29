@@ -90,14 +90,14 @@
             {
               "name": "클룩 제휴 파트너 (Klook Affiliate)",
               "status": "활성화 · 링크 128개 연결",
-              "meta": "제휴 ID(AID): 145582 · 정산 통화: KRW · 기본 커미션 5% · korea-travel 10개 도시+22개 테마(4개 국어) 연결 완료 · 계좌/세금 정보는 US$150 근접 시 입력",
+              "meta": "제휴 ID(AID): 145582 · 정산 통화: KRW · 기본 커미션 5% · korea-travel 10개 도시+22개 테마 · japan-travel 5개 도시+8개 테마 (4개 국어) 연결 완료 · 계좌/세금 정보는 US$150 근접 시 입력",
               "date": "2026-11-29",
               "url": "https://affiliate.klook.com/ko/"
             },
             {
               "name": "아마존 어소시에이트 (Amazon Associates US)",
               "status": "가입 완료 · 180일 3건 실적 대기",
-              "meta": "Store ID: danbilab20-20 (?tag=danbilab20-20) · kfood-pdf·korea-travel·playground·@KFoodFarmKitchen 4곳 등록 · W-8BEN 세금정보 및 지급방법(기프트카드/수표) 설정 대기",
+              "meta": "Store ID: danbilab20-20 (?tag=danbilab20-20) · kfood-pdf·korea-travel·japan-travel·playground·@KFoodFarmKitchen 5곳 등록 · W-8BEN 세금정보 및 지급방법(기프트카드/수표) 설정 대기",
               "date": "2026-11-29",
               "url": "https://affiliate-program.amazon.com/"
             }
@@ -444,6 +444,13 @@
               "status": "운영 중",
               "meta": "한국 여행 코스 · 열 곳의 도시, 스물두 가지 테마",
               "url": "https://ymi9595-tech.github.io/ymi9595/korea-travel/"
+            },
+            {
+              "name": "일본 하루 코스 (당장 가볼까? 일본)",
+              "status": "운영 중",
+              "meta": "도쿄·오사카·교토·후쿠오카·삿포로 5개 도시 + 8개 테마 · 4개 국어 · 3D 일본 열도 지도 · 클룩/아마존 제휴",
+              "date": "2026-11-29",
+              "url": "https://ymi9595-tech.github.io/ymi9595/japan-travel/"
             },
             {
               "name": "K-푸드 레시피 허브 (kfood-pdf)",
