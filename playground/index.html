@@ -885,7 +885,21 @@ html[lang="ko"] #todayKo{display:none}
     </div>
 
     <div class="hero-float" aria-label="Six corners, floating" data-i18n-aria="hero.floatAria">
-      <a class="chip" href="../hanok-lantern/" style="--r:-5deg;--y:3px">
+      <a class="chip" href="../korean-talisman/" style="--r:-5deg;--y:3px">
+        <span class="chip-tile">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <rect x="20" y="10" width="40" height="58" rx="8" fill="#FFF7DF"/>
+            <rect x="23" y="13" width="34" height="52" rx="6" fill="none" stroke="#DFB15B" stroke-width="2.2"/>
+            <path d="M40 21v26M31 28h18M34 37h12" stroke="#D14E3A" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="40" cy="54" r="6.5" fill="#E85A45"/>
+            <rect x="37" y="51" width="6" height="6" rx="1" fill="#FFF7DF" opacity=".35"/>
+            <path d="M62 15l1.6 3.4 3.4 1.6-3.4 1.6L62 25l-1.6-3.4L57 20l3.4-1.6z" fill="#FFD88A"/>
+          </svg>
+        </span>
+        <span class="chip-cap"><span class="ko">부적</span><span data-i18n="chip.talisman">talisman</span></span>
+      </a>
+
+      <a class="chip" href="../hanok-lantern/" style="--r:4deg;--y:-4px">
         <span class="chip-tile">
           <svg viewBox="0 0 80 80" aria-hidden="true">
             <path d="M40 12v7" stroke="#E8A88C" stroke-width="3" stroke-linecap="round"/>
@@ -948,21 +962,6 @@ html[lang="ko"] #todayKo{display:none}
           </svg>
         </span>
         <span class="chip-cap"><span class="ko">붓</span><span data-i18n="chip.brush">brush</span></span>
-      </a>
-
-      <a class="chip" href="../seoul-palette/" style="--r:-3deg;--y:5px">
-        <span class="chip-tile">
-          <svg viewBox="0 0 80 80" aria-hidden="true">
-            <path d="M40 13c14.5 0 26 10 26 23 0 8-6 12-12 12h-5c-4 0-6 3-6 7 0 5-4 9-9 9-12 0-20-11-20-25S25.5 13 40 13z" fill="#B9EBD6"/>
-            <circle cx="28" cy="29" r="5.2" fill="#FF9E7D"/>
-            <circle cx="42" cy="25" r="5.2" fill="#FFD88A"/>
-            <circle cx="55" cy="33" r="5.2" fill="#C4E3FF"/>
-            <circle cx="30" cy="44" r="5.2" fill="#FFC6DA"/>
-            <circle cx="47" cy="45" r="4.4" fill="#D9CCFF"/>
-            <circle cx="53" cy="58" r="7" fill="#FFF7F0"/>
-          </svg>
-        </span>
-        <span class="chip-cap"><span class="ko">색</span><span data-i18n="chip.colours">colours</span></span>
       </a>
 
       <a class="chip" href="../kfood-pdf/en/" style="--r:5deg;--y:2px">
@@ -1062,6 +1061,20 @@ html[lang="ko"] #todayKo{display:none}
         <span class="corner-desc" data-i18n="c1.desc">A hanok village at night, a river holding the moon, and lanterns drifting over the water. Write a wish, choose a lantern&rsquo;s colour and let it rise — then tap any lantern in the sky to read the wish inside.</span>
         <span class="corner-cul" data-i18n-html="c1.cul"><b>도깨비 dokkaebi</b> Korean goblins are tricksters who test you — and who love a wish made with a grin. A low stone bridge at a village mouth is an old hanok-day greeting: bow your head as you cross.</span>
         <span class="corner-meta"><span class="tag" data-i18n="c1.tag">night · wishes</span><span class="go"><span data-i18n="ui.open">Open</span> <span class="ar" aria-hidden="true">→</span></span></span>
+      </span>
+    </a>
+
+    <a class="corner corner--third corner--pic" href="../korean-talisman/">
+      <span class="shot">
+        <img src="./assets/corner-korean-talisman.webp" width="800" height="412" loading="lazy" decoding="async"
+             alt="Three Korean talisman cards fanned out: 福 in gold on ivory, 必中 in gold on indigo, 和 on peach hanji" data-i18n-alt="alt.talisman">
+      </span>
+      <span class="corner-body">
+        <span class="corner-eyebrow" data-i18n="c18.eyebrow">✦ Popular</span>
+        <span class="corner-name" data-i18n="c18.name">Korean Folk Talisman</span>
+        <span class="corner-desc" data-i18n="c18.desc">Choose one of ten blessings, write a name and a wish, pick hanji paper and gold foil — then keep the card, set it as a wallpaper, or print it at wallet size.</span>
+        <span class="corner-cul" data-i18n-html="c18.cul"><b>부적 bujeok</b> A wish written on paper and sealed in red ink — kept folded in a wallet, behind a phone case, or by a door until it comes true.</span>
+        <span class="corner-meta"><span class="tag" data-i18n="c18.tag">make · print</span><span class="go"><span data-i18n="ui.open">Open</span> <span class="ar" aria-hidden="true">→</span></span></span>
       </span>
     </a>
 
@@ -1262,18 +1275,6 @@ html[lang="ko"] #todayKo{display:none}
         <span class="corner-desc" data-i18n="c15.desc">Make a soft checklist or bucket list in a few minutes — a Korea list, a rainy-day list, a small-things list — then save it as a pin card or a printable A4 page.</span>
         <span class="corner-cul" data-i18n-html="c15.cul"><b>버킷리스트</b> A bucket list or new-year plan written by hand and ticked off is a small Korean ritual: paper on the fridge, not an app.</span>
         <span class="corner-meta"><span class="tag" data-i18n="c15.tag">list · A4 print</span><span class="go"><span data-i18n="ui.open">Open</span> <span class="ar" aria-hidden="true">→</span></span></span>
-      </span>
-    </a>
-    <a class="corner corner--third corner--pic" href="../korean-talisman/">
-      <span class="shot">
-        <img src="./assets/corner-korean-talisman.webp" width="800" height="412" loading="lazy" decoding="async"
-             alt="Three Korean talisman cards fanned out: 福 in gold on ivory, 必中 in gold on indigo, 和 on peach hanji" data-i18n-alt="alt.talisman">
-      </span>
-      <span class="corner-body">
-        <span class="corner-name" data-i18n="c18.name">Korean Folk Talisman</span>
-        <span class="corner-desc" data-i18n="c18.desc">Choose one of ten blessings, write a name and a wish, pick hanji paper and gold foil — then keep the card, set it as a wallpaper, or print it at wallet size.</span>
-        <span class="corner-cul" data-i18n-html="c18.cul"><b>부적 bujeok</b> A wish written on paper and sealed in red ink — kept folded in a wallet, behind a phone case, or by a door until it comes true.</span>
-        <span class="corner-meta"><span class="tag" data-i18n="c18.tag">make · print</span><span class="go"><span data-i18n="ui.open">Open</span> <span class="ar" aria-hidden="true">→</span></span></span>
       </span>
     </a>
   </div>
