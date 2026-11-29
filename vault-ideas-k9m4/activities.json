@@ -90,14 +90,14 @@
       {
        "name": "클룩 제휴 파트너 (Klook Affiliate)",
        "status": "활성화 · 한·일·싱 연결",
-       "meta": "제휴 ID(AID): 145582 · 정산 통화: KRW · 기본 커미션 5% · korea-travel · japan-travel · singapore-travel (4개 국어) 연결 완료 · 계좌/세금 정보는 US$150 근접 시 입력",
+       "meta": "제휴 ID(AID): 145582 · 정산 통화: KRW · 기본 커미션 5% · korea-travel · japan-travel · singapore-travel·taiwan-travel (4개 국어) 연결 완료 · 계좌/세금 정보는 US$150 근접 시 입력",
        "date": "2026-11-29",
        "url": "https://affiliate.klook.com/ko/"
       },
       {
        "name": "아마존 어소시에이트 (Amazon Associates US)",
        "status": "가입 완료 · 180일 3건 실적 대기",
-       "meta": "Store ID: danbilab20-20 (?tag=danbilab20-20) · kfood-pdf·korea-travel·japan-travel·singapore-travel·playground·@KFoodFarmKitchen 연결 · W-8BEN 세금정보 및 지급방법(기프트카드/수표) 설정 대기",
+       "meta": "Store ID: danbilab20-20 (?tag=danbilab20-20) · kfood-pdf·korea-travel·japan-travel·singapore-travel·taiwan-travel·playground·@KFoodFarmKitchen 연결 · W-8BEN 세금정보 및 지급방법(기프트카드/수표) 설정 대기",
        "date": "2026-11-29",
        "url": "https://affiliate-program.amazon.com/"
       }
@@ -471,7 +471,7 @@
        "status": "운영 중",
        "meta": "마리나 베이·센토사·차이나타운·리틀 인디아·오차드·창이 6개 동네 + 6개 테마 · 4개 국어 · 3D 싱가포르 섬 지도 · 클룩/아마존 제휴",
        "date": "2026-11-29",
-       "url": "https://ymi9595-tech.github.io/ymi9595/singapore-travel/"
+       "url": "https://ymi9595-tech.github.io/ymi9595/singapore-travel·taiwan-travel/"
       },
       {
        "name": "베트남 하루 코스 (당장 가볼까? 베트남)",
