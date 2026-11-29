@@ -81,8 +81,8 @@
     for (i = 0; i < n; i++) {
       var s0 = 0.05 + (i / n) * 0.90;
       var y0 = H * (1 - s0);
-      var len = W * (0.30 + 0.18 * Math.sin(PI * s0));
-      var lift = H * (0.09 + 0.13 * (1 - s0));
+      var len = W * (0.32 + 0.18 * Math.sin(PI * s0));
+      var lift = H * (0.10 + 0.14 * (1 - s0));
       [1, -1].forEach(function (sgn) {
         x.beginPath();
         x.moveTo(cx, y0);
@@ -384,8 +384,8 @@
     var pet = o.petiole || 0, petMesh = null;
     if (pet > 0.001) {
       var pp = spine({ len: pet, lean: tilt * 0.98, bend: 0.10, steps: 5 });
-      petMesh = new T.Mesh(tubeGeo(pp, (o.pw || 0.012), (o.pw || 0.012) * 0.82, 5),
-        smat(o.pcolor || o.color || '#5d8f45', { rough: 0.78 }));
+      petMesh = new T.Mesh(tubeGeo(pp, (o.pw || 0.012) * 1.25, (o.pw || 0.012) * 0.95, 6),
+        smat(o.pcolor || o.color || '#5d8f45', { rough: 0.9 }));
       holder.add(petMesh);
     }
     var bHold = new T.Group();
@@ -405,15 +405,15 @@
 
     /* a real midrib down the blade */
     var ribMesh = null;
-    if (o.ribTube && o.len > 0.16) {
+    if (o.ribTube && o.len > 0.30) {
       var pts = [], steps = 6;
       for (var q = 0; q <= steps; q++) {
         var s = q / steps;
         var zsp = -(o.arch || 0) * Math.pow(s, 1.55) + (o.sCurve ? o.sCurve * Math.sin(PI * s) * 0.5 : 0);
         pts.push(new T.Vector3(0, s * o.len, zsp * o.len + 0.004));
       }
-      ribMesh = new T.Mesh(tubeGeo(pts, Math.max(0.004, o.len * 0.011), Math.max(0.0012, o.len * 0.003), 5),
-        smat(o.ribColor || '#bcd196', { rough: 0.85 }));
+      ribMesh = new T.Mesh(tubeGeo(pts, Math.max(0.003, o.len * 0.006), Math.max(0.0008, o.len * 0.002), 5),
+        smat(o.ribColor || '#b3ca8c', { rough: 0.92 }));
       bHold.add(ribMesh);
     }
 
@@ -435,7 +435,7 @@
       }
       var gs = 0.30 + 0.70 * k;
       blade.scale.set(gs * e.sxA, gs, gs * (0.72 + 0.28 * open));
-      bHold.position.y = pet * (0.35 + 0.65 * k);
+      bHold.position.y = pet * (0.55 + 0.45 * k);
       if (ribMesh) { ribMesh.visible = true; ribMesh.scale.set(gs, gs, gs); }
     };
     return e;
@@ -702,15 +702,15 @@
     return TEX.section;
   }
 
-  var PLANTER = { W: 1.52, D: 1.08, H: 0.42, TW: 0.055 };
+  var PLANTER = { W: 1.42, D: 1.02, H: 0.36, TW: 0.052 };
 
   function buildPlanter(opts) {
     var g = new T.Group();
     var root = !!opts.root, water = !!opts.water;
-    var W = root ? 1.44 : PLANTER.W, D = root ? 0.94 : PLANTER.D, H = PLANTER.H, TW = PLANTER.TW;
+    var W = root ? 1.36 : PLANTER.W, D = root ? 0.90 : PLANTER.D, H = PLANTER.H, TW = PLANTER.TW;
     var yBot = -H;
     var wood = woodTexture();
-    var woodM = new T.MeshStandardMaterial({ map: wood, color: '#e2bd93', roughness: 0.66, metalness: 0.0, envMapIntensity: 0.25 });
+    var woodM = new T.MeshStandardMaterial({ map: wood, color: '#d3a878', roughness: 0.62, metalness: 0.0, envMapIntensity: 0.25 });
     var woodTop = new T.MeshStandardMaterial({ map: wood, color: '#f4e2c6', roughness: 0.64, envMapIntensity: 0.25 });
     var woodDark = smat('#6d4a2a', { rough: 0.85 });
     var mats = [woodM, woodTop];
@@ -729,7 +729,7 @@
     plank(W, H, TW, 0, yMid, -D / 2 + TW / 2);
 
     /* --- front wall (solid, or a window for the cutaway) --- */
-    var winW = 0.86, winTop = -0.050, winBot = -0.372;
+    var winW = 0.80, winTop = -0.046, winBot = -0.315;
     if (!root) {
       plank(W, H, TW, 0, yMid, D / 2 - TW / 2);
     } else {
@@ -2131,16 +2131,16 @@
   /* ---------------------------------------------------------- 1. 상추 */
   crop('lettuce', P.lightGreen, function (map) {
     return rosette({
-      seed: 31, map: map, shape: 'spoon', asp: 1.02, cup: 0.24, fold: 0.06, droop: 0.16,
-      und: 0.22, undF: 3.0, arch: 0.22, wave: 0.26, waveF: 3.5, twist: 0.10, rib: 0.035,
-      pw: 0.016, pcolor: '#d7e6b0', rough: 0.78, y0: 0.03,
+      seed: 31, map: map, shape: 'spoon', asp: 1.04, cup: 0.30, fold: 0.08, droop: 0.14,
+      und: 0.24, undF: 3.2, arch: 0.30, wave: 0.26, waveF: 3.5, twist: 0.10, rib: 0.03,
+      pw: 0.012, pcolor: '#a8c47c', rough: 0.72, y0: 0.03,
       a0: 0.10, b0: 0.60,
       rings: [
-        { n: 9, len: 0.52, tilt: 1.34, tiltJit: 0.10, dist: 0.055, petiole: 0.16, cup: 0.18, arch: 0.16 },
-        { n: 8, len: 0.46, tilt: 1.00, tiltJit: 0.10, dist: 0.042, petiole: 0.13, y: 0.018, cup: 0.26, arch: 0.20 },
-        { n: 8, len: 0.40, tilt: 0.62, tiltJit: 0.12, dist: 0.030, petiole: 0.10, y: 0.042, cup: 0.34, arch: 0.24 },
-        { n: 7, len: 0.30, tilt: 0.28, tiltJit: 0.10, dist: 0.020, petiole: 0.06, y: 0.062, cup: 0.40, arch: 0.22 },
-        { n: 5, len: 0.18, tilt: 0.14, tiltJit: 0.06, dist: 0.012, petiole: 0.03, y: 0.075, cup: 0.36, arch: 0.18 }
+        { n: 9, len: 0.52, tilt: 1.30, tiltJit: 0.10, dist: 0.045, petiole: 0.07, cup: 0.24, arch: 0.26 },
+        { n: 8, len: 0.46, tilt: 1.00, tiltJit: 0.10, dist: 0.034, petiole: 0.06, y: 0.016, cup: 0.32, arch: 0.30 },
+        { n: 8, len: 0.40, tilt: 0.62, tiltJit: 0.12, dist: 0.024, petiole: 0.05, y: 0.038, cup: 0.40, arch: 0.32 },
+        { n: 7, len: 0.30, tilt: 0.28, tiltJit: 0.10, dist: 0.016, petiole: 0.04, y: 0.058, cup: 0.46, arch: 0.28 },
+        { n: 5, len: 0.18, tilt: 0.14, tiltJit: 0.06, dist: 0.010, petiole: 0.02, y: 0.072, cup: 0.42, arch: 0.22 }
       ]
     });
   });
