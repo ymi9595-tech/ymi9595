@@ -1,0 +1,2592 @@
+[
+ {
+  "id": "food",
+  "emoji": "🍜",
+  "tint": "#E2705B",
+  "name": {
+   "ko": "미식 — 쌀국수와 반미",
+   "en": "Food — pho & banh mi"
+  },
+  "sub": {
+   "ko": "포 · 반미 · 분짜 · 까오러우",
+   "en": "Pho, banh mi, bun cha, cao lau"
+  },
+  "tag": {
+   "ko": "하루 네 끼로 베트남을 읽는 코스",
+   "en": "Reading Vietnam in four meals"
+  },
+  "intro": {
+   "ko": "베트남 음식은 지역마다 다릅니다. 북쪽은 맑고 짠 국물, 중부는 매콤하고 진하며, 남쪽은 달고 향이 강합니다. 이 코스는 하노이에서 아침을 먹고, 점심에 중부의 국수를, 저녁에 남부의 구이를 먹는 식으로 하루에 세 지역을 맛보게 짭니다. 식당 이름은 싣지 않고, 음식과 먹는 방법만 적었습니다.",
+   "en": "Vietnamese food changes by region: the north is clear and savoury, the centre spicy and rich, the south sweet and fragrant. This course tastes three regions in a day — breakfast in the north, central noodles at noon, southern grills at night. We never name restaurants; only the dishes and how they are eaten."
+  },
+  "transport": {
+   "ko": "도보 + 그랩",
+   "en": "On foot + Grab"
+  },
+  "duration": {
+   "ko": "약 11시간",
+   "en": "About 11 hours"
+  },
+  "hub": {
+   "ko": "하노이 호안끼엠 호수 북쪽",
+   "en": "North of Hoan Kiem Lake, Hanoi",
+   "ja": "ハノイ ホアンキエム湖の北",
+   "zh": "河内 还剑湖以北",
+   "q": "Hoan Kiem Lake Hanoi",
+   "note": {
+    "ko": "아침은 36거리의 노점에서 시작합니다. 하루 종일 걷기 때문에 편한 신발이 중요하고, 물은 1리터 이상 드세요.",
+    "en": "Start at the stalls of the Old Quarter. You will walk all day — comfortable shoes matter, and drink more than a litre of water."
+   }
+  },
+  "seasons": [
+   {
+    "ko": "연중",
+    "en": "All year"
+   },
+   {
+    "ko": "아침 노점",
+    "en": "Morning stalls"
+   },
+   {
+    "ko": "야시장",
+    "en": "Night markets"
+   }
+  ],
+  "places": [
+   {
+    "region": "north",
+    "hot": true,
+    "name": {
+     "ko": "36거리 아침 노점",
+     "en": "Old Quarter breakfast stalls"
+    },
+    "q": "pho stall Hanoi Old Quarter",
+    "note": {
+     "ko": "쌀국수와 반미가 3만~5만 동. 아침 6~9시가 가장 신선합니다.",
+     "en": "Pho and banh mi at 30,000–50,000 dong; six to nine in the morning is when it is best."
+    }
+   },
+   {
+    "region": "north",
+    "hot": true,
+    "name": {
+     "ko": "분짜 골목",
+     "en": "Bun cha lanes"
+    },
+    "q": "bun cha Hanoi",
+    "note": {
+     "ko": "숯불 고기와 국물, 쌀면. 점심 11시 30분~13시가 피크입니다.",
+     "en": "Charcoal pork, broth and noodles — peak from 11:30 to one."
+    }
+   },
+   {
+    "region": "central",
+    "name": {
+     "ko": "호이안 시장",
+     "en": "Hoi An market"
+    },
+    "q": "Hoi An central market",
+    "note": {
+     "ko": "까오러우와 흰장미 만두를 파는 시장. 오전 7시부터 문을 엽니다.",
+     "en": "The market for cao lau and white rose dumplings, open from seven."
+    }
+   },
+   {
+    "region": "central",
+    "name": {
+     "ko": "다낭 해산물 거리",
+     "en": "Da Nang seafood streets"
+    },
+    "q": "Da Nang seafood street My Khe",
+    "note": {
+     "ko": "무게로 파는 조개·새우·게. 값을 먼저 확인하세요.",
+     "en": "Clams, prawns and crab by weight — agree the price first."
+    }
+   },
+   {
+    "region": "south",
+    "name": {
+     "ko": "벤탄시장 식당가",
+     "en": "Ben Thanh food stalls"
+    },
+    "q": "Ben Thanh Market food stalls",
+    "note": {
+     "ko": "콤땀·반쎄오·분. 관광지 가격이니 흥정하세요.",
+     "en": "Com tam, banh xeo, bun — tourist prices, so haggle."
+    }
+   },
+   {
+    "region": "island",
+    "name": {
+     "ko": "푸꾸옥 야시장",
+     "en": "Phu Quoc night market"
+    },
+    "q": "Dinh Cau night market Phu Quoc",
+    "note": {
+     "ko": "오징어·가리비·게를 골라 바로 구워 먹습니다.",
+     "en": "Choose squid, scallops and crab and have them grilled on the spot."
+    }
+   }
+  ],
+  "course": {
+   "title": {
+    "ko": "아침 쌀국수, 점심 분짜, 저녁 게",
+    "en": "Pho, bun cha, crab"
+   },
+   "meta": {
+    "ko": "7곳 · 약 11시간 · 도보 8km",
+    "en": "7 stops · about 11 hours · 8 km on foot"
+   },
+   "steps": [
+    {
+     "phase": "start",
+     "time": "07:00",
+     "name": {
+      "ko": "쌀국수 아침",
+      "en": "Pho for breakfast"
+     },
+     "q": "pho Hanoi breakfast",
+     "move": {
+      "ko": "출발",
+      "en": "Start"
+     },
+     "desc": {
+      "ko": "하노이의 아침은 쌀국수로 시작합니다. 국물은 소고기와 정향·팔각으로 내고, 고수와 라임은 기호대로 넣습니다. 4만~6만 동.",
+      "en": "Hanoi mornings start with pho: beef broth scented with clove and star anise, coriander and lime added to taste. 40,000–60,000 dong."
+     },
+     "photo": "th-food"
+    },
+    {
+     "phase": "morning",
+     "time": "08:30",
+     "name": {
+      "ko": "시장에서 반미",
+      "en": "Banh mi at the market"
+     },
+     "q": "banh mi stall Hanoi",
+     "move": {
+      "ko": "도보 10분",
+      "en": "Walk 10 min"
+     },
+     "desc": {
+      "ko": "바게트에 파테·고기·오이·절인 무·고수를 넣습니다. 사 먹으면서 시장을 한 바퀴 돌면 아침 시장의 속도를 알게 됩니다.",
+      "en": "Baguette with pâté, pork, cucumber, pickled daikon and coriander. Eat it while walking the market and you learn the speed of a Hanoi morning."
+     },
+     "photo": "th-food"
+    },
+    {
+     "phase": "morning",
+     "time": "10:00",
+     "name": {
+      "ko": "커피와 과일",
+      "en": "Coffee and fruit"
+     },
+     "q": "cafe sua da Hanoi",
+     "move": {
+      "ko": "도보 8분",
+      "en": "Walk 8 min"
+     },
+     "desc": {
+      "ko": "카페 쓰어다(연유 커피) 한 잔과 망고·파파야 한 접시. 더위가 오기 전에 30분 쉬어 갑니다.",
+      "en": "A ca phe sua da and a plate of mango or papaya — thirty minutes of shade before the heat."
+     },
+     "photo": "th-cafe"
+    },
+    {
+     "phase": "lunch",
+     "time": "11:45",
+     "name": {
+      "ko": "분짜 점심",
+      "en": "Bun cha lunch"
+     },
+     "q": "bun cha Hanoi",
+     "move": {
+      "ko": "그랩 10분",
+      "en": "Grab 10 min"
+     },
+     "desc": {
+      "ko": "숯불 돼지고기를 국물에 적셔 쌀면·채소와 함께 먹습니다. 6만~8만 동. 점심시간에는 자리가 없으니 조금 일찍 가세요.",
+      "en": "Grilled pork dipped in broth with noodles and herbs — 60,000–80,000 dong. Tables fill at noon, so go early."
+     },
+     "photo": "th-food"
+    },
+    {
+     "phase": "afternoon",
+     "time": "14:00",
+     "name": {
+      "ko": "중부의 국수 — 미꽝",
+      "en": "Mi quang, the centre's noodle"
+     },
+     "q": "mi quang Da Nang",
+     "move": {
+      "ko": "그랩 (또는 이동)",
+      "en": "Grab (transfer)"
+     },
+     "desc": {
+      "ko": "강황 국수에 새우·돼지고기·땅콩·찹쌀 크래커를 올립니다. 국물이 적어 비빔에 가깝습니다. 5만~7만 동.",
+      "en": "Turmeric noodles with prawns, pork, peanuts and a sesame cracker; barely any broth, closer to a dry noodle. 50,000–70,000 dong."
+     },
+     "photo": "th-food"
+    },
+    {
+     "phase": "evening",
+     "time": "18:00",
+     "name": {
+      "ko": "저녁 — 게와 구이",
+      "en": "Crab and grills for dinner"
+     },
+     "q": "grilled seafood Vietnam",
+     "move": {
+      "ko": "그랩 + 도보",
+      "en": "Grab + walk"
+     },
+     "desc": {
+      "ko": "남부의 저녁은 해산물 구이와 게 요리입니다. 무게로 주문하고 값을 확인한 뒤, 맥주 한 잔과 함께. 1인 20만~30만 동.",
+      "en": "A southern dinner is grilled seafood and crab, ordered by weight with the price agreed, and a cold beer. 200,000–300,000 dong a head."
+     },
+     "photo": "th-food"
+    },
+    {
+     "phase": "return",
+     "time": "21:00",
+     "name": {
+      "ko": "야시장 디저트",
+      "en": "Night-market dessert"
+     },
+     "q": "Vietnamese dessert che",
+     "move": {
+      "ko": "도보 8분",
+      "en": "Walk 8 min"
+     },
+     "desc": {
+      "ko": "쩨(che)는 코코넛 밀크에 콩·젤리·과일을 넣은 달콤한 디저트입니다. 2만~3만 동으로 하루를 닫습니다.",
+      "en": "Che — coconut milk with beans, jelly and fruit — closes the day for 20,000–30,000 dong."
+     }
+    }
+   ]
+  },
+  "food": [
+   {
+    "slot": {
+     "ko": "아침",
+     "en": "Breakfast"
+    },
+    "emoji": "🍜",
+    "dish": {
+     "ko": "포 (쌀국수)",
+     "en": "Pho"
+    },
+    "note": {
+     "ko": "4만~6만 동. 고수는 빼 달라고 해도 됩니다.",
+     "en": "40,000–60,000 dong; ask without coriander if you like."
+    }
+   },
+   {
+    "slot": {
+     "ko": "점심",
+     "en": "Lunch"
+    },
+    "emoji": "🥢",
+    "dish": {
+     "ko": "분짜 · 미꽝",
+     "en": "Bun cha & mi quang"
+    },
+    "note": {
+     "ko": "북쪽은 분짜, 중부는 미꽝. 5만~8만 동.",
+     "en": "Bun cha in the north, mi quang in the centre — 50,000–80,000 dong."
+    }
+   },
+   {
+    "slot": {
+     "ko": "간식",
+     "en": "Snack"
+    },
+    "emoji": "☕",
+    "dish": {
+     "ko": "카페 쓰어다",
+     "en": "Ca phe sua da"
+    },
+    "note": {
+     "ko": "연유 커피. 2만~3만 동.",
+     "en": "Condensed-milk coffee, 20,000–30,000 dong."
+    }
+   },
+   {
+    "slot": {
+     "ko": "저녁",
+     "en": "Dinner"
+    },
+    "emoji": "🦀",
+    "dish": {
+     "ko": "해산물 구이 · 게",
+     "en": "Grilled seafood & crab"
+    },
+    "note": {
+     "ko": "무게로 주문, 값 확인. 1인 20만~30만 동.",
+     "en": "Ordered by weight — 200,000–300,000 dong a head."
+    }
+   }
+  ],
+  "conds": [
+   {
+    "k": {
+     "ko": "물",
+     "en": "Water"
+    },
+    "v": {
+     "ko": "끓인 물이나 생수를 드세요. 수돗물은 마시지 않습니다.",
+     "en": "Drink boiled or bottled water; not from the tap."
+    }
+   },
+   {
+    "k": {
+     "ko": "값",
+     "en": "Prices"
+    },
+    "v": {
+     "ko": "해산물은 무게로 팔기 때문에 주문 전에 1kg 가격을 확인하세요.",
+     "en": "Seafood is sold by weight — confirm the price per kilo before ordering."
+    }
+   },
+   {
+    "k": {
+     "ko": "매운맛",
+     "en": "Heat"
+    },
+    "v": {
+     "ko": "고추와 소스는 따로 달라고 하면 조절됩니다.",
+     "en": "Ask for chilli and sauce on the side and you control the heat."
+    }
+   }
+  ],
+  "photos": [
+   {
+    "file": "th-food",
+    "cap": {
+     "ko": "포 보 한 그릇",
+     "en": "A bowl of pho bo"
+    }
+   },
+   {
+    "file": "hanoi-p4",
+    "cap": {
+     "ko": "36거리의 아침",
+     "en": "Morning in the Old Quarter"
+    }
+   },
+   {
+    "file": "hcmc-p2",
+    "cap": {
+     "ko": "시장의 식당가",
+     "en": "Food stalls at the market"
+    }
+   },
+   {
+    "file": "phuquoc-p2",
+    "cap": {
+     "ko": "야시장의 해산물",
+     "en": "Seafood at the night market"
+    }
+   }
+  ],
+  "tip": {
+   "ko": "위생이 걱정되면 사람이 많은 집을 고르세요. 회전이 빠른 집이 재료가 신선합니다.",
+   "en": "If hygiene worries you, choose the busiest stall: fast turnover means fresh food."
+  }
+ },
+ {
+  "id": "cafe",
+  "emoji": "☕",
+  "tint": "#A9714B",
+  "name": {
+   "ko": "에그커피와 감성 카페",
+   "en": "Egg coffee & café corners"
+  },
+  "sub": {
+   "ko": "에그커피 · 소금커피 · 골목 카페",
+   "en": "Egg coffee, salted coffee, lane cafés"
+  },
+  "tag": {
+   "ko": "커피로 하루를 천천히 흘려보내는 코스",
+   "en": "A day that moves at the speed of a coffee"
+  },
+  "intro": {
+   "ko": "베트남은 세계에서 커피를 가장 많이 마시는 나라 중 하나이고, 마시는 방식도 독특합니다. 연유를 넣은 카페 쓰어다, 노른자를 거품처럼 올린 에그커피, 소금을 넣은 소금커피가 대표입니다. 이 코스는 하노이의 오래된 카페에서 시작해 골목 카페를 두어 곳 들르고, 해 질 무렵 옥상 카페에서 하루를 마무리합니다. 한 곳에 40분씩 앉아 있어도 하루가 됩니다.",
+   "en": "Vietnam is one of the world's great coffee countries, and it drinks coffee its own way: ca phe sua da with condensed milk, egg coffee with a whipped yolk cap, salted coffee. Start in an old Hanoi café, drop into a couple of lane cafés, and finish on a rooftop at dusk. Forty minutes at each and the day is made."
+  },
+  "transport": {
+   "ko": "도보 + 그랩",
+   "en": "On foot + Grab"
+  },
+  "duration": {
+   "ko": "약 9시간",
+   "en": "About 9 hours"
+  },
+  "hub": {
+   "ko": "하노이 호안끼엠 호수",
+   "en": "Hoan Kiem Lake, Hanoi",
+   "ja": "ハノイ ホアンキエム湖",
+   "zh": "河内 还剑湖",
+   "q": "Hoan Kiem Lake Hanoi",
+   "note": {
+    "ko": "호수 주변에 오래된 카페가 모여 있습니다. 오전 9시 이전에 가면 창가 자리를 잡기 쉽습니다.",
+    "en": "The old cafés cluster around the lake; before nine you can still get a window seat."
+   }
+  },
+  "seasons": [
+   {
+    "ko": "연중",
+    "en": "All year"
+   },
+   {
+    "ko": "오전",
+    "en": "Mornings"
+   },
+   {
+    "ko": "옥상 카페",
+    "en": "Rooftops"
+   }
+  ],
+  "places": [
+   {
+    "region": "north",
+    "hot": true,
+    "name": {
+     "ko": "에그커피 골목",
+     "en": "Egg-coffee lane"
+    },
+    "q": "egg coffee Hanoi",
+    "note": {
+     "ko": "2층 카페가 많습니다. 계단이 좁으니 가방을 잘 챙기세요.",
+     "en": "Mostly second-floor cafés with narrow stairs — mind your bag."
+    }
+   },
+   {
+    "region": "north",
+    "name": {
+     "ko": "호안끼엠 호수 카페",
+     "en": "Hoan Kiem lakeside cafés"
+    },
+    "q": "cafe Hoan Kiem Lake",
+    "note": {
+     "ko": "호수를 보는 창가 자리가 인기입니다.",
+     "en": "Window seats over the lake go first."
+    }
+   },
+   {
+    "region": "central",
+    "name": {
+     "ko": "호이안 강변 카페",
+     "en": "Hoi An riverside cafés"
+    },
+    "q": "Hoi An riverside cafe",
+    "note": {
+     "ko": "랜턴이 켜지는 18시 이후가 가장 예쁩니다.",
+     "en": "Best after six, when the lanterns come on."
+    }
+   },
+   {
+    "region": "south",
+    "name": {
+     "ko": "호치민 카페 아파트",
+     "en": "The Cafe Apartments"
+    },
+    "q": "Cafe Apartment Ho Chi Minh City",
+    "note": {
+     "ko": "층마다 다른 카페·가게. 엘리베이터 대신 계단을 쓰세요.",
+     "en": "A different café or shop per floor; take the stairs."
+    }
+   },
+   {
+    "region": "island",
+    "name": {
+     "ko": "푸꾸옥 해변 카페",
+     "en": "Phu Quoc beach cafés"
+    },
+    "q": "beach cafe Phu Quoc",
+    "note": {
+     "ko": "선베드와 함께 커피를 마실 수 있습니다.",
+     "en": "Coffee with a sunbed."
+    }
+   }
+  ],
+  "course": {
+   "title": {
+    "ko": "아침 에그커피, 저녁 옥상 카페",
+    "en": "Egg coffee, then a rooftop"
+   },
+   "meta": {
+    "ko": "6곳 · 약 9시간 · 도보 4km",
+    "en": "6 stops · about 9 hours · 4 km on foot"
+   },
+   "steps": [
+    {
+     "phase": "start",
+     "time": "09:00",
+     "name": {
+      "ko": "에그커피",
+      "en": "Egg coffee"
+     },
+     "q": "Cafe Giang egg coffee Hanoi",
+     "move": {
+      "ko": "출발",
+      "en": "Start"
+     },
+     "desc": {
+      "ko": "노른자와 연유를 거품처럼 올린 커피. 뜨겁게 나오면 숟가락으로 거품부터 먹습니다. 3만~4만 동.",
+      "en": "Whipped yolk and condensed milk over strong coffee — eat the foam with a spoon first. 30,000–40,000 dong."
+     },
+     "photo": "th-cafe"
+    },
+    {
+     "phase": "morning",
+     "time": "10:30",
+     "name": {
+      "ko": "호수 산책과 두 번째 커피",
+      "en": "Lake walk and a second cup"
+     },
+     "q": "Hoan Kiem Lake Hanoi",
+     "move": {
+      "ko": "도보 8분",
+      "en": "Walk 8 min"
+     },
+     "desc": {
+      "ko": "호수를 한 바퀴 돌고 창가 카페에 앉습니다. 사람 구경이 이 도시의 절반입니다.",
+      "en": "One lap of the lake, then a window seat. Watching people is half of this city."
+     }
+    },
+    {
+     "phase": "lunch",
+     "time": "12:30",
+     "name": {
+      "ko": "점심과 카페",
+      "en": "Lunch and a café"
+     },
+     "q": "bun cha Hanoi",
+     "move": {
+      "ko": "도보 10분",
+      "en": "Walk 10 min"
+     },
+     "desc": {
+      "ko": "가벼운 점심 뒤에는 카페에서 40분. 베트남 카페는 오래 앉아 있어도 눈치를 주지 않습니다.",
+      "en": "A light lunch, then forty minutes in a café. Nobody hurries you out of a Vietnamese café."
+     }
+    },
+    {
+     "phase": "afternoon",
+     "time": "14:30",
+     "name": {
+      "ko": "골목 카페",
+      "en": "A lane café"
+     },
+     "q": "Hanoi cafe old quarter",
+     "move": {
+      "ko": "그랩 10분",
+      "en": "Grab 10 min"
+     },
+     "desc": {
+      "ko": "36거리의 좁은 골목 카페는 2층 창밖으로 지붕과 빨래가 보입니다. 카페 무이(소금커피)를 한 잔.",
+      "en": "Second-floor windows in the Old Quarter show rooftops and laundry. Order a ca phe muoi — salted coffee."
+     }
+    },
+    {
+     "phase": "evening",
+     "time": "17:30",
+     "name": {
+      "ko": "옥상 카페",
+      "en": "Rooftop café"
+     },
+     "q": "rooftop cafe Hanoi",
+     "move": {
+      "ko": "그랩 12분",
+      "en": "Grab 12 min"
+     },
+     "desc": {
+      "ko": "해 질 무렵 옥상에 올라가면 도시가 붉게 물듭니다. 노을 시간은 30분뿐이니 30분 전에 도착하세요.",
+      "en": "Up on a roof at sunset the city turns red. The good light lasts half an hour — arrive before it."
+     }
+    },
+    {
+     "phase": "return",
+     "time": "19:30",
+     "name": {
+      "ko": "저녁과 마무리",
+      "en": "Dinner and a last cup"
+     },
+     "q": "Hanoi Old Quarter",
+     "move": {
+      "ko": "도보 10분",
+      "en": "Walk 10 min"
+     },
+     "desc": {
+      "ko": "가벼운 저녁 뒤 마지막 한 잔은 코코넛 커피나 카페 쓰어다. 밤 10시면 카페가 하나둘 닫습니다.",
+      "en": "A light dinner, then one last coconut coffee or ca phe sua da. Cafés close around ten."
+     }
+    }
+   ]
+  },
+  "food": [
+   {
+    "slot": {
+     "ko": "아침",
+     "en": "Breakfast"
+    },
+    "emoji": "☕",
+    "dish": {
+     "ko": "에그커피 · 반미",
+     "en": "Egg coffee & banh mi"
+    },
+    "note": {
+     "ko": "3만~5만 동.",
+     "en": "30,000–50,000 dong."
+    }
+   },
+   {
+    "slot": {
+     "ko": "점심",
+     "en": "Lunch"
+    },
+    "emoji": "🥢",
+    "dish": {
+     "ko": "가벼운 분짜",
+     "en": "A light bun cha"
+    },
+    "note": {
+     "ko": "5만~7만 동.",
+     "en": "50,000–70,000 dong."
+    }
+   },
+   {
+    "slot": {
+     "ko": "간식",
+     "en": "Snack"
+    },
+    "emoji": "🥥",
+    "dish": {
+     "ko": "코코넛 커피",
+     "en": "Coconut coffee"
+    },
+    "note": {
+     "ko": "4만~5만 동.",
+     "en": "40,000–50,000 dong."
+    }
+   },
+   {
+    "slot": {
+     "ko": "저녁",
+     "en": "Dinner"
+    },
+    "emoji": "🍰",
+    "dish": {
+     "ko": "카페 디저트",
+     "en": "Café dessert"
+    },
+    "note": {
+     "ko": "바인 플란(커스터드)과 커피. 5만 동 안팎.",
+     "en": "Flan and coffee, around 50,000 dong."
+    }
+   }
+  ],
+  "conds": [
+   {
+    "k": {
+     "ko": "카페 예절",
+     "en": "Café manners"
+    },
+    "v": {
+     "ko": "오래 앉아 있어도 되지만, 자리가 좁으면 한 잔 더 시키는 것이 예의입니다.",
+     "en": "Lingering is fine; in a small room, ordering another cup is the courtesy."
+    }
+   },
+   {
+    "k": {
+     "ko": "얼음",
+     "en": "Ice"
+    },
+    "v": {
+     "ko": "얼음은 대부분 정수로 만듭니다. 길거리 얼음이 걱정되면 얼음 없이 주문하세요.",
+     "en": "Most ice is made from filtered water; ask for no ice if you would rather not risk street ice."
+    }
+   },
+   {
+    "k": {
+     "ko": "와이파이",
+     "en": "Wi-fi"
+    },
+    "v": {
+     "ko": "카페 대부분이 무료 와이파이를 제공합니다.",
+     "en": "Most cafés have free wi-fi."
+    }
+   }
+  ],
+  "photos": [
+   {
+    "file": "th-cafe",
+    "cap": {
+     "ko": "에그커피 한 잔",
+     "en": "A cup of egg coffee"
+    }
+   },
+   {
+    "file": "hanoi-p3",
+    "cap": {
+     "ko": "성당 앞 카페 골목",
+     "en": "The café lanes by the cathedral"
+    }
+   },
+   {
+    "file": "hanoi-cover",
+    "cap": {
+     "ko": "호수와 카페",
+     "en": "The lake and its cafés"
+    }
+   },
+   {
+    "file": "hcmc-p4",
+    "cap": {
+     "ko": "저녁의 골목",
+     "en": "A lane in the evening"
+    }
+   }
+  ],
+  "tip": {
+   "ko": "에그커피는 뜨거울 때 거품이 가장 좋습니다. 식으면 비린 맛이 나니 천천히, 그러나 오래 두지는 마세요.",
+   "en": "Egg coffee is at its best hot; cooled, the foam turns. Drink slowly but do not let it sit."
+  }
+ },
+ {
+  "id": "night",
+  "emoji": "🏮",
+  "tint": "#B05A78",
+  "name": {
+   "ko": "야시장과 랜턴 야경",
+   "en": "Night markets & lanterns"
+  },
+  "sub": {
+   "ko": "호이안 랜턴 · 용다리 · 부이비엔",
+   "en": "Hoi An lanterns, Dragon Bridge, Bui Vien"
+  },
+  "tag": {
+   "ko": "해가 지면 시작되는 베트남의 하루",
+   "en": "Vietnam's day starts when the sun drops"
+  },
+  "intro": {
+   "ko": "베트남의 밤은 낮보다 활기가 있습니다. 호이안은 해가 지면 등불이 켜지고, 다낭의 용다리는 주말 밤에 불을 뿜고, 호치민의 부이비엔은 새벽까지 시끄럽습니다. 이 코스는 오후 늦게 시작해 자정 전에 끝납니다. 낮에 더위에 지쳤다면 이 코스만 따로 해도 좋습니다.",
+   "en": "Vietnamese nights are livelier than the days. Hoi An lights its lanterns at dusk, the Da Nang dragon breathes fire on weekend nights, and Bui Vien in Saigon is loud until dawn. This course starts late in the afternoon and ends before midnight — a good stand-alone if the heat has worn you out."
+  },
+  "transport": {
+   "ko": "그랩 + 도보",
+   "en": "Grab + on foot"
+  },
+  "duration": {
+   "ko": "약 7시간",
+   "en": "About 7 hours"
+  },
+  "hub": {
+   "ko": "다낭 한강 동쪽",
+   "en": "East bank of the Han River, Da Nang",
+   "ja": "ダナン ハン川の東岸",
+   "zh": "岘港 韩江东岸",
+   "q": "Dragon Bridge Da Nang",
+   "note": {
+    "ko": "해 질 무렵 시작해 용다리 쇼(토·일 21시)를 보고 호이안으로 넘어가는 순서가 좋습니다.",
+    "en": "Start at dusk, catch the dragon show (Sat–Sun, 9 p.m.), then cross to Hoi An."
+   }
+  },
+  "seasons": [
+   {
+    "ko": "연중",
+    "en": "All year"
+   },
+   {
+    "ko": "주말 불쇼",
+    "en": "Weekend fire show"
+   },
+   {
+    "ko": "보름 랜턴",
+    "en": "Full-moon lanterns"
+   }
+  ],
+  "places": [
+   {
+    "region": "central",
+    "hot": true,
+    "name": {
+     "ko": "호이안 야시장",
+     "en": "Hoi An night market"
+    },
+    "q": "Hoi An Night Market",
+    "note": {
+     "ko": "18시부터 등불이 켜집니다. 강에 등불 배를 띄우는 체험 3만 동.",
+     "en": "Lanterns from six; floating one on the river costs 30,000 dong."
+    }
+   },
+   {
+    "region": "central",
+    "hot": true,
+    "name": {
+     "ko": "용다리",
+     "en": "Dragon Bridge"
+    },
+    "q": "Dragon Bridge Da Nang",
+    "note": {
+     "ko": "토·일 21시 불·물 쇼. 15분 전에 도착하세요.",
+     "en": "Fire and water at nine on Sat–Sun; arrive fifteen minutes early."
+    }
+   },
+   {
+    "region": "north",
+    "name": {
+     "ko": "하노이 주말 야시장",
+     "en": "Hanoi weekend night market"
+    },
+    "q": "Hanoi weekend night market Hang Dao",
+    "note": {
+     "ko": "금·토·일 저녁에 항다오 거리가 보행자 거리가 됩니다.",
+     "en": "Hang Dao becomes a walking street on Fri–Sun evenings."
+    }
+   },
+   {
+    "region": "south",
+    "name": {
+     "ko": "부이비엔 거리",
+     "en": "Bui Vien street"
+    },
+    "q": "Bui Vien Walking Street",
+    "note": {
+     "ko": "밤 10시 이후가 가장 붐빕니다.",
+     "en": "Busiest after ten."
+    }
+   },
+   {
+    "region": "island",
+    "name": {
+     "ko": "푸꾸옥 딘꺼우 야시장",
+     "en": "Dinh Cau night market"
+    },
+    "q": "Dinh Cau Night Market Phu Quoc",
+    "note": {
+     "ko": "해산물 구이와 진주·후추 가게가 함께 있습니다.",
+     "en": "Grilled seafood alongside pearls and pepper."
+    }
+   }
+  ],
+  "course": {
+   "title": {
+    "ko": "노을, 랜턴, 야시장",
+    "en": "Sunset, lanterns, market"
+   },
+   "meta": {
+    "ko": "7곳 · 약 7시간 · 밤 이동 2회",
+    "en": "7 stops · about 7 hours · two night transfers"
+   },
+   "steps": [
+    {
+     "phase": "start",
+     "time": "16:30",
+     "name": {
+      "ko": "한강 노을",
+      "en": "Sunset on the Han River"
+     },
+     "q": "Han River Da Nang sunset",
+     "move": {
+      "ko": "출발",
+      "en": "Start"
+     },
+     "desc": {
+      "ko": "다낭 한강변에서 해가 진 뒤 다리에 불이 들어옵니다. 강변 카페에서 한 잔 하며 기다리면 좋습니다.",
+      "en": "On the Han River bank the bridge lights come on after sunset. Wait for it from a riverside café."
+     },
+     "photo": "danang-cover"
+    },
+    {
+     "phase": "evening",
+     "time": "18:00",
+     "name": {
+      "ko": "호이안으로",
+      "en": "To Hoi An"
+     },
+     "q": "Hoi An Ancient Town",
+     "move": {
+      "ko": "그랩 35분",
+      "en": "Grab 35 min"
+     },
+     "desc": {
+      "ko": "해가 진 뒤 호이안으로 넘어갑니다. 낮보다 사람이 많지만 등불 덕분에 골목이 더 밝습니다.",
+      "en": "Cross to Hoi An after dark. More people than by day, but the lanterns make the lanes brighter."
+     }
+    },
+    {
+     "phase": "evening",
+     "time": "18:40",
+     "name": {
+      "ko": "호이안 랜턴 골목",
+      "en": "Hoi An lantern lanes"
+     },
+     "q": "Hoi An lanterns night",
+     "move": {
+      "ko": "도보 5분",
+      "en": "Walk 5 min"
+     },
+     "desc": {
+      "ko": "안호이 다리와 강변에 오색 등불이 걸립니다. 보름에는 강에 등불을 띄우는 사람이 특히 많습니다.",
+      "en": "Lanterns in every colour hang along the An Hoi bridge and the riverbank. On the full moon the river is thick with floating lights."
+     },
+     "photo": "th-night"
+    },
+    {
+     "phase": "evening",
+     "time": "19:30",
+     "name": {
+      "ko": "야시장 저녁",
+      "en": "Night-market dinner"
+     },
+     "q": "Hoi An Night Market",
+     "move": {
+      "ko": "도보 6분",
+      "en": "Walk 6 min"
+     },
+     "desc": {
+      "ko": "야시장 좌판에서 꼬치구이·반미·까오러우를 조금씩. 앉을 자리는 골목 안쪽이 덜 붐빕니다.",
+      "en": "Skewers, banh mi and cao lau in small portions from the stalls. Seats deeper in the lane are less crowded."
+     },
+     "photo": "th-night"
+    },
+    {
+     "phase": "evening",
+     "time": "20:40",
+     "name": {
+      "ko": "용다리 불쇼 (토·일)",
+      "en": "Dragon Bridge fire show (Sat–Sun)"
+     },
+     "q": "Dragon Bridge Da Nang",
+     "move": {
+      "ko": "그랩 40분",
+      "en": "Grab 40 min"
+     },
+     "desc": {
+      "ko": "토·일요일 21시, 용이 불과 물을 뿜습니다. 15분 전에 강 건너편에서 보면 전체가 한눈에 들어옵니다. 평일에는 조명만 켜집니다.",
+      "en": "At nine on Saturday and Sunday the dragon breathes fire and water. From the far bank, fifteen minutes early, you see all of it. On weekdays it is lit but quiet."
+     },
+     "photo": "danang-p1"
+    },
+    {
+     "phase": "evening",
+     "time": "22:00",
+     "name": {
+      "ko": "야시장 마무리",
+      "en": "Last stop at the market"
+     },
+     "q": "Da Nang night market",
+     "move": {
+      "ko": "도보 10분",
+      "en": "Walk 10 min"
+     },
+     "desc": {
+      "ko": "다낭 야시장에서 코코넛 아이스크림이나 과일 한 접시로 마무리합니다. 11시면 대부분 닫습니다.",
+      "en": "Finish at the Da Nang night market with coconut ice cream or a plate of fruit. Most stalls close by eleven."
+     }
+    },
+    {
+     "phase": "return",
+     "time": "23:00",
+     "name": {
+      "ko": "숙소로",
+      "en": "Back to the hotel"
+     },
+     "q": "Da Nang",
+     "move": {
+      "ko": "그랩 12분",
+      "en": "Grab 12 min"
+     },
+     "desc": {
+      "ko": "밤 11시 이후에는 그랩이 조금 늦게 잡힙니다. 미리 불러 두세요.",
+      "en": "After eleven Grabs take longer — call one before you need it."
+     }
+    }
+   ]
+  },
+  "food": [
+   {
+    "slot": {
+     "ko": "저녁",
+     "en": "Dinner"
+    },
+    "emoji": "🍢",
+    "dish": {
+     "ko": "야시장 꼬치구이",
+     "en": "Market skewers"
+    },
+    "note": {
+     "ko": "한 꼬치 1만~2만 동.",
+     "en": "10,000–20,000 dong a skewer."
+    }
+   },
+   {
+    "slot": {
+     "ko": "간식",
+     "en": "Snack"
+    },
+    "emoji": "🥥",
+    "dish": {
+     "ko": "코코넛 아이스크림",
+     "en": "Coconut ice cream"
+    },
+    "note": {
+     "ko": "3만~4만 동.",
+     "en": "30,000–40,000 dong."
+    }
+   },
+   {
+    "slot": {
+     "ko": "야식",
+     "en": "Late"
+    },
+    "emoji": "🍜",
+    "dish": {
+     "ko": "까오러우",
+     "en": "Cao lau"
+    },
+    "note": {
+     "ko": "호이안에서만. 4만~6만 동.",
+     "en": "Only in Hoi An — 40,000–60,000 dong."
+    }
+   },
+   {
+    "slot": {
+     "ko": "음료",
+     "en": "Drink"
+    },
+    "emoji": "🍺",
+    "dish": {
+     "ko": "생맥주",
+     "en": "Fresh beer"
+    },
+    "note": {
+     "ko": "한 잔 2만 동 안팎.",
+     "en": "Around 20,000 dong a glass."
+    }
+   }
+  ],
+  "conds": [
+   {
+    "k": {
+     "ko": "소매치기",
+     "en": "Pickpockets"
+    },
+    "v": {
+     "ko": "야시장처럼 붐비는 곳에서는 가방을 앞으로 메세요.",
+     "en": "In crowds like the night market, wear your bag in front."
+    }
+   },
+   {
+    "k": {
+     "ko": "귀환",
+     "en": "Getting back"
+    },
+    "v": {
+     "ko": "밤 11시 이후에는 그랩 요금이 오릅니다.",
+     "en": "Grab prices rise after eleven."
+    }
+   },
+   {
+    "k": {
+     "ko": "불쇼",
+     "en": "Fire show"
+    },
+    "v": {
+     "ko": "용다리 쇼는 토·일만. 우천 시 취소될 수 있습니다.",
+     "en": "The dragon show runs Sat–Sun only, and rain can cancel it."
+    }
+   }
+  ],
+  "photos": [
+   {
+    "file": "th-night",
+    "cap": {
+     "ko": "호이안의 밤",
+     "en": "Hoi An at night"
+    }
+   },
+   {
+    "file": "danang-cover",
+    "cap": {
+     "ko": "용다리와 불꽃",
+     "en": "The Dragon Bridge and fireworks"
+    }
+   },
+   {
+    "file": "danang-p4",
+    "cap": {
+     "ko": "랜턴이 켜진 골목",
+     "en": "Lantern-lit lanes"
+    }
+   },
+   {
+    "file": "hcmc-p4",
+    "cap": {
+     "ko": "부이비엔의 밤",
+     "en": "Bui Vien at night"
+    }
+   }
+  ],
+  "tip": {
+   "ko": "랜턴 사진은 조리개를 열고 삼각대 없이 찍으려면 손을 강에 기대세요. 야시장 좌판은 현금이 편합니다.",
+   "en": "For lantern photographs, brace your hands on the railing if you have no tripod. Cash is easier at the stalls."
+  }
+ },
+ {
+  "id": "tour",
+  "emoji": "🚌",
+  "tint": "#5B8C5A",
+  "name": {
+   "ko": "데이투어 — 바나힐·메콩·하롱베이",
+   "en": "Day tours — Ba Na, Mekong, Ha Long"
+  },
+  "sub": {
+   "ko": "바나힐 · 메콩 델타 · 하롱베이",
+   "en": "Ba Na Hills, Mekong Delta, Ha Long Bay"
+  },
+  "tag": {
+   "ko": "차로 한 시간만 나가면 풍경이 바뀝니다",
+   "en": "An hour out of town and the scenery changes"
+  },
+  "intro": {
+   "ko": "베트남의 대표 당일 투어는 세 곳입니다. 다낭에서는 산 위 테마파크 바나힐, 호치민에서는 메콩 델타의 수로, 하노이에서는 하롱베이의 석회암 섬입니다. 셋 다 아침 일찍 나가 오후 늦게 돌아오는 코스이고, 어느 것을 골라도 하루가 꽉 찹니다. 아래 일정은 바나힐 기준으로 짰습니다.",
+   "en": "Vietnam's three classic day trips: Ba Na Hills from Da Nang, the Mekong Delta waterways from Saigon, and the limestone islands of Ha Long Bay from Hanoi. Each leaves early and returns late, and each fills a day. The route below follows Ba Na Hills."
+  },
+  "transport": {
+   "ko": "차량 + 케이블카",
+   "en": "Car + cable car"
+  },
+  "duration": {
+   "ko": "약 10시간",
+   "en": "About 10 hours"
+  },
+  "hub": {
+   "ko": "다낭 시내 호텔",
+   "en": "Your hotel in Da Nang",
+   "ja": "ダナン市内のホテル",
+   "zh": "岘港市区酒店",
+   "q": "Ba Na Hills Da Nang",
+   "note": {
+    "ko": "픽업은 보통 8시~8시 30분. 바나힐은 산 위라 시내보다 5~7도 시원하니 얇은 겉옷을 챙기세요.",
+    "en": "Pickup is usually eight to eight-thirty. Ba Na is five to seven degrees cooler than the city — bring a thin layer."
+   }
+  },
+  "seasons": [
+   {
+    "ko": "연중",
+    "en": "All year"
+   },
+   {
+    "ko": "건기",
+    "en": "Dry season"
+   },
+   {
+    "ko": "산 위 안개",
+    "en": "Mountain mist"
+   }
+  ],
+  "places": [
+   {
+    "region": "central",
+    "hot": true,
+    "name": {
+     "ko": "바나힐 · 골든브리지",
+     "en": "Ba Na Hills & Golden Bridge"
+    },
+    "q": "Golden Bridge Ba Na Hills",
+    "note": {
+     "ko": "케이블카 포함 90만 동 안팎. 오전 9시 전에 오르면 단체 관광객보다 앞섭니다.",
+     "en": "Around 900,000 dong with the cable car; up before nine and you beat the tour groups."
+    }
+   },
+   {
+    "region": "south",
+    "hot": true,
+    "name": {
+     "ko": "메콩 델타 (미토)",
+     "en": "Mekong Delta at My Tho"
+    },
+    "q": "Mekong Delta My Tho",
+    "note": {
+     "ko": "호치민에서 2시간. 배를 타고 수로와 과수원을 봅니다.",
+     "en": "Two hours from Saigon; boats through waterways and orchards."
+    }
+   },
+   {
+    "region": "north",
+    "hot": true,
+    "name": {
+     "ko": "하롱베이",
+     "en": "Ha Long Bay"
+    },
+    "q": "Ha Long Bay",
+    "note": {
+     "ko": "하노이에서 편도 2시간 30분. 하루 크루즈가 5만~7만 원.",
+     "en": "Two and a half hours each way from Hanoi; day cruises US$40–60."
+    }
+   },
+   {
+    "region": "central",
+    "name": {
+     "ko": "오행산",
+     "en": "Marble Mountains"
+    },
+    "q": "Marble Mountains Da Nang",
+    "note": {
+     "ko": "바나힐 가는 길에 잠깐 들를 수 있습니다.",
+     "en": "An easy stop on the way to Ba Na."
+    }
+   },
+   {
+    "region": "island",
+    "name": {
+     "ko": "혼톰 케이블카",
+     "en": "Hon Thom cable car"
+    },
+    "q": "Hon Thom cable car Phu Quoc",
+    "note": {
+     "ko": "푸꾸옥의 섬 투어. 왕복 65만 동 안팎.",
+     "en": "Phu Quoc's island crossing, around 650,000 dong return."
+    }
+   }
+  ],
+  "course": {
+   "title": {
+    "ko": "아침 8시 출발, 저녁 6시 귀환",
+    "en": "Out at eight, back by six"
+   },
+   "meta": {
+    "ko": "6곳 · 약 10시간 · 차량 이동",
+    "en": "6 stops · about 10 hours · by car"
+   },
+   "steps": [
+    {
+     "phase": "start",
+     "time": "08:00",
+     "name": {
+      "ko": "호텔 픽업",
+      "en": "Hotel pickup"
+     },
+     "q": "Ba Na Hills Da Nang",
+     "move": {
+      "ko": "출발",
+      "en": "Start"
+     },
+     "desc": {
+      "ko": "투어 차량이나 그랩으로 바나힐 입구까지 45분. 표는 케이블카가 포함된 것으로 사세요.",
+      "en": "Forty-five minutes by tour car or Grab to the Ba Na entrance. Buy the ticket that includes the cable car."
+     },
+     "photo": "th-family"
+    },
+    {
+     "phase": "morning",
+     "time": "09:00",
+     "name": {
+      "ko": "케이블카",
+      "en": "The cable car"
+     },
+     "q": "Ba Na Hills cable car",
+     "move": {
+      "ko": "케이블카 20분",
+      "en": "Cable car 20 min"
+     },
+     "desc": {
+      "ko": "약 5.8km, 세계에서 가장 긴 단선 케이블카 중 하나입니다. 구름 위로 올라가면 기온이 뚝 떨어집니다.",
+      "en": "About 5.8 km, one of the longest single-span cable cars anywhere. It climbs into cloud and the temperature drops."
+     },
+     "photo": "th-family"
+    },
+    {
+     "phase": "morning",
+     "time": "09:40",
+     "name": {
+      "ko": "골든브리지",
+      "en": "Golden Bridge"
+     },
+     "q": "Golden Bridge Ba Na Hills",
+     "move": {
+      "ko": "도보 10분",
+      "en": "Walk 10 min"
+     },
+     "desc": {
+      "ko": "거대한 두 손이 다리를 받치고 있는 곳. 오전 9~10시가 단체 관광객보다 한 발 앞서는 시간입니다. 안개가 끼면 다리가 구름에 떠 보입니다.",
+      "en": "Two enormous hands hold up a footbridge. Nine to ten in the morning is a step ahead of the groups; in mist the bridge seems to float."
+     },
+     "photo": "th-family"
+    },
+    {
+     "phase": "lunch",
+     "time": "12:00",
+     "name": {
+      "ko": "산 위 점심",
+      "en": "Lunch up the mountain"
+     },
+     "q": "Ba Na Hills restaurant",
+     "move": {
+      "ko": "도보",
+      "en": "Walk"
+     },
+     "desc": {
+      "ko": "산 위 뷔페나 식당에서 점심. 뷔페는 1인 25만 동 안팎이고, 표에 포함된 투어도 많습니다.",
+      "en": "Lunch at one of the mountain buffets or restaurants — around 250,000 dong, and often included in tour tickets."
+     }
+    },
+    {
+     "phase": "afternoon",
+     "time": "13:30",
+     "name": {
+      "ko": "프랑스 마을과 놀이공원",
+      "en": "French village & rides"
+     },
+     "q": "Ba Na Hills French village",
+     "move": {
+      "ko": "도보",
+      "en": "Walk"
+     },
+     "desc": {
+      "ko": "프랑스 마을을 옮겨 놓은 골목과 실내 놀이공원이 있습니다. 오후에는 안개가 걷히는 때가 많아 전망이 좋아집니다.",
+      "en": "A French village rebuilt in the hills, plus an indoor amusement park. Afternoon often clears the mist and the views open."
+     }
+    },
+    {
+     "phase": "evening",
+     "time": "16:30",
+     "name": {
+      "ko": "하산과 귀환",
+      "en": "Down and back"
+     },
+     "q": "Da Nang",
+     "move": {
+      "ko": "케이블카 + 차량 45분",
+      "en": "Cable car + 45 min"
+     },
+     "desc": {
+      "ko": "16시 30분쯤 내려와 다낭으로 돌아옵니다. 저녁은 한강변에서 먹고 용다리 조명을 보세요.",
+      "en": "Down around four-thirty and back to Da Nang. Dinner by the Han River, then the bridge lights."
+     }
+    }
+   ]
+  },
+  "food": [
+   {
+    "slot": {
+     "ko": "아침",
+     "en": "Breakfast"
+    },
+    "emoji": "🥖",
+    "dish": {
+     "ko": "호텔 조식 · 반미",
+     "en": "Hotel breakfast or banh mi"
+    },
+    "note": {
+     "ko": "출발 전에 간단히.",
+     "en": "Something quick before departure."
+    }
+   },
+   {
+    "slot": {
+     "ko": "점심",
+     "en": "Lunch"
+    },
+    "emoji": "🍲",
+    "dish": {
+     "ko": "산 위 뷔페",
+     "en": "Mountain buffet"
+    },
+    "note": {
+     "ko": "1인 25만 동 안팎, 표 포함도 많음.",
+     "en": "Around 250,000 dong, often included."
+    }
+   },
+   {
+    "slot": {
+     "ko": "간식",
+     "en": "Snack"
+    },
+    "emoji": "🍦",
+    "dish": {
+     "ko": "아이스크림",
+     "en": "Ice cream"
+    },
+    "note": {
+     "ko": "산 위는 시원해도 자외선이 강합니다.",
+     "en": "Cool air, strong sun — ice cream helps."
+    }
+   },
+   {
+    "slot": {
+     "ko": "저녁",
+     "en": "Dinner"
+    },
+    "emoji": "🍜",
+    "dish": {
+     "ko": "미꽝 · 해산물",
+     "en": "Mi quang or seafood"
+    },
+    "note": {
+     "ko": "다낭 시내에서 1인 10만~20만 동.",
+     "en": "Back in Da Nang, 100,000–200,000 dong a head."
+    }
+   }
+  ],
+  "conds": [
+   {
+    "k": {
+     "ko": "복장",
+     "en": "Clothing"
+    },
+    "v": {
+     "ko": "산 위는 5~7도 시원합니다. 얇은 겉옷과 편한 신발.",
+     "en": "The mountain is 5–7 degrees cooler — a thin layer and good shoes."
+    }
+   },
+   {
+    "k": {
+     "ko": "표",
+     "en": "Tickets"
+    },
+    "v": {
+     "ko": "케이블카 포함 표인지 확인하세요. 별도면 90만 동이 더 듭니다.",
+     "en": "Check that the cable car is included; separately it is 900,000 dong."
+    }
+   },
+   {
+    "k": {
+     "ko": "날씨",
+     "en": "Weather"
+    },
+    "v": {
+     "ko": "안개가 짙으면 골든브리지가 보이지 않을 수 있습니다.",
+     "en": "Thick mist can hide the Golden Bridge entirely."
+    }
+   }
+  ],
+  "photos": [
+   {
+    "file": "th-family",
+    "cap": {
+     "ko": "골든브리지",
+     "en": "The Golden Bridge"
+    }
+   },
+   {
+    "file": "th-tour",
+    "cap": {
+     "ko": "하롱베이",
+     "en": "Ha Long Bay"
+    }
+   },
+   {
+    "file": "danang-p3",
+    "cap": {
+     "ko": "오행산",
+     "en": "The Marble Mountains"
+    }
+   },
+   {
+    "file": "nhatrang-p2",
+    "cap": {
+     "ko": "케이블카",
+     "en": "A cable car over the water"
+    }
+   }
+  ],
+  "tip": {
+   "ko": "바나힐 입장권은 전날 온라인으로 사면 줄을 덜 섭니다. 골든브리지는 오전 9시 이전이 가장 한산합니다.",
+   "en": "Buy Ba Na tickets online the day before to skip a queue. The Golden Bridge is quietest before nine."
+  }
+ },
+ {
+  "id": "healing",
+  "emoji": "💆",
+  "tint": "#8A7FA8",
+  "name": {
+   "ko": "마사지와 리조트 힐링",
+   "en": "Massage & resort slow days"
+  },
+  "sub": {
+   "ko": "스파 · 머드온천 · 리조트 풀",
+   "en": "Spas, mud baths, resort pools"
+  },
+  "tag": {
+   "ko": "아무것도 안 해도 되는 하루",
+   "en": "A day where nothing has to happen"
+  },
+  "intro": {
+   "ko": "베트남의 마사지와 스파는 값이 착하고 수준이 고릅니다. 해변 도시에는 머드 온천과 스파가, 리조트에는 인피니티 풀이 있습니다. 이 코스는 오전에 가볍게 걷고, 낮에 마사지나 온천에 들어가고, 오후에는 풀에서 책을 읽는 식으로 짰습니다. 예약은 전날 저녁에 하면 시간을 아낍니다.",
+   "en": "Massage and spas in Vietnam are kind on the wallet and varied in quality. Beach towns have mud baths and spas; resorts have infinity pools. This day walks a little in the morning, soaks in the middle, and reads by a pool in the afternoon. Book the evening before and save an hour."
+  },
+  "transport": {
+   "ko": "그랩 + 도보",
+   "en": "Grab + on foot"
+  },
+  "duration": {
+   "ko": "약 8시간",
+   "en": "About 8 hours"
+  },
+  "hub": {
+   "ko": "나트랑 해변가",
+   "en": "The Nha Trang beachfront",
+   "ja": "ニャチャンの海岸通り",
+   "zh": "芽庄海滨",
+   "q": "Nha Trang Beach",
+   "note": {
+    "ko": "해변을 따라 스파와 온천이 늘어서 있습니다. 예약은 호텔 프런트나 온라인으로 하세요.",
+    "en": "Spas and baths line the beachfront. Book through your hotel desk or online."
+   }
+  },
+  "seasons": [
+   {
+    "ko": "연중",
+    "en": "All year"
+   },
+   {
+    "ko": "우기 실내",
+    "en": "Indoors when it rains"
+   },
+   {
+    "ko": "오후 풀",
+    "en": "Afternoon pools"
+   }
+  ],
+  "places": [
+   {
+    "region": "central",
+    "hot": true,
+    "name": {
+     "ko": "나트랑 머드 온천",
+     "en": "Nha Trang mud baths"
+    },
+    "q": "Nha Trang mud bath",
+    "note": {
+     "ko": "1인 30만~50만 동. 수건·수영복 대여 포함이 많습니다.",
+     "en": "300,000–500,000 dong, often with towel and swimwear."
+    }
+   },
+   {
+    "region": "central",
+    "name": {
+     "ko": "호이안 스파",
+     "en": "Hoi An spas"
+    },
+    "q": "Hoi An spa",
+    "note": {
+     "ko": "60분 마사지 20만~30만 동.",
+     "en": "Sixty-minute massage, 200,000–300,000 dong."
+    }
+   },
+   {
+    "region": "south",
+    "name": {
+     "ko": "호치민 스파",
+     "en": "Ho Chi Minh City spas"
+    },
+    "q": "spa District 1 Ho Chi Minh City",
+    "note": {
+     "ko": "1군에 깨끗한 스파가 많습니다. 예약이 안전합니다.",
+     "en": "Plenty of clean spas in District 1; booking is safer."
+    }
+   },
+   {
+    "region": "island",
+    "name": {
+     "ko": "푸꾸옥 리조트 풀",
+     "en": "Phu Quoc resort pools"
+    },
+    "q": "Phu Quoc resort pool",
+    "note": {
+     "ko": "리조트 데이패스를 파는 곳도 있습니다.",
+     "en": "Some resorts sell day passes."
+    }
+   },
+   {
+    "region": "north",
+    "name": {
+     "ko": "하노이 스파",
+     "en": "Hanoi spas"
+    },
+    "q": "Hanoi spa old quarter",
+    "note": {
+     "ko": "36거리 안에 작은 스파가 많습니다.",
+     "en": "Small spas throughout the Old Quarter."
+    }
+   }
+  ],
+  "course": {
+   "title": {
+    "ko": "걷고, 담그고, 눕는 하루",
+    "en": "Walk, soak, lie down"
+   },
+   "meta": {
+    "ko": "5곳 · 약 8시간 · 예약 2건",
+    "en": "5 stops · about 8 hours · two bookings"
+   },
+   "steps": [
+    {
+     "phase": "start",
+     "time": "08:30",
+     "name": {
+      "ko": "해변 산책",
+      "en": "Beach walk"
+     },
+     "q": "Nha Trang Beach",
+     "move": {
+      "ko": "출발",
+      "en": "Start"
+     },
+     "desc": {
+      "ko": "아침 해변을 30분 걷습니다. 모래가 발목을 잡아주는 느낌이 하루의 시작으로 좋습니다.",
+      "en": "Thirty minutes along the water. Sand under your feet is a good way to start."
+     },
+     "photo": "nhatrang-cover"
+    },
+    {
+     "phase": "morning",
+     "time": "09:30",
+     "name": {
+      "ko": "카페에서 아침",
+      "en": "Breakfast at a café"
+     },
+     "q": "beach cafe Nha Trang",
+     "move": {
+      "ko": "도보 8분",
+      "en": "Walk 8 min"
+     },
+     "desc": {
+      "ko": "과일과 커피로 가볍게. 오늘은 일정이 적으니 천천히 드세요.",
+      "en": "Fruit and coffee, slowly — there is not much on the schedule today."
+     }
+    },
+    {
+     "phase": "lunch",
+     "time": "11:30",
+     "name": {
+      "ko": "머드 온천",
+      "en": "Mud bath"
+     },
+     "q": "Nha Trang mud bath",
+     "move": {
+      "ko": "그랩 15분",
+      "en": "Grab 15 min"
+     },
+     "desc": {
+      "ko": "머드 욕조에 20분, 이어서 온천수와 수영장. 1인 30만~50만 동. 샤워 시설이 있으니 수영복과 속옷을 따로 챙기세요.",
+      "en": "Twenty minutes in the mud, then the mineral pools — 300,000–500,000 dong. There are showers, so pack swimwear and a change separately."
+     },
+     "photo": "nhatrang-cover"
+    },
+    {
+     "phase": "afternoon",
+     "time": "14:00",
+     "name": {
+      "ko": "점심과 휴식",
+      "en": "Lunch and rest"
+     },
+     "q": "Nha Trang seafood restaurant",
+     "move": {
+      "ko": "도보 10분",
+      "en": "Walk 10 min"
+     },
+     "desc": {
+      "ko": "가벼운 점심 뒤 호텔에서 1시간 낮잠. 이 코스에서 낮잠은 일정입니다.",
+      "en": "A light lunch, then an hour's nap at the hotel. On this course the nap is on the itinerary."
+     }
+    },
+    {
+     "phase": "afternoon",
+     "time": "16:00",
+     "name": {
+      "ko": "스파 마사지",
+      "en": "Spa massage"
+     },
+     "q": "Nha Trang spa",
+     "move": {
+      "ko": "도보 10분",
+      "en": "Walk 10 min"
+     },
+     "desc": {
+      "ko": "60~90분 전신 마사지 25만~40만 동. 팁은 보통 5만 동 안팎입니다. 예약할 때 강도를 말해 두세요.",
+      "en": "Sixty to ninety minutes, 250,000–400,000 dong, with a tip of about 50,000. Tell them the pressure you want when you book."
+     },
+     "photo": "nhatrang-cover"
+    },
+    {
+     "phase": "return",
+     "time": "18:30",
+     "name": {
+      "ko": "해변 저녁",
+      "en": "Dinner by the sea"
+     },
+     "q": "Nha Trang Beach",
+     "move": {
+      "ko": "도보 10분",
+      "en": "Walk 10 min"
+     },
+     "desc": {
+      "ko": "해변 식당에서 가벼운 저녁. 술은 한 잔만, 내일을 위해 일찍 들어가세요.",
+      "en": "A light dinner at a beach restaurant. One drink, then an early night."
+     }
+    }
+   ]
+  },
+  "food": [
+   {
+    "slot": {
+     "ko": "아침",
+     "en": "Breakfast"
+    },
+    "emoji": "🍉",
+    "dish": {
+     "ko": "과일 · 커피",
+     "en": "Fruit & coffee"
+    },
+    "note": {
+     "ko": "호텔 조식이나 해변 카페.",
+     "en": "Hotel breakfast or a beach café."
+    }
+   },
+   {
+    "slot": {
+     "ko": "점심",
+     "en": "Lunch"
+    },
+    "emoji": "🍜",
+    "dish": {
+     "ko": "가벼운 쌀국수",
+     "en": "A light pho"
+    },
+    "note": {
+     "ko": "4만~6만 동.",
+     "en": "40,000–60,000 dong."
+    }
+   },
+   {
+    "slot": {
+     "ko": "간식",
+     "en": "Snack"
+    },
+    "emoji": "🥥",
+    "dish": {
+     "ko": "코코넛 워터",
+     "en": "Coconut water"
+    },
+    "note": {
+     "ko": "해변 노점 2만 동.",
+     "en": "20,000 dong from a beach stall."
+    }
+   },
+   {
+    "slot": {
+     "ko": "저녁",
+     "en": "Dinner"
+    },
+    "emoji": "🐟",
+    "dish": {
+     "ko": "해산물 구이",
+     "en": "Grilled seafood"
+    },
+    "note": {
+     "ko": "1인 15만~25만 동.",
+     "en": "150,000–250,000 dong a head."
+    }
+   }
+  ],
+  "conds": [
+   {
+    "k": {
+     "ko": "예약",
+     "en": "Booking"
+    },
+    "v": {
+     "ko": "주말과 저녁 시간은 전날 예약하세요.",
+     "en": "Book a day ahead for weekends and evenings."
+    }
+   },
+   {
+    "k": {
+     "ko": "팁",
+     "en": "Tip"
+    },
+    "v": {
+     "ko": "마사지 팁은 5만 동 안팎이 보통입니다.",
+     "en": "A massage tip of about 50,000 dong is normal."
+    }
+   },
+   {
+    "k": {
+     "ko": "소지품",
+     "en": "Belongings"
+    },
+    "v": {
+     "ko": "귀중품은 락커에 맡기고 들어가세요.",
+     "en": "Leave valuables in the locker."
+    }
+   }
+  ],
+  "photos": [
+   {
+    "file": "th-healing",
+    "cap": {
+     "ko": "리조트의 풀",
+     "en": "A resort pool"
+    }
+   },
+   {
+    "file": "nhatrang-cover",
+    "cap": {
+     "ko": "해변의 아침",
+     "en": "Morning on the beach"
+    }
+   },
+   {
+    "file": "nhatrang-p4",
+    "cap": {
+     "ko": "맑은 바다",
+     "en": "Clear water"
+    }
+   },
+   {
+    "file": "phuquoc-cover",
+    "cap": {
+     "ko": "해 질 무렵",
+     "en": "At dusk"
+    }
+   }
+  ],
+  "tip": {
+   "ko": "머드 온천은 옷이 상할 수 있으니 흰 수영복은 피하세요. 마사지 전후로 물을 한 잔씩 드세요.",
+   "en": "Mud can stain — avoid white swimwear. Drink a glass of water before and after the massage."
+  }
+ },
+ {
+  "id": "family",
+  "emoji": "🎡",
+  "tint": "#D98C3F",
+  "name": {
+   "ko": "가족 · 테마파크",
+   "en": "Family & theme parks"
+  },
+  "sub": {
+   "ko": "바나힐 · 빈펄랜드 · 빈원더스",
+   "en": "Ba Na Hills, Vinpearl, VinWonders"
+  },
+  "tag": {
+   "ko": "아이와 함께 하루를 꽉 채우는 코스",
+   "en": "A full day with children"
+  },
+  "intro": {
+   "ko": "베트남에는 아이와 갈 만한 테마파크가 여럿 있습니다. 다낭의 바나힐, 나트랑의 빈펄랜드, 푸꾸옥의 빈원더스가 대표적이고, 셋 다 케이블카로 들어갑니다. 이 코스는 나트랑의 빈펄랜드를 기준으로 짰습니다. 오전에 물놀이를 하고, 점심 뒤 실내 아쿠아리움에서 더위를 피하고, 해 질 무렵 해변으로 돌아옵니다.",
+   "en": "Vietnam has several parks that work with children: Ba Na Hills at Da Nang, Vinpearl Land at Nha Trang, VinWonders at Phu Quoc — all reached by cable car. This route follows Vinpearl Land in Nha Trang: water in the morning, the aquarium through the hot middle of the day, back to the beach at dusk."
+  },
+  "transport": {
+   "ko": "그랩 + 케이블카",
+   "en": "Grab + cable car"
+  },
+  "duration": {
+   "ko": "약 10시간",
+   "en": "About 10 hours"
+  },
+  "hub": {
+   "ko": "나트랑 남쪽 케이블카 역",
+   "en": "The cable-car station south of Nha Trang",
+   "ja": "ニャチャン南のケーブルカー駅",
+   "zh": "芽庄南侧缆车站",
+   "q": "Vinpearl cable car Nha Trang",
+   "note": {
+    "ko": "케이블카 역까지 시내에서 20분. 표는 케이블카+입장 묶음이 이득입니다. 유모차는 케이블카에 접어서 태웁니다.",
+    "en": "Twenty minutes from town. Combined cable-car-and-entry tickets are the better buy. Strollers fold for the cable car."
+   }
+  },
+  "seasons": [
+   {
+    "ko": "연중",
+    "en": "All year"
+   },
+   {
+    "ko": "건기 물놀이",
+    "en": "Water fun in the dry season"
+   },
+   {
+    "ko": "실내 아쿠아리움",
+    "en": "Indoor aquarium"
+   }
+  ],
+  "places": [
+   {
+    "region": "central",
+    "hot": true,
+    "name": {
+     "ko": "빈펄랜드 나트랑",
+     "en": "Vinpearl Land Nha Trang"
+    },
+    "q": "Vinpearl Land Nha Trang",
+    "note": {
+     "ko": "워터파크·아쿠아리움·놀이기구. 하루가 필요합니다.",
+     "en": "Water park, aquarium and rides — a full day."
+    }
+   },
+   {
+    "region": "central",
+    "hot": true,
+    "name": {
+     "ko": "바나힐",
+     "en": "Ba Na Hills"
+    },
+    "q": "Ba Na Hills",
+    "note": {
+     "ko": "골든브리지와 실내 놀이공원. 산 위라 시원합니다.",
+     "en": "Golden Bridge and an indoor park; cooler up the mountain."
+    }
+   },
+   {
+    "region": "island",
+    "hot": true,
+    "name": {
+     "ko": "빈원더스 푸꾸옥",
+     "en": "VinWonders Phu Quoc"
+    },
+    "q": "VinWonders Phu Quoc",
+    "note": {
+     "ko": "섬 북쪽의 대형 테마파크. 워터파크와 아쿠아리움.",
+     "en": "The big park in the north, with water park and aquarium."
+    }
+   },
+   {
+    "region": "central",
+    "name": {
+     "ko": "나트랑 해변",
+     "en": "Nha Trang Beach"
+    },
+    "q": "Nha Trang Beach",
+    "note": {
+     "ko": "파도가 잔해 아이와 물놀이하기 좋습니다.",
+     "en": "Calm waves, good for small swimmers."
+    }
+   },
+   {
+    "region": "south",
+    "name": {
+     "ko": "수상인형극",
+     "en": "Water puppet theatre"
+    },
+    "q": "water puppet theatre Ho Chi Minh City",
+    "note": {
+     "ko": "호치민에도 수상인형극 공연장이 있습니다.",
+     "en": "Ho Chi Minh City has its own water-puppet theatre."
+    }
+   }
+  ],
+  "course": {
+   "title": {
+    "ko": "물놀이, 아쿠아리움, 해변",
+    "en": "Water, aquarium, beach"
+   },
+   "meta": {
+    "ko": "5곳 · 약 10시간 · 케이블카 1회",
+    "en": "5 stops · about 10 hours · one cable-car ride"
+   },
+   "steps": [
+    {
+     "phase": "start",
+     "time": "08:30",
+     "name": {
+      "ko": "케이블카로 섬에",
+      "en": "Cable car to the island"
+     },
+     "q": "Vinpearl cable car Nha Trang",
+     "move": {
+      "ko": "출발",
+      "en": "Start"
+     },
+     "desc": {
+      "ko": "3,320m 케이블카로 바다를 건넙니다. 아이들이 가장 좋아하는 구간입니다. 유리창 쪽에 서면 바다가 발밑으로 지나갑니다.",
+      "en": "A 3,320-metre crossing over the sea — usually the children's favourite part. Stand by the glass and the water passes under your feet."
+     },
+     "photo": "nhatrang-p2"
+    },
+    {
+     "phase": "morning",
+     "time": "09:30",
+     "name": {
+      "ko": "워터파크",
+      "en": "Water park"
+     },
+     "q": "Vinpearl water park Nha Trang",
+     "move": {
+      "ko": "도보 8분",
+      "en": "Walk 8 min"
+     },
+     "desc": {
+      "ko": "오전에 물놀이를 먼저 하세요. 오후에는 햇빛이 강해집니다. 튜브와 구명조끼는 대여됩니다.",
+      "en": "Do the water first: the afternoon sun is stronger. Tubes and life jackets are for hire."
+     },
+     "photo": "nhatrang-p4"
+    },
+    {
+     "phase": "lunch",
+     "time": "12:30",
+     "name": {
+      "ko": "점심",
+      "en": "Lunch"
+     },
+     "q": "Vinpearl Land restaurant",
+     "move": {
+      "ko": "도보",
+      "en": "Walk"
+     },
+     "desc": {
+      "ko": "공원 안 식당은 값이 조금 비쌉니다. 뷔페를 사 두거나, 간식으로 버티고 저녁을 일찍 먹는 방법도 있습니다.",
+      "en": "Food inside the park costs more. Either take the buffet or snack through and eat dinner early."
+     }
+    },
+    {
+     "phase": "afternoon",
+     "time": "14:00",
+     "name": {
+      "ko": "아쿠아리움",
+      "en": "Aquarium"
+     },
+     "q": "Vinpearl aquarium Nha Trang",
+     "move": {
+      "ko": "도보 6분",
+      "en": "Walk 6 min"
+     },
+     "desc": {
+      "ko": "실내 아쿠아리움에서 더위를 피합니다. 터널 수조와 상어 지대가 아이들에게 인기입니다.",
+      "en": "The indoor aquarium is where you hide from the heat: a tunnel tank and the sharks draw the children."
+     },
+     "photo": "nhatrang-p4"
+    },
+    {
+     "phase": "evening",
+     "time": "17:30",
+     "name": {
+      "ko": "해변으로 귀환",
+      "en": "Back to the beach"
+     },
+     "q": "Nha Trang Beach",
+     "move": {
+      "ko": "케이블카 + 그랩",
+      "en": "Cable car + Grab"
+     },
+     "desc": {
+      "ko": "해 질 무렵 다시 케이블카를 타고 돌아옵니다. 저녁은 해변에서 가볍게, 아이가 지쳤으면 숙소 근처에서 드세요.",
+      "en": "Cross back by cable car at dusk. Dinner light by the beach — or near the hotel if the children are done."
+     }
+    },
+    {
+     "phase": "return",
+     "time": "20:00",
+     "name": {
+      "ko": "숙소로",
+      "en": "Back to the hotel"
+     },
+     "q": "Nha Trang Beach",
+     "move": {
+      "ko": "도보 10분",
+      "en": "Walk 10 min"
+     },
+     "desc": {
+      "ko": "아이들은 대개 케이블카에서 잠듭니다. 수영복은 따로 비닐에 넣어 두세요.",
+      "en": "Children usually fall asleep on the cable car. Bag the wet swimwear separately."
+     }
+    }
+   ]
+  },
+  "food": [
+   {
+    "slot": {
+     "ko": "아침",
+     "en": "Breakfast"
+    },
+    "emoji": "🥐",
+    "dish": {
+     "ko": "호텔 조식",
+     "en": "Hotel breakfast"
+    },
+    "note": {
+     "ko": "출발 전 든든히.",
+     "en": "Eat well before leaving."
+    }
+   },
+   {
+    "slot": {
+     "ko": "점심",
+     "en": "Lunch"
+    },
+    "emoji": "🍕",
+    "dish": {
+     "ko": "공원 식당",
+     "en": "Park restaurant"
+    },
+    "note": {
+     "ko": "1인 15만~25만 동.",
+     "en": "150,000–250,000 dong a head."
+    }
+   },
+   {
+    "slot": {
+     "ko": "간식",
+     "en": "Snack"
+    },
+    "emoji": "🍦",
+    "dish": {
+     "ko": "아이스크림",
+     "en": "Ice cream"
+    },
+    "note": {
+     "ko": "공원 안 5만 동 안팎.",
+     "en": "Around 50,000 dong inside."
+    }
+   },
+   {
+    "slot": {
+     "ko": "저녁",
+     "en": "Dinner"
+    },
+    "emoji": "🍜",
+    "dish": {
+     "ko": "해변 쌀국수",
+     "en": "Beachside pho"
+    },
+    "note": {
+     "ko": "아이도 먹기 좋은 맑은 국물.",
+     "en": "A clear broth that suits children."
+    }
+   }
+  ],
+  "conds": [
+   {
+    "k": {
+     "ko": "표",
+     "en": "Tickets"
+    },
+    "v": {
+     "ko": "케이블카+입장 묶음 표가 이득입니다. 키 제한 놀이기구를 확인하세요.",
+     "en": "Combined tickets are better value; check height limits on rides."
+    }
+   },
+   {
+    "k": {
+     "ko": "준비물",
+     "en": "What to bring"
+    },
+    "v": {
+     "ko": "수영복·자외선 차단제·여벌 옷·물.",
+     "en": "Swimwear, sunscreen, a change of clothes, water."
+    }
+   },
+   {
+    "k": {
+     "ko": "안전",
+     "en": "Safety"
+    },
+    "v": {
+     "ko": "워터파크에서는 아이와 팔찌에 이름을 적어 두세요.",
+     "en": "At the water park, write a name on the child's wristband."
+    }
+   }
+  ],
+  "photos": [
+   {
+    "file": "th-family",
+    "cap": {
+     "ko": "골든브리지",
+     "en": "The Golden Bridge"
+    }
+   },
+   {
+    "file": "th-tour",
+    "cap": {
+     "ko": "케이블카에서 본 바다",
+     "en": "The sea from the cable car"
+    }
+   },
+   {
+    "file": "nhatrang-p2",
+    "cap": {
+     "ko": "혼째 케이블카",
+     "en": "The Hon Tre cable car"
+    }
+   },
+   {
+    "file": "nhatrang-cover",
+    "cap": {
+     "ko": "해변",
+     "en": "The beach"
+    }
+   }
+  ],
+  "tip": {
+   "ko": "물놀이복은 아침 일찍 입혀 가세요. 공원 안 사물함은 오전에 차는 편입니다.",
+   "en": "Dress the children in swimwear before you arrive; lockers fill up in the morning."
+  }
+ },
+ {
+  "id": "beach",
+  "emoji": "🏖️",
+  "tint": "#3C93B0",
+  "name": {
+   "ko": "섬과 해변 — 호핑과 스노클링",
+   "en": "Islands & beaches"
+  },
+  "sub": {
+   "ko": "나트랑 호핑 · 푸꾸옥 · 안방",
+   "en": "Nha Trang island hopping, Phu Quoc, An Bang"
+  },
+  "tag": {
+   "ko": "배를 타고 섬을 도는 하루",
+   "en": "A day of islands by boat"
+  },
+  "intro": {
+   "ko": "베트남 중부와 남부의 바다는 4~8월에 가장 맑습니다. 나트랑에서는 배를 타고 혼문·혼땀을 도는 호핑 투어가 흔하고, 푸꾸옥은 사오·켐·롱 세 해변이 대표적입니다. 이 코스는 나트랑 호핑 투어를 기준으로, 오전에 두 섬에서 스노클링을 하고 오후에 해변에서 쉬는 흐름입니다. 배멀미가 있다면 약을 미리 드세요.",
+   "en": "The sea along central and southern Vietnam is clearest from April to August. Nha Trang runs boat tours around Hon Mun and Hon Tam; Phu Quoc has Sao, Kem and Long beaches. This route follows a Nha Trang island-hopping day: snorkelling at two islands in the morning, rest on a beach in the afternoon. If boats make you queasy, take something beforehand."
+  },
+  "transport": {
+   "ko": "배 + 그랩",
+   "en": "Boat + Grab"
+  },
+  "duration": {
+   "ko": "약 9시간",
+   "en": "About 9 hours"
+  },
+  "hub": {
+   "ko": "나트랑 까우다 부두",
+   "en": "Cau Da pier, Nha Trang",
+   "ja": "ニャチャン カウダ桟橋",
+   "zh": "芽庄 桥达码头",
+   "q": "Cau Da port Nha Trang",
+   "note": {
+    "ko": "호핑 투어는 보통 8시 30분 출발, 15시 30분 귀항입니다. 투어에 점심과 스노클링 장비가 포함되는 경우가 많습니다.",
+    "en": "Tours usually leave at 8:30 and return by 15:30, with lunch and snorkelling gear often included."
+   }
+  },
+  "seasons": [
+   {
+    "ko": "4~8월 맑음",
+    "en": "Clear: Apr–Aug"
+   },
+   {
+    "ko": "9~12월 파도",
+    "en": "Swell: Sep–Dec"
+   },
+   {
+    "ko": "우기 스콜",
+    "en": "Wet-season storms"
+   }
+  ],
+  "places": [
+   {
+    "region": "central",
+    "hot": true,
+    "name": {
+     "ko": "혼문",
+     "en": "Hon Mun"
+    },
+    "q": "Hon Mun Nha Trang",
+    "note": {
+     "ko": "스노클링·다이빙 포인트. 산호가 남아 있는 구역이 있습니다.",
+     "en": "The snorkelling and diving spot; some coral survives here."
+    }
+   },
+   {
+    "region": "central",
+    "hot": true,
+    "name": {
+     "ko": "혼땀",
+     "en": "Hon Tam"
+    },
+    "q": "Hon Tam Nha Trang",
+    "note": {
+     "ko": "해변과 풀이 있는 섬. 투어 점심이 여기서 나오기도 합니다.",
+     "en": "An island with beach and pool; many tours serve lunch here."
+    }
+   },
+   {
+    "region": "island",
+    "hot": true,
+    "name": {
+     "ko": "사오비치",
+     "en": "Sao Beach"
+    },
+    "q": "Sao Beach Phu Quoc",
+    "note": {
+     "ko": "푸꾸옥에서 가장 하얀 모래.",
+     "en": "The whitest sand on Phu Quoc."
+    }
+   },
+   {
+    "region": "central",
+    "name": {
+     "ko": "안방 해변",
+     "en": "An Bang Beach"
+    },
+    "q": "An Bang Beach Hoi An",
+    "note": {
+     "ko": "호이안에서 10분. 해변 식당이 늘어서 있습니다.",
+     "en": "Ten minutes from Hoi An, lined with beach restaurants."
+    }
+   },
+   {
+    "region": "island",
+    "name": {
+     "ko": "켐 비치",
+     "en": "Kem Beach"
+    },
+    "q": "Kem Beach Phu Quoc",
+    "note": {
+     "ko": "푸꾸옥 남쪽의 긴 백사장. 리조트 구역이 많습니다.",
+     "en": "The long white beach in the south, much of it resort frontage."
+    }
+   }
+  ],
+  "course": {
+   "title": {
+    "ko": "두 섬에서 스노클링, 오후엔 해변",
+    "en": "Two islands, then the beach"
+   },
+   "meta": {
+    "ko": "5곳 · 약 9시간 · 배 1척",
+    "en": "5 stops · about 9 hours · one boat"
+   },
+   "steps": [
+    {
+     "phase": "start",
+     "time": "08:00",
+     "name": {
+      "ko": "까우다 부두",
+      "en": "Cau Da pier"
+     },
+     "q": "Cau Da port Nha Trang",
+     "move": {
+      "ko": "출발",
+      "en": "Start"
+     },
+     "desc": {
+      "ko": "부두에서 배에 오릅니다. 자외선 차단제는 물에 들어가기 30분 전에 바르세요. 방수 가방이 있으면 좋습니다.",
+      "en": "Board at the pier. Sunscreen goes on thirty minutes before you swim, and a dry bag helps."
+     },
+     "photo": "nhatrang-p4"
+    },
+    {
+     "phase": "morning",
+     "time": "09:30",
+     "name": {
+      "ko": "혼문 스노클링",
+      "en": "Snorkelling at Hon Mun"
+     },
+     "q": "Hon Mun snorkelling",
+     "move": {
+      "ko": "배 40분",
+      "en": "Boat 40 min"
+     },
+     "desc": {
+      "ko": "물이 맑은 날에는 5~10m 아래 산호와 물고기가 보입니다. 구명조끼는 반드시 입으세요. 장비는 투어에 포함되는 경우가 많습니다.",
+      "en": "On a clear day coral and fish show five to ten metres down. Wear the life jacket. Gear is usually included in the tour."
+     },
+     "photo": "nhatrang-p4"
+    },
+    {
+     "phase": "lunch",
+     "time": "12:00",
+     "name": {
+      "ko": "섬 점심",
+      "en": "Island lunch"
+     },
+     "q": "Hon Tam Nha Trang",
+     "move": {
+      "ko": "배 15분",
+      "en": "Boat 15 min"
+     },
+     "desc": {
+      "ko": "투어 점심은 보통 해산물과 밥, 과일입니다. 채식이 필요하면 예약할 때 말하세요.",
+      "en": "Tour lunch is usually seafood, rice and fruit. Mention vegetarian when you book."
+     }
+    },
+    {
+     "phase": "afternoon",
+     "time": "14:00",
+     "name": {
+      "ko": "혼땀 해변",
+      "en": "Hon Tam beach"
+     },
+     "q": "Hon Tam Nha Trang",
+     "move": {
+      "ko": "도보 5분",
+      "en": "Walk 5 min"
+     },
+     "desc": {
+      "ko": "해변 선베드에서 한 시간 눕습니다. 그늘과 양산을 먼저 잡으세요.",
+      "en": "An hour on a sunbed. Claim shade and an umbrella first."
+     },
+     "photo": "nhatrang-cover"
+    },
+    {
+     "phase": "evening",
+     "time": "16:30",
+     "name": {
+      "ko": "귀항과 해변 저녁",
+      "en": "Back and dinner"
+     },
+     "q": "Nha Trang Beach",
+     "move": {
+      "ko": "배 + 도보",
+      "en": "Boat + walk"
+     },
+     "desc": {
+      "ko": "부두로 돌아와 해변 쪽으로 걸어 저녁을 먹습니다. 그을린 피부에는 수분이 필요합니다.",
+      "en": "Back at the pier, walk to the beachfront for dinner. Sunburnt skin wants water."
+     }
+    },
+    {
+     "phase": "return",
+     "time": "19:30",
+     "name": {
+      "ko": "숙소로",
+      "en": "Back to the hotel"
+     },
+     "q": "Nha Trang Beach",
+     "move": {
+      "ko": "도보 12분",
+      "en": "Walk 12 min"
+     },
+     "desc": {
+      "ko": "수영복과 장비는 민물로 헹궈 두세요. 바닷물을 그대로 두면 냄새가 남습니다.",
+      "en": "Rinse swimwear and gear in fresh water; salt left to dry smells."
+     }
+    }
+   ]
+  },
+  "food": [
+   {
+    "slot": {
+     "ko": "아침",
+     "en": "Breakfast"
+    },
+    "emoji": "🥖",
+    "dish": {
+     "ko": "출발 전 반미",
+     "en": "Banh mi before the boat"
+    },
+    "note": {
+     "ko": "배멀미가 있으면 가볍게.",
+     "en": "Keep it light if boats bother you."
+    }
+   },
+   {
+    "slot": {
+     "ko": "점심",
+     "en": "Lunch"
+    },
+    "emoji": "🍤",
+    "dish": {
+     "ko": "투어 점심",
+     "en": "Tour lunch"
+    },
+    "note": {
+     "ko": "보통 포함. 채식은 미리 요청.",
+     "en": "Usually included; ask for vegetarian ahead."
+    }
+   },
+   {
+    "slot": {
+     "ko": "간식",
+     "en": "Snack"
+    },
+    "emoji": "🍍",
+    "dish": {
+     "ko": "과일",
+     "en": "Fruit"
+    },
+    "note": {
+     "ko": "배 위에서 파인애플·수박.",
+     "en": "Pineapple and watermelon on the boat."
+    }
+   },
+   {
+    "slot": {
+     "ko": "저녁",
+     "en": "Dinner"
+    },
+    "emoji": "🦀",
+    "dish": {
+     "ko": "해산물",
+     "en": "Seafood"
+    },
+    "note": {
+     "ko": "해변 식당에서 1인 15만~25만 동.",
+     "en": "Beach restaurants, 150,000–250,000 dong a head."
+    }
+   }
+  ],
+  "conds": [
+   {
+    "k": {
+     "ko": "자외선",
+     "en": "Sun"
+    },
+    "v": {
+     "ko": "리프 세이프 자외선 차단제를 쓰고, 2시간마다 바르세요.",
+     "en": "Use reef-safe sunscreen and reapply every two hours."
+    }
+   },
+   {
+    "k": {
+     "ko": "배멀미",
+     "en": "Sea sickness"
+    },
+    "v": {
+     "ko": "출발 30분 전에 약을 드세요.",
+     "en": "Take seasickness tablets thirty minutes before boarding."
+    }
+   },
+   {
+    "k": {
+     "ko": "산호",
+     "en": "Coral"
+    },
+    "v": {
+     "ko": "산호를 밟거나 만지지 마세요.",
+     "en": "Do not stand on or touch the coral."
+    }
+   }
+  ],
+  "photos": [
+   {
+    "file": "th-beach",
+    "cap": {
+     "ko": "켐 비치",
+     "en": "Kem Beach"
+    }
+   },
+   {
+    "file": "nhatrang-p4",
+    "cap": {
+     "ko": "혼문의 바다",
+     "en": "The water at Hon Mun"
+    }
+   },
+   {
+    "file": "phuquoc-p3",
+    "cap": {
+     "ko": "사오비치",
+     "en": "Sao Beach"
+    }
+   },
+   {
+    "file": "nhatrang-p2",
+    "cap": {
+     "ko": "케이블카",
+     "en": "The cable car"
+    }
+   }
+  ],
+  "tip": {
+   "ko": "우기(9~12월)에는 파도 때문에 투어가 취소될 수 있습니다. 전날 저녁에 운영 여부를 확인하세요.",
+   "en": "In the rainy months (Sep–Dec) swell can cancel tours — check the evening before."
+  }
+ }
+]

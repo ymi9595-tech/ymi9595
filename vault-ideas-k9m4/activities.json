@@ -1,616 +1,623 @@
 {
-  "updatedAt": "2026-11-29",
-  "note": "공개 채널명·플랫폼·일정만 정리했습니다. 비밀번호·계좌·연락처 등 개인정보는 넣지 않습니다.",
-  "sections": [
+ "updatedAt": "2026-11-29",
+ "note": "공개 채널명·플랫폼·일정만 정리했습니다. 비밀번호·계좌·연락처 등 개인정보는 넣지 않습니다.",
+ "sections": [
+  {
+   "id": "sales",
+   "icon": "📚",
+   "title": "전자책·디지털 상품 판매처",
+   "groups": [
     {
-      "id": "sales",
-      "icon": "📚",
-      "title": "전자책·디지털 상품 판매처",
-      "groups": [
-        {
-          "label": "국내",
-          "items": [
-            {
-              "name": "네이버 스마트스토어",
-              "status": "판매중 30종",
-              "meta": "사업자전환 승인(수수료 3.63%→2%) · 선물 에세이 6~8권 판매중 · 신규주문 0건",
-              "date": "2026-11-28",
-              "url": "https://smartstore.naver.com/danbilab"
-            },
-            {
-              "name": "카카오톡 스토어(톡스토어)",
-              "status": "판매중 30종",
-              "meta": "2026-11-26 09:59 입점 승인 · 판매자 그룹 오지(OG) 아래 단비랩 · 전자책은 도서+이용권/쿠폰",
-              "date": "2026-11-28",
-              "url": "https://store.kakao.com/danbilab"
-            },
-            {
-              "name": "크몽",
-              "status": "판매중 6 · 심사 대기 11",
-              "meta": "11-26~27 교체·신규분 영업일 7일 심사 중 · 스티커팩 2종 승인 대기 · 10,000원 이상 1,000원 단위",
-              "date": "2026-11-27"
-            },
-            {
-              "name": "유페이퍼",
-              "status": "판매중 6 · 승인 대기",
-              "meta": "EPUB2만 등록 가능(EPUB3 거부) · U캐시 잔액 9,000원 · 제휴서점 노출은 아직 0건",
-              "date": "2026-11-27",
-              "url": "https://ymi9595.upaper.kr"
-            },
-            {
-              "name": "네이버 OGQ 마켓 (이모티콘)",
-              "status": "심사중 4건",
-              "meta": "AI 제작 3종 + 《응답하라 OG 레트로 친구들》 · 24장 740×640 규격 · 판매중 0건",
-              "date": "2026-11-26"
-            },
-            {
-              "name": "이모티콘 스티커팩 (스마트스토어·크몽)",
-              "status": "스마트스토어 2종 판매중",
-              "meta": "90년대·2000년대 레트로 스티커팩 · 크몽 2종 승인 대기 · 손그림→'AI로 제작·보정' 문구 수정",
-              "date": "2026-11-24"
-            }
-          ]
-        },
-        {
-          "label": "해외",
-          "items": [
-            {
-              "name": "Gumroad",
-              "status": "공개 판매중 2종 ($6.99·$9.99)",
-              "meta": "《Cozy Korean Countryside Coloring Book》 33쪽 PDF · 《Korean Hanbok Coloring Book》 88쪽 PDF($9.99, 11-29 신규) · 농협 원화 정산",
-              "date": "2026-11-29",
-              "url": "https://3511470888771.gumroad.com/l/cozy-korean-countryside-coloring-book"
-            },
-            {
-              "name": "Payhip",
-              "status": "영문판 6권 공개",
-              "meta": "《Korea, Corner by Corner》 외 4권 · 《Korean Hanbok Coloring Book》($9.99, 11-29)",
-              "date": "2026-11-29"
-            },
-            {
-              "name": "Ko-fi",
-              "status": "영문판 6권+α 공개",
-              "meta": "Payhip와 같은 책들 · 한복 컬러링북($9.99) 11-29 공개 · 《Where the Lights Stay On in Korea》·《Adobe Stock Contributor Guide》 포함",
-              "date": "2026-11-29"
-            },
-            {
-              "name": "Amazon KDP",
-              "status": "등록 준비",
-              "meta": "W-8BEN 한미 조세조약 10% 감면 완료 · Persona/KCB 본인인증 후 11-29부터 등록",
-              "date": "2026-11-26",
-              "url": "https://kdp.amazon.com"
-            },
-            {
-              "name": "Adobe Stock Contributor",
-              "status": "34/50장 업로드",
-              "meta": "K-컬처 스톡 이미지 50장 · 전 장 'Created using generative AI tools' 체크",
-              "date": "2026-11-26",
-              "url": "https://contributor.stock.adobe.com"
-            },
-            {
-              "name": "클룩 제휴 파트너 (Klook Affiliate)",
-              "status": "활성화 · 한·일·싱 연결",
-              "meta": "제휴 ID(AID): 145582 · 정산 통화: KRW · 기본 커미션 5% · korea-travel · japan-travel · singapore-travel (4개 국어) 연결 완료 · 계좌/세금 정보는 US$150 근접 시 입력",
-              "date": "2026-11-29",
-              "url": "https://affiliate.klook.com/ko/"
-            },
-            {
-              "name": "아마존 어소시에이트 (Amazon Associates US)",
-              "status": "가입 완료 · 180일 3건 실적 대기",
-              "meta": "Store ID: danbilab20-20 (?tag=danbilab20-20) · kfood-pdf·korea-travel·japan-travel·singapore-travel·playground·@KFoodFarmKitchen 연결 · W-8BEN 세금정보 및 지급방법(기프트카드/수표) 설정 대기",
-              "date": "2026-11-29",
-              "url": "https://affiliate-program.amazon.com/"
-            }
-          ]
-        }
-      ]
+     "label": "국내",
+     "items": [
+      {
+       "name": "네이버 스마트스토어",
+       "status": "판매중 30종",
+       "meta": "사업자전환 승인(수수료 3.63%→2%) · 선물 에세이 6~8권 판매중 · 신규주문 0건",
+       "date": "2026-11-28",
+       "url": "https://smartstore.naver.com/danbilab"
+      },
+      {
+       "name": "카카오톡 스토어(톡스토어)",
+       "status": "판매중 30종",
+       "meta": "2026-11-26 09:59 입점 승인 · 판매자 그룹 오지(OG) 아래 단비랩 · 전자책은 도서+이용권/쿠폰",
+       "date": "2026-11-28",
+       "url": "https://store.kakao.com/danbilab"
+      },
+      {
+       "name": "크몽",
+       "status": "판매중 6 · 심사 대기 11",
+       "meta": "11-26~27 교체·신규분 영업일 7일 심사 중 · 스티커팩 2종 승인 대기 · 10,000원 이상 1,000원 단위",
+       "date": "2026-11-27"
+      },
+      {
+       "name": "유페이퍼",
+       "status": "판매중 6 · 승인 대기",
+       "meta": "EPUB2만 등록 가능(EPUB3 거부) · U캐시 잔액 9,000원 · 제휴서점 노출은 아직 0건",
+       "date": "2026-11-27",
+       "url": "https://ymi9595.upaper.kr"
+      },
+      {
+       "name": "네이버 OGQ 마켓 (이모티콘)",
+       "status": "심사중 4건",
+       "meta": "AI 제작 3종 + 《응답하라 OG 레트로 친구들》 · 24장 740×640 규격 · 판매중 0건",
+       "date": "2026-11-26"
+      },
+      {
+       "name": "이모티콘 스티커팩 (스마트스토어·크몽)",
+       "status": "스마트스토어 2종 판매중",
+       "meta": "90년대·2000년대 레트로 스티커팩 · 크몽 2종 승인 대기 · 손그림→'AI로 제작·보정' 문구 수정",
+       "date": "2026-11-24"
+      }
+     ]
     },
     {
-      "id": "books",
-      "icon": "📖",
-      "title": "등록된 책 · 디지털 상품 전체 목록",
-      "groups": [
-        {
-          "label": "국내 전자책 · 실무 · AI · 마케팅 (단비랩)",
-          "items": [
-            {
-              "name": "사장 없이 돌아가는 무인매장 자동화 실전서 (큰글씨판)",
-              "status": "스스·톡스 판매중",
-              "meta": "151쪽 · 정가 10,000원(9,000원) · 크몽 #881266 심사대기 · 유페이퍼 354218 대기",
-              "date": "2026-11-27"
-            },
-            {
-              "name": "어도비 스톡 한 권으로 끝내는 AI·사진·그림 달러 수익화 실전서",
-              "status": "스스·톡스 판매중",
-              "meta": "110쪽 · 정가 14,000원(12,600원) · 스스 13899890024 · 톡스 821143298",
-              "date": "2026-11-27"
-            },
-            {
-              "name": "내 사진·그림, 달러로 팔아볼까 스톡 사이트 가입·정산 가이드",
-              "status": "스스·톡스 판매중",
-              "meta": "54쪽 · 정가 10,000원(9,000원) · 스스·톡스·크몽 #880675·유페이퍼 354180",
-              "date": "2026-11-27"
-            },
-            {
-              "name": "내 전자책, 달러로 팔아볼까 초보도 혼자 하는 해외 판매·정산 가이드",
-              "status": "스스·톡스 판매중",
-              "meta": "178쪽 · 정가 14,000원(12,600원) · 스스·톡스·크몽 #880668·유페이퍼 354179",
-              "date": "2026-11-27"
-            },
-            {
-              "name": "외국인 친구 한국 왔을 때 꼭 함께 해보는 50가지",
-              "status": "스스·톡스 판매중",
-              "meta": "108쪽 · 정가 14,000원(12,600원) · 스스 13899476557 · 톡스 821107877 · 크몽 #880615",
-              "date": "2026-11-27"
-            },
-            {
-              "name": "광고비 0원! 당근·블로그·쇼츠 소상공인 마케팅 실전서",
-              "status": "스스·톡스 판매중",
-              "meta": "112쪽 · 정가 10,000원(9,000원) · 스스·톡스·크몽 #880608·유페이퍼 354177",
-              "date": "2026-11-27"
-            },
-            {
-              "name": "내 농장에 똑똑한 AI 비서 들이기",
-              "status": "스스·톡스 판매중",
-              "meta": "118쪽 · 정가 14,000원(12,600원) · 스스·톡스·크몽 #880538·유페이퍼 354175",
-              "date": "2026-11-26"
-            },
-            {
-              "name": "도시농업·반려식물로 마음 돌보는 4050 치유농업 에세이",
-              "status": "스스·톡스 판매중",
-              "meta": "87쪽 · 정가 14,000원(12,600원) · 스스·톡스·크몽 #880480·유페이퍼 354174",
-              "date": "2026-11-26"
-            },
-            {
-              "name": "나도 이제 AI 쓴다! 그림 보고 따라 하는 내 비서 10명",
-              "status": "4곳 등록 완료",
-              "meta": "117쪽 · 정가 14,000원(12,600원) · 스스·톡스·크몽 #870710·유페이퍼 판매개시",
-              "date": "2026-11-26"
-            },
-            {
-              "name": "피클 AI 기초부터 응용까지 실전 가이드북 (큰글씨판)",
-              "status": "4곳 등록 완료",
-              "meta": "90쪽 · 정가 14,000원(12,600원) · 스스·톡스·크몽 #868365·유페이퍼 1230193",
-              "date": "2026-11-26"
-            },
-            {
-              "name": "제철 농산물 보관·손질 대백과 (장보고 3분)",
-              "status": "4곳 등록 완료",
-              "meta": "141쪽 · 정가 10,000원(9,000원) · 스스·톡스·크몽 #868576·유페이퍼 1230197",
-              "date": "2026-11-26"
-            },
-            {
-              "name": "말만 하면 AI 비서가 척척! ① 실전 활용편 (큰글씨판)",
-              "status": "4곳 등록 완료",
-              "meta": "96쪽 · 정가 10,000원(9,000원) · 스스·톡스·크몽 #874518·유페이퍼 1230698",
-              "date": "2026-11-27"
-            },
-            {
-              "name": "말만 하면 AI 비서가 척척! ② 500 프롬프트 (큰글씨판)",
-              "status": "4곳 등록 완료",
-              "meta": "233쪽 · 정가 10,000원(9,000원) · 스스·톡스·크몽 #874522·유페이퍼 1230699",
-              "date": "2026-11-27"
-            },
-            {
-              "name": "AI가 일하고, 공인중개사는 계약만 하세요! (큰글씨판)",
-              "status": "스스·톡스 판매중",
-              "meta": "245쪽 · 정가 24,000원(21,600원) · 스스 13881172082 · 톡스 820880316 · 크몽/유페이퍼 대기",
-              "date": "2026-11-27"
-            },
-            {
-              "name": "공인중개사 AI 프롬프트 200선 (큰글씨판)",
-              "status": "스스·톡스 판매중",
-              "meta": "230쪽 · 5,900원 · 스스 13881807675 · 톡스 820881637 · 크몽 #869182",
-              "date": "2026-11-27"
-            },
-            {
-              "name": "혼자 농사짓고 혼자 다 파는 AI 프롬프트 50 (큰글씨판)",
-              "status": "4곳 등록 완료",
-              "meta": "276쪽 · 정가 19,000원(17,100원) · 스스·톡스·크몽 #868589·유페이퍼 판매개시",
-              "date": "2026-11-26"
-            },
-            {
-              "name": "농산물 판매 AI 프롬프트 200선 (큰글씨판)",
-              "status": "스스·톡스 판매중",
-              "meta": "222쪽 · 4,900원 · 스스 13881917912 · 톡스 820881856 · 유페이퍼 대기",
-              "date": "2026-11-27"
-            }
-          ]
-        },
-        {
-          "label": "체험농장 365 시리즈 (큰글씨판)",
-          "items": [
-            {
-              "name": "하루도 비지 않는 365일 체험·치유농장 프로그램 대백과",
-              "status": "스스·톡스·크몽",
-              "meta": "135쪽 · 19,000원 · 스스 13889854489 · 크몽 #873913 · 유페이퍼 대기",
-              "date": "2026-11-27"
-            },
-            {
-              "name": "체험농장 활동지 4권 (봄·여름·가을·겨울 각 권)",
-              "status": "스스·톡스 판매중",
-              "meta": "봄 119쪽·여름 118쪽·가을 119쪽·겨울 122쪽 · 각 5,900원 · 겨울편 유페이퍼 판매중",
-              "date": "2026-11-27"
-            },
-            {
-              "name": "체험농장 활동지 4권 세트 / 1년 올인원 풀패키지",
-              "status": "스스·톡스·크몽",
-              "meta": "4권 세트 19,000원(478쪽) · 올인원 풀패키지 29,000원(613쪽+엑셀)",
-              "date": "2026-11-27"
-            }
-          ]
-        },
-        {
-          "label": "선물 에세이 · 필사북 · 레트로 스티커팩",
-          "items": [
-            {
-              "name": "말 못 했던 진심을 전하는 감성 에세이·필사북 10권 세트 (500p)",
-              "status": "스스·톡스 판매중",
-              "meta": "10권 개별+합본 500쪽 · 20,000원 · 크몽 #877561 승인 대기",
-              "date": "2026-11-24"
-            },
-            {
-              "name": "선물 에세이 6·7·8권 (결국 내 편은 너 하나더라 외 2종)",
-              "status": "스스·톡스 판매중",
-              "meta": "각 50쪽 · 4,900원(스스 12,900원/톡스 4,900원) · 9권·2권 확장판 대기",
-              "date": "2026-11-24"
-            },
-            {
-              "name": "90년대 / 2000년대 레트로 감성 다꾸 디지털 스티커팩 2종",
-              "status": "스스·톡스 판매중",
-              "meta": "90년대 124종·2000년대 104종 · 각 3,900원 · 크몽 2종 승인 대기",
-              "date": "2026-11-23"
-            }
-          ]
-        },
-        {
-          "label": "해외 영문판 · 컬러링북 (Payhip · Ko-fi · Gumroad)",
-          "items": [
-            {
-              "name": "Korean Hanbok Coloring Book: 40 Traditional & Modern Looks (Printable PDF)",
-              "status": "Gumroad · Payhip · Ko-fi 공개",
-              "meta": "88쪽(컬러 도판 40 + 흑백 도안 40) · $9.99 · 인쇄용 15.5MB PDF(선화 1비트 무손실) · 놀이터 한복 색칠 코너에 구매 버튼 연결",
-              "date": "2026-11-29",
-              "url": "https://3511470888771.gumroad.com/l/korean-hanbok-coloring-book-40"
-            },
-            {
-              "name": "Cozy Korean Countryside Coloring Book",
-              "status": "Gumroad 판매중",
-              "meta": "33쪽 PDF · $6.99(₩9,399) · KDP 본인인증 후 페이퍼백 등록 예정",
-              "date": "2026-11-26"
-            },
-            {
-              "name": "Korea, Corner by Corner",
-              "status": "Payhip·Ko-fi 공개",
-              "meta": "84쪽 · 실사 40장 · $9.99",
-              "date": "2026-11-27"
-            },
-            {
-              "name": "Pickle AI: From First Tap to Daily Assistant",
-              "status": "Payhip·Ko-fi 공개",
-              "meta": "92쪽 · 도해 40점 · $14.99",
-              "date": "2026-11-27"
-            },
-            {
-              "name": "Korea After Midnight: 50 Unforgettable Things You Have to Try",
-              "status": "Payhip·Ko-fi 공개",
-              "meta": "135쪽 · $12.99",
-              "date": "2026-11-27"
-            },
-            {
-              "name": "Smart AI Assistant for Your Farm",
-              "status": "Payhip·Ko-fi 공개",
-              "meta": "113쪽 · $14.99",
-              "date": "2026-11-27"
-            },
-            {
-              "name": "Healing in the Soil",
-              "status": "Payhip·Ko-fi 공개",
-              "meta": "94쪽 · $14.99",
-              "date": "2026-11-27"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "channels",
-      "icon": "🎬",
-      "title": "유튜브 · 블로그 · SNS",
-      "groups": [
-        {
-          "label": "유튜브 4채널",
-          "items": [
-            {
-              "name": "K푸드농장레시피",
-              "status": "구독자 80명",
-              "meta": "농사·김치·지역 레시피 · 매일 업로드 · 16:9는 일반 동영상 탭(공모전 영상도 전체 공개)",
-              "url": "https://www.youtube.com/channel/UC2CyISlpG_up-LqbYyQ1GSg"
-            },
-            {
-              "name": "그때, 그 우리",
-              "status": "매일 20:00·22:00 2편",
-              "meta": "Y2K·7080 추억 쇼츠 12편 공개 · 싸이월드·버디버디 소재 남음",
-              "url": "https://www.youtube.com/channel/UCCoc1G_sA6r5s3GWW7KifaA"
-            },
-            {
-              "name": "K-Food Farm Kitchen (영문)",
-              "status": "하루 2편 10:30·22:30",
-              "meta": "영어권 K-푸드 · ep08~ep16이 12-02 10:00까지 예약 · 쇼츠 비중 확대 방향",
-              "url": "https://www.youtube.com/channel/UC-7t5LOmlJqWJZgknB4I5gw"
-            },
-            {
-              "name": "Seoul Study Cafe Ambience",
-              "status": "1시간 BGM 3편 준비",
-              "meta": "옛 영상 7개 비공개 · 브라우저 25MB 한도로 분할 업로드 협의 중",
-              "url": "https://www.youtube.com/channel/UCG6PKxqFPR5GTpXh--gmp9g"
-            }
-          ]
-        },
-        {
-          "label": "네이버 블로그 3계정",
-          "items": [
-            {
-              "name": "k-foodfarm (cafeog2428)",
-              "status": "일 09:00 발행",
-              "meta": "농산물·김치·지역 꿀팁 · 애드포스트 12-01 재신청 예약 · 쿠팡파트너스 첫 제휴 글 발행",
-              "url": "https://blog.naver.com/k-foodfarm"
-            },
-            {
-              "name": "ymi9595 (스터디카페 OG)",
-              "status": "토 11:30 발행",
-              "meta": "안성 공도 24시간 스터디카페 · 필수 해시태그 12개 · 금지 표현 정리 완료",
-              "url": "https://blog.naver.com/ymi9595"
-            },
-            {
-              "name": "ymi0124il (커피머신기술노트)",
-              "status": "월·금 14:00 발행",
-              "meta": "커피머신 수리·세척·세계의 커피 · 2편 발행 대기",
-              "url": "https://blog.naver.com/ymi0124il"
-            }
-          ]
-        },
-        {
-          "label": "인스타그램 5계정",
-          "items": [
-            {
-              "name": "@cafe_og2428",
-              "status": "팔로워 362 · 게시물 46",
-              "meta": "단비랩 대표 인스타 · 유형 순환 · 지역 태그 10~15개",
-              "date": "2026-11-24",
-              "url": "https://www.instagram.com/cafe_og2428/"
-            },
-            {
-              "name": "@studycafe_og",
-              "status": "운영 중",
-              "meta": "스터디카페 OG 매장 홍보",
-              "date": "2026-11-24"
-            },
-            {
-              "name": "@coff.eemachinerepair",
-              "status": "게시물 45 · 팔로워 0",
-              "meta": "커피머신 출장 수리 · 세척 시리즈 업로드",
-              "date": "2026-11-24"
-            },
-            {
-              "name": "@kfoodfarm",
-              "status": "운영 중",
-              "meta": "농산물·레시피",
-              "date": "2026-11-24"
-            },
-            {
-              "name": "@cafeog2026",
-              "status": "운영 중",
-              "meta": "단비랩",
-              "date": "2026-11-24"
-            }
-          ]
-        },
-        {
-          "label": "기타",
-          "items": [
-            {
-              "name": "당근 비즈프로필 (무인카페 OG)",
-              "status": "토 10:30 소식",
-              "meta": "무인카페 OG 매장 소식 · PC 웹 에디터로 발행 · 단골 알림 '보내지 않기'",
-              "url": "https://bizprofile.daangn.com"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "sites",
-      "icon": "🌐",
-      "title": "운영 중인 웹사이트",
-      "groups": [
-        {
-          "label": "GitHub Pages (ymi9595-tech.github.io/ymi9595)",
-          "items": [
-            {
-              "name": "강사 메인 — AI리터러시지도사 김영미",
-              "status": "운영 중",
-              "meta": "AI · 콘텐츠 · 온라인마케팅 소개 페이지",
-              "url": "https://ymi9595-tech.github.io/ymi9595/"
-            },
-            {
-              "name": "단비 놀이터 (Danbi K-Culture Playground)",
-              "status": "16개 코너",
-              "meta": "해외용 무료 K-문화 웹앱 · PWA · GA4(G-2LRGRLEWFW) · 주제 탭 7종",
-              "date": "2026-11-28",
-              "url": "https://ymi9595-tech.github.io/ymi9595/playground/"
-            },
-            {
-              "name": "한복 색칠 스튜디오 (hanbok-coloring)",
-              "status": "무료 13장 + 40벌 책 구매 버튼",
-              "meta": "브라우저 색칠 13장 무료 · 전체 40벌 88쪽 PDF($9.99) 구매 밴드(EU/KO) · Gumroad 주 링크, Payhip·Ko-fi 보조",
-              "date": "2026-11-29",
-              "url": "https://ymi9595-tech.github.io/ymi9595/hanbok-coloring/"
-            },
-            {
-              "name": "AI 가이드 (단비랩 AI 활용·응용 가이드)",
-              "status": "운영 중",
-              "meta": "AI 도구 8종 · 프롬프트 도서관 · 초보자 6단계",
-              "url": "https://ymi9595-tech.github.io/ymi9595/ai-guide/"
-            },
-            {
-              "name": "방방곳곡 대한민국",
-              "status": "운영 중",
-              "meta": "한국 여행 코스 · 열 곳의 도시, 스물두 가지 테마",
-              "url": "https://ymi9595-tech.github.io/ymi9595/korea-travel/"
-            },
-            {
-              "name": "일본 하루 코스 (당장 가볼까? 일본)",
-              "status": "운영 중",
-              "meta": "도쿄·오사카·교토·후쿠오카·삿포로 5개 도시 + 8개 테마 · 4개 국어 · 3D 일본 열도 지도 · 클룩/아마존 제휴",
-              "date": "2026-11-29",
-              "url": "https://ymi9595-tech.github.io/ymi9595/japan-travel/"
-            },
-            {
-              "name": "싱가포르 하루 코스 (당장 가볼까? 싱가포르)",
-              "status": "운영 중",
-              "meta": "마리나 베이·센토사·차이나타운·리틀 인디아·오차드·창이 6개 동네 + 6개 테마 · 4개 국어 · 3D 싱가포르 섬 지도 · 클룩/아마존 제휴",
-              "date": "2026-11-29",
-              "url": "https://ymi9595-tech.github.io/ymi9595/singapore-travel/"
-            },
-            {
-              "name": "K-푸드 레시피 허브 (kfood-pdf)",
-              "status": "운영 중",
-              "meta": "레시피 PDF 모음 코너 (놀이터에서 연결)",
-              "url": "https://ymi9595-tech.github.io/ymi9595/kfood-pdf/"
-            },
-            {
-              "name": "나만의 아이디어 창고 (이 페이지)",
-              "status": "비공개 경로",
-              "meta": "noindex·noarchive · 검색 노출 없음 · 이 화면",
-              "url": "https://ymi9595-tech.github.io/ymi9595/vault-ideas-k9m4/"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "contests",
-      "icon": "🏆",
-      "title": "공모전 현황 & 일정",
-      "groups": [
-        {
-          "label": "접수 완료 (발표일 순)",
-          "items": [
-            {
-              "name": "한국화훼자조금 AI 영상",
-              "status": "접수 완료",
-              "meta": "「물밑은 바빠도, 꽃으로 우아하게」 30초 · 총상금 250만 원",
-              "deadline": "2026-11-30",
-              "announce": "2026-12-03"
-            },
-            {
-              "name": "신월곡1구역 상가·아파트 네이밍",
-              "status": "접수 완료",
-              "meta": "ORVION AVENUE(상가) / ORVION 47(아파트) · 1인 1점",
-              "deadline": "2026-11-30",
-              "announce": "2026-12-04"
-            },
-            {
-              "name": "저상 좌석버스 네이밍·아이콘",
-              "status": "접수 완료",
-              "meta": "「함께타 버스」 · 이메일 접수(자필서명 포함)",
-              "deadline": "2026-11-29",
-              "announce": "2026-12-07"
-            },
-            {
-              "name": "서울미래인재재단 캐릭터·숏츠멘터리",
-              "status": "접수 완료",
-              "meta": "캐릭터 「이음(Ieum)」(SFF2026-0194) · 숏츠 「탄소 잡는 건축가」",
-              "announce": "2026-12-10"
-            },
-            {
-              "name": "충남 자치경찰위 교통안전 포스터 2건",
-              "status": "접수 완료",
-              "meta": "「가볍게 탔다가 무겁게 다칩니다」·「느려도 괜찮습니다, 우리가 기다릴게요」 · A2 300dpi · 발표일 별도 공지",
-              "deadline": "2026-12-11"
-            },
-            {
-              "name": "종근당 깨노니 CM송 가요제",
-              "status": "접수 완료",
-              "meta": "숏폼 출품 · AI 제작증빙 첨부 · 본선 12-14 10:00",
-              "announce": "2026-12-25"
-            },
-            {
-              "name": "경륜·경정 건전화 공모전 4건",
-              "status": "접수 완료",
-              "meta": "슬로건 2건 + 포스터 「선 넘기 전, 잠시 멈춤!」·「설렘은 가볍게, 일상은 든든하게」",
-              "announce": "2026-12-18"
-            },
-            {
-              "name": "밀양아리랑대축제 포스터",
-              "status": "접수 완료",
-              "meta": "「선율 위의 영남루」 (v12)",
-              "announce": "2026-12-18"
-            },
-            {
-              "name": "제60회 단종문화제 슬로건",
-              "status": "접수 완료",
-              "meta": "「영월에 심은 기억」",
-              "announce": "2026-12-24"
-            },
-            {
-              "name": "한국세라믹기술원 AI 영상",
-              "status": "접수 완료",
-              "meta": "《세라믹을 기소합니다!》 55.7초 · 12월 발표(12.5~12.11 선정 후 개별 통보)"
-            },
-            {
-              "name": "국세청 근로·자녀장려금 숏폼",
-              "status": "접수 완료",
-              "meta": "〈과자값을 사수하라!〉 56.47초 · 12월 발표(홈페이지 공지·개별 통보)"
-            },
-            {
-              "name": "세종사이버대 「AI 불씨」 트랙1",
-              "status": "접수 완료",
-              "meta": "《SEED OF TOMORROW》 이미지 1컷 · 본선 발표 12-26 15:00 · 결선 2027-01-23",
-              "deadline": "2026-12-20",
-              "announce": "2026-12-26"
-            },
-            {
-              "name": "개인정보 보호 숏폼",
-              "status": "접수 완료",
-              "meta": "'내 기기 찾기' 원격 잠금 57.94초 · 심사 12.1~12.4 · 12월 중순 발표"
-            },
-            {
-              "name": "보건복지부 정책 브랜드",
-              "status": "접수 완료(추첨)",
-              "meta": "「먼저봄」 · 참가자 100명 추첨 3만 원",
-              "deadline": "2026-12-04"
-            },
-            {
-              "name": "창업진흥원 원스톱 지원센터 슬로건",
-              "status": "접수 완료(추첨)",
-              "meta": "「창업의 모든 질문, 한 곳에서 답하다」 · 250명 추첨 커피 기프티콘",
-              "deadline": "2026-11-22"
-            },
-            {
-              "name": "무안군 라우드소싱 #39·#40",
-              "status": "심사 대기",
-              "meta": "2점 · 12월 중 발표 · 수상 대비 원본·작품설명서 보관"
-            }
-          ]
-        },
-        {
-          "label": "준비 중",
-          "items": [
-            {
-              "name": "CLIIP AI 웹툰 영상화",
-              "status": "준비 중",
-              "meta": "진행 캐릭터 선택 대기 · 마감 표기가 공고마다 달라 접수 전 재확인"
-            },
-            {
-              "name": "홍인삼 공모전",
-              "status": "신청 링크 수령 (제출 대기)",
-              "meta": "11-27 담당자 회신으로 새 구글폼 링크 수령 · 참가신청서 제출 대기"
-            }
-          ]
-        }
-      ]
+     "label": "해외",
+     "items": [
+      {
+       "name": "Gumroad",
+       "status": "공개 판매중 2종 ($6.99·$9.99)",
+       "meta": "《Cozy Korean Countryside Coloring Book》 33쪽 PDF · 《Korean Hanbok Coloring Book》 88쪽 PDF($9.99, 11-29 신규) · 농협 원화 정산",
+       "date": "2026-11-29",
+       "url": "https://3511470888771.gumroad.com/l/cozy-korean-countryside-coloring-book"
+      },
+      {
+       "name": "Payhip",
+       "status": "영문판 6권 공개",
+       "meta": "《Korea, Corner by Corner》 외 4권 · 《Korean Hanbok Coloring Book》($9.99, 11-29)",
+       "date": "2026-11-29"
+      },
+      {
+       "name": "Ko-fi",
+       "status": "영문판 6권+α 공개",
+       "meta": "Payhip와 같은 책들 · 한복 컬러링북($9.99) 11-29 공개 · 《Where the Lights Stay On in Korea》·《Adobe Stock Contributor Guide》 포함",
+       "date": "2026-11-29"
+      },
+      {
+       "name": "Amazon KDP",
+       "status": "등록 준비",
+       "meta": "W-8BEN 한미 조세조약 10% 감면 완료 · Persona/KCB 본인인증 후 11-29부터 등록",
+       "date": "2026-11-26",
+       "url": "https://kdp.amazon.com"
+      },
+      {
+       "name": "Adobe Stock Contributor",
+       "status": "34/50장 업로드",
+       "meta": "K-컬처 스톡 이미지 50장 · 전 장 'Created using generative AI tools' 체크",
+       "date": "2026-11-26",
+       "url": "https://contributor.stock.adobe.com"
+      },
+      {
+       "name": "클룩 제휴 파트너 (Klook Affiliate)",
+       "status": "활성화 · 한·일·싱 연결",
+       "meta": "제휴 ID(AID): 145582 · 정산 통화: KRW · 기본 커미션 5% · korea-travel · japan-travel · singapore-travel (4개 국어) 연결 완료 · 계좌/세금 정보는 US$150 근접 시 입력",
+       "date": "2026-11-29",
+       "url": "https://affiliate.klook.com/ko/"
+      },
+      {
+       "name": "아마존 어소시에이트 (Amazon Associates US)",
+       "status": "가입 완료 · 180일 3건 실적 대기",
+       "meta": "Store ID: danbilab20-20 (?tag=danbilab20-20) · kfood-pdf·korea-travel·japan-travel·singapore-travel·playground·@KFoodFarmKitchen 연결 · W-8BEN 세금정보 및 지급방법(기프트카드/수표) 설정 대기",
+       "date": "2026-11-29",
+       "url": "https://affiliate-program.amazon.com/"
+      }
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "books",
+   "icon": "📖",
+   "title": "등록된 책 · 디지털 상품 전체 목록",
+   "groups": [
+    {
+     "label": "국내 전자책 · 실무 · AI · 마케팅 (단비랩)",
+     "items": [
+      {
+       "name": "사장 없이 돌아가는 무인매장 자동화 실전서 (큰글씨판)",
+       "status": "스스·톡스 판매중",
+       "meta": "151쪽 · 정가 10,000원(9,000원) · 크몽 #881266 심사대기 · 유페이퍼 354218 대기",
+       "date": "2026-11-27"
+      },
+      {
+       "name": "어도비 스톡 한 권으로 끝내는 AI·사진·그림 달러 수익화 실전서",
+       "status": "스스·톡스 판매중",
+       "meta": "110쪽 · 정가 14,000원(12,600원) · 스스 13899890024 · 톡스 821143298",
+       "date": "2026-11-27"
+      },
+      {
+       "name": "내 사진·그림, 달러로 팔아볼까 스톡 사이트 가입·정산 가이드",
+       "status": "스스·톡스 판매중",
+       "meta": "54쪽 · 정가 10,000원(9,000원) · 스스·톡스·크몽 #880675·유페이퍼 354180",
+       "date": "2026-11-27"
+      },
+      {
+       "name": "내 전자책, 달러로 팔아볼까 초보도 혼자 하는 해외 판매·정산 가이드",
+       "status": "스스·톡스 판매중",
+       "meta": "178쪽 · 정가 14,000원(12,600원) · 스스·톡스·크몽 #880668·유페이퍼 354179",
+       "date": "2026-11-27"
+      },
+      {
+       "name": "외국인 친구 한국 왔을 때 꼭 함께 해보는 50가지",
+       "status": "스스·톡스 판매중",
+       "meta": "108쪽 · 정가 14,000원(12,600원) · 스스 13899476557 · 톡스 821107877 · 크몽 #880615",
+       "date": "2026-11-27"
+      },
+      {
+       "name": "광고비 0원! 당근·블로그·쇼츠 소상공인 마케팅 실전서",
+       "status": "스스·톡스 판매중",
+       "meta": "112쪽 · 정가 10,000원(9,000원) · 스스·톡스·크몽 #880608·유페이퍼 354177",
+       "date": "2026-11-27"
+      },
+      {
+       "name": "내 농장에 똑똑한 AI 비서 들이기",
+       "status": "스스·톡스 판매중",
+       "meta": "118쪽 · 정가 14,000원(12,600원) · 스스·톡스·크몽 #880538·유페이퍼 354175",
+       "date": "2026-11-26"
+      },
+      {
+       "name": "도시농업·반려식물로 마음 돌보는 4050 치유농업 에세이",
+       "status": "스스·톡스 판매중",
+       "meta": "87쪽 · 정가 14,000원(12,600원) · 스스·톡스·크몽 #880480·유페이퍼 354174",
+       "date": "2026-11-26"
+      },
+      {
+       "name": "나도 이제 AI 쓴다! 그림 보고 따라 하는 내 비서 10명",
+       "status": "4곳 등록 완료",
+       "meta": "117쪽 · 정가 14,000원(12,600원) · 스스·톡스·크몽 #870710·유페이퍼 판매개시",
+       "date": "2026-11-26"
+      },
+      {
+       "name": "피클 AI 기초부터 응용까지 실전 가이드북 (큰글씨판)",
+       "status": "4곳 등록 완료",
+       "meta": "90쪽 · 정가 14,000원(12,600원) · 스스·톡스·크몽 #868365·유페이퍼 1230193",
+       "date": "2026-11-26"
+      },
+      {
+       "name": "제철 농산물 보관·손질 대백과 (장보고 3분)",
+       "status": "4곳 등록 완료",
+       "meta": "141쪽 · 정가 10,000원(9,000원) · 스스·톡스·크몽 #868576·유페이퍼 1230197",
+       "date": "2026-11-26"
+      },
+      {
+       "name": "말만 하면 AI 비서가 척척! ① 실전 활용편 (큰글씨판)",
+       "status": "4곳 등록 완료",
+       "meta": "96쪽 · 정가 10,000원(9,000원) · 스스·톡스·크몽 #874518·유페이퍼 1230698",
+       "date": "2026-11-27"
+      },
+      {
+       "name": "말만 하면 AI 비서가 척척! ② 500 프롬프트 (큰글씨판)",
+       "status": "4곳 등록 완료",
+       "meta": "233쪽 · 정가 10,000원(9,000원) · 스스·톡스·크몽 #874522·유페이퍼 1230699",
+       "date": "2026-11-27"
+      },
+      {
+       "name": "AI가 일하고, 공인중개사는 계약만 하세요! (큰글씨판)",
+       "status": "스스·톡스 판매중",
+       "meta": "245쪽 · 정가 24,000원(21,600원) · 스스 13881172082 · 톡스 820880316 · 크몽/유페이퍼 대기",
+       "date": "2026-11-27"
+      },
+      {
+       "name": "공인중개사 AI 프롬프트 200선 (큰글씨판)",
+       "status": "스스·톡스 판매중",
+       "meta": "230쪽 · 5,900원 · 스스 13881807675 · 톡스 820881637 · 크몽 #869182",
+       "date": "2026-11-27"
+      },
+      {
+       "name": "혼자 농사짓고 혼자 다 파는 AI 프롬프트 50 (큰글씨판)",
+       "status": "4곳 등록 완료",
+       "meta": "276쪽 · 정가 19,000원(17,100원) · 스스·톡스·크몽 #868589·유페이퍼 판매개시",
+       "date": "2026-11-26"
+      },
+      {
+       "name": "농산물 판매 AI 프롬프트 200선 (큰글씨판)",
+       "status": "스스·톡스 판매중",
+       "meta": "222쪽 · 4,900원 · 스스 13881917912 · 톡스 820881856 · 유페이퍼 대기",
+       "date": "2026-11-27"
+      }
+     ]
+    },
+    {
+     "label": "체험농장 365 시리즈 (큰글씨판)",
+     "items": [
+      {
+       "name": "하루도 비지 않는 365일 체험·치유농장 프로그램 대백과",
+       "status": "스스·톡스·크몽",
+       "meta": "135쪽 · 19,000원 · 스스 13889854489 · 크몽 #873913 · 유페이퍼 대기",
+       "date": "2026-11-27"
+      },
+      {
+       "name": "체험농장 활동지 4권 (봄·여름·가을·겨울 각 권)",
+       "status": "스스·톡스 판매중",
+       "meta": "봄 119쪽·여름 118쪽·가을 119쪽·겨울 122쪽 · 각 5,900원 · 겨울편 유페이퍼 판매중",
+       "date": "2026-11-27"
+      },
+      {
+       "name": "체험농장 활동지 4권 세트 / 1년 올인원 풀패키지",
+       "status": "스스·톡스·크몽",
+       "meta": "4권 세트 19,000원(478쪽) · 올인원 풀패키지 29,000원(613쪽+엑셀)",
+       "date": "2026-11-27"
+      }
+     ]
+    },
+    {
+     "label": "선물 에세이 · 필사북 · 레트로 스티커팩",
+     "items": [
+      {
+       "name": "말 못 했던 진심을 전하는 감성 에세이·필사북 10권 세트 (500p)",
+       "status": "스스·톡스 판매중",
+       "meta": "10권 개별+합본 500쪽 · 20,000원 · 크몽 #877561 승인 대기",
+       "date": "2026-11-24"
+      },
+      {
+       "name": "선물 에세이 6·7·8권 (결국 내 편은 너 하나더라 외 2종)",
+       "status": "스스·톡스 판매중",
+       "meta": "각 50쪽 · 4,900원(스스 12,900원/톡스 4,900원) · 9권·2권 확장판 대기",
+       "date": "2026-11-24"
+      },
+      {
+       "name": "90년대 / 2000년대 레트로 감성 다꾸 디지털 스티커팩 2종",
+       "status": "스스·톡스 판매중",
+       "meta": "90년대 124종·2000년대 104종 · 각 3,900원 · 크몽 2종 승인 대기",
+       "date": "2026-11-23"
+      }
+     ]
+    },
+    {
+     "label": "해외 영문판 · 컬러링북 (Payhip · Ko-fi · Gumroad)",
+     "items": [
+      {
+       "name": "Korean Hanbok Coloring Book: 40 Traditional & Modern Looks (Printable PDF)",
+       "status": "Gumroad · Payhip · Ko-fi 공개",
+       "meta": "88쪽(컬러 도판 40 + 흑백 도안 40) · $9.99 · 인쇄용 15.5MB PDF(선화 1비트 무손실) · 놀이터 한복 색칠 코너에 구매 버튼 연결",
+       "date": "2026-11-29",
+       "url": "https://3511470888771.gumroad.com/l/korean-hanbok-coloring-book-40"
+      },
+      {
+       "name": "Cozy Korean Countryside Coloring Book",
+       "status": "Gumroad 판매중",
+       "meta": "33쪽 PDF · $6.99(₩9,399) · KDP 본인인증 후 페이퍼백 등록 예정",
+       "date": "2026-11-26"
+      },
+      {
+       "name": "Korea, Corner by Corner",
+       "status": "Payhip·Ko-fi 공개",
+       "meta": "84쪽 · 실사 40장 · $9.99",
+       "date": "2026-11-27"
+      },
+      {
+       "name": "Pickle AI: From First Tap to Daily Assistant",
+       "status": "Payhip·Ko-fi 공개",
+       "meta": "92쪽 · 도해 40점 · $14.99",
+       "date": "2026-11-27"
+      },
+      {
+       "name": "Korea After Midnight: 50 Unforgettable Things You Have to Try",
+       "status": "Payhip·Ko-fi 공개",
+       "meta": "135쪽 · $12.99",
+       "date": "2026-11-27"
+      },
+      {
+       "name": "Smart AI Assistant for Your Farm",
+       "status": "Payhip·Ko-fi 공개",
+       "meta": "113쪽 · $14.99",
+       "date": "2026-11-27"
+      },
+      {
+       "name": "Healing in the Soil",
+       "status": "Payhip·Ko-fi 공개",
+       "meta": "94쪽 · $14.99",
+       "date": "2026-11-27"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "channels",
+   "icon": "🎬",
+   "title": "유튜브 · 블로그 · SNS",
+   "groups": [
+    {
+     "label": "유튜브 4채널",
+     "items": [
+      {
+       "name": "K푸드농장레시피",
+       "status": "구독자 80명",
+       "meta": "농사·김치·지역 레시피 · 매일 업로드 · 16:9는 일반 동영상 탭(공모전 영상도 전체 공개)",
+       "url": "https://www.youtube.com/channel/UC2CyISlpG_up-LqbYyQ1GSg"
+      },
+      {
+       "name": "그때, 그 우리",
+       "status": "매일 20:00·22:00 2편",
+       "meta": "Y2K·7080 추억 쇼츠 12편 공개 · 싸이월드·버디버디 소재 남음",
+       "url": "https://www.youtube.com/channel/UCCoc1G_sA6r5s3GWW7KifaA"
+      },
+      {
+       "name": "K-Food Farm Kitchen (영문)",
+       "status": "하루 2편 10:30·22:30",
+       "meta": "영어권 K-푸드 · ep08~ep16이 12-02 10:00까지 예약 · 쇼츠 비중 확대 방향",
+       "url": "https://www.youtube.com/channel/UC-7t5LOmlJqWJZgknB4I5gw"
+      },
+      {
+       "name": "Seoul Study Cafe Ambience",
+       "status": "1시간 BGM 3편 준비",
+       "meta": "옛 영상 7개 비공개 · 브라우저 25MB 한도로 분할 업로드 협의 중",
+       "url": "https://www.youtube.com/channel/UCG6PKxqFPR5GTpXh--gmp9g"
+      }
+     ]
+    },
+    {
+     "label": "네이버 블로그 3계정",
+     "items": [
+      {
+       "name": "k-foodfarm (cafeog2428)",
+       "status": "일 09:00 발행",
+       "meta": "농산물·김치·지역 꿀팁 · 애드포스트 12-01 재신청 예약 · 쿠팡파트너스 첫 제휴 글 발행",
+       "url": "https://blog.naver.com/k-foodfarm"
+      },
+      {
+       "name": "ymi9595 (스터디카페 OG)",
+       "status": "토 11:30 발행",
+       "meta": "안성 공도 24시간 스터디카페 · 필수 해시태그 12개 · 금지 표현 정리 완료",
+       "url": "https://blog.naver.com/ymi9595"
+      },
+      {
+       "name": "ymi0124il (커피머신기술노트)",
+       "status": "월·금 14:00 발행",
+       "meta": "커피머신 수리·세척·세계의 커피 · 2편 발행 대기",
+       "url": "https://blog.naver.com/ymi0124il"
+      }
+     ]
+    },
+    {
+     "label": "인스타그램 5계정",
+     "items": [
+      {
+       "name": "@cafe_og2428",
+       "status": "팔로워 362 · 게시물 46",
+       "meta": "단비랩 대표 인스타 · 유형 순환 · 지역 태그 10~15개",
+       "date": "2026-11-24",
+       "url": "https://www.instagram.com/cafe_og2428/"
+      },
+      {
+       "name": "@studycafe_og",
+       "status": "운영 중",
+       "meta": "스터디카페 OG 매장 홍보",
+       "date": "2026-11-24"
+      },
+      {
+       "name": "@coff.eemachinerepair",
+       "status": "게시물 45 · 팔로워 0",
+       "meta": "커피머신 출장 수리 · 세척 시리즈 업로드",
+       "date": "2026-11-24"
+      },
+      {
+       "name": "@kfoodfarm",
+       "status": "운영 중",
+       "meta": "농산물·레시피",
+       "date": "2026-11-24"
+      },
+      {
+       "name": "@cafeog2026",
+       "status": "운영 중",
+       "meta": "단비랩",
+       "date": "2026-11-24"
+      }
+     ]
+    },
+    {
+     "label": "기타",
+     "items": [
+      {
+       "name": "당근 비즈프로필 (무인카페 OG)",
+       "status": "토 10:30 소식",
+       "meta": "무인카페 OG 매장 소식 · PC 웹 에디터로 발행 · 단골 알림 '보내지 않기'",
+       "url": "https://bizprofile.daangn.com"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sites",
+   "icon": "🌐",
+   "title": "운영 중인 웹사이트",
+   "groups": [
+    {
+     "label": "GitHub Pages (ymi9595-tech.github.io/ymi9595)",
+     "items": [
+      {
+       "name": "강사 메인 — AI리터러시지도사 김영미",
+       "status": "운영 중",
+       "meta": "AI · 콘텐츠 · 온라인마케팅 소개 페이지",
+       "url": "https://ymi9595-tech.github.io/ymi9595/"
+      },
+      {
+       "name": "단비 놀이터 (Danbi K-Culture Playground)",
+       "status": "16개 코너",
+       "meta": "해외용 무료 K-문화 웹앱 · PWA · GA4(G-2LRGRLEWFW) · 주제 탭 7종",
+       "date": "2026-11-28",
+       "url": "https://ymi9595-tech.github.io/ymi9595/playground/"
+      },
+      {
+       "name": "한복 색칠 스튜디오 (hanbok-coloring)",
+       "status": "무료 13장 + 40벌 책 구매 버튼",
+       "meta": "브라우저 색칠 13장 무료 · 전체 40벌 88쪽 PDF($9.99) 구매 밴드(EU/KO) · Gumroad 주 링크, Payhip·Ko-fi 보조",
+       "date": "2026-11-29",
+       "url": "https://ymi9595-tech.github.io/ymi9595/hanbok-coloring/"
+      },
+      {
+       "name": "AI 가이드 (단비랩 AI 활용·응용 가이드)",
+       "status": "운영 중",
+       "meta": "AI 도구 8종 · 프롬프트 도서관 · 초보자 6단계",
+       "url": "https://ymi9595-tech.github.io/ymi9595/ai-guide/"
+      },
+      {
+       "name": "방방곳곡 대한민국",
+       "status": "운영 중",
+       "meta": "한국 여행 코스 · 열 곳의 도시, 스물두 가지 테마",
+       "url": "https://ymi9595-tech.github.io/ymi9595/korea-travel/"
+      },
+      {
+       "name": "일본 하루 코스 (당장 가볼까? 일본)",
+       "status": "운영 중",
+       "meta": "도쿄·오사카·교토·후쿠오카·삿포로 5개 도시 + 8개 테마 · 4개 국어 · 3D 일본 열도 지도 · 클룩/아마존 제휴",
+       "date": "2026-11-29",
+       "url": "https://ymi9595-tech.github.io/ymi9595/japan-travel/"
+      },
+      {
+       "name": "싱가포르 하루 코스 (당장 가볼까? 싱가포르)",
+       "status": "운영 중",
+       "meta": "마리나 베이·센토사·차이나타운·리틀 인디아·오차드·창이 6개 동네 + 6개 테마 · 4개 국어 · 3D 싱가포르 섬 지도 · 클룩/아마존 제휴",
+       "date": "2026-11-29",
+       "url": "https://ymi9595-tech.github.io/ymi9595/singapore-travel/"
+      },
+      {
+       "name": "베트남 하루 코스 (당장 가볼까? 베트남)",
+       "status": "운영 중",
+       "meta": "하노이·다낭과 호이안·호치민·나트랑·푸꾸옥 5개 도시 + 7개 테마 · 4개 국어 · 3D 베트남 입체 지도 · 클룩/아마존 제휴",
+       "date": "2026-11-29",
+       "url": "https://ymi9595-tech.github.io/ymi9595/vietnam-travel/"
+      },
+      {
+       "name": "K-푸드 레시피 허브 (kfood-pdf)",
+       "status": "운영 중",
+       "meta": "레시피 PDF 모음 코너 (놀이터에서 연결)",
+       "url": "https://ymi9595-tech.github.io/ymi9595/kfood-pdf/"
+      },
+      {
+       "name": "나만의 아이디어 창고 (이 페이지)",
+       "status": "비공개 경로",
+       "meta": "noindex·noarchive · 검색 노출 없음 · 이 화면",
+       "url": "https://ymi9595-tech.github.io/ymi9595/vault-ideas-k9m4/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contests",
+   "icon": "🏆",
+   "title": "공모전 현황 & 일정",
+   "groups": [
+    {
+     "label": "접수 완료 (발표일 순)",
+     "items": [
+      {
+       "name": "한국화훼자조금 AI 영상",
+       "status": "접수 완료",
+       "meta": "「물밑은 바빠도, 꽃으로 우아하게」 30초 · 총상금 250만 원",
+       "deadline": "2026-11-30",
+       "announce": "2026-12-03"
+      },
+      {
+       "name": "신월곡1구역 상가·아파트 네이밍",
+       "status": "접수 완료",
+       "meta": "ORVION AVENUE(상가) / ORVION 47(아파트) · 1인 1점",
+       "deadline": "2026-11-30",
+       "announce": "2026-12-04"
+      },
+      {
+       "name": "저상 좌석버스 네이밍·아이콘",
+       "status": "접수 완료",
+       "meta": "「함께타 버스」 · 이메일 접수(자필서명 포함)",
+       "deadline": "2026-11-29",
+       "announce": "2026-12-07"
+      },
+      {
+       "name": "서울미래인재재단 캐릭터·숏츠멘터리",
+       "status": "접수 완료",
+       "meta": "캐릭터 「이음(Ieum)」(SFF2026-0194) · 숏츠 「탄소 잡는 건축가」",
+       "announce": "2026-12-10"
+      },
+      {
+       "name": "충남 자치경찰위 교통안전 포스터 2건",
+       "status": "접수 완료",
+       "meta": "「가볍게 탔다가 무겁게 다칩니다」·「느려도 괜찮습니다, 우리가 기다릴게요」 · A2 300dpi · 발표일 별도 공지",
+       "deadline": "2026-12-11"
+      },
+      {
+       "name": "종근당 깨노니 CM송 가요제",
+       "status": "접수 완료",
+       "meta": "숏폼 출품 · AI 제작증빙 첨부 · 본선 12-14 10:00",
+       "announce": "2026-12-25"
+      },
+      {
+       "name": "경륜·경정 건전화 공모전 4건",
+       "status": "접수 완료",
+       "meta": "슬로건 2건 + 포스터 「선 넘기 전, 잠시 멈춤!」·「설렘은 가볍게, 일상은 든든하게」",
+       "announce": "2026-12-18"
+      },
+      {
+       "name": "밀양아리랑대축제 포스터",
+       "status": "접수 완료",
+       "meta": "「선율 위의 영남루」 (v12)",
+       "announce": "2026-12-18"
+      },
+      {
+       "name": "제60회 단종문화제 슬로건",
+       "status": "접수 완료",
+       "meta": "「영월에 심은 기억」",
+       "announce": "2026-12-24"
+      },
+      {
+       "name": "한국세라믹기술원 AI 영상",
+       "status": "접수 완료",
+       "meta": "《세라믹을 기소합니다!》 55.7초 · 12월 발표(12.5~12.11 선정 후 개별 통보)"
+      },
+      {
+       "name": "국세청 근로·자녀장려금 숏폼",
+       "status": "접수 완료",
+       "meta": "〈과자값을 사수하라!〉 56.47초 · 12월 발표(홈페이지 공지·개별 통보)"
+      },
+      {
+       "name": "세종사이버대 「AI 불씨」 트랙1",
+       "status": "접수 완료",
+       "meta": "《SEED OF TOMORROW》 이미지 1컷 · 본선 발표 12-26 15:00 · 결선 2027-01-23",
+       "deadline": "2026-12-20",
+       "announce": "2026-12-26"
+      },
+      {
+       "name": "개인정보 보호 숏폼",
+       "status": "접수 완료",
+       "meta": "'내 기기 찾기' 원격 잠금 57.94초 · 심사 12.1~12.4 · 12월 중순 발표"
+      },
+      {
+       "name": "보건복지부 정책 브랜드",
+       "status": "접수 완료(추첨)",
+       "meta": "「먼저봄」 · 참가자 100명 추첨 3만 원",
+       "deadline": "2026-12-04"
+      },
+      {
+       "name": "창업진흥원 원스톱 지원센터 슬로건",
+       "status": "접수 완료(추첨)",
+       "meta": "「창업의 모든 질문, 한 곳에서 답하다」 · 250명 추첨 커피 기프티콘",
+       "deadline": "2026-11-22"
+      },
+      {
+       "name": "무안군 라우드소싱 #39·#40",
+       "status": "심사 대기",
+       "meta": "2점 · 12월 중 발표 · 수상 대비 원본·작품설명서 보관"
+      }
+     ]
+    },
+    {
+     "label": "준비 중",
+     "items": [
+      {
+       "name": "CLIIP AI 웹툰 영상화",
+       "status": "준비 중",
+       "meta": "진행 캐릭터 선택 대기 · 마감 표기가 공고마다 달라 접수 전 재확인"
+      },
+      {
+       "name": "홍인삼 공모전",
+       "status": "신청 링크 수령 (제출 대기)",
+       "meta": "11-27 담당자 회신으로 새 구글폼 링크 수령 · 참가신청서 제출 대기"
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

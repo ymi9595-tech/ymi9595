@@ -1,0 +1,229 @@
+/* ==========================================================================
+   assets/map3d.css — 입체 한반도 360° 지도 (assets/map3d.js)
+   파스텔 스티커 스타일을 그대로 잇습니다. 낮/밤 두 벌의 색만 바꿔 끼웁니다.
+   ========================================================================== */
+
+.m3d{
+  max-width:var(--max);margin:clamp(30px,4.6vw,58px) auto 0;padding:0 var(--pad);
+  scroll-margin-top:calc(var(--top-h) + 12px);
+}
+.m3d-head{display:flex;flex-direction:column;gap:7px}
+.m3d-kicker{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  padding:5px 13px 5px 7px;border-radius:999px;background:rgba(255,255,255,.9);border:1px solid #fff;
+  box-shadow:0 12px 22px -20px rgba(150,100,130,.9);
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);font-weight:800;line-height:1}
+.m3d-kicker b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;
+  background:linear-gradient(145deg,#FFD9C4,#FFB59B);color:#8E3A22;font-size:11px;letter-spacing:0}
+.m3d-head h2{margin:0;font-size:clamp(20px,2.7vw,29px);line-height:1.24;letter-spacing:-.036em;font-weight:800;max-width:32ch;text-wrap:balance}
+.m3d-head p{margin:0;font-size:12.8px;line-height:1.66;color:var(--ink-2);max-width:66ch}
+
+/* --------------------------------------------------------------- 무대 */
+.m3d-stage{
+  position:relative;margin:16px 0 0;border-radius:30px;overflow:hidden;isolation:isolate;
+  height:clamp(430px,54vw,620px);
+  background:
+    radial-gradient(120% 90% at 50% 2%,#EAF4FF 0%,rgba(234,244,255,0) 60%),
+    radial-gradient(90% 70% at 10% 100%,#DFEDFB 0%,rgba(223,237,251,0) 64%),
+    radial-gradient(100% 80% at 94% 86%,#DAE7FB 0%,rgba(218,231,251,0) 62%),
+    linear-gradient(178deg,#F2F8FF 0%,#E5F0FD 42%,#DAE8FA 74%,#D6E8F6 100%);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 30px 60px -40px rgba(140,95,120,.55),inset 0 1px 0 rgba(255,255,255,.9);
+  transition:background .8s ease, box-shadow .8s ease;
+  touch-action:pan-y;
+}
+.m3d-stage.is-night{
+  background:
+    radial-gradient(120% 90% at 50% 2%,#232a52 0%,rgba(35,42,82,0) 60%),
+    radial-gradient(90% 70% at 10% 100%,#2a2350 0%,rgba(42,35,80,0) 64%),
+    radial-gradient(100% 80% at 94% 86%,#12324a 0%,rgba(18,50,74,0) 62%),
+    linear-gradient(178deg,#151834 0%,#1b1f42 44%,#1d2448 72%,#132a3d 100%);
+  box-shadow:0 30px 70px -40px rgba(24,22,60,.85),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.m3d-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;
+  cursor:grab;outline:none;z-index:2}
+.m3d-stage canvas:active{cursor:grabbing}
+.m3d-stage canvas:focus-visible{outline:3px solid rgba(255,126,95,.6);outline-offset:-4px;border-radius:30px}
+
+/* 위아래로 부드럽게 사라지는 테두리 — 종이 위에 얹은 느낌 */
+.m3d-vig{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:30px;
+  box-shadow:inset 0 0 30px 0 rgba(226,240,255,.28);transition:box-shadow .8s ease}
+.m3d-stage.is-night .m3d-vig{box-shadow:inset 0 0 70px 22px rgba(10,12,32,.75)}
+
+/* ------------------------------------------------------------- 버튼들 */
+.m3d-tools{position:absolute;top:13px;right:13px;z-index:6;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 26px)}
+.m3d-tool{display:inline-flex;align-items:center;gap:5px;height:33px;padding:0 11px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.8);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font-size:11.5px;font-weight:800;color:var(--ink);letter-spacing:0;line-height:1;
+  box-shadow:0 10px 20px -18px rgba(120,80,110,.9);
+  transition:transform .3s var(--spring),background .2s,color .2s}
+.m3d-tool:hover{transform:translateY(-2px)}
+.m3d-tool:active{transform:scale(.95)}
+.m3d-tool .em{font-size:13px;line-height:1}
+.m3d-tool[aria-pressed="true"]{background:linear-gradient(145deg,#FFA98A,#F0704C);color:#fff;border-color:transparent;
+  box-shadow:0 12px 22px -14px rgba(240,105,72,.9)}
+.m3d-stage.is-night .m3d-tool{background:rgba(28,32,62,.62);border-color:rgba(255,255,255,.16);color:#E7E6FF;
+  box-shadow:0 10px 22px -16px rgba(0,0,0,.8)}
+.m3d-stage.is-night .m3d-tool[aria-pressed="true"]{background:linear-gradient(145deg,#7E8BFF,#5560E0);color:#fff;border-color:transparent}
+
+/* ------------------------------------------------------------- 바다 이름 · 나침반 */
+.m3d-decals{position:absolute;inset:0;z-index:3;pointer-events:none}
+.m3d-sea{position:absolute;left:0;top:0;white-space:nowrap;font-size:10px;font-weight:800;letter-spacing:.2em;
+  color:rgba(44,88,136,.5);text-transform:uppercase;transition:opacity .45s ease;
+  text-shadow:0 1px 0 rgba(255,255,255,.55);will-change:transform,opacity}
+.m3d-stage.is-night .m3d-sea{color:rgba(150,188,238,.48);text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.m3d-compass{position:absolute;left:14px;bottom:14px;width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.42);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:0 10px 20px -16px rgba(120,80,110,.9);
+  transform:rotate(var(--rot,0deg));transition:transform .12s linear}
+.m3d-compass::before{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;
+  border-radius:50%;border:1px dashed rgba(140,110,145,.28)}
+.m3d-compass b{position:absolute;top:2.5px;left:50%;transform:translateX(-50%);
+  font-size:8.5px;font-weight:800;letter-spacing:.04em;color:#B0563C;line-height:1;font-family:inherit}
+.m3d-compass i{position:absolute;left:50%;top:50%;width:0;height:0;
+  border-left:3.6px solid transparent;border-right:3.6px solid transparent;border-bottom:12px solid #E2603F;
+  transform:translate(-50%,-100%);filter:drop-shadow(0 1px 1px rgba(150,60,40,.35))}
+.m3d-stage.is-night .m3d-compass{background:rgba(24,28,56,.55);border-color:rgba(255,255,255,.16)}
+
+/* --------------------------------------------------------------- 라벨 */
+.m3d-leads{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+.m3d-leads line{opacity:.55;stroke-dasharray:2.2 2.6;filter:drop-shadow(0 1px 1px rgba(255,255,255,.7))}
+.m3d-stage.is-night .m3d-leads line{opacity:.5;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.m3d-labels{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.m3d-lab{position:absolute;left:0;top:0;pointer-events:auto;display:inline-flex;align-items:center;gap:5px;
+  padding:2px 8px 2px 6px;border-radius:999px;white-space:nowrap;cursor:pointer;transform-origin:50% 100%;
+  border:1px solid rgba(255,255,255,.92);background:rgba(255,255,255,.9);color:var(--ink);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  font-family:inherit;font-size:11.5px;font-weight:800;line-height:1.5;letter-spacing:-.01em;
+  box-shadow:0 8px 18px -12px rgba(90,55,100,.65);
+  transition:background .18s,color .18s,opacity .22s,border-color .18s;
+  will-change:transform,opacity}
+.m3d-lab .dot{width:6px;height:6px;border-radius:50%;flex:none;background:var(--tc,#F0704C);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--tc,#F0704C) 22%,transparent)}
+.m3d-lab:hover{color:var(--coral-deep);border-color:#FFC9B4}
+.m3d-lab[aria-current="true"]{background:var(--tc,#F0704C);color:#fff;border-color:transparent;
+  box-shadow:0 12px 24px -12px color-mix(in srgb,var(--tc,#F0704C) 70%,transparent)}
+.m3d-lab[aria-current="true"] .dot{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.m3d-stage.is-night .m3d-lab{background:rgba(26,30,58,.72);border-color:rgba(255,255,255,.18);color:#EDEBFF}
+.m3d-stage.is-night .m3d-lab[aria-current="true"]{background:var(--tc,#F0704C);color:#0F1230}
+
+/* --------------------------------------------------------------- 안내 */
+.m3d-hint{position:absolute;left:50%;bottom:13px;transform:translateX(-50%);z-index:5;
+  display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;pointer-events:none;
+  background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.9);color:var(--ink-2);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  font-size:11px;font-weight:700;line-height:1;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;
+  box-shadow:0 10px 22px -18px rgba(120,80,110,.9);transition:opacity .5s ease,transform .5s ease}
+.m3d-hint .em{font-size:12px}
+.m3d-stage.is-used .m3d-hint{opacity:0;transform:translateX(-50%) translateY(6px)}
+.m3d-stage.is-night .m3d-hint{background:rgba(24,28,56,.7);border-color:rgba(255,255,255,.14);color:#CFCDF0}
+
+/* ----------------------------------------------------------- 정보 카드 */
+.m3d-card{position:absolute;z-index:7;right:13px;top:56px;width:min(326px,calc(100% - 26px));
+  padding:13px 13px 12px;border-radius:22px;overflow:hidden;
+  background:rgba(255,252,248,.95);border:1px solid #fff;
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:0 26px 50px -30px rgba(110,70,110,.75);
+  animation:m3dcard .34s var(--spring) both}
+@keyframes m3dcard{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.m3d-stage.is-fallback .m3d-load{display:none}
+.m3d-card[hidden]{display:none}
+.m3d-stage.is-night .m3d-card{background:rgba(20,23,48,.94);border-color:rgba(255,255,255,.14);color:#EDEBFF;
+  box-shadow:0 26px 54px -26px rgba(0,0,0,.85)}
+.m3d-card-x{position:absolute;right:9px;top:9px;z-index:2;width:26px;height:26px;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(94,64,96,.14);background:rgba(255,255,255,.86);color:var(--ink-2);
+  display:grid;place-items:center;font-size:13px;line-height:1;padding:0}
+.m3d-card-x:hover{color:var(--coral-deep);border-color:#FFC9B4}
+.m3d-stage.is-night .m3d-card-x{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#DAD8F5}
+.m3d-card-photo{position:relative;height:104px;border-radius:15px;overflow:hidden;background:#EFE7E0}
+.m3d-card-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.m3d-card-photo::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,10,20,0) 45%,rgba(30,15,30,.5));}
+.m3d-card-photo b{position:absolute;left:9px;bottom:7px;z-index:2;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.m3d-card h3{margin:10px 2px 0;font-size:18px;line-height:1.2;letter-spacing:-.03em;font-weight:800;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.m3d-card h3 em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:0;color:var(--ink-3)}
+.m3d-stage.is-night .m3d-card h3 em{color:#A9A6D0}
+.m3d-card .tag{margin:4px 2px 0;font-size:12px;line-height:1.55;color:var(--ink-2)}
+.m3d-stage.is-night .m3d-card .tag{color:#BCB9DE}
+.m3d-spots{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.m3d-spots li{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;
+  background:#FFF3EA;border:1px solid rgba(255,180,150,.4);color:#A34A2C;font-size:10.8px;font-weight:700;line-height:1.3}
+.m3d-stage.is-night .m3d-spots li{background:rgba(255,158,125,.14);border-color:rgba(255,158,125,.3);color:#FFC3A8}
+.m3d-card .meta{display:flex;align-items:center;gap:6px;margin:10px 2px 0;font-size:10.8px;color:var(--ink-3);font-weight:700;flex-wrap:wrap}
+.m3d-card .meta i{font-style:normal;opacity:.5}
+.m3d-stage.is-night .m3d-card .meta{color:#9E9BC4}
+.m3d-go{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:11px 0 0;padding:10px 13px;
+  border-radius:14px;text-decoration:none;color:#fff;font-size:12.5px;font-weight:800;
+  background:linear-gradient(145deg,#FFA98A,#F0704C);
+  box-shadow:0 14px 24px -16px rgba(240,105,72,.95),inset 0 2px 0 rgba(255,255,255,.32)}
+.m3d-go:hover{filter:brightness(1.03)}
+.m3d-go .ar{font-size:14px;line-height:1}
+.m3d-themes{display:flex;gap:5px;flex-wrap:wrap;margin:9px 0 0}
+.m3d-themes a{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;
+  background:rgba(255,255,255,.9);border:1px solid var(--line-2);color:var(--ink-2);
+  font-size:10.5px;font-weight:700;text-decoration:none;line-height:1.4}
+.m3d-themes a:hover{border-color:#FFC9B4;color:var(--coral-deep)}
+.m3d-stage.is-night .m3d-themes a{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#C7C4E8}
+.m3d-card .lbl{display:block;margin:11px 2px 0;font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.m3d-stage.is-night .m3d-card .lbl{color:#8F8CBC}
+
+/* -------------------------------------------------------------- 도시 칩 */
+.m3d-chips{display:flex;gap:6px;overflow-x:auto;padding:11px 2px 4px;scrollbar-width:none;-ms-overflow-style:none}
+.m3d-chips::-webkit-scrollbar{display:none}
+.m3d-chip{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 12px 7px 10px;border-radius:999px;cursor:pointer;
+  border:1px solid #fff;background:#fff;color:var(--ink-2);font-family:inherit;font-size:11.8px;font-weight:800;line-height:1;
+  box-shadow:0 10px 18px -18px rgba(150,100,130,.9);
+  transition:transform .3s var(--spring),color .2s,border-color .2s,background .2s}
+.m3d-chip:hover{transform:translateY(-2px);color:var(--coral-deep);border-color:#FFD3C0}
+.m3d-chip .d{width:7px;height:7px;border-radius:50%;background:var(--tc,#F0704C)}
+.m3d-chip[aria-pressed="true"]{background:var(--tc,#F0704C);border-color:transparent;color:#fff;
+  box-shadow:0 12px 22px -16px color-mix(in srgb,var(--tc,#F0704C) 80%,transparent)}
+.m3d-chip[aria-pressed="true"] .d{background:#fff}
+
+/* ------------------------------------------------------------ 로딩·폴백 */
+.m3d-load{position:absolute;inset:0;z-index:5;display:grid;place-items:center;gap:10px;text-align:center;
+  color:var(--ink-3);font-size:11.5px;font-weight:700;letter-spacing:.02em;pointer-events:none;
+  transition:opacity .5s ease}
+.m3d-load span{display:inline-flex;align-items:center;gap:8px}
+.m3d-load i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(240,112,76,.28);border-top-color:#F0704C;
+  animation:m3dspin .9s linear infinite}
+@keyframes m3dspin{to{transform:rotate(360deg)}}
+.m3d-stage.is-ready .m3d-load{opacity:0}
+.m3d-fallback{position:absolute;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;padding:20px;text-align:center;background:linear-gradient(170deg,#FFF8F1,#F4F7FF 70%,#EFFBF4)}
+.m3d-stage.is-fallback .m3d-fallback{display:flex}
+.m3d-stage.is-fallback .m3d-hint,.m3d-stage.is-fallback .m3d-tools{display:none}
+.m3d-fallback svg{width:min(540px,94%);height:auto;filter:drop-shadow(0 14px 22px rgba(120,90,120,.18))}
+.m3d-fallback b{font-size:13px;color:var(--ink)}
+.m3d-fallback p{margin:0;font-size:11.5px;color:var(--ink-2);max-width:34ch;line-height:1.6}
+
+/* --------------------------------------------------------------- 모바일 */
+@media(max-width:860px){
+  .m3d-head h2{max-width:none}
+  .m3d-stage{height:min(74vh,540px);border-radius:24px}
+  .m3d-stage canvas:focus-visible,.m3d-vig{border-radius:24px}
+  .m3d-tools{top:10px;right:10px;gap:5px}
+  .m3d-tool{height:31px;padding:0 10px;font-size:11px}
+  .m3d-card{left:9px;right:9px;top:auto;bottom:9px;width:auto;max-height:min(52%,300px);overflow:auto;
+    padding:11px 11px 11px;border-radius:20px}
+  .m3d-card-photo{height:72px}
+  .m3d-card h3{margin-top:8px}
+  .m3d-card .tag{font-size:11.5px}
+  .m3d-hint{bottom:auto;top:52px;font-size:10.5px;padding:6px 11px}
+  .m3d-stage.is-open .m3d-hint{opacity:0}
+}
+@media(max-width:420px){
+  .m3d-tool .tx{display:none}
+  .m3d-tool{padding:0 9px}
+  .m3d-card h3{font-size:16.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .m3d-card{animation:none}
+  .m3d-lab,.m3d-tool,.m3d-chip{transition:none}
+}
+
+/* 싱가포르 지도 라벨 — 여섯 개가 모여도 겹치지 않게 조금 작게 */
+.m3d-lab{font-size:10.6px;padding:2px 6px 2px 5px}
+@media(max-width:420px){.m3d-lab{font-size:10.4px}}
