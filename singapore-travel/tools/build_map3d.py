@@ -491,6 +491,8 @@ s = s.replace("""    if (world.jeju) {
     }
 """, "")
 
-s = s.replace("    HOME.radius = need * 0.92;", "    HOME.radius = need * 0.90;")
+s = s.replace("    HOME.radius = need;", """    var fr = camera.fov * Math.PI / 360;
+    var hw = 12.6, hd = 8.4;
+    HOME.radius = Math.max(hw / (Math.tan(fr) * camera.aspect), hd / Math.tan(fr)) * (narrow() ? 0.88 : 1.02);""")
 open(DST, "w", encoding="utf-8").write(s)
 print("wrote", DST, len(s) // 1024, "KB")

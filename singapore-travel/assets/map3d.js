@@ -477,7 +477,9 @@
       }
       if (hi > need) need = hi;
     }
-    HOME.radius = need;
+    var fr = camera.fov * Math.PI / 360;
+    var hw = 12.6, hd = 8.4;
+    HOME.radius = Math.max(hw / (Math.tan(fr) * camera.aspect), hd / Math.tan(fr)) * (narrow() ? 0.88 : 1.02);
     if (!state.anim) {
       state.cam.theta = HOME.theta; state.cam.phi = HOME.phi;
       state.cam.radius = HOME.radius; state.cam.tx = HOME.tx; state.cam.ty = HOME.ty; state.cam.tz = HOME.tz;
