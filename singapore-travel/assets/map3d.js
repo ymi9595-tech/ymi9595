@@ -20,12 +20,12 @@
      ====================================================================== */
   /* off: 조형물을 핀에서 얼마나 비껴 둘지(지도 단위), lbl: 라벨을 어느 쪽에 붙일지(px) */
   var PLACES = [
-    { id: 'marina',    lat: 1.2834, lon: 103.8607, model: 'marina',   off: [-1.05,  0.55], rot:  0.22, lbl: [ 30, -12] },
-    { id: 'sentosa',   lat: 1.2492, lon: 103.8300, model: 'sentosa',  off: [-0.15,  0.10], rot: -0.25, ms: 0.86, lbl: [-30,  10] },
-    { id: 'chinatown', lat: 1.2815, lon: 103.8443, model: 'chinatown', off: [-0.98,  0.18], rot:  0.42, lbl: [-32,  -6] },
-    { id: 'kampong',   lat: 1.3050, lon: 103.8540, model: 'kampong',  off: [ 0.95,  0.70], rot: -0.36, lbl: [ 30,  10] },
-    { id: 'orchard',   lat: 1.3040, lon: 103.8320, model: 'orchard',  off: [-0.95,  0.65], rot:  0.28, lbl: [-30,   8] },
-    { id: 'changi',    lat: 1.3560, lon: 103.9880, model: 'jewel',    off: [-0.62,  0.35], rot: -0.30, lbl: [ 26, -10] }
+    { id: 'marina',    lat: 1.2834, lon: 103.8607, model: 'marina',   off: [-1.35,  0.72], rot:  0.22, lbl: [ 30, -12] },
+    { id: 'sentosa',   lat: 1.2492, lon: 103.8300, model: 'sentosa',  off: [ 0.00,  0.02], rot: -0.25, ms: 0.60, lbl: [-30,  10] },
+    { id: 'chinatown', lat: 1.2815, lon: 103.8443, model: 'chinatown', off: [-0.95,  0.80], rot:  0.42, lbl: [-32,  -6] },
+    { id: 'kampong',   lat: 1.3050, lon: 103.8540, model: 'kampong',  off: [ 1.15,  0.62], rot: -0.36, lbl: [ 30,  10] },
+    { id: 'orchard',   lat: 1.3040, lon: 103.8320, model: 'orchard',  off: [-1.05,  1.00], rot:  0.28, lbl: [-30,   8] },
+    { id: 'changi',    lat: 1.3560, lon: 103.9880, model: 'jewel',    off: [-0.75,  0.30], rot: -0.30, lbl: [ 26, -10] }
   ];
 
   /* 바다 이름 — 지도 여백을 채우는 지명 (동·서·남) */
@@ -165,11 +165,11 @@
 
   var state = {
     night: 0, nightTarget: 0, auto: true, hover: null, sel: null, engaged: false,
-    cam: { theta: -0.52, phi: 0.84, radius: 40, tx: 0.4, ty: 1.1, tz: 0.4 },
+    cam: { theta: 0.02, phi: 0.84, radius: 34, tx: 0.4, ty: 1.0, tz: 0.4 },
     anim: null, used: false, intro: true, t: 0, lastFrame: 0
   };
   /* HOME 은 지형을 만든 뒤 실제 해안선에 맞춰 다시 계산합니다(computeHome) */
-  var HOME = { theta: -0.52, phi: 0.84, radius: 40, tx: 0.4, ty: 1.1, tz: 0.4 };
+  var HOME = { theta: 0.02, phi: 0.84, radius: 34, tx: 0.4, ty: 1.0, tz: 0.4 };
   var narrow = function () { return stage.clientWidth < 760; };
 
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -407,7 +407,7 @@
   var STEPS = [0xD8D5A0, 0xC7CC8C, 0xB4C27C, 0xA1B46E, 0x8DA362, 0x7B9258, 0x6C814E, 0xA39B8F, 0xC6C0B6];
 
   var world = {};   /* 만들어 둔 것들 */
-  var PIN_H = 1.35; /* 핀 기둥 높이 */
+  var PIN_H = 1.10; /* 핀 기둥 높이 */
 
   /* ------------------------------------------------------------ 구도 맞춤
      해안선 점들을 화면 투영해 보고, 여백 안에 다 들어오는 가장 가까운
@@ -477,7 +477,7 @@
       }
       if (hi > need) need = hi;
     }
-    HOME.radius = need * 0.90;
+    HOME.radius = need;
     if (!state.anim) {
       state.cam.theta = HOME.theta; state.cam.phi = HOME.phi;
       state.cam.radius = HOME.radius; state.cam.tx = HOME.tx; state.cam.ty = HOME.ty; state.cam.tz = HOME.tz;
@@ -1051,7 +1051,6 @@
   var MODELS = {
     /* 마리나 베이 — 샌즈 세 기둥과 배 모양 전망대, 슈퍼트리, 플라이어 */
     marina: function (b, L) {
-      put(b, G.box(1.70, 0.07, 1.05), 0xE9E1CB, 0, 0.035, 0);
       /* 세 기둥 */
       put(b, G.box(0.20, 0.92, 0.15), 0xE6E0EF, -0.40, 0.53, -0.03, 0, 0, -0.045);
       put(b, G.box(0.20, 0.92, 0.15), 0xEFE9F6, 0.00, 0.53, -0.03);
@@ -1089,7 +1088,6 @@
 
     /* 센토사 — 케이블카와 야자수, 해변 */
     sentosa: function (b, L) {
-      put(b, G.box(1.55, 0.06, 0.95), 0xF0E4C4, 0, 0.03, 0);
       /* 언덕 */
       put(b, G.cone(0.62, 0.30, 10), 0xB9D19A, -0.25, 0.19, -0.10);
       /* 케이블카 두 다리 */
@@ -1117,7 +1115,6 @@
 
     /* 차이나타운 — 셔터하우스와 사원 */
     chinatown: function (b, L) {
-      put(b, G.box(1.55, 0.06, 0.90), 0xE9DFC9, 0, 0.03, 0);
       var cols = [0xE8B7A2, 0xE7D3A8, 0xC8D9C0, 0xE3C3CE];
       for (var i = 0; i < 4; i++) {
         var x = -0.60 + i * 0.36;
@@ -1145,7 +1142,6 @@
 
     /* 캄퐁 글램 — 술탄 모스크와 셔터하우스 */
     kampong: function (b, L) {
-      put(b, G.box(1.50, 0.06, 0.95), 0xE9DFC9, 0, 0.03, 0);
       /* 모스크 */
       put(b, G.box(0.62, 0.24, 0.46), 0xF1E8D4, 0, 0.18, -0.10);
       put(b, G.box(0.70, 0.05, 0.52), 0xFBF4E4, 0, 0.32, -0.10);
@@ -1174,7 +1170,6 @@
 
     /* 오차드 — 유리 타워와 가로수 */
     orchard: function (b, L) {
-      put(b, G.box(1.45, 0.06, 0.85), 0xE9E1CC, 0, 0.03, 0);
       /* ION — 둥근 타워 */
       put(b, G.cyl(0.26, 0.30, 0.72, 14), 0xC9D6E4, -0.15, 0.40, -0.05);
       put(b, G.cyl(0.27, 0.31, 0.06, 14), 0xE8EEF5, -0.15, 0.79, -0.05);
@@ -1197,7 +1192,6 @@
 
     /* 주얼 창이 — 유리 돔과 폭포, 관제탑 */
     jewel: function (b, L) {
-      put(b, G.box(1.55, 0.06, 1.00), 0xE7E3D6, 0, 0.03, 0);
       /* 유리 돔 */
       put(b, G.sph(0.46, 18, 12), 0xBFD9E8, 0, 0.10, 0.02, 0, 0, 0, [1.30, 0.72, 1.05]);
       put(b, G.tor(0.47, 0.018, 5, 26), 0xE8F2F8, 0, 0.10, 0.02, Math.PI / 2, 0, 0, [1.28, 1.0, 1]);
@@ -1250,7 +1244,7 @@
         var mgY = groundAt(x + p.off[0], z + p.off[1]) - y;
         mg.position.set(p.off[0], Math.max(mgY, -0.22), p.off[1]);
         mg.castShadow = false; mg.receiveShadow = true;   /* 모형 그림자는 그림자 지도에서 자국을 남겨 끕니다 */
-        mg.scale.setScalar((narrow() ? 1.24 : 1.52) * (p.ms || 1));
+        mg.scale.setScalar((narrow() ? 1.02 : 1.16) * (p.ms || 1));
         mg.rotation.y = p.rot !== undefined ? p.rot : -0.25;
         (world.modelMats || (world.modelMats = [])).push(mg.material);
         grp.add(mg);
