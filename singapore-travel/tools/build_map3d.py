@@ -492,14 +492,18 @@ s = s.replace("""    if (world.jeju) {
 """, "")
 
 s = s.replace("    HOME.radius = need;", "    HOME.radius = homeRadius();")
-s = s.replace("var snapR = 0.62 * cellW;", "var snapR = 0.999 * cellW;")
-s = s.replace("  function homeTarget() {", """  function homeRadius() {
-    var fr = camera.fov * Math.PI / 360;
-    var hw = 12.6, hd = 8.4;
-    return Math.max(hw / (Math.tan(fr) * camera.aspect), hd / Math.tan(fr)) * (narrow() ? 0.88 : 1.02);
-  }
-
-  function homeTarget() {""")
-s = s.replace("radius: HOME.radius * (narrow() ? 1.04 : 1.0),", "radius: homeRadius() * (narrow() ? 1.04 : 1.0),")
+s = s.replace("var snapR = 0.62 * cellW;", "var snapR = 0.18 * cellW;")
+s = s.replace("var mainOut = offsetRing(main, 0.06);", "var mainOut = offsetRing(main, 0.16);")
+s = s.replace("buildSkirt(mainOut, 0.070, -1.15);", "buildSkirt(mainOut, 0.105, -1.15);")
+s = s.replace("""    var els = labelsBox.querySelectorAll('.m3d-lab');
+    for (var k = 0; k < els.length; k++) labelEls[els[k].getAttribute('data-city')] = els[k];""",
+"""    var els = labelsBox.querySelectorAll('.m3d-lab');
+    for (var k = 0; k < els.length; k++) {
+      var elx = els[k], idk = elx.getAttribute('data-city');
+      labelEls[idk] = elx;
+      elx.style.display = '';
+      labelW[idk] = elx.offsetWidth || 60;
+      labelH[idk] = elx.offsetHeight || 20;
+    }""")
 open(DST, "w", encoding="utf-8").write(s)
 print("wrote", DST, len(s) // 1024, "KB")

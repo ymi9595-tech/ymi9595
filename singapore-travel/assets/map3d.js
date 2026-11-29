@@ -252,7 +252,13 @@
     labelEls = {};
     labelW = {}; labelH = {};
     var els = labelsBox.querySelectorAll('.m3d-lab');
-    for (var k = 0; k < els.length; k++) labelEls[els[k].getAttribute('data-city')] = els[k];
+    for (var k = 0; k < els.length; k++) {
+      var elx = els[k], idk = elx.getAttribute('data-city');
+      labelEls[idk] = elx;
+      elx.style.display = '';
+      labelW[idk] = elx.offsetWidth || 60;
+      labelH[idk] = elx.offsetHeight || 20;
+    }
     renderLeads();
   }
   var labelEls = {};
@@ -754,7 +760,7 @@
         var inside = (ci % 2) === 1;
         var d = dist(x, z);
         /* 해안선에 딱 붙은 점은 고리 위로 스냅 — 격자 계단을 없앱니다 */
-        var snapR = 0.999 * cellW;
+        var snapR = 0.18 * cellW;
         var h, vx = x, vz = z;
         if (d < snapR) {
           h = 0.05; inside = true;
@@ -964,8 +970,8 @@
         function (x, z) { return ridgeHeight(x, z); });
       world.main = t;
       world.contour = null;   /* 낮은 섬이라 등고선은 두지 않습니다 */
-      var mainOut = offsetRing(main, 0.06);
-      buildSkirt(mainOut, 0.070, -1.15);
+      var mainOut = offsetRing(main, 0.16);
+      buildSkirt(mainOut, 0.105, -1.15);
       coastLine(mainOut, 0.115, 0xFFFBEE, 0.9);
       buildFoam(main);
     }
@@ -1430,16 +1436,10 @@
     };
   }
 
-  function homeRadius() {
-    var fr = camera.fov * Math.PI / 360;
-    var hw = 12.6, hd = 8.4;
-    return Math.max(hw / (Math.tan(fr) * camera.aspect), hd / Math.tan(fr)) * (narrow() ? 0.88 : 1.02);
-  }
-
   function homeTarget() {
     return {
       theta: HOME.theta, phi: HOME.phi,
-      radius: homeRadius() * (narrow() ? 1.04 : 1.0),
+      radius: HOME.radius * (narrow() ? 1.04 : 1.0),
       tx: HOME.tx, ty: HOME.ty, tz: HOME.tz
     };
   }
