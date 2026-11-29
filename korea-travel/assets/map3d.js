@@ -695,9 +695,9 @@
 
   /* 고도 → 색 — 해안 모래 · 평야 · 구릉 · 산 · 바위 · 눈, 경사면은 바위빛 */
   var BAND = [
-    [0.16, 0xE9DFC0], [0.55, 0xD0D7A4], [0.95, 0xBCCC8C], [1.45, 0xA7C07A],
-    [1.95, 0x92AF6C], [2.45, 0x85A05F], [2.95, 0x7C9255], [3.32, 0x9A9082],
-    [3.66, 0xBDB4A4], [3.98, 0xEAE6DD]
+    [0.08, 0xE8DDBE], [0.30, 0xCFD6A2], [0.60, 0xBDCB8A], [1.05, 0xA9C079],
+    [1.55, 0x96B26D], [2.05, 0x88A362], [2.55, 0x7E9657], [3.00, 0x868F5C],
+    [3.35, 0x9E9384], [3.70, 0xC4BCAE], [3.95, 0xE8E4DB]
   ];
   var tmpCol = null, cA = null, cB = null, cC = null, sandCol = null, rockCol = null;
   function terrainColor(h, d, slope, n, x, z) {
