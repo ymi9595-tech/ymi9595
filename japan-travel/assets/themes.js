@@ -594,3 +594,59 @@ const THEMES = [
   tip: { ko: '삿포로 눈 축제 기간(2월 초)에는 숙소가 몇 달 전에 매진됩니다. 최소 두 달 전에 예약하세요.', ja: '札幌雪まつり期間（2月上旬）には、宿泊施設が数ヶ月前に完売となります。少なくとも2か月前に予約してください。', zh: '札幌冰雪节（二月初）期间，住宿会提前几个月售完。至少提前两个月预订。', en: 'During the snow festival in early February, rooms sell out months ahead — book at least two months out.' }
 }
 ];
+
+/* --------------------------------------------------------------------------
+   UI strings for the theme layer (테마 화면에서만 쓰는 문구 — data.js 의 UI 에 합칩니다)
+   -------------------------------------------------------------------------- */
+Object.assign(UI.ko, {
+  navCity: '도시별 여행',
+  navTheme: '테마별 당일 코스',
+  navOpen: '메뉴 열기',
+  navClose: '메뉴 닫기',
+  sideHint: '가고 싶은 곳을 누르면 하루 코스가 바로 열립니다.',
+  quickCity: '도시',
+  quickTheme: '테마',
+  ariaQuick: '빠른 이동',
+  sideCount: (n) => `${n}곳`,
+  themeTitle: '무엇을 하러 갈까요?',
+  themeSub: '온천과 료칸, 시장과 미식, 야경, 애니메이션 성지, 교토와 나라, 첫 일본 여행, 후지산, 홋카이도 — 여덟 가지 테마마다 대표 추천지와 당일 하루 코스가 있습니다.',
+  themeCount: (n) => `테마 ${n}가지`,
+  themeTag: '테마',
+  heroThemeBtn: '테마 전체 보기',
+  placesTitle: '대표 추천지',
+  placesSub: '지역으로 골라 보세요. 위치와 조건을 함께 적었습니다.',
+  placesCount: (n) => `${n}곳`,
+  condsTitle: '핵심 조건',
+  themeBack: '테마 목록',
+  nextTheme: '다른 테마',
+  nextCity: '다른 도시',
+  regionAll: '전체',
+  allThemes: '테마 전체',
+  dayTheme: '테마 하루 코스'
+});
+Object.assign(UI.en, {
+  navCity: 'Cities',
+  navTheme: 'Day themes',
+  navOpen: 'Open menu',
+  navClose: 'Close menu',
+  sideHint: 'Tap a place and its one-day course opens.',
+  quickCity: 'Cities',
+  quickTheme: 'Themes',
+  ariaQuick: 'Quick jump',
+  sideCount: (n) => `${n}`,
+  themeTitle: 'What would you like to do?',
+  themeSub: 'Hot springs and ryokan, food markets, night views, anime districts, the old capitals, a first trip, Mount Fuji, Hokkaido — eight themes, each with places to go and a one-day course.',
+  themeCount: (n) => `${n} themes`,
+  themeTag: 'Theme',
+  heroThemeBtn: 'See all themes',
+  placesTitle: 'Places to go',
+  placesSub: 'Filter by region; locations and conditions are noted for each.',
+  placesCount: (n) => `${n} places`,
+  condsTitle: 'Key conditions',
+  themeBack: 'All themes',
+  nextTheme: 'Another theme',
+  nextCity: 'Another city',
+  regionAll: 'All',
+  allThemes: 'All themes',
+  dayTheme: 'One-day theme'
+});
