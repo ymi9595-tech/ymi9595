@@ -102,11 +102,11 @@
   PAPERS.forEach(function (p, i) { PAPER[p.id] = p; p.i = i; });
 
   var FOILS = [
-    { id: 'gold',  hi: '#FFF6D6', from: '#EFD49A', mid: '#C08F3E', to: '#7E5A20',
+    { id: 'gold',  hi: '#FFEFC4', from: '#E6BF76', mid: '#AC7C2C', to: '#6B4B18',
       name: { en: 'Gold', ko: '금박', ja: '金箔', zh: '金箔' } },
-    { id: 'rose',  hi: '#FFF1EA', from: '#F0C7B6', mid: '#C08A73', to: '#8A5646',
+    { id: 'rose',  hi: '#FFE9DC', from: '#E7B9A4', mid: '#B37F66', to: '#7E5140',
       name: { en: 'Rose gold', ko: '로즈골드', ja: 'ローズゴールド', zh: '玫瑰金' } },
-    { id: 'pearl', hi: '#FFFFFF', from: '#EFEDE6', mid: '#BFB9AC', to: '#8A857A',
+    { id: 'pearl', hi: '#FFFFFF', from: '#E7E4DA', mid: '#A9A395', to: '#77736A',
       name: { en: 'Pearl', ko: '은박', ja: '銀箔', zh: '银箔' } }
   ];
   var FOIL = {};
@@ -414,14 +414,14 @@
 
   /* ------------------------------------------------------------------ foil */
   function foilStyle(c, f) {
-    var g = c.createLinearGradient(40, 30, W - 60, H - 40);
+    var g = c.createLinearGradient(40, 24, W - 70, H - 30);
     g.addColorStop(0.00, f.hi);
-    g.addColorStop(0.22, f.from);
-    g.addColorStop(0.42, f.mid);
-    g.addColorStop(0.56, f.hi);
-    g.addColorStop(0.74, f.from);
-    g.addColorStop(0.88, f.to);
-    g.addColorStop(1.00, f.mid);
+    g.addColorStop(0.16, f.from);
+    g.addColorStop(0.34, f.mid);
+    g.addColorStop(0.50, f.from);
+    g.addColorStop(0.68, f.mid);
+    g.addColorStop(0.86, f.to);
+    g.addColorStop(1.00, f.from);
     return g;
   }
 
@@ -855,16 +855,16 @@
 
     /* outer double rule */
     c.strokeStyle = grad;
-    c.globalAlpha = 0.95;
-    c.lineWidth = 2.4;
+    c.globalAlpha = 1;
+    c.lineWidth = 2.6;
     rr(c, 24, 24, W - 48, H - 48, 8); c.stroke();
 
-    c.globalAlpha = 0.72;
-    c.lineWidth = 0.9;
+    c.globalAlpha = 0.85;
+    c.lineWidth = 1;
     rr(c, 33, 33, W - 66, H - 66, 5); c.stroke();
 
     /* dotted hairline just inside */
-    c.globalAlpha = 0.4;
+    c.globalAlpha = 0.5;
     c.lineWidth = 1;
     c.setLineDash([1.4, 5.6]);
     rr(c, 46, 46, W - 92, H - 92, 4); c.stroke();
@@ -875,14 +875,14 @@
       c.save();
       c.translate(x, y);
       c.scale(sx, sy);
-      c.globalAlpha = 0.95;
-      c.lineWidth = 1.5;
+      c.globalAlpha = 1;
+      c.lineWidth = 1.7;
       c.beginPath();
       c.moveTo(0, 30);
       c.quadraticCurveTo(0, 0, 30, 0);
       c.stroke();
-      c.globalAlpha = 0.6;
-      c.lineWidth = 0.9;
+      c.globalAlpha = 0.75;
+      c.lineWidth = 1;
       c.beginPath();
       c.moveTo(7, 34);
       c.bezierCurveTo(7, 12, 12, 7, 34, 7);
@@ -906,8 +906,8 @@
       c.save();
       c.translate(x, y);
       c.scale(flip ? -1 : 1, 1);
-      c.globalAlpha = 0.55;
-      c.lineWidth = 1.1;
+      c.globalAlpha = 0.7;
+      c.lineWidth = 1.2;
       c.beginPath();
       c.moveTo(-r, 0);
       c.bezierCurveTo(-r * 0.5, -r * 0.62, r * 0.5, -r * 0.62, r, 0);
@@ -1036,7 +1036,7 @@
 
     /* a warm light falling from the top-left, like a window */
     var light = c.createRadialGradient(W * 0.30, H * 0.16, 20, W * 0.30, H * 0.16, H * 0.95);
-    light.addColorStop(0, paper.dark ? 'rgba(255,246,220,.13)' : 'rgba(255,252,240,.30)');
+    light.addColorStop(0, paper.dark ? 'rgba(255,246,220,.12)' : 'rgba(255,252,240,.22)');
     light.addColorStop(0.55, 'rgba(255,250,240,.04)');
     light.addColorStop(1, 'rgba(255,255,255,0)');
     c.fillStyle = light;
@@ -1051,7 +1051,7 @@
     var emboss = paper.dark ? 'rgba(0,0,0,.30)' : 'rgba(60,40,20,.16)';
 
     /* ---- the name line ---- */
-    var topY = 96;
+    var topY = 84;
     if (st.tone === 'gift') {
       var name = (st.to || '').trim();      c.textAlign = 'center';
       c.textBaseline = 'alphabetic';
@@ -1068,17 +1068,17 @@
       setFont(c, '700', nSize, '"Gowun Batang","Noto Serif KR",serif');
       c.globalAlpha = 1;
       c.fillStyle = emboss;
-      c.fillText(nameText, W / 2 + 0.7, topY + 34.7);
+      c.fillText(nameText, W / 2 + 0.7, topY + 58.7);
       c.fillStyle = ink;
-      c.fillText(nameText, W / 2, topY + 34);
+      c.fillText(nameText, W / 2, topY + 58);
 
       /* hairline under the name */
-      c.globalAlpha = 0.4;
+      c.globalAlpha = 0.45;
       c.strokeStyle = foilGrad;
       c.lineWidth = 0.8;
       c.beginPath();
-      c.moveTo(W / 2 - 42, topY + 52);
-      c.lineTo(W / 2 + 42, topY + 52);
+      c.moveTo(W / 2 - 42, topY + 76);
+      c.lineTo(W / 2 + 42, topY + 76);
       c.stroke();
       topY += 66;
     } else {
@@ -1129,11 +1129,11 @@
     c.lineCap = 'round';
 
     /* rings */
-    c.globalAlpha = 0.75;
-    c.lineWidth = 1.4;
+    c.globalAlpha = 0.85;
+    c.lineWidth = 1.6;
     c.beginPath(); c.arc(0, 0, mr + 22, 0, 6.2832); c.stroke();
-    c.globalAlpha = 0.45;
-    c.lineWidth = 0.8;
+    c.globalAlpha = 0.55;
+    c.lineWidth = 0.9;
     c.beginPath(); c.arc(0, 0, mr + 16, 0, 6.2832); c.stroke();
 
     /* four small diamonds on the ring */
@@ -1149,8 +1149,8 @@
     });
 
     /* the motif itself */
-    c.globalAlpha = 0.86;
-    c.lineWidth = 2.1;
+    c.globalAlpha = 0.95;
+    c.lineWidth = 2.4;
     var fn = MOTIF[type.motif] || MOTIF.pouch;
     c.save();
     c.beginPath();
