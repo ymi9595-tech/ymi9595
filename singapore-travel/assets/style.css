@@ -782,24 +782,22 @@ html[lang="zh-CN"] #danbi-guide-bar .dlg-legal{display:none}
   .klook .kl-go{width:100%;justify-content:center}
 }
 
-/* ==========================================================================
-   상단 나라 전환 탭 — 한국 · 일본 · 싱가포르 (세 사이트 공통 모양)
-   ========================================================================== */
-.countrybar{position:relative;z-index:41;background:linear-gradient(180deg,rgba(255,252,248,.96),rgba(255,247,240,.9));
-  border-bottom:1px solid rgba(255,255,255,.9);box-shadow:0 10px 26px -30px rgba(130,88,120,.8)}
-.cb-in{max-width:var(--max);margin:0 auto;padding:7px var(--pad);display:flex;align-items:center;justify-content:center;gap:6px}
-.cb-item{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;text-decoration:none;
-  font-size:12.3px;font-weight:800;letter-spacing:-.01em;color:var(--ink-2);
-  border:1px solid transparent;transition:background .2s,color .2s,border-color .2s,transform .24s var(--spring)}
-.cb-item:hover{background:#fff;border-color:rgba(255,201,180,.7);color:var(--ink);transform:translateY(-1px)}
-.cb-item.is-on{background:#fff;border-color:#FFD2BE;color:var(--ink);
-  box-shadow:0 10px 22px -18px rgba(180,110,90,.85),inset 0 1px 0 #fff}
+/* 나라 탭 — 가운데 정렬한 알약 하나 (세 사이트 공통) */
+.countrybar{position:relative;z-index:41;padding:7px 0 8px;background:linear-gradient(180deg,#FFF9F3,#FDF3EA);
+  border-bottom:1px solid rgba(240,226,214,.9)}
+.cb-in{width:max-content;max-width:calc(100% - 24px);margin:0 auto;padding:3px;display:flex;align-items:center;gap:2px;
+  background:#fff;border:1px solid #F3E6DB;border-radius:999px;box-shadow:0 10px 24px -22px rgba(150,105,90,.8)}
+.cb-item{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;text-decoration:none;
+  font-size:12.2px;font-weight:800;letter-spacing:-.01em;color:var(--ink-2);border:1px solid transparent;
+  transition:background .2s,color .2s,border-color .2s}
+.cb-item:hover{background:#FFF6F0;color:var(--ink)}
+.cb-item.is-on{background:#FFE9DF;border-color:#FFD3BF;color:#7A3A24}
 .cb-item.is-on::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--coral);margin-left:1px}
-.cb-flag{font-size:14px;line-height:1}
+.cb-flag{font-size:13px;line-height:1}
 @media(max-width:640px){
-  .cb-in{justify-content:flex-start;overflow-x:auto;padding:6px 12px;gap:4px;scrollbar-width:none}
+  .cb-in{width:calc(100% - 20px);max-width:none;justify-content:flex-start;overflow-x:auto;gap:1px;scrollbar-width:none}
   .cb-in::-webkit-scrollbar{display:none}
-  .cb-item{padding:6px 10px;font-size:11.6px;white-space:nowrap}
+  .cb-item{padding:5px 10px;font-size:11.5px;white-space:nowrap}
 }
 
 /* 클룩 상품 링크 묶음 */
