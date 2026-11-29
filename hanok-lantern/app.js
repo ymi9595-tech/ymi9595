@@ -671,6 +671,10 @@
     ctx.beginPath();
     ctx.arc(0, h * 0.3, w * 0.5, 0, Math.PI * 2);
     ctx.fill();
+    /* wish calligraphy on lantern paper */
+    if (l.wish && (l.mine ? w >= 18 : w >= 36)) {
+      drawLanternWishText(ctx, 0, -h * 0.05, w, h, l.wish, l.mine ? 0.86 : 0.62);
+    }
     ctx.restore();
 
     l._box = { x: p.x, y: p.y, w: w * 0.9, h: h * 0.95 };
@@ -1136,9 +1140,44 @@
     drawPreviewLamp();
   }
   function closeCompose() { el.composeSheet.hidden = true; }
+  function drawLanternWishText(g, cx, cy, w, h, text, alpha) {
+    if (!text) return;
+    var clean = String(text).replace(/\s+/g, ' ').trim();
+    if (!clean) return;
+    var maxW = w * 0.64;
+    var fs = Math.max(7, Math.min(13, w * 0.135));
+    g.save();
+    g.font = '700 ' + fs.toFixed(1) + 'px "Gowun Batang", Georgia, serif';
+    g.fillStyle = 'rgba(46, 28, 12, ' + (alpha || 0.82) + ')';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    var lines = [];
+    var cur = '';
+    for (var i = 0; i < clean.length; i++) {
+      var ch = clean[i];
+      if (g.measureText(cur + ch).width > maxW && cur.length > 0) {
+        lines.push(cur);
+        cur = ch;
+        if (lines.length >= 3) break;
+      } else {
+        cur += ch;
+      }
+    }
+    if (lines.length < 3 && cur) lines.push(cur);
+    if (lines.length === 3 && clean.length > lines.join('').length) {
+      lines[2] = lines[2].slice(0, -1) + '…';
+    }
+    var lh = fs * 1.25;
+    var startY = cy - ((lines.length - 1) * lh) / 2;
+    for (var j = 0; j < lines.length; j++) {
+      g.fillText(lines[j], cx, startY + j * lh);
+    }
+    g.restore();
+  }
   function updateCounter() {
     el.charCount.textContent = el.wishInput.value.length;
     el.sendBtn.disabled = !el.wishInput.value.trim();
+    drawPreviewLamp();
   }
   function drawPreviewLamp() {
     var c = el.previewLamp;
@@ -1152,6 +1191,7 @@
     g.drawImage(glow, 10, 20, 200, 200);
     g.globalAlpha = 1;
     g.drawImage(sprite, 58, 22, 104, 132);
+    drawLanternWishText(g, 110, 82, 104, 132, el.wishInput.value, 0.86);
   }
   function renderThemes() {
     el.themeRow.innerHTML = THEMES.map(function (th) {
