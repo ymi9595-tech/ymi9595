@@ -300,13 +300,14 @@ textarea{resize:vertical;min-height:64px;line-height:1.6}
 #printArea{display:none}
 @media print{
   @page{size:A4;margin:10mm}
-  body{background:#fff !important}
+  html{height:auto}
+  body{background:#fff !important;min-height:0}
   body::before{display:none}
   .shell,.foot,#danbi-guide-bar,.toast,.dbn-bar,.dbn-toast,.dbn-sheet,.dbn-welcome{display:none !important}
   #printArea{display:block !important}
-  .sheet{page-break-after:always;width:190mm;height:268mm;
+  .sheet{width:190mm;height:268mm;break-inside:avoid;
     display:flex;flex-direction:column;justify-content:center}
-  .sheet:last-child{page-break-after:auto}
+  .sheet + .sheet{break-before:page;page-break-before:always}
   .sheet-cap{
     height:6mm;font-size:7pt;letter-spacing:.02em;color:#555;
     font-family:'Gowun Dodum',sans-serif;display:flex;align-items:center;justify-content:space-between;
