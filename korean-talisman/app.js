@@ -854,6 +854,10 @@
     c.lineJoin = 'round';
 
     /* outer double rule */
+    /* a soft warm shadow under every gold line, so foil reads on pale paper */
+    c.shadowColor = 'rgba(86,56,18,.34)';
+    c.shadowBlur = 1.6;
+    c.shadowOffsetY = 0.7;
     c.strokeStyle = grad;
     c.globalAlpha = 1;
     c.lineWidth = 2.6;
@@ -1029,8 +1033,8 @@
     c.fillRect(0, 0, W, H);
 
     c.save();
-    c.globalCompositeOperation = 'overlay';
-    c.globalAlpha = paper.dark ? 0.55 : 0.75;
+    c.globalCompositeOperation = paper.dark ? 'screen' : 'multiply';
+    c.globalAlpha = paper.dark ? 0.5 : 0.92;
     c.drawImage(paperTexture(paper), 0, 0);
     c.restore();
 
@@ -1127,6 +1131,9 @@
     c.translate(W / 2, my);
     c.strokeStyle = foilGrad;
     c.lineCap = 'round';
+    c.shadowColor = 'rgba(86,56,18,.32)';
+    c.shadowBlur = 1.6;
+    c.shadowOffsetY = 0.7;
 
     /* rings */
     c.globalAlpha = 0.85;
@@ -1161,13 +1168,18 @@
     c.restore();
 
     /* ---- the small seal-script line ---- */
-    c.globalAlpha = 0.88;
+    c.save();
+    c.shadowColor = 'rgba(86,56,18,.26)';
+    c.shadowBlur = 1.1;
+    c.shadowOffsetY = 0.5;
+    c.globalAlpha = 0.9;
     c.fillStyle = ink;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     var subSize = fitSize(c, type.sub, 300, '500', '"Noto Serif KR","Gowun Batang",serif', 23, 14);
     setFont(c, '500', subSize, '"Noto Serif KR","Gowun Batang",serif');
     lsText(c, type.sub, W / 2, 700, subSize * 0.5);
+    c.restore();
 
     /* ---- divider ---- */
     c.globalAlpha = 0.55;
@@ -1251,8 +1263,8 @@
     c.fillRect(0, 0, W, H);
 
     c.save();
-    c.globalCompositeOperation = 'overlay';
-    c.globalAlpha = paper.dark ? 0.55 : 0.75;
+    c.globalCompositeOperation = paper.dark ? 'screen' : 'multiply';
+    c.globalAlpha = paper.dark ? 0.5 : 0.92;
     c.drawImage(paperTexture(paper), 0, 0);
     c.restore();
 
@@ -1366,8 +1378,8 @@
       cc.fillRect(0, 0, w, h);
 
       cc.save();
-      cc.globalCompositeOperation = 'overlay';
-      cc.globalAlpha = paper.dark ? 0.5 : 0.65;
+      cc.globalCompositeOperation = paper.dark ? 'screen' : 'multiply';
+      cc.globalAlpha = paper.dark ? 0.5 : 0.9;
       cc.drawImage(paperTexture(paper), 0, 0, w, h);
       cc.restore();
 
