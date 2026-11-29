@@ -2938,7 +2938,7 @@
     else if (T.sRGBEncoding !== undefined) renderer.outputEncoding = T.sRGBEncoding;
     if (T.ACESFilmicToneMapping !== undefined) {
       renderer.toneMapping = T.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 0.82;
+      renderer.toneMappingExposure = 0.86;
     }
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -2964,14 +2964,14 @@
     } catch (e) { /* environment is a bonus, never a blocker */ }
 
     /* three-point studio light, soft and a little warm */
-    var hemi = new T.HemisphereLight(0xdfeefb, 0x6b5535, 0.55);
+    var hemi = new T.HemisphereLight(0xdfeefb, 0x6b5535, 0.78);
     scene.add(hemi);
     var amb = new T.AmbientLight(0xffffff, 0.06);
     scene.add(amb);
     var bounce = new T.DirectionalLight(0xcfd9ab, 0.24);
     bounce.position.set(0.6, -2.0, 2.2);
     scene.add(bounce);
-    var keyL = new T.DirectionalLight(0xfff2d8, 1.55);
+    var keyL = new T.DirectionalLight(0xfff2d8, 1.05);
     keyL.position.set(-3.1, 5.0, 3.2);
     keyL.castShadow = true;
     keyL.shadow.mapSize.width = 1024; keyL.shadow.mapSize.height = 1024;
@@ -2981,10 +2981,10 @@
     keyL.shadow.normalBias = 0.022;
     keyL.shadow.radius = 2.2;
     scene.add(keyL);
-    var fillL = new T.DirectionalLight(0xcfe2ff, 0.32);
+    var fillL = new T.DirectionalLight(0xcfe2ff, 0.45);
     fillL.position.set(3.4, 2.2, -2.4);
     scene.add(fillL);
-    var rimL = new T.DirectionalLight(0xfff6e2, 0.50);
+    var rimL = new T.DirectionalLight(0xfff6e2, 0.35);
     rimL.position.set(0.6, 2.4, -4.0);
     scene.add(rimL);
     var sunLight = new T.PointLight(0xffe3a2, 0, 9);
@@ -3181,8 +3181,8 @@
 
       state.wet = Math.max(0, state.wet - dt * 0.16);
       state.sun = Math.max(0, state.sun - dt * 0.28);
-      keyL.intensity = 1.55 + 0.40 * state.sun;
-      hemi.intensity = 0.55 + 0.16 * state.sun;
+      keyL.intensity = 1.05 + 0.40 * state.sun;
+      hemi.intensity = 0.78 + 0.16 * state.sun;
       sunLight.intensity = 2.4 * state.sun;
       if (planter) {
         var dark = 1 - 0.26 * state.wet;
