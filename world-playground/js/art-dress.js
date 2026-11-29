@@ -95,14 +95,14 @@
     var d = shade(skin, -40);
     function hand(x, y, rot) {
       return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')">' +
-        '<path d="M-4.4-2.2c-1.2 4-1.4 8.8-.6 12.8.6 2.6 2.4 4.2 5 4.2s4.4-1.6 5-4.2c.8-4 .6-8.8-.6-12.8-.9-2.8-2.3-4.2-4.4-4.2s-3.5 1.4-4.4 4.2z" fill="' + skin + '"/>' +
-        '<path d="M-5.2 0c-1.4 1.4-1.8 3.6-1 5.4.6 1.4 1.8 2 2.6 1.4" fill="' + skin + '"/>' +
-        '<path d="M-2.6 4.4c-.2 4.2.1 7.8.9 10.4" stroke="' + d + '" stroke-width="1.3" opacity=".45" fill="none"/>' +
-        '<path d="M1.4 4.6c-.1 3.8.2 7.2.9 9.8" stroke="' + d + '" stroke-width="1.1" opacity=".34" fill="none"/>' +
-        '<path d="M-4.4-1.6c1.3 1 2.9 1.3 4.4 1.3s3.1-.3 4.4-1.3" stroke="' + d + '" stroke-width="1" opacity=".26" fill="none"/>' +
+        '<path d="M-4.6-6c-1.2 5-1.4 11-.4 16 .7 3.4 2.6 5.4 5 5.4s4.3-2 5-5.4c1-5 .8-11-.4-16-.9-3.4-2.4-5-4.6-5s-3.7 1.6-4.6 5z" fill="' + skin + '"/>' +
+        '<path d="M-5.4-2.6c-1.2 1.6-1.5 4-.7 5.8.6 1.6 1.8 2.2 2.6 1.6" fill="' + skin + '"/>' +
+        '<path d="M-2.2 6c-.1 2.6.1 4.8.7 6.4" stroke="' + d + '" stroke-width="1.1" opacity=".35" fill="none"/>' +
+        '<path d="M1.4 6c0 2.4.2 4.4.7 5.8" stroke="' + d + '" stroke-width="1" opacity=".28" fill="none"/>' +
+        '<path d="M-4-3.4c1.2.9 2.6 1.2 4 1.2s2.8-.3 4-1.2" stroke="' + d + '" stroke-width=".9" opacity=".2" fill="none"/>' +
         '</g>';
     }
-    return hand(152, 322, -7) + hand(248, 322, 7);
+    return hand(152, 318, -7) + hand(248, 318, 7);
   }
 
   /* --------------------------------------------------------------- body: head */
@@ -939,23 +939,32 @@
     paint: function (P) {
       var c = P.c, skin = P.skin, a = c.a, b = c.b, g = c.c;
 
-      /* shirt */
-      var shirt = '<path d="M200 144c-16 0-29 5-33 15-2 10-3 26-3 42 0 12 1 22 2 30h68c1-8 2-18 2-30 0-16-1-32-3-42-4-10-17-15-33-15z" fill="#FBF7EC"/>' +
-        '<path d="M200 146c-13 0-24 4-28 12 8 2 18 3 28 3s20-1 28-3c-4-8-15-12-28-12z" fill="#FFFFFF"/>' +
-        '<path d="M200 150l7 8-7 8-7-8z" fill="' + shade(g, 0) + '"/>' +
-        '<path d="M190 166c3 8 6 12 10 12s7-4 10-12" fill="none" stroke="' + shade(g, 10) + '" stroke-width="1.6"/>' +
-        /* jabot frill */
-        '<g fill="#F6F1E4"><path d="M194 176c4 4 8 4 12 0 2 4 2 7-6 8s-8-4-6-8z"/><path d="M195 186c4 3 8 3 11 0 1 4 0 7-5 8s-7-4-6-8z"/></g>' +
-        '<g stroke="' + shade('#FBF7EC', -30) + '" stroke-width=".8" fill="none"><path d="M195 180h10M196 190h9"/></g>';
+      /* shirt with sleeves, and a small jabot at the throat */
+      var shirt = '<path d="M200 146c-16 0-29 4-33 13-3 10-4 28-4 46 0 20 1 40 2 54h70c1-14 2-34 2-54 0-18-1-36-4-46-4-9-17-13-33-13z" fill="#FBF7EC"/>' +
+        '<path d="M200 148c-12 0-22 3-27 9 8 2 17 3 27 3s19-1 27-3c-5-6-15-9-27-9z" fill="#FFFFFF"/>' +
+        '<path d="M186 152c5 8 9 16 11 26M214 152c-5 8-9 16-11 26" stroke="' + shade(g, -10) + '" stroke-width="1.4" fill="none" opacity=".7"/>' +
+        '<g fill="#F6F1E4" stroke="' + shade('#F6F1E4', -22) + '" stroke-width=".7">' +
+        '<path d="M194 158c3-4 9-4 12 0 2 4 1 7-6 8s-8-3-6-8z"/>' +
+        '<path d="M195 168c3-4 8-4 10 0 2 4 1 6-5 7s-7-2-5-7z"/>' +
+        '<path d="M196 178c2-3 6-3 8 0 1 3 0 5-4 5s-5-2-4-5z"/></g>' +
+        '<circle cx="200" cy="192" r="2.2" fill="' + shade(g, 4) + '"/>';
+
+      var sleeveL = '<path d="M168 152c-7 3-10 8-11 15-2 16-3 40-3 62v76h15c1-20 1-46 1-64 0-22 1-52 3-70 1-6 0-14-5-19z" fill="#FBF7EC"/>' +
+        '<path d="M155 246c0 20 0 42 0 58" stroke="' + shade('#FBF7EC', -26) + '" stroke-width="2.2" fill="none" opacity=".5"/>' +
+        '<path d="M154 298h15v8h-15z" fill="' + shade('#FBF7EC', -14) + '"/>';
+      var sleeveR = '<g transform="translate(400 0) scale(-1 1)">' + sleeveL + '</g>';
 
       /* waistcoat */
-      var vest = '<path d="M166 160c-2 18-3 40-3 60 0 14 1 26 2 36h70c1-10 2-22 2-36 0-20-1-42-3-60-4 10-12 16-18 18-4 6-8 9-16 9s-12-3-16-9c-6-2-14-8-18-18z" fill="url(#uk-b)"/>' +
-        '<path d="M200 168v88" stroke="' + shade(b, -40) + '" stroke-width="2" opacity=".6"/>' +
-        '<g fill="' + shade(g, 20) + '"><circle cx="200" cy="186" r="2.2"/><circle cx="200" cy="208" r="2.2"/><circle cx="200" cy="230" r="2.2"/></g>';
+      var vest = '<path d="M200 170c-10 0-19 1-25 4-2 15-3 34-3 50 0 12 1 24 2 34 8 4 16 6 26 6s18-2 26-6c1-10 2-22 2-34 0-16-1-35-3-50-6-3-15-4-25-4z" fill="url(#uk-b)"/>' +
+        '<path d="M200 172v86" stroke="' + shade(b, -42) + '" stroke-width="2" opacity=".7"/>' +
+        '<g fill="' + shade(g, 22) + '"><circle cx="200" cy="196" r="2.4"/><circle cx="200" cy="220" r="2.4"/><circle cx="200" cy="244" r="2.4"/></g>' +
+        '<path d="M177 262c8 4 15 6 23 6s15-2 23-6" stroke="' + shade(b, -34) + '" stroke-width="2.6" fill="none" opacity=".55"/>' +
+        '<path d="M178 176c3 24 4 50 4 76M222 176c-3 24-4 50-4 76" stroke="' + shade(b, 22) + '" stroke-width="1.2" fill="none" opacity=".45"/>';
 
       /* kilt */
       var kiltD = 'M200 262c-19 0-32 4-34 12-3 34-5 84-6 124-1 22-1 40-1 50h98c0-10 0-28-1-50-1-40-3-90-6-124-2-8-15-12-34-12z';
       var kilt = '<path d="' + kiltD + '" fill="url(#uk-tart)"/>' +
+        '<path d="M166 258h68v10h-68z" fill="' + shade(b, -12) + '"/>' +
         '<clipPath id="uk-clip"><path d="' + kiltD + '"/></clipPath>' +
         '<g clip-path="url(#uk-clip)">' +
         /* pleats */
@@ -968,7 +977,7 @@
           return out;
         })() +
         '</g>' +
-        '<path d="M166 262h68" stroke="' + shade(b, -40) + '" stroke-width="3" opacity=".7"/>';
+        '<path d="M166 258h68" stroke="' + shade(g, -6) + '" stroke-width="2.4" opacity=".9"/>';
 
       /* sporran */
       var sporran = '<path d="M186 300h28c4 0 6 3 6 7v22c0 8-6 12-14 12h-12c-8 0-14-4-14-12v-22c0-4 2-7 6-7z" fill="' + shade(b, 24) + '"/>' +
@@ -988,22 +997,23 @@
         '<path d="M186 452v20M214 452v20" stroke="' + shade(b, 40) + '" stroke-width="1.2" opacity=".3"/>';
 
       /* brogues */
-      var shoes = '<path d="M178 560h22c2 0 3 2 3 5v13c0 6-4 9-10 9h-6c-6 0-10-3-10-9z" fill="#4A3026"/>' +
-        '<path d="M222 560h-22c-2 0-3 2-3 5v13c0 6 4 9 10 9h6c6 0 10-3 10-9z" fill="#4A3026"/>' +
+      var shoes = '<path d="M178 560h18c2 0 3 2 3 5v13c0 6-4 9-9 9h-4c-6 0-9-3-9-9z" fill="#4A3026"/>' +
+        '<path d="M222 560h-18c-2 0-3 2-3 5v13c0 6 4 9 9 9h4c6 0 9-3 9-9z" fill="#4A3026"/>' +
         '<path d="M177 574h26M223 574h-26" stroke="#2E1D16" stroke-width="3"/>' +
         '<g stroke="#6B4A38" stroke-width=".8" opacity=".8"><path d="M186 566h6M194 566h6M208 566h6M216 566h6"/></g>';
 
       return {
-        garment: socks + outlineShoes(shoes) + kilt + shirt + vest + sporran,
+        garment: socks + outlineShoes(shoes) + kilt + shirt + sleeveL + sleeveR + vest + sporran,
         front: hands(skin)
       };
     },
     headwear: function (c) {
       var b = c.b, g = c.c;
       return '<g>' +
-        '<ellipse cx="200" cy="60" rx="40" ry="17" fill="url(#uk-b)"/>' +
-        '<path d="M160 60c2-12 18-19 40-19s38 7 40 19z" fill="' + shade(b, 16) + '"/>' +
-        '<path d="M162 60h76" stroke="' + shade(b, -30) + '" stroke-width="4"/>' +
+        '<ellipse cx="200" cy="58" rx="46" ry="19" fill="url(#uk-b)"/>' +
+        '<path d="M154 58c3-13 21-21 46-21s43 8 46 21z" fill="' + shade(b, 18) + '"/>' +
+        '<path d="M156 58h88" stroke="' + shade(b, -32) + '" stroke-width="4"/>' +
+        '<path d="M160 50c10-7 24-11 40-11" stroke="' + shade(b, 36) + '" stroke-width="1.6" fill="none" opacity=".6"/>' +
         '<circle cx="200" cy="36" r="8" fill="' + shade(g, 6) + '"/>' +
         '<circle cx="197" cy="33" r="2.6" fill="' + shade(g, 40) + '" opacity=".7"/>' +
         '<path d="M170 46c8-6 20-9 30-9" stroke="' + shade(b, 30) + '" stroke-width="1.6" fill="none" opacity=".6"/>' +
@@ -1050,14 +1060,16 @@
       var robe = '<path d="' + robeD + '" fill="url(#ma-a)"/>' +
         '<clipPath id="ma-clip"><path d="' + robeD + '"/></clipPath>' +
         '<g clip-path="url(#ma-clip)">' +
-        '<rect x="140" y="150" width="120" height="400" fill="url(#ma-pat)" opacity=".5"/>' +
+        '<rect x="140" y="150" width="120" height="430" fill="url(#ma-pat)" opacity=".5"/>' +
         '<path d="M172 200c-4 80-6 180-6 270" stroke="' + shade(a, -50) + '" stroke-width="10" fill="none" opacity=".18"/>' +
         '<path d="M228 200c4 80 6 180 6 270" stroke="' + shade(a, -50) + '" stroke-width="8" fill="none" opacity=".14"/>' +
         '<path d="M192 210c-2 80-3 180-3 280" stroke="#FFFFFF" stroke-width="9" fill="none" opacity=".08"/>' +
         '</g>' +
         /* sfifa: the centre embroidery band */
-        '<path d="M200 196v350" stroke="url(#ma-g)" stroke-width="9"/>' +
-        '<path d="M200 196v350" stroke="' + shade(g, -30) + '" stroke-width="1.4" opacity=".5"/>' +
+        '<g clip-path="url(#ma-clip)">' +
+        '<path d="M200 180v390" stroke="url(#ma-g)" stroke-width="9"/>' +
+        '<path d="M200 180v390" stroke="' + shade(g, -30) + '" stroke-width="1.4" opacity=".45"/>' +
+        '</g>' +
         '<g fill="' + shade(g, 10) + '" stroke="' + shade(g, -30) + '" stroke-width=".6">' +
         (function () {
           var out = '';
