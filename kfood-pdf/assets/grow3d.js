@@ -2103,7 +2103,7 @@
 
   /* common palettes */
   var P = {
-    lightGreen: { base: '#e6f0c6', mid: '#9ed067', tip: '#5f9c42', rib: 'rgba(233,244,205,0.85)', ribW: 0.030, ribFade: 0.55, vein: 'rgba(236,248,214,0.34)', veinN: 10 },
+    lightGreen: { base: '#cfe2a4', mid: '#8cc45a', tip: '#4f8a39', rib: 'rgba(233,244,205,0.85)', ribW: 0.030, ribFade: 0.55, vein: 'rgba(236,248,214,0.34)', veinN: 10 },
     midGreen: { base: '#c3d894', mid: '#6fa845', tip: '#3f7233', rib: 'rgba(228,242,196,0.75)', ribW: 0.026, ribFade: 0.45, vein: 'rgba(226,242,200,0.30)', veinN: 9 },
     darkGreen: { base: '#a8c47c', mid: '#4f8339', tip: '#2c5626', rib: 'rgba(210,232,180,0.72)', ribW: 0.024, ribFade: 0.40, vein: 'rgba(200,226,170,0.26)', veinN: 9 },
     blueGreen: { base: '#b7cfae', mid: '#5d8f6f', tip: '#3a6350', rib: 'rgba(226,240,226,0.60)', ribW: 0.022, ribFade: 0.40, vein: 'rgba(220,238,220,0.24)', veinN: 8 },
@@ -2131,10 +2131,11 @@
       pw: 0.016, pcolor: '#d7e6b0', rough: 0.78, y0: 0.03,
       a0: 0.10, b0: 0.60,
       rings: [
-        { n: 9, len: 0.52, tilt: 1.34, tiltJit: 0.10, dist: 0.055, petiole: 0.16, cup: 0.20, arch: 0.18 },
-        { n: 8, len: 0.44, tilt: 1.02, tiltJit: 0.10, dist: 0.040, petiole: 0.13, y: 0.02, cup: 0.30, arch: 0.24 },
-        { n: 7, len: 0.34, tilt: 0.66, tiltJit: 0.12, dist: 0.028, petiole: 0.10, y: 0.045, cup: 0.42, arch: 0.28 },
-        { n: 5, len: 0.22, tilt: 0.30, tiltJit: 0.10, dist: 0.020, petiole: 0.06, y: 0.06, cup: 0.50, arch: 0.26 }
+        { n: 9, len: 0.52, tilt: 1.34, tiltJit: 0.10, dist: 0.055, petiole: 0.16, cup: 0.18, arch: 0.16 },
+        { n: 8, len: 0.46, tilt: 1.00, tiltJit: 0.10, dist: 0.042, petiole: 0.13, y: 0.018, cup: 0.26, arch: 0.20 },
+        { n: 8, len: 0.40, tilt: 0.62, tiltJit: 0.12, dist: 0.030, petiole: 0.10, y: 0.042, cup: 0.34, arch: 0.24 },
+        { n: 7, len: 0.30, tilt: 0.28, tiltJit: 0.10, dist: 0.020, petiole: 0.06, y: 0.062, cup: 0.40, arch: 0.22 },
+        { n: 5, len: 0.18, tilt: 0.14, tiltJit: 0.06, dist: 0.012, petiole: 0.03, y: 0.075, cup: 0.36, arch: 0.18 }
       ]
     });
   });
@@ -2930,7 +2931,7 @@
     else if (T.sRGBEncoding !== undefined) renderer.outputEncoding = T.sRGBEncoding;
     if (T.ACESFilmicToneMapping !== undefined) {
       renderer.toneMapping = T.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 0.90;
+      renderer.toneMappingExposure = 0.78;
     }
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -2956,14 +2957,14 @@
     } catch (e) { /* environment is a bonus, never a blocker */ }
 
     /* three-point studio light, soft and a little warm */
-    var hemi = new T.HemisphereLight(0xdfeefb, 0x6b5535, 0.46);
+    var hemi = new T.HemisphereLight(0xdfeefb, 0x6b5535, 0.55);
     scene.add(hemi);
     var amb = new T.AmbientLight(0xffffff, 0.06);
     scene.add(amb);
     var bounce = new T.DirectionalLight(0xcfd9ab, 0.24);
     bounce.position.set(0.6, -2.0, 2.2);
     scene.add(bounce);
-    var keyL = new T.DirectionalLight(0xfff2d8, 1.38);
+    var keyL = new T.DirectionalLight(0xfff2d8, 1.55);
     keyL.position.set(-3.1, 5.0, 3.2);
     keyL.castShadow = true;
     keyL.shadow.mapSize.width = 1024; keyL.shadow.mapSize.height = 1024;
@@ -3172,8 +3173,8 @@
 
       state.wet = Math.max(0, state.wet - dt * 0.16);
       state.sun = Math.max(0, state.sun - dt * 0.28);
-      keyL.intensity = 1.38 + 0.40 * state.sun;
-      hemi.intensity = 0.46 + 0.16 * state.sun;
+      keyL.intensity = 1.55 + 0.40 * state.sun;
+      hemi.intensity = 0.55 + 0.16 * state.sun;
       sunLight.intensity = 2.4 * state.sun;
       if (planter) {
         var dark = 1 - 0.26 * state.wet;
