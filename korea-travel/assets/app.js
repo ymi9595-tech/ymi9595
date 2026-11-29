@@ -225,6 +225,17 @@
     </section>`;
   }
 
+  /* ------------------------------------------------------- 클룩 제휴 띠 */
+  /* 도시·테마 상세 아래에 붙는 예약 안내. 링크·문구는 assets/klook.js 가 만듭니다. */
+  function klookSecHTML(kind, data) {
+    if (!window.KLOOK || typeof window.KLOOK.sectionHTML !== 'function') return '';
+    try {
+      return window.KLOOK.sectionHTML(state.lang, kind, data);
+    } catch (e) {
+      return '';
+    }
+  }
+
   function renderBookHome() {
     const grid = $('#bookGrid');
     if (!grid || typeof booksFor !== 'function') return;
@@ -481,6 +492,7 @@
     <div class="city-body">
       <p class="city-intro">${esc(c.intro[state.lang])}</p>
       ${practicalHTML('city:' + c.id, c, course)}
+      ${klookSecHTML('city', c)}
       <div class="city-cols">
       <div class="city-main">
       <section class="sec">
@@ -621,6 +633,7 @@
     <div class="city-body">
       <p class="city-intro">${esc(th.intro[state.lang])}</p>
       <div id="pracBox">${practicalHTML('theme:' + th.id, th, course)}</div>
+      ${klookSecHTML('theme', th)}
       <div class="city-cols">
       <div class="city-main">
       <section class="sec">
