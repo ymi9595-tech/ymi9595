@@ -1,0 +1,125 @@
+{
+ "tokyo-cover": {
+  "q": "Tokyo Station Marunouchi building"
+ },
+ "tokyo-p1": {
+  "q": "Tsukiji Outer Market"
+ },
+ "tokyo-p2": {
+  "q": "Sensoji Kaminarimon Asakusa"
+ },
+ "tokyo-p3": {
+  "q": "Shibuya Crossing"
+ },
+ "tokyo-p4": {
+  "q": "Omoide Yokocho Shinjuku"
+ },
+ "osaka-cover": {
+  "q": "Osaka Castle cherry blossoms"
+ },
+ "osaka-p1": {
+  "q": "Kuromon Market Osaka"
+ },
+ "osaka-p2": {
+  "q": "Osaka Castle keep"
+ },
+ "osaka-p3": {
+  "q": "Shinsekai Tsutenkaku"
+ },
+ "osaka-p4": {
+  "q": "Dotonbori at night"
+ },
+ "kyoto-cover": {
+  "q": "Kiyomizudera temple Kyoto"
+ },
+ "kyoto-p1": {
+  "q": "Fushimi Inari torii gates"
+ },
+ "kyoto-p2": {
+  "q": "Tofukuji Tsutenkyo bridge autumn"
+ },
+ "kyoto-p3": {
+  "q": "Kiyomizudera stage view"
+ },
+ "kyoto-p4": {
+  "q": "Pontocho alley Kyoto"
+ },
+ "fukuoka-cover": {
+  "q": "Fukuoka Tower Momochi"
+ },
+ "fukuoka-p1": {
+  "q": "Ohori Park Fukuoka"
+ },
+ "fukuoka-p2": {
+  "q": "Dazaifu Tenmangu"
+ },
+ "fukuoka-p3": {
+  "q": "Fukuoka Tower waterfront"
+ },
+ "fukuoka-p4": {
+  "q": "Nakasu yatai food stall"
+ },
+ "sapporo-cover": {
+  "q": "Sapporo Odori Park snow"
+ },
+ "sapporo-p1": {
+  "q": "Nijo Market Sapporo"
+ },
+ "sapporo-p2": {
+  "q": "Odori Park Sapporo"
+ },
+ "sapporo-p3": {
+  "q": "Hokkaido Shrine"
+ },
+ "sapporo-p4": {
+  "q": "Moiwa night view Sapporo"
+ },
+ "th-onsen": {
+  "q": "Hakone Yumoto onsen town"
+ },
+ "th-onsen-p2": {
+  "q": "ryokan open air onsen bath"
+ },
+ "th-food": {
+  "q": "Kuromon Market stall"
+ },
+ "th-food-p2": {
+  "q": "kushikatsu skewers"
+ },
+ "th-night": {
+  "q": "Shibuya Sky observation deck"
+ },
+ "th-night-p2": {
+  "q": "Tokyo Tower at night"
+ },
+ "th-anime": {
+  "q": "Akihabara Electric Town"
+ },
+ "th-anime-p2": {
+  "q": "Nakano Broadway"
+ },
+ "th-heritage": {
+  "q": "Fushimi Inari shrine path"
+ },
+ "th-heritage-p2": {
+  "q": "Nara deer park"
+ },
+ "th-first": {
+  "q": "Dotonbori Glico"
+ },
+ "th-first-p2": {
+  "q": "Osaka Castle moat"
+ },
+ "th-fuji": {
+  "q": "Mount Fuji Lake Kawaguchi"
+ },
+ "th-fuji-p2": {
+  "q": "Kawaguchiko ropeway view"
+ },
+ "th-hokkaido": {
+  "q": "Otaru Canal snow"
+ },
+ "th-hokkaido-p2": {
+  "q": "Otaru sushi"
+ }
+}

@@ -7,7 +7,7 @@
      <section id="amazon-picks" data-set="kfood" data-theme="green"></section>
      <script src="../amazon-picks.js?v=1" defer></script>
 
-   · data-set   : kfood | travel | coloring  (아래 SETS 의 키)
+   · data-set   : kfood | travel | japan | coloring  (아래 SETS 의 키)
    · data-theme : green | warm  (기본 warm — 사이트 색에 맞춰 고릅니다)
    · 언어        : <html lang> 값을 그대로 따라갑니다. 페이지에서 언어를 바꾸면
                    (korea-travel · playground) 블록도 같이 다시 그려집니다.
@@ -191,6 +191,74 @@
     },
 
     /* ── playground — 인쇄한 도안에 직접 칠하고 쓰는 도구 ── */
+    /* ── japan-travel — 일본 하루 코스, 떠나기 전에 ── */
+    japan: {
+      title: {
+        ko: '일본에서 바로 쓰는 다섯 가지',
+        en: 'Five things you will use in Japan',
+        ja: '日本でそのまま使う五つ',
+        zh: '在日本马上用得上的五样'
+      },
+      lead: {
+        ko: '일본 여행에서 실제로 자주 아쉬운 것만 골랐습니다. 아래 링크는 아마존 검색으로 열립니다. 이미 있는 것은 그대로 가져오시면 되고, 편의점이나 100엔숍에서 사는 편이 나은 것도 있습니다.',
+        en: 'Only the things a Japan trip actually misses. Each link opens an Amazon search — bring what you already own, and some of it is cheaper at a convenience store or a 100-yen shop once you land.',
+        ja: '日本旅行で実際に困りやすいものだけを選びました。リンクはAmazonの検索に開きます。すでにお持ちのものはそのままで十分です。',
+        zh: '只挑了日本旅行里真正会缺的东西。链接会打开亚马逊搜索；已经有的直接带去就够了。'
+      },
+      items: [
+        {
+          q: 'japan travel plug adapter type a', em: '🔌',
+          name: { ko: '일본 110V 돼지코 어댑터', en: 'Japan 100V plug adapter (type A)', ja: '日本100V変換プラグ（Aタイプ）', zh: '日本110V转换插头（A型）' },
+          desc: {
+            ko: '일본 콘센트는 100V에 납작한 두 구멍(A). 한국 둥근 플러그(C/F)는 그대로는 안 들어가니 하나 챙기세요.',
+            en: 'Japanese sockets are 100V with two flat pins (type A). A round Korean or European plug will not fit without one of these.',
+            ja: '日本のコンセントは100V・平たい二穴（Aタイプ）。丸いプラグはそのままでは入りません。',
+            zh: '日本插座是100V、两个扁孔（A型）。圆头插头不转换就插不进去。'
+          }
+        },
+        {
+          q: 'coin purse wallet', em: '👛',
+          name: { ko: '동전지갑', en: 'Coin purse', ja: '小銭入れ', zh: '零钱袋' },
+          desc: {
+            ko: '일본은 아직 동전이 많습니다. 100엔·500엔이 쌓이면 지갑이 무거워지니 작은 지갑 하나를 따로.',
+            en: 'Japan still runs on coins, and ¥100 and ¥500 pile up fast. A separate small purse keeps the wallet light.',
+            ja: '日本はまだ小銭が多い国です。100円・500円がたまると財布が重くなります。',
+            zh: '日本还是硬币多，100日元、500日元很快堆起来，单独一个零钱袋会轻松很多。'
+          }
+        },
+        {
+          q: 'japan esim pocket wifi', em: '📶',
+          name: { ko: 'eSIM · 포켓 와이파이', en: 'eSIM or pocket Wi-Fi', ja: 'eSIM・ポケットWi-Fi', zh: 'eSIM / 随身Wi-Fi' },
+          desc: {
+            ko: '지도와 번역을 하루 종일 씁니다. eSIM이면 공항에서 줄 서지 않고 내려서 바로 켤 수 있어요.',
+            en: 'Maps and translation all day. An eSIM means no queue at the airport — it is on before you leave the plane.',
+            ja: '地図と翻訳を一日中使います。eSIMなら空港で並ばず、降りてすぐ使えます。',
+            zh: '地图和翻译要用一整天。eSIM 不用在机场排队，落地就能用。'
+          }
+        },
+        {
+          q: 'walking shoe insoles', em: '👟',
+          name: { ko: '편한 워킹화 깔창', en: 'Insoles for walking shoes', ja: 'ウォーキング用インソール', zh: '步行鞋垫' },
+          desc: {
+            ko: '하루 코스는 8~12킬로미터를 걷습니다. 신발을 새로 사기보다 깔창 하나로 발이 덜 아픕니다.',
+            en: 'A day course walks eight to twelve kilometres. A new insole hurts less than new shoes.',
+            ja: '一日コースは8〜12km歩きます。靴を買い替えるよりインソールのほうが足が楽です。',
+            zh: '一天路线要走八到十二公里，换个鞋垫比换新鞋更省事。'
+          }
+        },
+        {
+          q: 'japanese phrasebook travel', em: '📖',
+          name: { ko: '일본어 미니 회화북', en: 'A small Japanese phrasebook', ja: '小さな日本語会話帖', zh: '日语小会话书' },
+          desc: {
+            ko: '역·시장·료칸에서 한 마디면 충분할 때가 많습니다. 화면보다 종이가 빠른 순간이 있어요.',
+            en: 'At stations, markets and ryokan, one line often does it — and paper is sometimes faster than a screen.',
+            ja: '駅や市場、旅館では一言で足りることが多いです。画面より紙が速い瞬間もあります。',
+            zh: '在车站、市场、旅馆，一句话常常就够了，有时候纸比屏幕更快。'
+          }
+        }
+      ]
+    },
+
     coloring: {
       title: {
         ko: '종이에 직접 칠하고 싶다면',
