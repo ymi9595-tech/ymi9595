@@ -81,7 +81,7 @@
 
   /* ---------------------------------------------------------------- palette */
   var PAPERS = [
-    { id: 'ivory',   base: '#F6EEDA', light: '#FCF7EA', deep: '#E9DABB', ink: '#2C2420', soft: 'rgba(44,36,32,.66)', dark: false, foilK: 0.84,
+    { id: 'ivory',   base: '#F6EEDA', light: '#FCF7EA', deep: '#E9DABB', ink: '#2C2420', soft: 'rgba(44,36,32,.66)', dark: false, foilK: 0.78,
       name: { en: 'Ivory hanji', ko: '미색 한지', ja: '生成り', zh: '米白' } },
     { id: 'white',   base: '#FBF8F0', light: '#FFFEFB', deep: '#EEE7D8', ink: '#262220', soft: 'rgba(38,34,32,.62)', dark: false, foilK: 0.88,
       name: { en: 'White paper', ko: '백지', ja: '白', zh: '白纸' } },
