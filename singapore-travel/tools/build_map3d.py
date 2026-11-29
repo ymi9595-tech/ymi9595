@@ -623,5 +623,11 @@ s = s.replace("lm.scale.set(ls * 0.55, ls * 0.55, 1);", "lm.scale.set(ls * 0.45,
 s = s.replace("world.modelMats[mq].emissiveIntensity = 0.30 * n;", "world.modelMats[mq].emissiveIntensity = 0.22 * n;")
 s = s.replace("world.main.mat.color.setRGB(1 - 0.44 * n, 1 - 0.42 * n, 1 - 0.26 * n);",
               "world.main.mat.color.setRGB(1 - 0.38 * n, 1 - 0.36 * n, 1 - 0.22 * n);")
+
+# mobile: no drift at first, and a little air around the island
+s = s.replace("night: 0, nightTarget: 0, auto: true, hover: null, sel: null, engaged: false,",
+              "night: 0, nightTarget: 0, auto: !narrow(), hover: null, sel: null, engaged: false,")
+s = s.replace("(narrow() ? 0.88 : 1.02)", "(narrow() ? 1.02 : 1.02)")
+s = s.replace("radius: homeRadius() * (narrow() ? 1.04 : 1.0),", "radius: homeRadius() * (narrow() ? 1.02 : 1.0),")
 open(DST, "w", encoding="utf-8").write(s)
 print("wrote", DST, len(s) // 1024, "KB")

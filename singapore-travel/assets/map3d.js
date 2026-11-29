@@ -164,7 +164,7 @@
   var labelsBox = $('#m3dLabels'), chipsBox = $('#m3dChips'), cardEl = $('#m3dCard');
 
   var state = {
-    night: 0, nightTarget: 0, auto: true, hover: null, sel: null, engaged: false,
+    night: 0, nightTarget: 0, auto: !narrow(), hover: null, sel: null, engaged: false,
     cam: { theta: 0.02, phi: 0.84, radius: 34, tx: 0.4, ty: 1.0, tz: 0.4 },
     anim: null, used: false, intro: true, t: 0, lastFrame: 0
   };
@@ -1474,13 +1474,13 @@
   function homeRadius() {
     var fr = camera.fov * Math.PI / 360;
     var hw = 12.6, hd = 8.4;
-    return Math.max(hw / (Math.tan(fr) * camera.aspect), hd / Math.tan(fr)) * (narrow() ? 0.88 : 1.02);
+    return Math.max(hw / (Math.tan(fr) * camera.aspect), hd / Math.tan(fr)) * (narrow() ? 1.02 : 1.02);
   }
 
   function homeTarget() {
     return {
       theta: HOME.theta, phi: HOME.phi,
-      radius: homeRadius() * (narrow() ? 1.04 : 1.0),
+      radius: homeRadius() * (narrow() ? 1.02 : 1.0),
       tx: HOME.tx, ty: HOME.ty, tz: HOME.tz
     };
   }
