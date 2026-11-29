@@ -193,7 +193,6 @@
   var errorBox = $('#formError');
   var resultBox = $('#formResult');
   var resultBody = $('#resultBody');
-  var mailLink = $('#sendMail');
   var copyBtn = $('#copyBody');
 
   function fmtDate(value) {
@@ -242,7 +241,7 @@
 
     var digits = phone ? phone.value.replace(/[^0-9]/g, '') : '';
     if (digits.length < 9 || digits.length > 11) {
-      showError('연락처를 정확히 적어 주세요. (예: 010-0000-0000)', phone);
+      showError('연락처를 정확히 적어 주세요. (예: 휴대폰 번호)', phone);
       return;
     }
     if (!agree || !agree.checked) { showError('개인정보 수집·이용에 동의해 주세요.', agree); return; }
@@ -271,13 +270,7 @@
     ];
     var body = lines.join('\n');
 
-    var subject = 'K푸드농장 체험 예약 문의 — ' + name.value.trim() + ' / ' + dateInput.value;
-
     if (resultBody) resultBody.textContent = body;
-    if (mailLink) {
-      mailLink.href = 'mailto:ymi9595@gmail.com?subject=' +
-        encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    }
 
     if (resultBox) {
       resultBox.hidden = false;
