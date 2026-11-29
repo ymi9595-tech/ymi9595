@@ -23,7 +23,7 @@
   var PLACES = [
     { id: 'seoul',     lat: 37.5665, lon: 126.9780, model: 'tower',        off: [  1.9, -0.3], rot: -0.30, lbl: [-34, -14] },
     { id: 'busan',     lat: 35.1796, lon: 129.0756, model: 'bridge',       off: [  2.0,  0.8], rot:  0.34, lbl: [ 34,   8] },
-    { id: 'jeju',      lat: 33.4996, lon: 126.5312, model: 'hallasan',     off: [  1.7,  0.3], rot:  0.10, lbl: [  2,  26] },
+    { id: 'jeju',      lat: 33.4996, lon: 126.5312, model: 'hallasan',     off: [  1.5,  0.2], rot:  0.10, ms: 0.62, lbl: [  2,  26] },
     { id: 'gyeongju',  lat: 35.8562, lon: 129.2247, model: 'cheomseongdae',off: [  1.8, -0.7], rot:  0.20, lbl: [ 32,  -8] },
     { id: 'gangneung', lat: 37.7519, lon: 128.8761, model: 'lighthouse',   off: [  2.1,  0.3], rot: -0.18, lbl: [ 32, -12] },
     { id: 'jeonju',    lat: 35.8242, lon: 127.1480, model: 'hanok',        off: [ -1.9,  0.3], rot:  0.42, lbl: [-34,   4] },
@@ -426,8 +426,8 @@
   function fitBox() {
     /* NDC 기준 여백 — 위는 버튼, 아래는 안내·카드 자리를 비워 둡니다 */
     return narrow()
-      ? { x0: -0.92, x1: 0.92, y0: -0.76, y1: 0.80 }
-      : { x0: -0.93, x1: 0.93, y0: -0.80, y1: 0.82 };
+      ? { x0: -0.94, x1: 0.94, y0: -0.80, y1: 0.84 }
+      : { x0: -0.94, x1: 0.94, y0: -0.86, y1: 0.87 };
   }
   function collectFitPoints() {
     var out = [];
@@ -1424,7 +1424,7 @@
         var mgY = groundAt(x + p.off[0], z + p.off[1]) - y;
         mg.position.set(p.off[0], Math.max(mgY, -0.22), p.off[1]);
         mg.castShadow = false; mg.receiveShadow = true;   /* 모형 그림자는 그림자 지도에서 자국을 남겨 끕니다 */
-        mg.scale.setScalar(narrow() ? 2.30 : 2.62);
+        mg.scale.setScalar((narrow() ? 2.30 : 2.62) * (p.ms || 1));
         mg.rotation.y = p.rot !== undefined ? p.rot : -0.25;
         (world.modelMats || (world.modelMats = [])).push(mg.material);
         grp.add(mg);
