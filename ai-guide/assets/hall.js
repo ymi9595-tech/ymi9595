@@ -708,8 +708,8 @@
     var ROOM = 2.98, WALL_H = 2.02, BAY = Math.PI / 3;
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(44, 1, 0.1, 80);
-    var target = new THREE.Vector3(0, 0.72, 0);
-    var HOME = { az: 0.06, pol: 1.2, dist: 8.6 };
+    var target = new THREE.Vector3(0, 0.78, 0);
+    var HOME = { az: 0.06, pol: 1.27, dist: 8.9 };
     var view = { az: HOME.az, pol: HOME.pol, dist: HOME.dist };
     var tv = { az: HOME.az, pol: HOME.pol, dist: HOME.dist };
 
@@ -1917,7 +1917,7 @@
 
     /* ── AI 비서 ── */
     var bot = new THREE.Group();
-    bot.scale.setScalar(1.44);
+    bot.scale.setScalar(1.26);
     scene.add(bot);
     var botBody = new THREE.Group();
     bot.add(botBody);
@@ -2287,7 +2287,7 @@
       view.dist += (tv.dist - view.dist) * Math.min(1, dt * 6);
 
       var aspect = camera.aspect || 1;
-      var needV = 2 * Math.atan(3.7 / (view.dist * aspect)) * 180 / Math.PI;
+      var needV = 2 * Math.atan(3.62 / (view.dist * aspect)) * 180 / Math.PI;
       var fov = clamp(Math.max(42, needV * 1.05), 42, 74);
       if (Math.abs(camera.fov - fov) > 0.15) { camera.fov = fov; camera.updateProjectionMatrix(); }
 
@@ -2303,7 +2303,7 @@
       for (var wi = 0; wi < bayGroups.length; wi++) {
         var bg = bayGroups[wi];
         var ang = Math.abs(shortest(view.az, bg.th));
-        var want = ang < 0.9 ? 0 : (ang < 1.2 ? (ang - 0.9) / 0.3 : 1);
+        var want = ang < 1.34 ? 0 : (ang < 1.5 ? (ang - 1.34) / 0.16 : 1);
         bg.fade += (want - bg.fade) * Math.min(1, dt * 8);
         var f = bg.fade;
         if (f < 0.02) {
