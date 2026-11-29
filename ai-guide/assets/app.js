@@ -235,6 +235,10 @@
     var tools = ITEMS.filter(function (i) { return i.group === 'tool'; });
     var recipes = ITEMS.filter(function (i) { return i.group === 'recipe'; });
     var html = '';
+    html += '<p class="side-group"><span aria-hidden="true">🛠️</span>' + esc(t.studioNav || 'AI LIFE STUDIO') +
+      ' <em>' + esc(t.studioCount || '7') + '</em></p><ul class="side-list side-list-feature">' +
+      sideItem('studio', '🛠️', (t.studioNav || 'AI LIFE STUDIO'), (t.studioSub || ''), state.route === 'studio' || state.route.indexOf('studio/') === 0) +
+      '</ul>';
     html += '<p class="side-group"><span aria-hidden="true">🔎</span>' + esc(t.navAtGlance) +
       ' <em>' + esc(t.navAtGlanceCount) + '</em></p><ul class="side-list">';
     html += sideItem('compare', '🤖', t.compare, t.cmpSub, state.route === 'compare');
@@ -330,6 +334,7 @@
         '</div>' +
       '</section>' +
 
+      (window.DanbiStudio ? window.DanbiStudio.teaser(state.lang) : '') +
       searchBlock() +
       (window.DanbiHall ? window.DanbiHall.teaser(state.lang) : '') +
       pickSection() +
@@ -613,7 +618,8 @@
       'p:course': { emoji: '🎓', href: '#course', title: t.courseNav, sub: t.courseSub, c: '#E6F3E9' },
       'p:lab': { emoji: '⚖️', href: '#lab', title: t.labNav, sub: t.labSub, c: '#E9E4F7' },
       'p:troubleshoot': { emoji: '🛠️', href: '#troubleshoot', title: t.fixNav, sub: t.fixSub, c: '#FBE4E7' },
-      'p:hall': { emoji: '🏛️', href: '#hall', title: t.hallNav || '3D AI 체험관', sub: t.hallSub || '', c: '#FBE8DC' }
+      'p:hall': { emoji: '🏛️', href: '#hall', title: t.hallNav || '3D AI 체험관', sub: t.hallSub || '', c: '#FBE8DC' },
+      'p:studio': { emoji: '🛠️', href: '#studio', title: t.studioNav || 'AI LIFE STUDIO', sub: t.studioSub || '', c: '#FFE7D8' }
     };
     if (it) {
       return '<a class="minicard" href="#' + it.id + '" style="--c1:' + it.c1 + '">' +
@@ -1129,6 +1135,13 @@
       view.innerHTML = renderFixes();
       document.title = t.fixNav + ' · ' + t.brand;
       pushRecent('p:troubleshoot');
+    } else if (state.route === 'studio' || state.route.indexOf('studio/') === 0) {
+      view.innerHTML = window.DanbiStudio
+        ? window.DanbiStudio.render(state.lang, state.route)
+        : '<article class="detail"><p class="notfound">AI LIFE STUDIO를 불러오지 못했습니다.</p>' +
+          '<p><a class="back" href="#home">← ' + esc(t.back) + '</a></p></article>';
+      document.title = (window.DanbiStudio ? window.DanbiStudio.title(state.lang) : 'AI LIFE STUDIO') + ' · ' + t.brand;
+      pushRecent('p:studio');
     } else if (byId[state.route]) {
       var it = byId[state.route];
       view.innerHTML = renderDetail(it);
@@ -1160,7 +1173,9 @@
       var crumb = $('#crumb');
       if (crumb) {
         var pageName = { pick: t.pickNav, prompts: t.promptsNav, course: t.courseNav, lab: t.labNav, troubleshoot: t.fixNav, hall: t.hallNav || '3D AI 체험관' };
-        crumb.textContent = state.route === 'home' ? '' : (state.route === 'books' ? t.bookshelfTitle : (pageName[state.route] || (byId[state.route] ? byId[state.route].name[state.lang] : '')));
+        crumb.textContent = state.route === 'home' ? '' : (state.route === 'books' ? t.bookshelfTitle :
+          (pageName[state.route] || (byId[state.route] ? byId[state.route].name[state.lang] :
+            (state.route.indexOf('studio') === 0 ? (t.studioNav || 'AI LIFE STUDIO') : ''))));
       }
     }
     window.scrollTo(0, 0);

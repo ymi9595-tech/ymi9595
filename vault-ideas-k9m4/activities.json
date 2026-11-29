@@ -449,9 +449,10 @@
       },
       {
        "name": "AI 가이드 (단비랩 AI 활용·응용 가이드)",
-       "status": "운영 중",
-       "meta": "AI 도구 8종 · 프롬프트 도서관 · 초보자 6단계",
-       "url": "https://ymi9595-tech.github.io/ymi9595/ai-guide/"
+       "status": "운영 중 · AI LIFE STUDIO 7종 추가",
+       "meta": "AI 도구 8종 · AI LIFE STUDIO 생활 도구 7종(블로그 제목·쇼츠 대본·여행 일정·전자책 목차·이미지 프롬프트·사업계획서 PSST·강의안) · 프롬프트 도서관 · 초보자 6단계 · 회원가입 없음",
+       "date": "2026-11-29",
+       "url": "https://ymi9595-tech.github.io/ymi9595/ai-guide/#studio"
       },
       {
        "name": "방방곳곡 대한민국",

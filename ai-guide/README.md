@@ -18,9 +18,22 @@
 | `assets/hall.css` | 🏛️ 3D AI 종합 체험관 화면 스타일(무대·채팅 패널·2D 대체 화면) |
 | `assets/hall-data.js` | 체험관 문구 KR/EN/JP/CN과 체험 6가지(소품·대충 말한 한 줄·프롬프트·답변) |
 | `assets/hall.js` | 체험관 화면과 3D 무대(three.js) — 소품 누르기·타이핑 시연·가상 입력·2D 폴백 |
+| `assets/studio.js` | 🛠️ AI LIFE STUDIO — 생활형 AI 도구 7종(블로그 제목·쇼츠 대본·여행 일정·전자책 목차·이미지 프롬프트·사업계획서 PSST·강의안). 모든 문구 KR/EN/JP/CN, 결과 생성과 복사, AI 열기 단추 |
+| `assets/studio.css` | AI LIFE STUDIO 화면 스타일(첫 화면 진입 카드·도구 탭·입력 폼·결과 카드·프롬프트 상자) |
 | `assets/vendor/three.min.js` | three.js r149 (MIT). 체험관을 처음 열 때만 불러옵니다 |
 | `og-ai-guide.png` | 1200×630 공유 이미지 (PIL로 생성) |
 | `../danbi-guide-bar.js` | 세 사이트(ai-guide·korea-travel·playground) 공통 하단 연결 띠. `DanbiGuide.render('ko'|'en')` 로 언어를 맞춥니다 |
+
+## AI LIFE STUDIO (생활형 도구 7종) 고치기
+
+`assets/studio.js` 하나에 도구 정의·문구·생성기가 모두 있습니다. `#studio`(또는 `#studio/<도구 id>`)로 열립니다.
+
+- `TX` : 화면 공통 문구(KR·EN·JP·CN). 이 객체의 `nav`·`navSub`·`navCount` 가 사이드바와 첫 화면 카드에 그대로 쓰입니다.
+- `TOOLS` : 도구 배열. 하나를 더하면 탭·폼·결과·확장 카드가 함께 생깁니다. 모양은
+  `{ id, emoji, name, sub, what, fields[], labels{}, tips{}, books[], guides[], run(vals, lang) }`
+- `fields` : `{ kind:'text', id, label, ph, sample, required }` 또는 `{ kind:'chips', id, label, options:[{v,label}], def, multi }`
+- `run(vals, lang)` : `{ summary, blocks:[{ t, kind:'ol'|'ul'|'pre'|'table'|'note', lines|head+rows }], prompt, links? }` 를 돌려줍니다. `prompt` 는 결과 아래 '🤖 AI에게 더 시킬 프롬프트' 상자에 그대로 들어갑니다.
+- 결과는 서버 없이 브라우저에서만 만들어지고, 입력값은 저장하지 않습니다(새로 고치면 사라짐).
 
 ## 항목 추가
 
