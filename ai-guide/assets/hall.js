@@ -482,7 +482,7 @@
     if ('outputEncoding' in renderer && THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
     if (THREE.ACESFilmicToneMapping) {
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.02;
+      renderer.toneMappingExposure = 0.95;
     }
     if (renderer.shadowMap) {
       renderer.shadowMap.enabled = true;
@@ -575,8 +575,8 @@
 
     /* ── 팔레트 ── */
     var MAT = {
-      cream: mat(0xFFF7EC, { roughness: 0.92 }),
-      cream2: mat(0xFBEDDD, { roughness: 0.92 }),
+      cream: mat(0xF8EAD7, { roughness: 0.92 }),
+      cream2: mat(0xF3E2CC, { roughness: 0.92 }),
       paper: mat(0xFFFDF8, { roughness: 0.96 }),
       wood: mat(0xCE9C6E, { roughness: 0.8 }),
       woodD: mat(0xA9764D, { roughness: 0.82 }),
@@ -594,7 +594,7 @@
       inkSoft: mat(0x6C6478, { roughness: 0.7 }),
       metal: mat(0xC4BCB0, { roughness: 0.32, metalness: 0.62 }),
       brass: mat(0xC9A45E, { roughness: 0.34, metalness: 0.6 }),
-      white: mat(0xFFFDF9, { roughness: 0.72 }),
+      white: mat(0xFBF3E6, { roughness: 0.72 }),
       lilac: mat(0xC7B7E4, { roughness: 0.88 }),
       rose: mat(0xF0B7C2, { roughness: 0.9 }),
       blush: mat(0xF7D3C6, { roughness: 0.92 }),
@@ -713,24 +713,24 @@
     var view = { az: HOME.az, pol: HOME.pol, dist: HOME.dist };
     var tv = { az: HOME.az, pol: HOME.pol, dist: HOME.dist };
 
-    scene.add(new THREE.HemisphereLight(0xFFF6EC, 0xD9B896, 0.40));
-    var sun = new THREE.DirectionalLight(0xFFE0AE, 1.35);
-    sun.position.set(3.1, 6.2, 3.9);
-    if (sun.castShadow) {
+    scene.add(new THREE.HemisphereLight(0xFFF3E4, 0xD2AE8A, 0.34));
+    var sun = new THREE.DirectionalLight(0xFFDDA6, 1.55);
+    sun.position.set(4.4, 5.6, 3.6);
+    try {
       sun.castShadow = true;
       sun.shadow.mapSize.set(2048, 2048);
       var sc = sun.shadow.camera;
-      sc.left = -4.4; sc.right = 4.4; sc.top = 4.4; sc.bottom = -4.4;
-      sc.near = 0.5; sc.far = 24;
-      sun.shadow.bias = -0.0008;
-      sun.shadow.normalBias = 0.022;
-      if ('radius' in sun.shadow) sun.shadow.radius = 2.6;
-    }
+      sc.left = -4.6; sc.right = 4.6; sc.top = 4.6; sc.bottom = -4.6;
+      sc.near = 0.5; sc.far = 26;
+      sun.shadow.bias = -0.0006;
+      sun.shadow.normalBias = 0.02;
+      if ('radius' in sun.shadow) sun.shadow.radius = 3;
+    } catch (e) {}
     scene.add(sun);
-    var fill = new THREE.DirectionalLight(0xD6E2FF, 0.24);
+    var fill = new THREE.DirectionalLight(0xCFDDFF, 0.22);
     fill.position.set(-4.3, 3.1, -3.4);
     scene.add(fill);
-    var warmFill = new THREE.PointLight(0xFFCE9A, 0.32, 11, 2);
+    var warmFill = new THREE.PointLight(0xFFC88E, 0.5, 11, 2);
     warmFill.position.set(0, 1.7, 0.2);
     scene.add(warmFill);
 
@@ -751,6 +751,24 @@
     edge.rotation.x = Math.PI / 2;
     edge.position.y = 0.006;
     scene.add(edge);
+
+    var contactTex = texture(128, 128, function (c, w, h) {
+      var g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+      g.addColorStop(0, 'rgba(92,58,36,0.85)');
+      g.addColorStop(0.55, 'rgba(92,58,36,0.36)');
+      g.addColorStop(1, 'rgba(92,58,36,0)');
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+    });
+    function contact(x, z, r, op) {
+      var m = new THREE.Mesh(new THREE.CircleGeometry(r, 28), basic(0x6B4A34, {
+        map: contactTex, transparent: true, opacity: op == null ? 0.42 : op, depthWrite: false
+      }));
+      m.rotation.x = -Math.PI / 2;
+      m.position.set(x, 0.021, z);
+      m.renderOrder = 1;
+      scene.add(m);
+      return m;
+    }
 
     /* 러그 */
     var rug = new THREE.Mesh(geo(new THREE.CircleGeometry(1.5, 80)), mat(0xFFFFFF, { map: rugTex, roughness: 0.96 }));
@@ -1283,6 +1301,7 @@
       var g = new THREE.Group();
       g.position.set(Math.sin(a) * (ROOM - 0.24), 0, Math.cos(a) * (ROOM - 0.24));
       scene.add(g);
+      contact(g.position.x, g.position.z, 0.32, 0.3);
       bx(g, 0.34, 0.05, 0.34, MAT.cream2, 0, 0.025, 0);
       cy(g, 0.155, 0.185, 0.09, 20, MAT.cream2, 0, 0.09, 0);
       var shaft = new THREE.Mesh(colGeo, colMat);
@@ -1859,19 +1878,22 @@
       def.fn(g);
       scene.add(g);
       shadowize(g);
+      contact(g.position.x, g.position.z, 0.86, 0.4);
       g.traverse(function (o) { if (o !== g) o.userData.propId = def.id; });
 
       /* 발밑 반짝 링 */
       var ring = new THREE.Mesh(TO(0.7, 0.028, 8, 48), basic(0xFFC79E, { transparent: true, opacity: 0, depthWrite: false }));
       ring.rotation.x = Math.PI / 2;
-      ring.position.set(g.position.x, 0.022, g.position.z);
+      ring.position.set(g.position.x, 0.028, g.position.z);
+      ring.renderOrder = 3;
       scene.add(ring);
 
       var halo = new THREE.Mesh(new THREE.CircleGeometry(0.95, 40), basic(0xFFD9B8, {
         map: glowTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false
       }));
       halo.rotation.x = -Math.PI / 2;
-      halo.position.set(g.position.x, 0.02, g.position.z);
+      halo.position.set(g.position.x, 0.025, g.position.z);
+      halo.renderOrder = 2;
       scene.add(halo);
 
       var bm = new THREE.SpriteMaterial({ map: badgeTex(i + 1), transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
@@ -1900,7 +1922,7 @@
     var botBody = new THREE.Group();
     bot.add(botBody);
 
-    var bodyMat = mat(0xFFF6EA, { roughness: 0.9 });
+    var bodyMat = mat(0xFFF0DD, { roughness: 0.88 });
     var body = new THREE.Mesh(SP(0.46, 36, 26), bodyMat);
     body.scale.set(1, 0.98, 0.93);
     body.position.y = 0.54;
@@ -1983,7 +2005,8 @@
     var ftR = new THREE.Mesh(footGeo, bodyMat);
     ftR.scale.set(1, 0.6, 1.3); ftR.position.set(0.15, 0.055, 0.08); botBody.add(ftR);
 
-    var botShadow = new THREE.Mesh(new THREE.CircleGeometry(0.9, 30), basic(0x7A5238, { transparent: true, opacity: 0.14, depthWrite: false }));
+    contact(0, 0, 0.62, 0.3);
+    var botShadow = new THREE.Mesh(new THREE.CircleGeometry(0.9, 30), basic(0x7A5238, { transparent: true, opacity: 0.1, depthWrite: false }));
     botShadow.rotation.x = -Math.PI / 2;
     botShadow.position.y = 0.019;
     scene.add(botShadow);
