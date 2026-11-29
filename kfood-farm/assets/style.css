@@ -235,7 +235,7 @@ body.menu-open .mobile-nav{opacity:1;visibility:visible;transform:none}
 .hero::after{
   content:"";position:absolute;inset:0;z-index:-1;
   background:
-    linear-gradient(90deg, rgba(10,19,15,.82) 0%, rgba(10,19,15,.58) 42%, rgba(10,19,15,.18) 78%, rgba(10,19,15,.06) 100%),
+    linear-gradient(90deg, rgba(10,19,15,.74) 0%, rgba(10,19,15,.5) 42%, rgba(10,19,15,.18) 78%, rgba(10,19,15,.06) 100%),
     linear-gradient(180deg, rgba(10,19,15,.55) 0%, rgba(10,19,15,.14) 34%, rgba(10,19,15,.42) 66%, rgba(10,19,15,.9) 100%);
 }
 .hero-in{padding:150px 0 92px;max-width:1080px}
