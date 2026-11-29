@@ -223,3 +223,7 @@
   .m3d-card{animation:none}
   .m3d-lab,.m3d-tool,.m3d-chip{transition:none}
 }
+
+/* 싱가포르 지도 라벨 — 여섯 개가 모여도 겹치지 않게 조금 작게 */
+.m3d-lab{font-size:11px;padding:2px 7px 2px 6px}
+@media(max-width:420px){.m3d-lab{font-size:10.4px}}

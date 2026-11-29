@@ -570,5 +570,26 @@ forest_code = """
 """
 s = s.replace("    world.props.add(mm);\n    (world.modelMats || (world.modelMats = [])).push(mm.material);",
               "    world.props.add(mm);\n    (world.modelMats || (world.modelMats = [])).push(mm.material);\n" + forest_code)
+
+s = s.replace("""  var CAND = [
+    [0, -15], [24, -13], [26, 0], [-24, -13], [-26, 0],
+    [0, 15], [20, 16], [-20, 16], [0, -27], [36, -8], [-36, -8],
+    [32, 14], [-32, 14], [0, 28]
+  ];""", """  var CAND = [
+    [0, -18], [30, -16], [32, 0], [-30, -16], [-32, 0],
+    [0, 18], [26, 20], [-26, 20], [0, -34], [44, -10], [-44, -10],
+    [38, 18], [-38, 18], [0, 34], [54, 2], [-54, 2], [22, 34], [-22, 34]
+  ];""")
+s = s.replace("""      if (!placed) {
+        /* 마지막으로 지시선 없이 핀 옆에 붙입니다 */
+        var fx = clamp(sx + (p.lbl[0] > 0 ? 30 : -30) * scale, lw / 2 + 4, w - lw / 2 - 4);
+        var fy = clamp(sy - 12 * scale, lh + 4, h - 4);
+        placed = { x: fx, y: fy, box: { l: fx - lw / 2, r: fx + lw / 2, t: fy - lh, b: fy } };
+      }""", """      if (!placed) {
+        /* 자리가 없으면 겹쳐 쓰지 않고 잠시 감춥니다 — 아래 칩에 모두 있습니다 */
+        el.style.display = 'none';
+        if (lead) lead.style.display = 'none';
+        continue;
+      }""")
 open(DST, "w", encoding="utf-8").write(s)
 print("wrote", DST, len(s) // 1024, "KB")
