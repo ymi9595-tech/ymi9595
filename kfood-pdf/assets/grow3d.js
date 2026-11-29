@@ -315,7 +315,7 @@
   function leafGeo(o) {
     var nu = o.nu || 24, nv = o.nv || 20;
     var shape = typeof o.shape === 'function' ? o.shape : SHAPES[o.shape || 'ovate'];
-    var key = 'LF2|' + [o.shapeName || (typeof o.shape === 'string' ? o.shape : 'fn'), o.sum, o.asp, o.cup, o.fold, o.droop, o.und,
+    var key = 'LF2|' + [o.shapeName || (typeof o.shape === 'string' ? o.shape : 'fn'), o.len, o.asp, o.cup, o.fold, o.droop, o.und,
       o.wave, o.waveF, o.rib, o.arch, o.twist, o.sCurve, nu, nv].join('|');
     return gcache(key, function () {
       var pos = [], uvs = [], idx = [], i, j;
