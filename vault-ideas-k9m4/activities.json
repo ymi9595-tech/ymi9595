@@ -56,22 +56,22 @@
           "items": [
             {
               "name": "Gumroad",
-              "status": "공개 판매중 $6.99",
-              "meta": "《Cozy Korean Countryside Coloring Book》 33쪽 PDF · 농협 원화 정산",
-              "date": "2026-11-26",
+              "status": "공개 판매중 2종 ($6.99·$9.99)",
+              "meta": "《Cozy Korean Countryside Coloring Book》 33쪽 PDF · 《Korean Hanbok Coloring Book》 88쪽 PDF($9.99, 11-29 신규) · 농협 원화 정산",
+              "date": "2026-11-29",
               "url": "https://3511470888771.gumroad.com/l/cozy-korean-countryside-coloring-book"
             },
             {
               "name": "Payhip",
-              "status": "영문판 5권 공개",
-              "meta": "《Korea, Corner by Corner》 외 4권 ($9.99~$14.99)",
-              "date": "2026-11-27"
+              "status": "영문판 6권 공개",
+              "meta": "《Korea, Corner by Corner》 외 4권 · 《Korean Hanbok Coloring Book》($9.99, 11-29)",
+              "date": "2026-11-29"
             },
             {
               "name": "Ko-fi",
-              "status": "영문판 5권 공개",
-              "meta": "Payhip와 같은 5권 · 추가 2권 진행 중(《Where the Lights Stay On in Korea》, 《Adobe Stock Contributor Guide》)",
-              "date": "2026-11-27"
+              "status": "영문판 6권+α 공개",
+              "meta": "Payhip와 같은 책들 · 한복 컬러링북($9.99) 11-29 공개 · 《Where the Lights Stay On in Korea》·《Adobe Stock Contributor Guide》 포함",
+              "date": "2026-11-29"
             },
             {
               "name": "Amazon KDP",
@@ -267,6 +267,13 @@
           "label": "해외 영문판 · 컬러링북 (Payhip · Ko-fi · Gumroad)",
           "items": [
             {
+              "name": "Korean Hanbok Coloring Book: 40 Traditional & Modern Looks (Printable PDF)",
+              "status": "Gumroad · Payhip · Ko-fi 공개",
+              "meta": "88쪽(컬러 도판 40 + 흑백 도안 40) · $9.99 · 인쇄용 15.5MB PDF(선화 1비트 무손실) · 놀이터 한복 색칠 코너에 구매 버튼 연결",
+              "date": "2026-11-29",
+              "url": "https://3511470888771.gumroad.com/l/korean-hanbok-coloring-book-40"
+            },
+            {
               "name": "Cozy Korean Countryside Coloring Book",
               "status": "Gumroad 판매중",
               "meta": "33쪽 PDF · $6.99(₩9,399) · KDP 본인인증 후 페이퍼백 등록 예정",
@@ -432,6 +439,13 @@
               "meta": "해외용 무료 K-문화 웹앱 · PWA · GA4(G-2LRGRLEWFW) · 주제 탭 7종",
               "date": "2026-11-28",
               "url": "https://ymi9595-tech.github.io/ymi9595/playground/"
+            },
+            {
+              "name": "한복 색칠 스튜디오 (hanbok-coloring)",
+              "status": "무료 13장 + 40벌 책 구매 버튼",
+              "meta": "브라우저 색칠 13장 무료 · 전체 40벌 88쪽 PDF($9.99) 구매 밴드(EU/KO) · Gumroad 주 링크, Payhip·Ko-fi 보조",
+              "date": "2026-11-29",
+              "url": "https://ymi9595-tech.github.io/ymi9595/hanbok-coloring/"
             },
             {
               "name": "AI 가이드 (단비랩 AI 활용·응용 가이드)",

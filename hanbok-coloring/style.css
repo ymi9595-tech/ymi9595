@@ -106,6 +106,29 @@ p{margin:0 0 14px}
 .gallery-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;font-size:11px;color:var(--muted);letter-spacing:.02em}
 .gallery-foot b{letter-spacing:.18em;color:var(--ink-2)}
 
+/* ------------------------------------------------- printed collection band */
+.shopband{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:clamp(18px,3.4vw,42px);align-items:center;margin:44px 0 6px;padding:clamp(18px,2.8vw,34px);border-radius:18px;background:linear-gradient(180deg,rgba(255,253,248,.9),rgba(251,247,239,.9));box-shadow:inset 0 0 0 1px var(--line-2),0 26px 60px -46px rgba(50,36,20,.5)}
+.shopband-art{display:grid;grid-template-columns:.62fr 1fr;gap:12px;align-items:center}
+.shopband-art img{border-radius:10px;box-shadow:0 18px 38px -26px rgba(50,36,20,.55),0 0 0 1px var(--line-2)}
+.sb-cover{width:100%;height:auto}
+.sb-inside{width:100%;height:auto}
+.shopband-copy .eyebrow{margin-bottom:10px}
+.shopband-copy h2{font:500 clamp(22px,2.6vw,31px)/1.14 var(--serif);letter-spacing:-.025em;margin-bottom:12px}
+.sb-lede{font-size:13.5px;line-height:1.6;color:var(--ink-2);margin-bottom:18px}
+.sb-buy{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sb-btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:999px;background:var(--seal);color:#FBF7EF;text-decoration:none;font-size:13.5px;font-weight:600;letter-spacing:-.01em;box-shadow:0 14px 26px -16px rgba(180,64,47,.85);transition:transform .16s,box-shadow .16s}
+.sb-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sb-btn:hover{transform:translateY(-1px);box-shadow:0 18px 30px -16px rgba(180,64,47,.9)}
+.sb-alt{font-size:11.5px;color:var(--muted);margin:0;letter-spacing:.02em}
+.sb-alt a{color:var(--ink-2);text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line)}
+.sb-alt a:hover{color:var(--seal)}
+.sb-note{margin:14px 0 0;font-size:11px;line-height:1.55;color:var(--muted);letter-spacing:.01em}
+@media (max-width:820px){
+  .shopband{grid-template-columns:1fr;gap:18px;margin-top:34px}
+  .shopband-art{grid-template-columns:.5fr 1fr}
+  .sb-buy{gap:10px}
+}
+
 /* ------------------------------------------------------------- views */
 .view{display:none;scroll-margin-top:80px}
 .view.on{display:block;animation:fade .3s ease both}
