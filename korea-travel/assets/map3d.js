@@ -164,11 +164,11 @@
 
   var state = {
     night: 0, nightTarget: 0, auto: true, hover: null, sel: null, engaged: false,
-    cam: { theta: -0.56, phi: 0.92, radius: 56, tx: 2.6, ty: 1.3, tz: 3.0 },
+    cam: { theta: -0.56, phi: 0.88, radius: 82, tx: 2.6, ty: 1.3, tz: 3.0 },
     anim: null, used: false, intro: true, t: 0, lastFrame: 0
   };
   /* HOME 은 지형을 만든 뒤 실제 해안선에 맞춰 다시 계산합니다(computeHome) */
-  var HOME = { theta: -0.56, phi: 0.92, radius: 56, tx: 2.6, ty: 1.3, tz: 3.0 };
+  var HOME = { theta: -0.56, phi: 0.88, radius: 82, tx: 2.6, ty: 1.3, tz: 3.0 };
   var narrow = function () { return stage.clientWidth < 760; };
 
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -471,7 +471,7 @@
   function buildScene() {
     var __t0 = performance.now();
     scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(38, 1, 0.5, 600);
+    camera = new THREE.PerspectiveCamera(26, 1, 0.5, 900);
 
     renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setClearColor(0x000000, 0);
@@ -554,15 +554,14 @@
         '  vec3 dayA = vec3(0.631,0.812,0.945), dayB = vec3(0.365,0.588,0.812);',
         '  vec3 nightA = vec3(0.086,0.116,0.263), nightB = vec3(0.031,0.051,0.137);',
         '  vec3 col = mix(mix(dayA, dayB, smoothstep(0.0,0.9,d)), mix(nightA, nightB, smoothstep(0.0,0.9,d)), uNight);',
-        '  float w1 = sin(vP.x * 0.55 + uTime * 0.42) * sin(vP.y * 0.62 - uTime * 0.33);',
-        '  float w2 = sin((vP.x + vP.y) * 1.15 - uTime * 0.55);',
-        '  float w3 = sin((vP.x - vP.y * 1.3) * 0.80 + uTime * 0.48);',
-        '  float swell = (w1 * 0.5 + 0.5) * 0.60 + (w2 * 0.5 + 0.5) * 0.25 + (w3 * 0.5 + 0.5) * 0.15;',
-        '  col += (swell - 0.5) * 0.032 * mix(1.0, 1.6, uNight);',
-        '  float crest = pow(max(0.0, w2), 12.0) * (0.35 + 0.65 * smoothstep(0.0, 0.6, d));',
-        '  col += crest * mix(vec3(0.09,0.12,0.15), vec3(0.30,0.38,0.52), uNight);',
-        '  float rings = 0.5 + 0.5 * sin(d * 30.0 - uTime * 0.42);',
-        '  col += rings * 0.008 * mix(1.0, 2.0, uNight);',
+        '  float r1 = sin(vP.x * 2.70 + uTime * 0.55) * cos(vP.y * 2.35 - uTime * 0.47);',
+        '  float r2 = sin((vP.x * 0.8 + vP.y * 1.35) * 1.9 - uTime * 0.62);',
+        '  float swell = 0.5 + 0.5 * sin(vP.x * 0.42 + uTime * 0.30) * sin(vP.y * 0.50 - uTime * 0.26);',
+        '  col += (r1 * 0.006 + r2 * 0.004 + (swell - 0.5) * 0.016) * mix(1.0, 1.5, uNight);',
+        '  float crest = pow(max(0.0, r2), 18.0);',
+        '  col += crest * 0.030 * mix(1.0, 1.8, uNight) * smoothstep(0.05, 0.45, d);',
+        '  float rings = 0.5 + 0.5 * sin(d * 34.0 - uTime * 0.42);',
+        '  col += rings * 0.005 * mix(1.0, 1.8, uNight);',
         '  float lon = 127.6 + vP.x / 8.371, lat = 36.4 - vP.y / 10.4;',
         '  float gx = abs(fract(lon + 0.5) - 0.5), gy = abs(fract(lat + 0.5) - 0.5);',
         '  float grid = max(1.0 - smoothstep(0.004, 0.012, gx), 1.0 - smoothstep(0.004, 0.012, gy));',
@@ -674,8 +673,8 @@
   /* 고도 → 색 — 해안 모래 · 평야 · 구릉 · 산 · 바위 · 눈, 경사면은 바위빛 */
   var BAND = [
     [0.16, 0xE9DFC0], [0.55, 0xD0D7A4], [0.95, 0xBCCC8C], [1.45, 0xA7C07A],
-    [1.95, 0x92AF6C], [2.45, 0x829D5E], [2.88, 0x7A9058], [3.22, 0x9D9585],
-    [3.58, 0xC1BBAD], [3.95, 0xE8E4DB]
+    [1.95, 0x92AF6C], [2.45, 0x85A05F], [2.95, 0x7C9255], [3.32, 0x9A9082],
+    [3.66, 0xBDB4A4], [3.98, 0xEAE6DD]
   ];
   var tmpCol = null, cA = null, cB = null, cC = null, sandCol = null, rockCol = null;
   function terrainColor(h, d, slope, n, x, z) {
@@ -694,8 +693,8 @@
     var sandK = 1 - smoothstep(0.05, 0.20, d);
     if (sandK > 0) c.lerp(sandCol, sandK * 0.92);
 
-    /* 경사가 급한 곳은 바위빛 — 능선이 또렷해집니다 */
-    var rockK = smoothstep(0.70, 1.85, slope) * 0.55;
+    /* 경사가 급한 곳만 살짝 돌빛 — 산줄기의 결이 드러나는 정도로 */
+    var rockK = smoothstep(1.25, 2.50, slope) * 0.34;
     if (rockK > 0) c.lerp(rockCol, rockK);
 
     /* 낮은 평야는 논밭처럼 잘게 얼룩 */
@@ -901,9 +900,9 @@
   function buildFoam(ring) {
     world.foam = world.foam || [];
     var specs = [
-      { off: 0.20, y: 0.060, op: 0.42, col: 0xFFFFFF },
-      { off: 0.52, y: 0.048, op: 0.22, col: 0xF2FBFF },
-      { off: 0.95, y: 0.036, op: 0.12, col: 0xEAF7FF }
+      { off: 0.20, y: 0.060, op: 0.30, col: 0xFFFFFF },
+      { off: 0.52, y: 0.048, op: 0.16, col: 0xF2FBFF },
+      { off: 0.95, y: 0.036, op: 0.09, col: 0xEAF7FF }
     ];
     for (var s = 0; s < specs.length; s++) {
       var sp = specs[s];
@@ -1598,7 +1597,7 @@
       theta: state.cam.theta, phi: state.cam.phi, radius: state.cam.radius,
       tx: state.cam.tx, ty: state.cam.ty, tz: state.cam.tz
     };
-    var rad = narrow() ? 26 : 23;
+    var rad = narrow() ? 38 : 34;
     var th = from.theta, ph = narrow() ? 0.80 : 0.76;
     var sx = Math.sin(th), cx = Math.cos(th), sp = Math.sin(ph), cp = Math.cos(ph);
     var tx = x, ty = groundAt(x, z) + 2.1, tz = z;
@@ -1686,7 +1685,7 @@
         var dist = Math.hypot(a.x - b.x, a.y - b.y);
         if (lastPinch) {
           var ratio = dist / lastPinch;
-          state.cam.radius = clamp(state.cam.radius / ratio, 13, 200);
+          state.cam.radius = clamp(state.cam.radius / ratio, 20, 300);
         }
         lastPinch = dist;
         dragMoved += Math.abs(dx) + Math.abs(dy);
@@ -1714,14 +1713,14 @@
       markUsed();
       state.auto = false; syncAuto();
       state.anim = null;
-      state.cam.radius = clamp(state.cam.radius * Math.exp(e.deltaY * 0.0012), 13, 200);
+      state.cam.radius = clamp(state.cam.radius * Math.exp(e.deltaY * 0.0012), 20, 300);
     }, { passive: false });
 
     canvas.addEventListener('pointerenter', function () { if (state.engaged) canvas.style.cursor = 'grab'; });
     stage.addEventListener('pointerleave', function () { state.engaged = false; });
 
     canvas.addEventListener('dblclick', function (e) {
-      state.cam.radius = clamp(state.cam.radius * 0.72, 13, 200);
+      state.cam.radius = clamp(state.cam.radius * 0.72, 20, 300);
     });
 
     canvas.addEventListener('keydown', function (e) {
@@ -1731,8 +1730,8 @@
       else if (k === 'ArrowRight') c.theta -= 0.12;
       else if (k === 'ArrowUp') c.phi = clamp(c.phi - 0.07, 0.22, 1.34);
       else if (k === 'ArrowDown') c.phi = clamp(c.phi + 0.07, 0.22, 1.34);
-      else if (k === '+' || k === '=') c.radius = clamp(c.radius * 0.9, 13, 200);
-      else if (k === '-' || k === '_') c.radius = clamp(c.radius * 1.1, 13, 200);
+      else if (k === '+' || k === '=') c.radius = clamp(c.radius * 0.9, 20, 300);
+      else if (k === '-' || k === '_') c.radius = clamp(c.radius * 1.1, 20, 300);
       else if (k === 'Home') { goHome(); }
       else hit = false;
       if (hit) { e.preventDefault(); markUsed(); state.anim = null; state.auto = false; syncAuto(); }
