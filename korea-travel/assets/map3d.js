@@ -33,6 +33,13 @@
     { id: 'anseong',   lat: 37.0079, lon: 127.2797, model: 'farm',         off: [ -1.8,  0.7], rot: -0.44, lbl: [ 28,  16] }
   ];
 
+  /* 바다 이름 — 지도 여백을 채우는 지명 (동·서·남) */
+  var SEAS = [
+    { lat: 37.20, lon: 130.30 },
+    { lat: 36.00, lon: 125.30 },
+    { lat: 33.85, lon: 128.30 }
+  ];
+
   /* 이 도시에서 함께 볼 만한 테마 (assets/themes.js 의 id) */
   var CITY_THEMES = {
     seoul: ['hanok', 'night', 'beauty'], busan: ['coast', 'night', 'market'],
@@ -51,6 +58,7 @@
       sub: '남한 열 곳 여행지를 실제 위도·경도 그대로 세운 입체 지도입니다. 옆으로 밀어 360°로 돌리고, 벌려 확대하고, 도시를 누르면 그 동네 하루 코스가 열립니다.',
       hint: '옆으로 밀어 돌리기 · 두 손가락으로 확대 · 도시를 눌러 보세요',
       auto: '자동 회전', reset: '전체 보기', tonight: '밤', today: '낮',
+      seas: ['동해 · EAST SEA', '서해 · YELLOW SEA', '남해 · SOUTH SEA'],
       loading: '입체 지도를 세우는 중…',
       fbTitle: '이 기기에서는 3D 지도를 켤 수 없습니다', fbSub: '아래 도시 칩에서 하루 코스를 바로 열 수 있어요.',
       spots: '이 코스의 명소', course: '하루 코스 보기', themes: '테마로 보기', close: '닫기',
@@ -62,6 +70,7 @@
       sub: 'A relief map of South Korea with all ten destinations standing at their real latitude and longitude. Swipe to spin it 360°, pinch to zoom, and tap a city to open its one-day course.',
       hint: 'Swipe sideways to spin · pinch to zoom · tap a city',
       auto: 'Auto-spin', reset: 'Whole country', tonight: 'Night', today: 'Day',
+      seas: ['East Sea', 'Yellow Sea', 'South Sea'],
       loading: 'Building the relief map…',
       fbTitle: '3D cannot start on this device', fbSub: 'Pick a city below to open its course.',
       spots: 'On this course', course: 'Open the day course', themes: 'By theme', close: 'Close',
@@ -73,6 +82,7 @@
       sub: '韓国の10の旅先を実際の緯度・経度のままに立てた立体地図です。横にスワイプして360°回し、ピンチで拡大、街を押すとその街の1日コースが開きます。',
       hint: '横にスワイプで回転 · ピンチで拡大 · 街をタップ',
       auto: '自動回転', reset: '全体を見る', tonight: '夜', today: '昼',
+      seas: ['東海', '黄海', '南海'],
       loading: '立体地図を組み立てています…',
       fbTitle: 'この端末では3Dを表示できません', fbSub: '下の街からコースを開けます。',
       spots: 'このコースの見どころ', course: '1日コースを見る', themes: 'テーマで見る', close: '閉じる',
@@ -84,6 +94,7 @@
       sub: '把韩国十处旅行地按真实经纬度立起来的立体地图。左右滑动旋转 360°，双指放大，点一下城市就会打开那里的一日路线。',
       hint: '左右滑动旋转 · 双指放大 · 点城市查看',
       auto: '自动旋转', reset: '看全国', tonight: '夜', today: '昼',
+      seas: ['东海', '黄海', '南海'],
       loading: '正在搭建立体地图…',
       fbTitle: '这台设备无法显示 3D', fbSub: '可以从下面的城市打开路线。',
       spots: '这条路线上的看点', course: '打开一日路线', themes: '按主题看', close: '关闭',
@@ -204,6 +215,10 @@
     if (cv) cv.setAttribute('aria-label', t.canvasAria);
     var hint = $('.m3d-hint');
     if (hint) hint.innerHTML = '<span class="em" aria-hidden="true">🖐️</span>' + esc(t.hint);
+    var seas = SECTION.querySelectorAll('.m3d-sea');
+    for (var sj = 0; sj < seas.length; sj++) {
+      seas[sj].textContent = (t.seas && t.seas[sj]) || '';
+    }
     var autoBtn = $('[data-m3d-orbit]');
     if (autoBtn) {
       autoBtn.setAttribute('aria-pressed', String(state.auto));
@@ -563,10 +578,6 @@
         '  col += sparkle * mix(0.055, 0.115, uNight);',
         '  float rings = 0.5 + 0.5 * sin(d * 34.0 - uTime * 0.42);',
         '  col += rings * 0.004 * mix(1.0, 1.8, uNight);',
-        '  float lon = 127.6 + vP.x / 8.371, lat = 36.4 - vP.y / 10.4;',
-        '  float gx = abs(fract(lon + 0.5) - 0.5), gy = abs(fract(lat + 0.5) - 0.5);',
-        '  float grid = max(1.0 - smoothstep(0.004, 0.012, gx), 1.0 - smoothstep(0.004, 0.012, gy));',
-        '  col -= grid * 0.018 * (1.0 - uNight * 0.55);',
         '  gl_FragColor = vec4(col, a * 0.97);',
         '}'
       ].join('\n')
@@ -1413,7 +1424,7 @@
         var mgY = groundAt(x + p.off[0], z + p.off[1]) - y;
         mg.position.set(p.off[0], Math.max(mgY, -0.22), p.off[1]);
         mg.castShadow = false; mg.receiveShadow = true;   /* 모형 그림자는 그림자 지도에서 자국을 남겨 끕니다 */
-        mg.scale.setScalar(narrow() ? 1.92 : 2.16);
+        mg.scale.setScalar(narrow() ? 2.30 : 2.62);
         mg.rotation.y = p.rot !== undefined ? p.rot : -0.25;
         (world.modelMats || (world.modelMats = [])).push(mg.material);
         grp.add(mg);
@@ -1781,9 +1792,11 @@
     [32, 14], [-32, 14], [0, 28]
   ];
   var labelW = {}, labelH = {}, labelRects = [];
+  var tmp3 = null, tmp4 = null;
 
   function updateLabels() {
     if (!ready || !labelEls) return;
+    if (!tmp3) { tmp3 = new THREE.Vector3(); tmp4 = new THREE.Vector3(); }
     var w = stage.clientWidth, h = stage.clientHeight;
     var scale = clamp(1.05 - (state.cam.radius - 34) * 0.0022, 0.80, 1.06);
     labelRects.length = 0;
@@ -1871,6 +1884,27 @@
           lead.style.display = '';
         }
       }
+    }
+
+    /* 바다 이름 — 지구본과 함께 돌아갑니다 */
+    var seaEls = stage.querySelectorAll('.m3d-sea');
+    for (var sk = 0; sk < SEAS.length && sk < seaEls.length; sk++) {
+      tmp3.set(toX(SEAS[sk].lon), 0.25, toZ(SEAS[sk].lat)).project(camera);
+      var px2 = (tmp3.x * 0.5 + 0.5) * w, py2 = (-tmp3.y * 0.5 + 0.5) * h;
+      var on = tmp3.z < 1 && px2 > 26 && px2 < w - 26 && py2 > 26 && py2 < h - 26;
+      seaEls[sk].style.opacity = on ? '' : '0';
+      seaEls[sk].style.transform = 'translate3d(' + px2.toFixed(1) + 'px,' + py2.toFixed(1) + 'px,0) translate(-50%,-50%)';
+    }
+
+    /* 나침반 바늘 — 화면 위의 북쪽 방향 */
+    var comp = stage.querySelector('.m3d-compass');
+    if (comp) {
+      tmp3.set(HOME.tx, 0, HOME.tz).project(camera);
+      tmp4.set(HOME.tx, 0, HOME.tz - 2).project(camera);
+      var dxn = (tmp4.x - tmp3.x) * 0.5 * w;
+      var dyn = -(tmp4.y - tmp3.y) * 0.5 * h;
+      var ang = Math.atan2(dxn, -dyn) * 180 / Math.PI;
+      comp.style.setProperty('--rot', ang.toFixed(1) + 'deg');
     }
   }
 
