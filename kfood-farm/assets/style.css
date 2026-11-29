@@ -198,6 +198,7 @@ body.menu-open .menu-toggle-lines i:nth-child(3){transform:translateY(-6.5px) ro
   transition:opacity .3s var(--ease), transform .3s var(--ease), visibility .3s;
 }
 body.menu-open .mobile-bar{display:none}
+body.form-focused .mobile-bar{display:none}
 body.menu-open .mobile-nav{opacity:1;visibility:visible;transform:none}
 .mobile-nav[hidden]{display:flex}
 .mobile-nav nav a{

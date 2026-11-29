@@ -225,6 +225,16 @@
     if (e.target && e.target.getAttribute) e.target.removeAttribute('aria-invalid');
   });
 
+  /* 모바일에서 입력 중에는 하단 고정 바를 숨겨 가림을 막습니다 */
+  if (form) {
+    form.addEventListener('focusin', function () { document.body.classList.add('form-focused'); });
+    form.addEventListener('focusout', function () {
+      window.setTimeout(function () {
+        if (!form.contains(document.activeElement)) document.body.classList.remove('form-focused');
+      }, 60);
+    });
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     clearError();
