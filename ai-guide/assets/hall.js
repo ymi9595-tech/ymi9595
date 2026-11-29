@@ -487,6 +487,8 @@
     if (renderer.shadowMap) {
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.shadowMap.autoUpdate = false;
+      renderer.shadowMap.needsUpdate = true;
     }
 
     var G = [], M = [], TX = [];
@@ -568,8 +570,13 @@
         if (!o.isMesh) return;
         var m = o.material;
         if (m && (m.transparent || m.isMeshBasicMaterial || m.opacity < 1)) { o.castShadow = false; return; }
-        o.castShadow = true;
         o.receiveShadow = true;
+        /* 작은 소품까지 그림자를 그리면 무거워서, 큰 덩어리만 그림자를 만듭니다. */
+        if (!o.geometry) { o.castShadow = false; return; }
+        if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+        var sc = o.geometry.boundingSphere ? o.geometry.boundingSphere.radius : 0;
+        var sy = Math.max(o.scale.x, o.scale.y, o.scale.z);
+        o.castShadow = sc * sy > 0.13;
       });
     }
 
@@ -718,7 +725,7 @@
     sun.position.set(4.4, 5.6, 3.6);
     try {
       sun.castShadow = true;
-      sun.shadow.mapSize.set(2048, 2048);
+      sun.shadow.mapSize.set(1024, 1024);
       var sc = sun.shadow.camera;
       sc.left = -4.6; sc.right = 4.6; sc.top = 4.6; sc.bottom = -4.6;
       sc.near = 0.5; sc.far = 26;
@@ -2102,7 +2109,7 @@
     }
 
     /* ── 공기 중 먼지 (햇살) ── */
-    var DN = 80;
+    var DN = 46;
     var dustGeo = new THREE.BufferGeometry();
     var dustPos = new Float32Array(DN * 3);
     var dustPhase = [];
@@ -2273,10 +2280,12 @@
     resize();
 
     /* ── 그리기 ── */
-    var raf = 0, running = false, last = 0;
+    var raf = 0, running = false, last = 0, shadowTick = 0;
 
     function update(dt) {
       tsec += dt;
+      shadowTick++;
+      if (renderer.shadowMap && shadowTick % 5 === 0) renderer.shadowMap.needsUpdate = true;
 
       if (auto) {
         if (autoPause > 0) autoPause -= dt;
