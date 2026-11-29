@@ -87,7 +87,7 @@
       name: { en: 'White paper', ko: '백지', ja: '白', zh: '白纸' } },
     { id: 'ochre',   base: '#F0DFB4', light: '#F9EED2', deep: '#DDC48C', ink: '#382B18', soft: 'rgba(56,43,24,.66)', dark: false, foilK: 0.68,
       name: { en: 'Golden hanji', ko: '황지', ja: '黄土', zh: '黄纸' } },
-    { id: 'blush',   base: '#F2D9D0', light: '#FCEAE3', deep: '#E2BFB2', ink: '#47292A', soft: 'rgba(71,41,42,.64)', dark: false, foilK: 0.9,
+    { id: 'blush',   base: '#F2D9D0', light: '#FCEAE3', deep: '#E2BFB2', ink: '#47292A', soft: 'rgba(71,41,42,.64)', dark: false, foilK: 0.82,
       name: { en: 'Peach hanji', ko: '연분홍 한지', ja: '桃色', zh: '桃粉' } },
     { id: 'crimson', base: '#B93B2E', light: '#C9483A', deep: '#9A2F24', ink: '#FBF1DE', soft: 'rgba(251,241,222,.7)', dark: true, foilK: 1.12,
       name: { en: 'Crimson', ko: '다홍지', ja: '緋色', zh: '朱红' } },
