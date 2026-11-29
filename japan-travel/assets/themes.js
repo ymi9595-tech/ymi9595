@@ -151,7 +151,7 @@ const THEMES = [
   ],
   photos: [
     { file: 'th-food', cap: { ko: '구로몬 시장의 좌판', ja: '黒門市場の座板', zh: '黑门市场摊位', en: 'Stalls at Kuromon Market' } },
-    { file: 'th-food-p2', cap: { ko: '신세카이의 쿠시카츠', ja: '新世海の釧勝', zh: '新世界的炸串', en: 'Kushikatsu in Shinsekai' } }
+    { file: 'th-food-p2', cap: { ko: '오사카의 타코야키', ja: '大阪のたこ焼き', zh: '大阪的章鱼烧', en: 'Takoyaki in Osaka' } }
   ],
   tip: { ko: '시장은 오후 5시면 대부분 닫습니다. 저녁 먹방은 도톤보리와 우라난바로 넘어가세요.', ja: '市場は午後5時でほとんど閉じます。夕食の食べ物は道頓堀と浦南バに行きます。', zh: '大多数市场在下午5点收盘。晚餐时，前往道顿堀和乌兰南巴。', en: 'Most market stalls close at five — move to Dotonbori and Ura-Namba for the evening.' }
 },
@@ -589,7 +589,7 @@ const THEMES = [
   ],
   photos: [
     { file: 'th-hokkaido', cap: { ko: '오타루 운하의 겨울', ja: '小樽運河の冬', zh: '小樽运河的冬天', en: 'Otaru Canal in winter' } },
-    { file: 'th-hokkaido-p2', cap: { ko: '오타루의 스시', ja: '小樽の寿司', zh: '小樽市寿司', en: 'Sushi in Otaru' } }
+    { file: 'th-hokkaido-p2', cap: { ko: '오타루역의 연어알 덮밥', ja: '小樽駅のいくら丼', zh: '小樽站的鲑鱼子盖饭', en: 'A salmon roe bowl at Otaru Station' } }
   ],
   tip: { ko: '삿포로 눈 축제 기간(2월 초)에는 숙소가 몇 달 전에 매진됩니다. 최소 두 달 전에 예약하세요.', ja: '札幌雪まつり期間（2月上旬）には、宿泊施設が数ヶ月前に完売となります。少なくとも2か月前に予約してください。', zh: '札幌冰雪节（二月初）期间，住宿会提前几个月售完。至少提前两个月预订。', en: 'During the snow festival in early February, rooms sell out months ahead — book at least two months out.' }
 }
