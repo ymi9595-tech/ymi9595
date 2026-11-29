@@ -1137,16 +1137,16 @@
 
     /* rings */
     c.globalAlpha = 0.85;
-    c.lineWidth = 1.6;
-    c.beginPath(); c.arc(0, 0, mr + 22, 0, 6.2832); c.stroke();
+    c.lineWidth = 1.7;
+    c.beginPath(); c.arc(0, 0, mr + 26, 0, 6.2832); c.stroke();
     c.globalAlpha = 0.55;
     c.lineWidth = 0.9;
-    c.beginPath(); c.arc(0, 0, mr + 16, 0, 6.2832); c.stroke();
+    c.beginPath(); c.arc(0, 0, mr + 19, 0, 6.2832); c.stroke();
 
     /* four small diamonds on the ring */
     c.globalAlpha = 0.8;
     c.fillStyle = foilGrad;
-    [[0, -mr - 22], [0, mr + 22], [-mr - 22, 0], [mr + 22, 0]].forEach(function (p) {
+    [[0, -mr - 26], [0, mr + 26], [-mr - 26, 0], [mr + 26, 0]].forEach(function (p) {
       c.beginPath();
       c.moveTo(p[0], p[1] - 3.6);
       c.lineTo(p[0] + 3.6, p[1]);
@@ -1161,9 +1161,9 @@
     var fn = MOTIF[type.motif] || MOTIF.pouch;
     c.save();
     c.beginPath();
-    c.arc(0, 0, mr + 12, 0, 6.2832);
+    c.arc(0, 0, mr + 21, 0, 6.2832);
     c.clip();
-    fn(c, mr);
+    fn(c, mr * 1.2);
     c.restore();
     c.restore();
 
@@ -1202,7 +1202,7 @@
     /* ---- the wish ---- */
     var wish = (st.wish || '').trim();
     var line1 = type.phrase.ko;
-    var line2 = wish || type.phrase[st.lang] || type.phrase.en;
+    var line2 = wish || (st.lang === 'ko' ? type.phrase.en : (type.phrase[st.lang] || type.phrase.en));
 
     c.globalAlpha = 1;
     c.fillStyle = ink;
