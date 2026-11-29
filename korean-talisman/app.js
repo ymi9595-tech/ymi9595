@@ -368,24 +368,24 @@
     var rnd = rng(paper.i * 7919 + 1301);
 
     /* soft mottling — the uneven tone of hand-made paper */
-    for (var m = 0; m < 26; m++) {
+    for (var m = 0; m < 18; m++) {
       var mx = rnd() * W, my = rnd() * H, mr = 60 + rnd() * 170;
       var grad = g.createRadialGradient(mx, my, 0, mx, my, mr);
       var light = rnd() > 0.45;
-      grad.addColorStop(0, light ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.055)');
+      grad.addColorStop(0, light ? 'rgba(255,255,255,.07)' : 'rgba(0,0,0,.035)');
       grad.addColorStop(1, 'rgba(255,255,255,0)');
       g.fillStyle = grad;
       g.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
     }
 
     /* fibres */
-    for (var i = 0; i < 1150; i++) {
+    for (var i = 0; i < 430; i++) {
       var x = rnd() * W, y = rnd() * H;
-      var len = 5 + rnd() * 34;
+      var len = 6 + rnd() * 26;
       var ang = (rnd() - 0.5) * 0.55 + (rnd() > 0.82 ? Math.PI / 2 : 0);
       var dark = rnd() > 0.42;
-      g.strokeStyle = dark ? 'rgba(40,26,14,' + (0.03 + rnd() * 0.05).toFixed(3) + ')'
-                          : 'rgba(255,252,240,' + (0.04 + rnd() * 0.07).toFixed(3) + ')';
+      g.strokeStyle = dark ? 'rgba(40,26,14,' + (0.014 + rnd() * 0.032).toFixed(3) + ')'
+                          : 'rgba(255,252,240,' + (0.02 + rnd() * 0.045).toFixed(3) + ')';
       g.lineWidth = 0.5 + rnd() * 0.9;
       g.beginPath();
       g.moveTo(x, y);
@@ -395,8 +395,8 @@
     }
 
     /* speckles */
-    for (var s = 0; s < 300; s++) {
-      g.fillStyle = 'rgba(30,20,10,' + (0.02 + rnd() * 0.06).toFixed(3) + ')';
+    for (var s = 0; s < 130; s++) {
+      g.fillStyle = 'rgba(30,20,10,' + (0.012 + rnd() * 0.035).toFixed(3) + ')';
       var sr = 0.4 + rnd() * 1.5;
       g.beginPath(); g.arc(rnd() * W, rnd() * H, sr, 0, 6.2832); g.fill();
     }
@@ -1037,7 +1037,7 @@
 
     c.save();
     c.globalCompositeOperation = paper.dark ? 'screen' : 'multiply';
-    c.globalAlpha = paper.dark ? 0.5 : 0.8;
+    c.globalAlpha = paper.dark ? 0.45 : 0.6;
     c.drawImage(paperTexture(paper), 0, 0);
     c.restore();
 
@@ -1238,12 +1238,23 @@
     /* ---- seal ---- */
     drawSeal(c, (st.seal || '단비').trim() || '단비', 486, 898, 84, paper);
 
-    /* ---- the studio mark ---- */
-    c.textAlign = 'center';
+    /* ---- a small finial under the date line ---- */
     c.globalAlpha = 0.5;
+    c.strokeStyle = foilGrad;
+    c.lineWidth = 0.9;
+    c.beginPath();
+    c.moveTo(W / 2 - 30, 932);
+    c.lineTo(W / 2 - 9, 932);
+    c.moveTo(W / 2 + 9, 932);
+    c.lineTo(W / 2 + 30, 932);
+    c.stroke();
     c.fillStyle = foilGrad;
-    setFont(c, '400', 11, '"Gowun Dodum","Gowun Batang",sans-serif');
-    lsText(c, '단비 놀이터', W / 2, 954, 4.2);
+    c.beginPath();
+    c.moveTo(W / 2, 928.5);
+    c.lineTo(W / 2 + 3.6, 932);
+    c.lineTo(W / 2, 935.5);
+    c.lineTo(W / 2 - 3.6, 932);
+    c.closePath(); c.fill();
 
     c.restore();
   }
@@ -1268,7 +1279,7 @@
 
     c.save();
     c.globalCompositeOperation = paper.dark ? 'screen' : 'multiply';
-    c.globalAlpha = paper.dark ? 0.5 : 0.8;
+    c.globalAlpha = paper.dark ? 0.45 : 0.6;
     c.drawImage(paperTexture(paper), 0, 0);
     c.restore();
 
@@ -1383,7 +1394,7 @@
 
       cc.save();
       cc.globalCompositeOperation = paper.dark ? 'screen' : 'multiply';
-      cc.globalAlpha = paper.dark ? 0.5 : 0.78;
+      cc.globalAlpha = paper.dark ? 0.45 : 0.6;
       cc.drawImage(paperTexture(paper), 0, 0, w, h);
       cc.restore();
 
