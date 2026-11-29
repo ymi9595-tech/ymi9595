@@ -101,7 +101,7 @@
 
   /* names English spells too oddly to guess */
   var DICT = {
-    michael: [['m', 'ai', ''], ['k', 'eu', 'l']],
+    michael: [['m', 'ai', ''], ['k', 'e', 'l']],
     emily: [['', 'e', ''], ['m', 'i', ''], ['l', 'i', '']],
     james: [['j', 'ei', 'm'], ['s', '', '']],
     olivia: [['', 'o', ''], ['l', 'i', ''], ['v', 'i', ''], ['', 'a', '']],
@@ -167,6 +167,7 @@
     syl.forEach(function (s) {
       if (s.gap) { out += ' '; return; }
       var vo = s.vo || 'eu';
+      if (vo === 'e' && s.co === 'l' && (s.on === 'k' || s.on === 'g')) vo = 'eu';
       var diph = { ai: ['a', 'i'], ei: ['e', 'i'], oi: ['o', 'i'], au: ['a', 'u'], ou: ['o', 'u'], io: ['i', 'o'], ia: ['i', 'a'], iu: ['i', 'u'], ju: ['j', 'u'] }[vo];
       if (diph) {
         var c0 = HANGUL_CHO[s.on] != null ? HANGUL_CHO[s.on] : 11;

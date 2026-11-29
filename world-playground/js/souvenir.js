@@ -393,6 +393,7 @@
     else if (state.kind === 'ticket') drawTicket(ctx, kind.w, kind.h, p, icon);
     else drawPostcard(ctx, kind.w, kind.h, p, icon);
 
+    stage.style.aspectRatio = kind.w + ' / ' + kind.h;
     stage.innerHTML = '';
     cv.style.width = '100%';
     cv.style.height = 'auto';

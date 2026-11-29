@@ -23,10 +23,11 @@
       out += '<circle cx="250" cy="252" r="212" fill="#FFFBF4" opacity=".7"/>' +
         '<g fill="#F2C6A8" opacity=".4"><circle cx="72" cy="86" r="7"/><circle cx="430" cy="120" r="5"/><circle cx="392" cy="58" r="4"/><circle cx="96" cy="404" r="5"/><circle cx="424" cy="396" r="6"/></g>';
     }
-    out += d.vessel;
+    out += '<g transform="translate(0 -26)">' + d.vessel;
     d.layers.forEach(function (l) {
       if (isOn(l.id)) out += '<g class="wp-pop">' + l.svg + '</g>';
     });
+    out += '</g>';
     if (complete() && !opts.plain) {
       out += '<g class="wp-steam" fill="none" stroke="#C9A79A" stroke-width="5" stroke-linecap="round" opacity=".55">' +
         '<path d="M206 168c-12-18 12-26 0-44"/><path d="M250 152c-12-18 12-26 0-44"/><path d="M294 168c-12-18 12-26 0-44"/></g>';
