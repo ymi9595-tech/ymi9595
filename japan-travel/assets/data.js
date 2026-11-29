@@ -191,7 +191,7 @@ const CITIES = [
     duration: { ko: '약 12시간', ja: '約12時間', zh: '约12小时', en: 'About 12 hours' },
     hub: {
       ko: '도쿄역', ja: '東京駅', zh: '东京站', en: 'Tokyo Station', q: '도쿄역',
-      note: { ko: '신칸센·JR 야마노테선·마루노우치선이 한자리에서 만납니다. 마루노우치 지하 개찰 안 코인로커에 짐을 맡기고 가볍게 나오세요.', ja: '新幹線・JR山手線・丸の内線が一堂に会します。丸の内地下改札内コインロッカーに荷物を預けて軽く出てください。', zh: '新干线、JR山手线、丸之内线在一处交汇。将行李寄存在丸之内地下检票口内的投币式储物柜中，即可轻松出门。', en: 'Shinkansen, the Yamanote line and the Marunouchi subway all meet here. Leave your bag in a locker inside the Marunouchi gates and travel light.' }
+      note: { ko: '신칸센·JR 야마노테선·마루노우치선이 한자리에서 만납니다. 마루노우치 지하 개찰 안 코인로커에 짐을 맡기고 가볍게 나오세요.', ja: '新幹線・JR山手線・丸ノ内線が一堂に会します。丸の内地下改札内コインロッカーに荷物を預けて軽く出てください。', zh: '新干线、JR山手线、丸之内线在一处交汇。将行李寄存在丸之内地下检票口内的投币式储物柜中，即可轻松出门。', en: 'Shinkansen, the Yamanote line and the Marunouchi subway all meet here. Leave your bag in a locker inside the Marunouchi gates and travel light.' }
     },
     courses: [{
       id: 'oneday',
@@ -199,11 +199,11 @@ const CITIES = [
       meta: { ko: '10곳 · 약 12시간 · 지하철 6회', ja: '10ヶ所・約12時間・地下鉄6回', zh: '10个地点，约12小时，乘坐6次地铁', en: '10 stops · about 12 hours · 6 rides' },
       steps: [
         { phase: 'start', time: '09:00', name: { ko: '도쿄역', ja: '東京駅', zh: '东京站', en: 'Tokyo Station' }, q: '도쿄역', move: { ko: '출발', ja: '出発', zh: '出发', en: 'Start' },
-          desc: { ko: '마루노우치 북쪽 출구로 나오면 붉은 벽돌 역이 정면입니다. 짐을 맡기고 히비야선으로 한 정거장이면 쓰키지.', ja: '丸の内北口から出ると赤レンガ駅が正面です。荷物を預けて日比谷線にした駅であれば築地。', zh: '从丸之内北口出来，红砖车站就在眼前。放下行李，乘坐日比谷线一站即可到达筑地。', en: 'Leave by the Marunouchi north exit and the red brick station is in front of you. Drop the bag, then one stop on the Hibiya line to Tsukiji.' } },
+          desc: { ko: '마루노우치 북쪽 출구로 나오면 붉은 벽돌 역이 정면입니다. 짐을 맡기고 히비야선으로 한 정거장이면 쓰키지.', ja: '丸ノ内北口を出ると赤レンガの駅が正面です。荷物を預けて日比谷線で一駅、築地です。', zh: '从丸之内北口出来，红砖车站就在眼前。寄存行李后坐日比谷线一站就是筑地。', en: 'Leave by the Marunouchi north exit and the red brick station is in front of you. Drop the bag, then one stop on the Hibiya line to Tsukiji.' } },
         { phase: 'morning', time: '09:25', name: { ko: '쓰키지 장외시장', ja: '築地場外市場', zh: '筑地场外市场', en: 'Tsukiji Outer Market' }, q: '쓰키지 장외시장', move: { ko: '지하철 약 10분', ja: '地下鉄約10分', zh: '乘坐地铁约10分钟', en: 'Subway, about 10 min' },
           desc: { ko: '좁은 골목에 참치덮밥집과 타마고야키 노점이 빼곡합니다. 10시가 지나면 줄이 길어지니 첫 끼는 여기서.', ja: '狭い路地にマグロ丼屋と玉子焼きの露店が抜けます。 10時が過ぎると列が長くなるので最初の挟みはここ。', zh: '狭窄的小巷里遍布着金枪鱼盖饭店和玉子烧摊位。十点以后队伍会变长，所以第一顿饭就在这里吃吧。', en: 'Tuna bowls and tamagoyaki stalls packed into narrow lanes. Queues grow after ten, so make this your first meal.', photo: 'tokyo-p1' } },
         { phase: 'morning', time: '10:40', name: { ko: '센소지 · 아사쿠사', ja: '浅草寺・浅草', zh: '浅草寺·浅草', en: 'Sensoji, Asakusa' }, q: '센소지', move: { ko: '지하철 약 20분', ja: '地下鉄約20分', zh: '乘坐地铁约20分钟', en: 'Subway, about 20 min' },
-          desc: { ko: '가미나리몬을 지나 나카미세 상점가를 걸어 본당까지. 향로 연기를 몸에 끼얹으면 좋다는 말이 있습니다.', ja: '上成門を通って中見世商店街を歩いて本堂まで。香炉の煙を身につければいいという言葉があります。', zh: '经过雷门，沿着仲见世商店街步行至本殿。有句话叫“熏香熏身上好”。', en: 'Through Kaminarimon, along Nakamise shopping street to the main hall. People say the incense smoke does you good — fan it over yourself.', photo: 'tokyo-p2' } },
+          desc: { ko: '가미나리몬을 지나 나카미세 상점가를 걸어 본당까지. 향로 연기를 몸에 끼얹으면 좋다는 말이 있습니다.', ja: '雷門をくぐり、仲見世通りを歩いて本堂へ。香炉の煙を体にかけるとご利益があると言われています。', zh: '穿过雷门，沿着仲见世商店街走到正殿。据说把香炉的烟往身上拢一拢会有好运。', en: 'Through Kaminarimon, along Nakamise shopping street to the main hall. People say the incense smoke does you good — fan it over yourself.', photo: 'tokyo-p2' } },
         { phase: 'lunch', time: '12:10', name: { ko: '우에노 · 아메요코', ja: '上野・アメ横', zh: '上野·阿美横子', en: 'Ueno & Ameyoko' }, q: '아메요코', move: { ko: '지하철 약 8분', ja: '地下鉄約8分', zh: '乘坐地铁约8分钟', en: 'Subway, about 8 min' },
           desc: { ko: '전쟁 직후 암시장에서 시작한 상점가. 좁은 골목 사이로 라멘집과 해산물 좌판이 이어집니다. 점심은 여기서 한 그릇.', ja: '戦争直後に暗市場で始まった商店街。狭い路地の間には、ラーメン屋とシーフードの座板が続いています。ランチはここで一杯。', zh: '战后开始作为黑市的商店街。狭窄的小巷里遍布拉面馆和海鲜摊位。在这里吃一碗午餐。', en: 'A market that began as a black market after the war — ramen shops and fish stalls in the same narrow street. Lunch is a bowl here.' } },
         { phase: 'afternoon', time: '13:40', name: { ko: '시부야 스크램블 교차로', ja: '渋谷スクランブル交差点', zh: '涩谷 Scramble 十字路口', en: 'Shibuya Scramble Crossing' }, q: '시부야 스크램블 교차로', move: { ko: 'JR 약 30분', ja: 'JR約30分', zh: 'JR 约30分钟', en: 'JR, about 30 min' },
@@ -211,9 +211,9 @@ const CITIES = [
         { phase: 'afternoon', time: '15:00', name: { ko: '하라주쿠 · 메이지 신궁', ja: '原宿・明治神宮', zh: '原宿·明治神宫', en: 'Harajuku & Meiji Jingu' }, q: '메이지 신궁', move: { ko: '도보 약 15분', ja: '徒歩約15分', zh: '步行约15分钟', en: 'Walk, about 15 min' },
           desc: { ko: '다케시타 거리의 소란을 지나 숲으로 들어가면 소리가 뚝 끊깁니다. 도심 한가운데의 신궁 숲은 하루 중 가장 조용한 구간이에요.', ja: '竹下通りの騒ぎを通り過ぎて森に入ると、音が途切れる。都心の真ん中の神宮の森は一日の中で最も静かな区間です。', zh: '当你穿过喧闹的竹下通，进入森林时，声音就停止了。市中心的新宫森林是一天中最安静的地方。', en: 'Cross Takeshita Street and step into the forest; the noise stops at once. The shrine woods in the middle of the city are the quietest stretch of the day.' } },
         { phase: 'afternoon', time: '16:40', name: { ko: '신주쿠 교엔', ja: '新宿御苑', zh: '新宿御苑', en: 'Shinjuku Gyoen' }, q: '신주쿠 교엔', move: { ko: 'JR 약 5분', ja: 'JR約5分', zh: 'JR 约5分钟', en: 'JR, about 5 min' },
-          desc: { ko: '에도 시대 다이묘 정원이 그대로 남은 곳. 입장은 마감 30분 전까지이고 월요일은 쉽니다. 늦으면 다음 코스로 넘어가세요.', ja: '江戸時代の大名庭園がそのまま残った場所。入場は締め切りの30分前までで、月曜日は簡単です。遅れば次のコースに進んでください。', zh: '这里保存着江户时代的大名庭园。闭馆前30分钟允许入场，周一闭馆。如果你迟到了，请继续下一堂课。', en: 'A daimyo garden from the Edo period, kept whole. Last entry is 30 minutes before closing and it shuts on Mondays — if you are late, skip to the next stop.' } },
+          desc: { ko: '에도 시대 다이묘 정원이 그대로 남은 곳. 입장은 마감 30분 전까지이고 월요일은 쉽니다. 늦으면 다음 코스로 넘어가세요.', ja: '江戸時代の大名庭園がそのまま残る場所。入園は閉園30分前まで、月曜日は休園です。遅れたら次の予定へ。', zh: '江户时代的大名庭园原样保留至今。闭园前30分钟停止入园，周一休园；来不及就直接去下一站。', en: 'A daimyo garden from the Edo period, kept whole. Last entry is 30 minutes before closing and it shuts on Mondays — if you are late, skip to the next stop.' } },
         { phase: 'evening', time: '18:00', name: { ko: '오모이데요코초', ja: 'おもいで横町', zh: '思出横丁', en: 'Omoide Yokocho' }, q: '오모이데요코초', move: { ko: '도보 약 10분', ja: '徒歩約10分', zh: '步行约10分钟', en: 'Walk, about 10 min' },
-          desc: { ko: '신주쿠역 서쪽의 야키토리 골목. 여섯 평 남짓한 가게에 여섯 명이 앉아 꼬치를 굽습니다. 저녁은 여기서.', ja: '新宿駅西の焼き鳥路地。 6坪残りの店に6人が座って串を焼きます。夕方はここ。', zh: '新宿站西侧的烤鸡肉串胡同。六人坐在约六坪（6坪）的店里，烤串。晚餐在这里。', en: 'A lane of yakitori counters west of Shinjuku Station — six seats to a shop, skewers over charcoal. Dinner is here.', photo: 'tokyo-p4' } },
+          desc: { ko: '신주쿠역 서쪽의 야키토리 골목. 여섯 평 남짓한 가게에 여섯 명이 앉아 꼬치를 굽습니다. 저녁은 여기서.', ja: '新宿駅西口の焼き鳥横丁。6坪ほどの店に6人が座って串を焼きます。夕食はここで。', zh: '新宿站西口的烤鸡串小巷。六坪左右的小店里坐着六个人烤串，晚饭就在这里。', en: 'A lane of yakitori counters west of Shinjuku Station — six seats to a shop, skewers over charcoal. Dinner is here.', photo: 'tokyo-p4' } },
         { phase: 'evening', time: '19:40', name: { ko: '도쿄도청 전망실', ja: '東京都庁展望室', zh: '东京都厅展望室', en: 'Tokyo Metropolitan Government Building' }, q: '도쿄도청 전망실', move: { ko: '도보 약 12분', ja: '徒歩約12分', zh: '步行约12分钟', en: 'Walk, about 12 min' },
           desc: { ko: '무료 전망실이 45층에 있습니다. 날이 맑으면 후지산까지 보이고, 밤에는 서쪽 빌딩숲이 통째로 불을 켭니다.', ja: '無料の展望室が45階にあります。日が晴れると富士山まで見え、夜は西のビルの森が丸ごと火をつけます。', zh: '免费观察室位于45楼。天气晴朗的时候，甚至可以看到富士山，而到了晚上，西侧的建筑林立都被灯光照亮。', en: 'A free observatory on the 45th floor. On a clear day Fuji is out there; at night the whole western skyline switches on.' } },
         { phase: 'return', time: '21:00', name: { ko: '도쿄역', ja: '東京駅', zh: '东京站', en: 'Tokyo Station' }, q: '도쿄역', move: { ko: 'JR 약 20분', ja: 'JR約20分', zh: 'JR 约20分钟', en: 'JR, about 20 min' },
@@ -228,7 +228,7 @@ const CITIES = [
     ],
     photos: [
       { file: 'tokyo-p1', cap: { ko: '쓰키지 장외시장의 아침', ja: '築地場外市場の朝', zh: '筑地场外市场的早晨', en: 'Morning at Tsukiji Outer Market' } },
-      { file: 'tokyo-p2', cap: { ko: '아사쿠사 센소지의 가미나리몬', ja: '浅草浅草寺の上成門', zh: '浅草浅草寺的雷门', en: 'Kaminarimon at Sensoji, Asakusa' } },
+      { file: 'tokyo-p2', cap: { ko: '아사쿠사 센소지의 가미나리몬', ja: '浅草浅草寺の雷門', zh: '浅草浅草寺的雷门', en: 'Kaminarimon at Sensoji, Asakusa' } },
       { file: 'tokyo-p3', cap: { ko: '시부야 스크램블 교차로', ja: '渋谷スクランブル交差点', zh: '涩谷 Scramble 十字路口', en: 'The Shibuya scramble crossing' } },
       { file: 'tokyo-p4', cap: { ko: '신주쿠 오모이데요코초', ja: '新宿おもいで横町', zh: '新宿思出横丁', en: 'Omoide Yokocho in Shinjuku' } }
     ],
@@ -371,7 +371,7 @@ const CITIES = [
     sub: { ko: '후쿠오카현', ja: '福岡県', zh: '福冈县', en: 'Fukuoka Prefecture' },
     tag: { ko: '라멘과 야타이, 바다가 가까운 도시', ja: 'ラーメンと屋台、海が近い街', zh: '拉面、屋台与靠近海的城市', en: 'Ramen, yatai stalls, the sea close by' },
     intro: {
-      ko: '후쿠오카는 공항에서 지하철로 5분이면 시내라, 하루만 있어도 충분히 즐길 수 있는 도시입니다. 하카타역에서 다자이후까지 30분, 다시 돌아와 구시다 신사와 나카스 강변, 저녁에는 강 위의 야타이까지 이어지는 코스예요.', ja: '福岡は空港から地下鉄で5分でダウンタウンで、一日であっても十分に楽しめる都市です。博多駅から太宰府まで30分、また戻って久田神社と中洲川沿い、夕方には川上の八台まで続くコースです。', zh: '福冈距离机场仅5分钟地铁车程，是一座只需一日即可充分游览的城市。这条路线从博多站到太宰府需要30分钟，然后返回栉田神社、中洲河畔，晚上还有河边的屋台。',
+      ko: '후쿠오카는 공항에서 지하철로 5분이면 시내라, 하루만 있어도 충분히 즐길 수 있는 도시입니다. 하카타역에서 다자이후까지 30분, 다시 돌아와 구시다 신사와 나카스 강변, 저녁에는 강 위의 야타이까지 이어지는 코스예요.', ja: '福岡は空港から地下鉄で5分でダウンタウンで、一日であっても十分に楽しめる都市です。博多駅から太宰府まで30分、また戻って久田神社と中洲川沿い、夕方には川上の屋台まで続くコースです。', zh: '福冈距离机场仅5分钟地铁车程，是一座只需一日即可充分游览的城市。这条路线从博多站到太宰府需要30分钟，然后返回栉田神社、中洲河畔，晚上还有河边的屋台。',
       en: 'The airport is five subway minutes from downtown, which makes Fukuoka a city you can enjoy on a single day. From Hakata Station it is thirty minutes to Dazaifu and back to Kushida Shrine, the Nakasu riverside, and a yatai stall on the water at night.'
     },
     seasons: [{ ko: '봄', ja: '春', zh: '春天', en: 'Spring' }, { ko: '가을', ja: '秋', zh: '秋天', en: 'Autumn' }, { ko: '사계절', ja: '四季', zh: '四个季节', en: 'All year' }],
@@ -383,7 +383,7 @@ const CITIES = [
     },
     courses: [{
       id: 'oneday',
-      title: { ko: '다자이후에서 나카스 야타이까지', ja: '太宰府から中洲八台へ', zh: '从太宰府到中洲屋台', en: 'Dazaifu to a Nakasu yatai' },
+      title: { ko: '다자이후에서 나카스 야타이까지', ja: '太宰府から中洲屋台へ', zh: '从太宰府到中洲屋台', en: 'Dazaifu to a Nakasu yatai' },
       meta: { ko: '9곳 · 약 11시간 · 지하철 5회', ja: '9か所・約11時間・地下鉄5回', zh: '9个地点，约11小时，乘坐5次地铁', en: '9 stops · about 11 hours · 5 rides' },
       steps: [
         { phase: 'start', time: '09:00', name: { ko: '하카타역', ja: '博多駅', zh: '博多站', en: 'Hakata Station' }, q: '하카타역', move: { ko: '출발', ja: '出発', zh: '出发', en: 'Start' },
@@ -399,10 +399,10 @@ const CITIES = [
         { phase: 'afternoon', time: '14:40', name: { ko: '가와바타 상점가', ja: '川端商店街', zh: '川端商店街', en: 'Kawabata Shopping Arcade' }, q: '가와바타 상점가', move: { ko: '도보 약 10분', ja: '徒歩約10分', zh: '步行约10分钟', en: 'Walk, about 10 min' },
           desc: { ko: '400미터 지붕 아래 상점가. 명란, 멘타이코, 오래된 식기 가게가 이어집니다.', ja: '400メートル屋根の下の商店街。明太子、メンタイコ、古い食器店が続きます。', zh: '400米高屋顶下的商业街。有鳕鱼子、明太子、旧餐具店。', en: 'Four hundred metres under one roof: mentaiko, dried fish and old ceramics shops.' } },
         { phase: 'evening', time: '16:00', name: { ko: '나카스 강변', ja: '中洲川辺', zh: '中洲河畔', en: 'Nakasu riverside' }, q: '나카스', move: { ko: '도보 약 15분', ja: '徒歩約15分', zh: '步行约15分钟', en: 'Walk, about 15 min' },
-          desc: { ko: '하카타와 텐진 사이의 섬. 해 질 무렵 강을 따라 걷다 보면 야타이 마차가 하나둘 문을 엽니다.', ja: '博多と天神の間の島。夕暮れ時、川沿いを歩いてみると、八台馬車が1、2つの扉を開きます。', zh: '博多和天神之间的岛屿。夕阳西下，沿着河边散步，马车一辆一辆地开来。', en: 'The island between Hakata and Tenjin. Walk the river at dusk and the yatai carts begin to open.' } },
+          desc: { ko: '하카타와 텐진 사이의 섬. 해 질 무렵 강을 따라 걷다 보면 야타이 마차가 하나둘 문을 엽니다.', ja: '博多と天神の間の島。夕暮れ時、川沿いを歩いてみると、屋台馬車が1、2つの扉を開きます。', zh: '博多和天神之间的岛屿。夕阳西下，沿着河边散步，马车一辆一辆地开来。', en: 'The island between Hakata and Tenjin. Walk the river at dusk and the yatai carts begin to open.' } },
         { phase: 'evening', time: '17:30', name: { ko: '모모치 · 후쿠오카타워', ja: 'ももち・福岡タワー', zh: '百道·福冈塔', en: 'Momochi & Fukuoka Tower' }, q: '후쿠오카타워', move: { ko: '지하철 약 20분', ja: '地下鉄約20分', zh: '乘坐地铁约20分钟', en: 'Subway, about 20 min' },
           desc: { ko: '234미터 타워 전망대에서 하카타만과 시내가 한눈에. 해 질 무렵이 가장 좋습니다.', ja: '234メートルタワー展望台から博多湾と市内が一目で。夕暮れ時がベストです。', zh: '从234米高的塔楼观景台可将博多湾和城市的全景尽收眼底。最好的时间是日落前后。', en: 'A 234-metre tower with Hakata Bay on one side and the city on the other. Dusk is the hour.', photo: 'fukuoka-p3' } },
-        { phase: 'evening', time: '19:00', name: { ko: '나카스 야타이', ja: '中洲八台', zh: '中洲亚泰', en: 'Nakasu yatai stall' }, q: '나카스 야타이', move: { ko: '지하철 약 15분', ja: '地下鉄約15分', zh: '乘坐地铁约15分钟', en: 'Subway, about 15 min' },
+        { phase: 'evening', time: '19:00', name: { ko: '나카스 야타이', ja: '中洲屋台', zh: '中洲亚泰', en: 'Nakasu yatai stall' }, q: '나카스 야타이', move: { ko: '지하철 약 15분', ja: '地下鉄約15分', zh: '乘坐地铁约15分钟', en: 'Subway, about 15 min' },
           desc: { ko: '강 위에 차를 세우고 여는 포장마차. 돈코츠 라멘, 야키토리, 오뎅을 여덟 명이 나눠 앉아 먹습니다.', ja: '川の上に車を立てて開ける屋台。とんこつラーメン、焼き鳥、おでんを８人に分けて座って食べます。', zh: '河边停车开设的小吃摊。八个人坐下来吃猪骨拉面、烤鸡肉串和关东煮。', en: 'Carts parked by the river: tonkotsu ramen, yakitori, oden, eight stools to a stall.', photo: 'fukuoka-p4' } },
         { phase: 'return', time: '20:40', name: { ko: '하카타역', ja: '博多駅', zh: '博多站', en: 'Hakata Station' }, q: '하카타역', move: { ko: '지하철 약 5분', ja: '地下鉄約5分', zh: '乘坐地铁约5分钟', en: 'Subway, about 5 min' },
           desc: { ko: '나카스에서 지하철 두 정거장. 공항까지도 여기서 10분입니다.', ja: '中洲から地下鉄の2駅。空港までもここ10分です。', zh: '距中洲两站地铁。机场距离这里10分钟路程。', en: 'Two stops from Nakasu, and ten minutes on to the airport.' } }
@@ -412,13 +412,13 @@ const CITIES = [
       { slot: { ko: '아침', ja: '朝', zh: '早上', en: 'Breakfast' }, emoji: '🍚', dish: { ko: '명란 · 밥 · 된장국', ja: '明太子・ご飯・味噌汁', zh: '明太鱼子、米饭、味噌汤', en: 'Mentaiko · rice · miso soup' }, note: { ko: '하카타역 아침 식당에서 명란을 넉넉히.', ja: '博多駅朝食堂で明瞭を堪能。', zh: '博多站早餐店有很多明太鱼子。', en: 'A good spoon of mentaiko with breakfast at the station.' } },
       { slot: { ko: '점심', ja: 'ランチ', zh: '午餐', en: 'Lunch' }, emoji: '🍜', dish: { ko: '돈코츠 라멘', ja: 'とんこつラーメン', zh: '猪骨拉面', en: 'Tonkotsu ramen' }, note: { ko: '가는 면, 반죽 추가(카에다마)가 기본입니다.', ja: '細い面、生地追加（かえだま）が基本です。', zh: '细面条和额外的面团（kaedama）是基础。', en: 'Thin noodles, and a noodle refill is the done thing.' } },
       { slot: { ko: '간식', ja: 'おやつ', zh: '小吃', en: 'Snack' }, emoji: '🍡', dish: { ko: '마메모치 · 우메가에모치', ja: 'まめもち・梅ヶ町', zh: '豆饼·梅枝饼', en: 'Mame-mochi · umegae-mochi' }, note: { ko: '다자이후 참배길에서 갓 구운 것.', ja: '太宰府参拝道で焼きたてのもの。', zh: '去太宰府神社途中新鲜出炉的。', en: 'Grilled on the Dazaifu approach.' } },
-      { slot: { ko: '저녁', ja: '夕方', zh: '晚餐', en: 'Dinner' }, emoji: '🏮', dish: { ko: '야타이 라멘 · 야키토리 · 오뎅', ja: '八台ラーメン・焼き鳥・おでん', zh: '屋台拉面、烤鸡肉串、关东煮', en: 'Yatai ramen · yakitori · oden' }, note: { ko: '나카스 강변, 여덟 석짜리 포장마차에서.', ja: '中洲川沿い、8席の屋台で。', zh: '中洲河畔，一个八人座的摊位上。', en: 'At an eight-stool stall on the Nakasu river.' } }
+      { slot: { ko: '저녁', ja: '夕方', zh: '晚餐', en: 'Dinner' }, emoji: '🏮', dish: { ko: '야타이 라멘 · 야키토리 · 오뎅', ja: '屋台ラーメン・焼き鳥・おでん', zh: '屋台拉面、烤鸡肉串、关东煮', en: 'Yatai ramen · yakitori · oden' }, note: { ko: '나카스 강변, 여덟 석짜리 포장마차에서.', ja: '中洲川沿い、8席の屋台で。', zh: '中洲河畔，一个八人座的摊位上。', en: 'At an eight-stool stall on the Nakasu river.' } }
     ],
     photos: [
       { file: 'fukuoka-p1', cap: { ko: '오호리 공원의 연못', ja: '大濠公園の池', zh: '大濠公园的池塘', en: 'The pond at Ohori Park' } },
       { file: 'fukuoka-p2', cap: { ko: '다자이후 텐만구', ja: '太宰府天満宮', zh: '太宰府天满宫', en: 'Dazaifu Tenmangu' } },
       { file: 'fukuoka-p3', cap: { ko: '모모치의 후쿠오카타워', ja: 'ももちの福岡タワー', zh: '百道的福冈塔', en: 'Fukuoka Tower at Momochi' } },
-      { file: 'fukuoka-p4', cap: { ko: '나카스 강변의 야타이', ja: '中洲川辺の八台', zh: '中洲河畔的屋台', en: 'Yatai stalls on the Nakasu river' } }
+      { file: 'fukuoka-p4', cap: { ko: '나카스 강변의 야타이', ja: '中洲川辺の屋台', zh: '中洲河畔的屋台', en: 'Yatai stalls on the Nakasu river' } }
     ],
     also: [
       { name: { ko: '이토시마 섬', ja: '糸島島', zh: '糸岛', en: 'Itoshima' }, q: '이토시마', desc: { ko: '버스 40분, 바다와 카페와 해변 신사.', ja: 'バス40分、海とカフェとビーチ神社。', zh: '乘坐巴士、大海、咖啡馆和海滩神社40分钟。', en: 'Forty minutes by bus to sea, coffee and a beach shrine.' } },
