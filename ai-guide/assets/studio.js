@@ -359,8 +359,7 @@
         summary: fill(pick(this.labels.summary, lang), { t: t, s: styleName, a: aud }),
         blocks: [
           { t: pick(this.labels.titles, lang), kind: 'ol', lines: titles, copyAll: true },
-          { t: pick(this.labels.thumb, lang), kind: 'pre', lines: [BLOG_THUMB.replace('{t}', t)] },
-          { t: pick(this.labels.body, lang), kind: 'pre', lines: [body], keep: true }
+          { t: pick(this.labels.thumb, lang), kind: 'pre', lines: [BLOG_THUMB.replace('{t}', t)] }
         ],
         prompt: body
       };
@@ -515,8 +514,7 @@
       return {
         summary: fill(S.summary, { t: t, len: S.lenName[len], tone: S.toneName[tone], n: beats.length }),
         blocks: [
-          { t: pick(this.labels.script, lang), kind: 'table', head: [S.colTime, S.colShot, S.colNarr, S.colSub], rows: rows, copyAs: 'tsv' },
-          { t: pick(this.labels.promptT, lang), kind: 'pre', lines: [prompt], keep: true }
+          { t: pick(this.labels.script, lang), kind: 'table', head: [S.colTime, S.colShot, S.colNarr, S.colSub], rows: rows, copyAs: 'tsv' }
         ],
         prompt: prompt
       };
@@ -725,7 +723,7 @@
       '3) 비 오는 날 대체 일정 1개, 아이·어르신 동반 시 주의 1개를 넣어 주세요.\n' +
       '4) 1인 기준 예산(식비·교통·입장료)을 합계로 정리해 주세요.\n' +
       '5) 마지막에 짐 목록 10가지와 현지에서 쓸 표현 5개를 붙여 주세요.\n\n일정은 표로, 설명은 짧게 부탁합니다.',
-    en: 'Complete this {len} itinerary for {dest}, in a {style} style.\n\n' +
+    en: 'Complete this itinerary for {dest} ({len}), focused on {style}.\n\n' +
       '1) Cut it to three or four stops a day with travel time, minutes at each stop and how to get there.\n' +
       '2) For restaurants give the name, signature dish, price per person and whether booking is needed.\n' +
       '3) Add one rainy-day alternative and one caution for travelling with children or older parents.\n' +
@@ -801,7 +799,7 @@
         '表里没有算路程时间，要留足。',
         '出发前在旅行指南里确认照片与营业时间。']
     },
-    books: ['host50', 'farm365', 'farm200'],
+    books: ['host50'],
     guides: [
       { href: '../korea-travel/', emoji: '🗺️', t: S4('방방곡곡 대한민국', 'Korea travel', '韓国旅行', '韩国旅行') },
       { href: '../japan-travel/', emoji: '🗾', t: S4('당장 가볼까? 일본', 'Japan travel', '日本旅行', '日本旅行') }
@@ -1591,6 +1589,11 @@
       '</div>' + body + '</article>';
   }
 
+  function bookMeta(b, lang) {
+    var pages = { ko: '쪽', en: ' pp.', jp: 'ページ', cn: ' 页' }[lang] || ' pp.';
+    var price = lang === 'ko' ? b.price : '₩' + String(b.price).replace(/[^0-9]/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return b.pages + pages + ' · ' + price;
+  }
   function booksFor(tool, lang) {
     if (typeof BOOKS === 'undefined') return '';
     var out = (tool.books || []).filter(function (k) { return BOOKS[k]; }).map(function (k) {
@@ -1599,7 +1602,7 @@
       return '<a class="st-book" href="' + esc(url) + '" target="_blank" rel="noopener">' +
         '<span class="stb-em" aria-hidden="true">' + b.emoji + '</span>' +
         '<span class="stb-tx"><b>' + esc(pick(b.title, lang)) + '</b>' +
-        '<small>' + esc(b.pages + ' ' + (TX[lang] || TX.en).pagesWord + ' · ' + b.price) + '</small></span>' +
+        '<small>' + esc(bookMeta(b, lang)) + '</small></span>' +
         '<span class="stb-go" aria-hidden="true">↗</span></a>';
     }).join('');
     return out ? '<div class="st-books">' + out + '</div>' : '';

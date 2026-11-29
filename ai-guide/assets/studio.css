@@ -38,7 +38,7 @@
 }
 .stt-cta span { transition: transform .18s; }
 .stt-cta:hover span { transform: translateX(3px); }
-.stt-art { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 190px; }
+.stt-art { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 230px; }
 .stp-em {
   display: grid; place-items: center; width: 50px; height: 50px; border-radius: 16px;
   background: #fff; font-size: 22px; box-shadow: 0 8px 18px -14px rgba(120, 90, 70, .8);
