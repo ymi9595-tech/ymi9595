@@ -37,16 +37,16 @@ s = re.sub(r"/\* =+\n   assets/map3d\.js.*?\n\(function \(\) \{", lambda m: head
 places = """  var PLACES = [
     { id: 'marina',    lat: 1.2834, lon: 103.8607, model: 'marina',   off: [-1.55,  0.85], rot:  0.22, lbl: [ 30, -12] },
     { id: 'sentosa',   lat: 1.2492, lon: 103.8300, model: 'sentosa',  off: [ 0.02, -0.34], rot: -0.25, ms: 0.55, lbl: [-30,  10] },
-    { id: 'chinatown', lat: 1.2815, lon: 103.8443, model: 'chinatown', off: [-1.10,  1.05], rot:  0.42, lbl: [-32,  -6] },
-    { id: 'kampong',   lat: 1.3050, lon: 103.8540, model: 'kampong',  off: [ 1.45,  0.55], rot: -0.36, lbl: [ 30,  10] },
-    { id: 'orchard',   lat: 1.3040, lon: 103.8320, model: 'orchard',  off: [-1.55,  1.35], rot:  0.28, lbl: [-30,   8] },
-    { id: 'changi',    lat: 1.3560, lon: 103.9880, model: 'jewel',    off: [-0.75,  0.30], rot: -0.30, lbl: [ 26, -10] }
+    { id: 'chinatown', lat: 1.2815, lon: 103.8443, model: null, off: [-1.10,  1.05], rot:  0.42, lbl: [-32,  -6] },
+    { id: 'kampong',   lat: 1.3050, lon: 103.8540, model: null,  off: [ 1.45,  0.55], rot: -0.36, lbl: [ 30,  10] },
+    { id: 'orchard',   lat: 1.3040, lon: 103.8320, model: null,  off: [-1.55,  1.35], rot:  0.28, lbl: [-30,   8] },
+    { id: 'changi',    lat: 1.3560, lon: 103.9880, model: 'jewel',    off: [-0.45,  0.12], rot: -0.30, lbl: [ 26, -10] }
   ];"""
 swap(r"  var PLACES = \[.*?\n  \];", places)
 
 seas = """  var SEAS = [
     { lat: 1.175, lon: 103.78 },
-    { lat: 1.425, lon: 103.66 }
+    { lat: 1.448, lon: 103.585 }
   ];"""
 swap(r"  var SEAS = \[.*?\n  \];", seas)
 
@@ -492,7 +492,7 @@ s = s.replace("""    if (world.jeju) {
 """, "")
 
 s = s.replace("    HOME.radius = need;", "    HOME.radius = homeRadius();")
-s = s.replace("var snapR = 0.62 * cellW;", "var snapR = 0.85 * cellW;")
+s = s.replace("var snapR = 0.62 * cellW;", "var snapR = 0.999 * cellW;")
 s = s.replace("  function homeTarget() {", """  function homeRadius() {
     var fr = camera.fov * Math.PI / 360;
     var hw = 12.6, hd = 8.4;

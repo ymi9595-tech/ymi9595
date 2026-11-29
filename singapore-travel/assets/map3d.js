@@ -22,16 +22,16 @@
   var PLACES = [
     { id: 'marina',    lat: 1.2834, lon: 103.8607, model: 'marina',   off: [-1.55,  0.85], rot:  0.22, lbl: [ 30, -12] },
     { id: 'sentosa',   lat: 1.2492, lon: 103.8300, model: 'sentosa',  off: [ 0.02, -0.34], rot: -0.25, ms: 0.55, lbl: [-30,  10] },
-    { id: 'chinatown', lat: 1.2815, lon: 103.8443, model: 'chinatown', off: [-1.10,  1.05], rot:  0.42, lbl: [-32,  -6] },
-    { id: 'kampong',   lat: 1.3050, lon: 103.8540, model: 'kampong',  off: [ 1.45,  0.55], rot: -0.36, lbl: [ 30,  10] },
-    { id: 'orchard',   lat: 1.3040, lon: 103.8320, model: 'orchard',  off: [-1.55,  1.35], rot:  0.28, lbl: [-30,   8] },
-    { id: 'changi',    lat: 1.3560, lon: 103.9880, model: 'jewel',    off: [-0.75,  0.30], rot: -0.30, lbl: [ 26, -10] }
+    { id: 'chinatown', lat: 1.2815, lon: 103.8443, model: null, off: [-1.10,  1.05], rot:  0.42, lbl: [-32,  -6] },
+    { id: 'kampong',   lat: 1.3050, lon: 103.8540, model: null,  off: [ 1.45,  0.55], rot: -0.36, lbl: [ 30,  10] },
+    { id: 'orchard',   lat: 1.3040, lon: 103.8320, model: null,  off: [-1.55,  1.35], rot:  0.28, lbl: [-30,   8] },
+    { id: 'changi',    lat: 1.3560, lon: 103.9880, model: 'jewel',    off: [-0.45,  0.12], rot: -0.30, lbl: [ 26, -10] }
   ];
 
   /* 바다 이름 — 지도 여백을 채우는 지명 (동·서·남) */
   var SEAS = [
     { lat: 1.175, lon: 103.78 },
-    { lat: 1.425, lon: 103.66 }
+    { lat: 1.448, lon: 103.585 }
   ];
 
   /* 이 도시에서 함께 볼 만한 테마 (assets/themes.js 의 id) */
@@ -754,7 +754,7 @@
         var inside = (ci % 2) === 1;
         var d = dist(x, z);
         /* 해안선에 딱 붙은 점은 고리 위로 스냅 — 격자 계단을 없앱니다 */
-        var snapR = 0.85 * cellW;
+        var snapR = 0.999 * cellW;
         var h, vx = x, vz = z;
         if (d < snapR) {
           h = 0.05; inside = true;
