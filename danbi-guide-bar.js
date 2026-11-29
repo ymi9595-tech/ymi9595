@@ -57,7 +57,7 @@
     {
       key: 'playground', folder: 'playground/', emoji: '🎡',
       ko: '단비 놀이터', en: 'Playground',
-      koSub: '한국 문화 17코너', enSub: '17 Korean corners'
+      koSub: '놀이터 18개 코너', enSub: '18 corners'
     }
   ];
 
