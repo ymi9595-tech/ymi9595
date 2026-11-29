@@ -1701,6 +1701,7 @@
     if (i < 0 || i >= CROPS.length) return;
     state.crop = i;
     var c = CROPS[i];
+    if (state.tab !== 'all' && c.cat !== state.tab) { setTab(c.cat); keepScroll = true; }
     Array.prototype.forEach.call(el.chips.querySelectorAll('.g3-chip'), function (b) {
       b.setAttribute('aria-selected', +b.getAttribute('data-idx') === i ? 'true' : 'false');
     });
