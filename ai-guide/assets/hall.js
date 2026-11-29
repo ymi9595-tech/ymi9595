@@ -1173,7 +1173,7 @@
       bx(g, 0.02, straight + r * 0.94, 0.012, MAT.woodL, 0, sill + (straight + r * 0.94) / 2, zz + 0.045);
       bx(g, w, 0.02, 0.012, MAT.woodL, 0, sill + straight * 0.55, zz + 0.045);
       bx(g, w + 0.26, 0.05, 0.14, MAT.woodL, 0, sill - 0.03, zz + 0.05);
-      var gl2 = glowSprite(skyTex, w * 1.55, (straight + r) * 1.3, 0.42, 0xFFF1D2);
+      var gl2 = glowSprite(glowTex, w * 2.1, (straight + r) * 1.6, 0.5, 0xFFF0CE);
       gl2.position.set(0, sill + straight * 0.55, zz + 0.1);
       g.add(gl2);
       if (withCurtain) {
@@ -1899,7 +1899,7 @@
       var bm = new THREE.SpriteMaterial({ map: badgeTex(i + 1), transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
       M.push(bm);
       var badge = new THREE.Sprite(bm);
-      badge.scale.set(0.27, 0.27, 1);
+      badge.scale.set(0.3, 0.3, 1);
       badge.position.set(g.position.x, def.y, g.position.z);
       badge.renderOrder = 9;
       scene.add(badge);
@@ -1917,7 +1917,7 @@
 
     /* ── AI 비서 ── */
     var bot = new THREE.Group();
-    bot.scale.setScalar(1.26);
+    bot.scale.setScalar(1.34);
     scene.add(bot);
     var botBody = new THREE.Group();
     bot.add(botBody);
@@ -2287,7 +2287,7 @@
       view.dist += (tv.dist - view.dist) * Math.min(1, dt * 6);
 
       var aspect = camera.aspect || 1;
-      var needV = 2 * Math.atan(3.62 / (view.dist * aspect)) * 180 / Math.PI;
+      var needV = 2 * Math.atan(3.5 / (view.dist * aspect)) * 180 / Math.PI;
       var fov = clamp(Math.max(42, needV * 1.05), 42, 74);
       if (Math.abs(camera.fov - fov) > 0.15) { camera.fov = fov; camera.updateProjectionMatrix(); }
 
@@ -2376,7 +2376,7 @@
           p.halo.material.opacity += ((p.sel ? 0.34 : (p.hover ? 0.2 : 0)) - p.halo.material.opacity) * Math.min(1, dt * 6);
           p.ring.scale.setScalar(0.86);
         }
-        var bs = lit ? 0.33 : 0.265;
+        var bs = lit ? 0.37 : 0.3;
         p.badge.scale.x += (bs - p.badge.scale.x) * Math.min(1, dt * 9);
         p.badge.scale.y = p.badge.scale.x;
         p.badge.position.y = p.baseY + Math.sin(tsec * 1.3 + i) * 0.018;
