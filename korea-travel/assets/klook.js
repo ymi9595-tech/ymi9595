@@ -65,7 +65,7 @@
       kicker: 'Klook · 제휴',
       cityTitle: function (n) { return n + '의 투어·티켓'; },
       cityBody: '이 코스에서 만나는 곳들을 미리 예약할 수 있어요 — 입장권, 한복 대여, 케이블카, 공항철도처럼 줄 서기 전에 사 두면 좋은 것들입니다.',
-      themeTitle: function (n) { return n + ' 여행을 클룩에서'; },
+      themeTitle: function (n) { return '클룩에서 둘러보는 ' + n; },
       themeBody: '이 테마의 코스와 어울리는 투어·티켓을 클룩에서 한 번에 찾아볼 수 있어요.',
       cta: '클룩에서 보기',
       note: '제휴 링크입니다 — 이 링크로 예약하면 단비랩에 수수료가 들어오고, 예약 가격은 같습니다.'
