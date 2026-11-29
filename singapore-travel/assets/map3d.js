@@ -1062,9 +1062,9 @@
      L 에는 밤에 켜질 불빛 자리([x,y,z,색,크기])를 담아 둡니다. */
   function tree(b, x, z, s, hex, y) {
     var yy = y || 0;
-    put(b, G.cyl(0.022 * s, 0.032 * s, 0.24 * s, 5), 0x8A6A4C, x, yy + 0.15 * s, z);
-    put(b, G.ico(0.16 * s, 1), hex || 0x86B478, x, yy + 0.40 * s, z, 0, 0, 0, [1, 0.85, 1]);
-    put(b, G.ico(0.10 * s, 1), 0x9ECB84, x + 0.05 * s, yy + 0.50 * s, z + 0.04 * s, 0, 0, 0, [1, 0.8, 1]);
+    put(b, G.cyl(0.020 * s, 0.030 * s, 0.15 * s, 5), 0x9A7B58, x, yy + 0.08 * s, z);
+    put(b, G.ico(0.21 * s, 1), hex || 0x86B478, x, yy + 0.27 * s, z, 0, 0, 0, [1, 0.78, 1]);
+    put(b, G.ico(0.13 * s, 1), 0x9ECB84, x + 0.05 * s, yy + 0.36 * s, z + 0.04 * s, 0, 0, 0, [1, 0.8, 1]);
   }
 
   var MODELS = {
@@ -1276,7 +1276,7 @@
             transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0
           }));
           var ls = L[li][4] || 1;
-          lm.scale.set(ls, ls, 1);
+          lm.scale.set(ls * 0.55, ls * 0.55, 1);
           lm.position.set(L[li][0], L[li][1], L[li][2]);
           lm.userData.ph = Math.random() * 6.28;
           mg.add(lm);
@@ -1821,7 +1821,7 @@
     if (world.cityMat) world.cityMat.opacity = n * 0.95;
     if (world.seaGlow) world.seaGlow.material.opacity = 0.2 * (1 - n) + 0.1 * n;
     if (world.islandShadow) world.islandShadow.material.opacity = 0.42 * (1 - n) + 0.28 * n;
-    world.hemi.intensity = 0.46 - 0.22 * n;
+    world.hemi.intensity = 0.46 - 0.17 * n;
     world.hemi.color.setHex(n > 0.5 ? 0x3A4478 : 0xE9F1FF);
     world.hemi.groundColor.setHex(n > 0.5 ? 0x14162C : 0xBFAECE);
     world.sun.intensity = 0.88 - 0.52 * n;
@@ -1829,7 +1829,7 @@
     world.fill.intensity = 0.12 + 0.10 * n;
     world.amb.intensity = 0.03 + 0.04 * n;
     if (world.main) {
-      world.main.mat.color.setRGB(1 - 0.58 * n, 1 - 0.55 * n, 1 - 0.36 * n);
+      world.main.mat.color.setRGB(1 - 0.44 * n, 1 - 0.42 * n, 1 - 0.26 * n);
       world.main.mat.emissive.setHex(0x1B2450);
       world.main.mat.emissiveIntensity = 0.0 + 0.55 * n;
     }
@@ -1863,13 +1863,13 @@
     if (world.lamps) {
       for (var lq = 0; lq < world.lamps.length; lq++) {
         var lp = world.lamps[lq];
-        lp.material.opacity = n * (0.55 + 0.45 * (0.5 + 0.5 * Math.sin(state.t * 1.7 + lp.userData.ph)));
+        lp.material.opacity = n * (0.22 + 0.18 * (0.5 + 0.5 * Math.sin(state.t * 1.7 + lp.userData.ph)));
       }
     }
     if (world.modelMats) {
       for (var mq = 0; mq < world.modelMats.length; mq++) {
         world.modelMats[mq].emissive.setHex(0x1E2244);
-        world.modelMats[mq].emissiveIntensity = 0.55 * n;
+        world.modelMats[mq].emissiveIntensity = 0.30 * n;
       }
     }
 

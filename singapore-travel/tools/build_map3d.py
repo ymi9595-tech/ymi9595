@@ -591,5 +591,21 @@ s = s.replace("""      if (!placed) {
         if (lead) lead.style.display = 'none';
         continue;
       }""")
+
+# night: softer lamps, readable land
+s = s.replace("lp.material.opacity = n * (0.55 + 0.45 * (0.5 + 0.5 * Math.sin(state.t * 1.7 + lp.userData.ph)));",
+              "lp.material.opacity = n * (0.22 + 0.18 * (0.5 + 0.5 * Math.sin(state.t * 1.7 + lp.userData.ph)));")
+s = s.replace("lm.scale.set(ls, ls, 1);", "lm.scale.set(ls * 0.55, ls * 0.55, 1);")
+s = s.replace("world.modelMats[mq].emissiveIntensity = 0.55 * n;", "world.modelMats[mq].emissiveIntensity = 0.30 * n;")
+s = s.replace("world.main.mat.color.setRGB(1 - 0.58 * n, 1 - 0.55 * n, 1 - 0.36 * n);",
+              "world.main.mat.color.setRGB(1 - 0.44 * n, 1 - 0.42 * n, 1 - 0.26 * n);")
+s = s.replace("world.hemi.intensity = 0.46 - 0.22 * n;", "world.hemi.intensity = 0.46 - 0.17 * n;")
+# trees: lower trunk, wider crown so they read as canopy, not sticks
+s = s.replace("put(b, G.cyl(0.022 * s, 0.032 * s, 0.24 * s, 5), 0x8A6A4C, x, yy + 0.15 * s, z);",
+              "put(b, G.cyl(0.020 * s, 0.030 * s, 0.15 * s, 5), 0x9A7B58, x, yy + 0.08 * s, z);")
+s = s.replace("put(b, G.ico(0.16 * s, 1), hex || 0x86B478, x, yy + 0.40 * s, z, 0, 0, 0, [1, 0.85, 1]);",
+              "put(b, G.ico(0.21 * s, 1), hex || 0x86B478, x, yy + 0.27 * s, z, 0, 0, 0, [1, 0.78, 1]);")
+s = s.replace("put(b, G.ico(0.10 * s, 1), 0x9ECB84, x + 0.05 * s, yy + 0.50 * s, z + 0.04 * s, 0, 0, 0, [1, 0.8, 1]);",
+              "put(b, G.ico(0.13 * s, 1), 0x9ECB84, x + 0.05 * s, yy + 0.36 * s, z + 0.04 * s, 0, 0, 0, [1, 0.8, 1]);")
 open(DST, "w", encoding="utf-8").write(s)
 print("wrote", DST, len(s) // 1024, "KB")
