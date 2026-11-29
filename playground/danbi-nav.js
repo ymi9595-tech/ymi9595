@@ -36,6 +36,7 @@
   /* ---------------------------------------------------------------- config */
 
   var APPS = [
+    { slug: 'world-playground',  name: 'World Playground',       glyph: '세' },
     { slug: 'hanok-lantern',     name: 'Wish Before It Flies',   glyph: '등' },
     { slug: 'korea-vibe',        name: 'Jeong 4-in-1',           glyph: '정' },
     { slug: 'korean-fortune',    name: 'Korean Fortune Card',    glyph: '복' },

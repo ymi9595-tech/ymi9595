@@ -435,10 +435,17 @@
       },
       {
        "name": "단비 놀이터 (Danbi K-Culture Playground)",
-       "status": "16개 코너",
-       "meta": "해외용 무료 K-문화 웹앱 · PWA · GA4(G-2LRGRLEWFW) · 주제 탭 7종",
+       "status": "18개 코너",
+       "meta": "세계 놀이터(WORLD PLAYGROUND) 추가 · 무료, 가입 없이 · 해외 유입용",
        "date": "2026-11-28",
        "url": "https://ymi9595-tech.github.io/ymi9595/playground/"
+      },
+      {
+       "name": "세계 놀이터 (World Playground)",
+       "status": "운영 중 · 2026-11-29 오픈",
+       "meta": "전통의상 8개국 · 요리 6종 · 도시 컬러링 6곳 · 이름 9개 문자 · 퀴즈·짝맞추기 · 기념품 4종 · 카드 PNG 저장",
+       "date": "2026-11-29",
+       "url": "https://ymi9595-tech.github.io/ymi9595/world-playground/"
       },
       {
        "name": "한복 색칠 스튜디오 (hanbok-coloring)",

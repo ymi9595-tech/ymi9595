@@ -45,6 +45,9 @@
       '</linearGradient></defs>' +
       '<rect width="400" height="620" fill="url(#wp-sky)"/>';
 
+    /* a soft halo so the doll never melts into the backdrop */
+    out += '<ellipse cx="200" cy="330" rx="146" ry="248" fill="#FFFFFF" opacity="' + (id === 'night' ? '.10' : '.34') + '"/>';
+
     if (id === 'palace') {
       out += '<circle cx="322" cy="96" r="38" fill="#FFF6E0" opacity=".85"/>' +
         '<path d="M0 372h400v248H0z" fill="#F6E3CE"/>' +
@@ -226,11 +229,12 @@
         '</g>';
     },
     prop: function (c, skin) {
-      return '<g transform="rotate(-14 274 344)">' +
-        '<path d="M274 344a34 34 0 0 1 0-68z" fill="#FFFDF6" stroke="' + c.c + '" stroke-width="2.4"/>' +
-        '<path d="M274 344a34 34 0 0 1 0-68" fill="none" stroke="' + c.c + '" stroke-width="2.4"/>' +
-        '<path d="M274 344l-6-66M274 344l-20-60M274 344l-30-40" stroke="' + shade(c.c, -10) + '" stroke-width="1.6" opacity=".8"/>' +
-        '<circle cx="274" cy="344" r="5" fill="' + c.c + '"/>' +
+      return '<g transform="rotate(-16 274 344)">' +
+        '<path d="M274 344a36 36 0 0 1 0-72z" fill="#000" opacity=".08" transform="translate(4 4)"/>' +
+        '<path d="M274 344a36 36 0 0 1 0-72z" fill="#FFF6DF" stroke="' + c.c + '" stroke-width="3"/>' +
+        '<path d="M274 344l-4-70M274 344l-18-64M274 344l-30-48M274 344l-38-26" stroke="' + shade(c.c, -12) + '" stroke-width="1.8" opacity=".85" fill="none"/>' +
+        '<circle cx="274" cy="344" r="6" fill="' + c.c + '"/>' +
+        '<path d="M274 350c-4 6-2 12 4 14" stroke="' + c.c + '" stroke-width="2.6" fill="none"/>' +
         '</g>';
     }
   };
