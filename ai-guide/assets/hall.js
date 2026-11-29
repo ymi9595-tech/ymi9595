@@ -482,7 +482,7 @@
     if ('outputEncoding' in renderer && THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
     if (THREE.ACESFilmicToneMapping) {
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.24;
+      renderer.toneMappingExposure = 1.02;
     }
     if (renderer.shadowMap) {
       renderer.shadowMap.enabled = true;
@@ -607,7 +607,7 @@
     /* ── 텍스처 ── */
     var woodTex = texture(1024, 1024, function (c, w, h) {
       var rows = 7, ph = h / rows;
-      var tones = ['#D9A97B', '#D1A072', '#E0B48A', '#CB9A6E', '#D6A678', '#DDAD80', '#CF9E71'];
+      var tones = ['#C9935F', '#BF8A59', '#D19E6C', '#B9824F', '#C88F5E', '#CE9764', '#BC8654'];
       for (var r = 0; r < rows; r++) {
         c.fillStyle = tones[r % tones.length];
         c.fillRect(0, r * ph, w, ph);
@@ -638,9 +638,9 @@
     }, 2.4, 2.4);
 
     var wallTex = texture(512, 512, function (c, w, h) {
-      c.fillStyle = '#F6E5D3'; c.fillRect(0, 0, w, h);
+      c.fillStyle = '#F1DDC7'; c.fillRect(0, 0, w, h);
       for (var x = 0; x < w; x += 36) {
-        c.fillStyle = 'rgba(232,201,171,0.30)';
+        c.fillStyle = 'rgba(219,181,146,0.32)';
         c.fillRect(x + 22, 0, 14, h);
       }
       for (var y = 18; y < h; y += 36) {
@@ -708,13 +708,13 @@
     var ROOM = 2.98, WALL_H = 2.02, BAY = Math.PI / 3;
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(44, 1, 0.1, 80);
-    var target = new THREE.Vector3(0, 0.62, 0);
-    var HOME = { az: 0.06, pol: 1.10, dist: 7.15 };
+    var target = new THREE.Vector3(0, 0.72, 0);
+    var HOME = { az: 0.06, pol: 1.2, dist: 8.6 };
     var view = { az: HOME.az, pol: HOME.pol, dist: HOME.dist };
     var tv = { az: HOME.az, pol: HOME.pol, dist: HOME.dist };
 
-    scene.add(new THREE.HemisphereLight(0xFFF7EE, 0xE3C7AE, 0.62));
-    var sun = new THREE.DirectionalLight(0xFFE4B8, 1.15);
+    scene.add(new THREE.HemisphereLight(0xFFF6EC, 0xD9B896, 0.40));
+    var sun = new THREE.DirectionalLight(0xFFE0AE, 1.35);
     sun.position.set(3.1, 6.2, 3.9);
     if (sun.castShadow) {
       sun.castShadow = true;
@@ -727,10 +727,10 @@
       if ('radius' in sun.shadow) sun.shadow.radius = 2.6;
     }
     scene.add(sun);
-    var fill = new THREE.DirectionalLight(0xDAE6FF, 0.34);
+    var fill = new THREE.DirectionalLight(0xD6E2FF, 0.24);
     fill.position.set(-4.3, 3.1, -3.4);
     scene.add(fill);
-    var warmFill = new THREE.PointLight(0xFFD2A4, 0.55, 11, 2);
+    var warmFill = new THREE.PointLight(0xFFCE9A, 0.32, 11, 2);
     warmFill.position.set(0, 1.7, 0.2);
     scene.add(warmFill);
 
@@ -2264,7 +2264,7 @@
       view.dist += (tv.dist - view.dist) * Math.min(1, dt * 6);
 
       var aspect = camera.aspect || 1;
-      var needV = 2 * Math.atan(3.15 / (view.dist * aspect)) * 180 / Math.PI;
+      var needV = 2 * Math.atan(3.7 / (view.dist * aspect)) * 180 / Math.PI;
       var fov = clamp(Math.max(42, needV * 1.05), 42, 74);
       if (Math.abs(camera.fov - fov) > 0.15) { camera.fov = fov; camera.updateProjectionMatrix(); }
 
@@ -2341,7 +2341,7 @@
       /* 소품 · 배지 */
       for (var i = 0; i < props.length; i++) {
         var p = props[i];
-        var lit = p.sel || p.hover;
+        var lit = !!(p.sel || p.hover);
         if (p.pulse > 0) {
           p.pulse = Math.max(0, p.pulse - dt / 0.8);
           var k = Math.sin((1 - p.pulse) * Math.PI);
@@ -2358,6 +2358,7 @@
         p.badge.scale.y = p.badge.scale.x;
         p.badge.position.y = p.baseY + Math.sin(tsec * 1.3 + i) * 0.018;
         p.pill.visible = lit;
+        if (lit !== p.pill.userData.was) { p.pill.userData.was = lit; }
         p.pill.position.y = p.baseY + 0.31 + Math.sin(tsec * 1.3 + i) * 0.018;
         p.pill.material.opacity = 1;
       }
@@ -2413,6 +2414,7 @@
     function onVis() { if (document.hidden) stop(); else start(); }
     document.addEventListener('visibilitychange', onVis, sig);
 
+    window.__hp = props; window.__bay = bayGroups; window.__cam = { view: view, tv: tv, camera: camera, scene: scene, renderer: renderer, lights: { sun: sun, hemi: scene.children[0] } };
     update(0.016);
     renderer.render(scene, camera);
     setTimeout(function () { hideHint(); }, 4600);
