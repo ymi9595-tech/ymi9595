@@ -14,6 +14,7 @@
 <iframe id="frame" src="../index.html" width="390" height="844" title="QA"></iframe>
 <script>
   var f = document.getElementById('frame');
+  f.src = '../index.html?qa=' + Date.now();
   window.__ready = false;
   f.addEventListener('load', function () {
     var d = f.contentDocument;
