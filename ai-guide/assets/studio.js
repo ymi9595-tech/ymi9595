@@ -1863,7 +1863,6 @@
       var v = curVals(tl);
       (tl.fields || []).forEach(function (f) {
         if (f.kind === 'text') v[f.id] = pick(f.sample, lastLang) || v[f.id];
-        else if (f.multi) { if (f.def) v[f.id] = f.def.slice(); }
       });
       state.vals[tl.id] = v;
       paint();
