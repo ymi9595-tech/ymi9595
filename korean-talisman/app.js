@@ -562,9 +562,9 @@
       /* tail */
       c.beginPath();
       c.moveTo(-0.02 * r, 0.50 * r);
-      c.bezierCurveTo(-0.20 * r, 0.66 * r, -0.44 * r, 0.70 * r, -0.54 * r, 0.86 * r);
+      c.bezierCurveTo(-0.20 * r, 0.62 * r, -0.42 * r, 0.66 * r, -0.50 * r, 0.80 * r);
       c.moveTo(-0.02 * r, 0.50 * r);
-      c.bezierCurveTo(0.10 * r, 0.70 * r, 0.30 * r, 0.74 * r, 0.34 * r, 0.88 * r);
+      c.bezierCurveTo(0.10 * r, 0.66 * r, 0.28 * r, 0.70 * r, 0.32 * r, 0.82 * r);
       c.stroke();
 
       /* side fin */
@@ -593,11 +593,11 @@
 
       /* water */
       for (var w = 0; w < 2; w++) {
-        var wy = 0.86 * r + w * 0.16 * r;
+        var wy = 0.76 * r + w * 0.13 * r;
         c.beginPath();
-        c.moveTo(-0.90 * r + w * 0.08 * r, wy);
-        c.bezierCurveTo(-0.50 * r, wy - 0.12 * r, -0.20 * r, wy + 0.12 * r, 0.10 * r, wy);
-        c.bezierCurveTo(0.36 * r, wy - 0.10 * r, 0.66 * r, wy + 0.10 * r, 0.88 * r - w * 0.08 * r, wy);
+        c.moveTo(-0.70 * r + w * 0.08 * r, wy);
+        c.bezierCurveTo(-0.44 * r, wy - 0.10 * r, -0.20 * r, wy + 0.10 * r, 0.04 * r, wy);
+        c.bezierCurveTo(0.26 * r, wy - 0.08 * r, 0.48 * r, wy + 0.08 * r, 0.68 * r - w * 0.08 * r, wy);
         c.stroke();
       }
     },
@@ -1106,17 +1106,17 @@
 
     var big = st.tone === 'pocket' ? 1.1 : 1;
     if (chars.length === 1) {
-      var s1 = 206 * big;
-      var cy1 = st.tone === 'pocket' ? 300 : 305;
+      var s1 = 200 * big;
+      var cy1 = st.tone === 'pocket' ? 296 : 300;
       setFont(c, '700', s1, '"Noto Serif KR","Gowun Batang",serif');
       c.fillStyle = emboss;
       c.fillText(chars[0], W / 2 + 1.6, cy1 + 2.4);
       c.fillStyle = ink;
       c.fillText(chars[0], W / 2, cy1);
     } else {
-      var s2 = 132 * big;
+      var s2 = 112 * big;
       setFont(c, '700', s2, '"Noto Serif KR","Gowun Batang",serif');
-      var ys = [250, 250 + s2 * 1.18];
+      var ys = [238, 238 + s2 * 1.12];
       for (var i = 0; i < chars.length && i < 2; i++) {
         c.fillStyle = emboss;
         c.fillText(chars[i], W / 2 + 1.2, ys[i] + 2);
@@ -1126,7 +1126,7 @@
     }
 
     /* ---- motif medallion ---- */
-    var my = 558, mr = 104;
+    var my = 552, mr = 90;
     c.save();
     c.translate(W / 2, my);
     c.strokeStyle = foilGrad;
