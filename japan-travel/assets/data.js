@@ -181,7 +181,7 @@ const CITIES = [
     id: 'tokyo', region: 'kanto', emoji: '🗼', tint: '#FF9E7D',
     name: { ko: '도쿄', ja: '東京', zh: '东京', en: 'Tokyo' },
     sub: { ko: '도쿄도', ja: '東京都', zh: '东京', en: 'Tokyo Metropolis' },
-    tag: { ko: '옛 시장과 신사, 그리고 밤의 스카이라인', ja: '旧市長と神社、そして夜のスカイライン', zh: '旧市场、神社和夜景', en: 'An old market, a shrine, a skyline at night' },
+    tag: { ko: '옛 시장과 신사, 그리고 밤의 스카이라인', ja: '昔ながらの市場と神社、夜のスカイライン', zh: '旧市场、神社与夜晚的天际线', en: 'An old market, a shrine, a skyline at night' },
     intro: {
       ko: '도쿄는 하루에 다 볼 수 없는 도시지만, 야마노테선 하나면 충분합니다. 도쿄역에서 시계 방향으로 한 바퀴 돌면서 쓰키지의 아침, 아사쿠사의 부적 냄새, 하라주쿠의 나무 그늘, 신주쿠의 야경까지 담는 코스입니다. 지하철만 갈아타면 동선이 저절로 이어져요.', ja: '東京は一日には見えない都市ですが、山手線一つで十分です。東京駅から時計回りに一輪回りながら築地の朝、浅草のお守りの匂い、原宿の木陰、新宿の夜景まで盛り込むコースです。地下鉄だけ乗り換えると銅線が自然につながります。', zh: '东京是一座一日游不可的城市，但山手线就足够了。从东京站出发，顺时针旋转一圈，包含筑地的早晨、浅草的佛牌香气、原宿的树荫、新宿的夜景。只要换乘地铁，路线就会自动继续。',
       en: 'Tokyo cannot be seen in a day, but one loop on the Yamanote line comes close. Start at Tokyo Station and run clockwise: Tsukiji in the morning, the incense smoke of Asakusa, the trees of Harajuku, the lights of Shinjuku. The subway lines stitch it together for you.'
@@ -245,7 +245,7 @@ const CITIES = [
     id: 'osaka', region: 'kansai', emoji: '🐙', tint: '#FFC46B',
     name: { ko: '오사카', ja: '大阪', zh: '大阪', en: 'Osaka' },
     sub: { ko: '오사카부', ja: '大阪府', zh: '大阪府', en: 'Osaka Prefecture' },
-    tag: { ko: '시장과 성, 그리고 밤의 네온', ja: '市場と城、そして夜のネオン', zh: '市场、城堡和夜晚的霓虹灯', en: 'A market, a castle, neon after dark' },
+    tag: { ko: '시장과 성, 그리고 밤의 네온', ja: '市場と城、そして夜のネオン', zh: '市场、城堡与夜晚的霓虹', en: 'A market, a castle, neon after dark' },
     intro: {
       ko: '오사카는 일본에서 가장 시끄럽고 가장 배부른 도시입니다. 난바에서 시작해 구로몬 시장, 오사카성, 신세카이, 그리고 도톤보리까지 미도스지선 한 줄로 이어집니다. 걷는 거리가 짧아 처음 온 사람에게도 편한 코스예요.', ja: '大阪は、日本で最も騒々しくて最も忙しい街です。難波から始まり黒門市場、大阪城、新世海、道頓堀まで御堂筋線一列につながります。歩く距離が短くて初めて来た人にも楽なコースです。', zh: '大阪是日本最喧闹、最繁忙的城市。从难波出发，御堂筋线继续前往黑门市场、大阪城、新世界、道顿堀。步行距离很短，即使是初次来访的游客也能轻松上路。',
       en: 'Osaka is the loudest and best-fed city in Japan. From Namba the Midosuji line alone links Kuromon Market, Osaka Castle, Shinsekai and Dotonbori. The walks are short, which makes it a forgiving first day.'
@@ -307,7 +307,7 @@ const CITIES = [
     id: 'kyoto', region: 'kansai', emoji: '⛩️', tint: '#9BD3C4',
     name: { ko: '교토', ja: '京都', zh: '京都', en: 'Kyoto' },
     sub: { ko: '교토부', ja: '京都府', zh: '京都府', en: 'Kyoto Prefecture' },
-    tag: { ko: '천 개의 도리이와 천 년의 골목', ja: '千の鳥居と千年の路地', zh: '千鸟居、千年巷', en: 'A thousand gates and a thousand years of lanes' },
+    tag: { ko: '천 개의 도리이와 천 년의 골목', ja: '千の鳥居と千年の路地', zh: '千座鸟居与千年的巷子', en: 'A thousand gates and a thousand years of lanes' },
     intro: {
       ko: '교토는 아침 일찍 움직이는 사람이 이깁니다. 8시 반에 후시미 이나리를 오르면 아직 아무도 없고, 그 뒤로 도후쿠지와 기요미즈데라, 니시키 시장, 폰토초까지 걸어서 이어집니다. 버스보다 지하철과 도보가 빠른 도시예요.', ja: '京都は朝早く動く人が勝ちます。 8時半に伏見稲荷を登るとまだ誰もいないし、その後に東福寺や清水寺、錦市場、ポント町まで歩いていきます。バスより地下鉄や徒歩が早い都市です。', zh: '在京都，清晨行动的人获胜。 8点30分爬上伏见稻荷，那里还没有人，然后步行到东福寺、清水寺、锦市场、先斗町。这是一个地铁和步行都比公交车快的城市。',
       en: 'In Kyoto the early walker wins. Climb Fushimi Inari at half past eight and you have it to yourself; after that Tofukuji, Kiyomizudera, Nishiki Market and Pontocho follow on foot. Here the subway and your legs beat the buses.'
@@ -369,7 +369,7 @@ const CITIES = [
     id: 'fukuoka', region: 'kyushu', emoji: '🍜', tint: '#7EC8E3',
     name: { ko: '후쿠오카', ja: '福岡', zh: '福冈', en: 'Fukuoka' },
     sub: { ko: '후쿠오카현', ja: '福岡県', zh: '福冈县', en: 'Fukuoka Prefecture' },
-    tag: { ko: '라멘과 야타이, 바다가 가까운 도시', ja: 'ラーメンと八台、海が近い都市', zh: '拉面，亚泰，一座靠近大海的城市', en: 'Ramen, yatai stalls, the sea close by' },
+    tag: { ko: '라멘과 야타이, 바다가 가까운 도시', ja: 'ラーメンと屋台、海が近い街', zh: '拉面、屋台与靠近海的城市', en: 'Ramen, yatai stalls, the sea close by' },
     intro: {
       ko: '후쿠오카는 공항에서 지하철로 5분이면 시내라, 하루만 있어도 충분히 즐길 수 있는 도시입니다. 하카타역에서 다자이후까지 30분, 다시 돌아와 구시다 신사와 나카스 강변, 저녁에는 강 위의 야타이까지 이어지는 코스예요.', ja: '福岡は空港から地下鉄で5分でダウンタウンで、一日であっても十分に楽しめる都市です。博多駅から太宰府まで30分、また戻って久田神社と中洲川沿い、夕方には川上の八台まで続くコースです。', zh: '福冈距离机场仅5分钟地铁车程，是一座只需一日即可充分游览的城市。这条路线从博多站到太宰府需要30分钟，然后返回栉田神社、中洲河畔，晚上还有河边的屋台。',
       en: 'The airport is five subway minutes from downtown, which makes Fukuoka a city you can enjoy on a single day. From Hakata Station it is thirty minutes to Dazaifu and back to Kushida Shrine, the Nakasu riverside, and a yatai stall on the water at night.'
@@ -433,7 +433,7 @@ const CITIES = [
     id: 'sapporo', region: 'hokkaido', emoji: '❄️', tint: '#C9B6E4',
     name: { ko: '삿포로', ja: '札幌', zh: '札幌', en: 'Sapporo' },
     sub: { ko: '홋카이도', ja: '北海道', zh: '北海道', en: 'Hokkaido' },
-    tag: { ko: '눈과 시장, 맥주와 양고기', ja: '雪と市場、ビールと子羊', zh: '雪和市场、啤酒和羊肉', en: 'Snow, a market, beer and lamb' },
+    tag: { ko: '눈과 시장, 맥주와 양고기', ja: '雪と市場、ビールと子羊', zh: '雪与市场、啤酒与羊肉', en: 'Snow, a market, beer and lamb' },
     intro: {
       ko: '삿포로는 겨울 도시로 기억되지만, 여름에도 좋습니다. 삿포로역에서 니조 시장, 오도리 공원, 시계탑, 스스키노, 모이와야마 전망대까지 지하철과 버스로 하루에 담깁니다. 해가 일찍 지는 계절에는 야경 시간이 길어 오히려 좋아요.', ja: '札幌は冬の街として覚えていますが、夏にも良いです。札幌駅から二条市長、大通公園、時計塔、すすきの、茂和山展望台まで地下鉄とバスで一日に盛り込みます。年が早くなる季節には夜景時間が長く、むしろ良いです。', zh: '尽管札幌被认为是一座冬季城市，但夏季也很棒。从札幌站乘坐地铁和巴士，一日内可游览二条市场、大通公园、钟楼、薄野、藻岩山展望台。太阳落山早的季节，夜景时间更长，其实更好。',
       en: 'Sapporo is remembered as a winter city, and it works in summer too. From Sapporo Station, Nijo Market, Odori Park, the clock tower, Susukino and the Moiwa lookout all fit into one day by subway and bus. When the sun sets early, the night view simply lasts longer.'
@@ -495,11 +495,11 @@ const CITIES = [
    id 는 themes.js 의 테마 id 와 같습니다. 칩을 누르면 그 테마만 남습니다. */
 const TASTES = [
   { id: 'onsen',    emoji: '♨️', ko: '온천', ja: '温泉', zh: '温泉', en: 'Onsen' },
-  { id: 'food',     emoji: '🍜', ko: '먹거리', ja: '食べる', zh: '食物', en: 'Food' },
+  { id: 'food',     emoji: '🍜', ko: '먹거리', ja: 'グルメ', zh: '美食', en: 'Food' },
   { id: 'night',    emoji: '🌃', ko: '야경', ja: '夜景', zh: '夜景', en: 'Night views' },
   { id: 'anime',    emoji: '🎮', ko: '애니', ja: 'アニメ', zh: '安妮', en: 'Anime' },
-  { id: 'heritage', emoji: '⛩️', ko: '고도', ja: '高さ', zh: '海拔高度', en: 'Old capitals' },
+  { id: 'heritage', emoji: '⛩️', ko: '고도', ja: '古都', zh: '古都', en: 'Old capitals' },
   { id: 'fuji',     emoji: '🗻', ko: '후지산', ja: '富士山', zh: '富士山', en: 'Mount Fuji' },
   { id: 'hokkaido', emoji: '❄️', ko: '홋카이도', ja: '北海道', zh: '北海道', en: 'Hokkaido' },
-  { id: 'first',    emoji: '🎒', ko: '첫 여행', ja: '最初の旅行', zh: '第一次旅行', en: 'First trip' }
+  { id: 'first',    emoji: '🎒', ko: '첫 여행', ja: '初めての旅', zh: '第一次去日本', en: 'First trip' }
 ];

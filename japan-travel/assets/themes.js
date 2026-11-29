@@ -11,9 +11,9 @@ const THEMES = [
 /* ------------------------------------------------------------ 01 온천·료칸 */
 {
   id: 'onsen', emoji: '♨️', tint: '#9BD3C4',
-  name: { ko: '온천 · 료칸 힐링', ja: '温泉・旅館の癒し', zh: '温泉和旅馆疗愈', en: 'Hot springs & ryokan' },
+  name: { ko: '온천 · 료칸 힐링', ja: '温泉・旅館でひと休み', zh: '温泉与旅馆疗愈', en: 'Hot springs & ryokan' },
   sub: { ko: '하루를 내려놓는 물과 온도', ja: '一日を降りる水と気温', zh: '一天的水和温度', en: 'A day given to water and warmth' },
-  tag: { ko: '노천탕 · 료칸 · 계곡', ja: '露天風呂・旅館・渓谷', zh: '露天浴池、旅馆、山谷', en: 'Open-air baths, ryokan, a gorge' },
+  tag: { ko: '노천탕 · 료칸 · 계곡', ja: '露天風呂・旅館・渓谷', zh: '露天温泉·旅馆·溪谷', en: 'Open-air baths, ryokan, a gorge' },
   intro: {
     ko: '신주쿠에서 85분이면 하코네입니다. 로망스카를 타고 올라가 낮에는 호수와 화산 계곡을 보고, 오후에는 노천탕에 들어가고, 저녁은 료칸에서 나온 요리를 먹습니다. 짐은 역 보관함에 맡기고 수건과 세면도구만 챙기세요.', ja: '新宿から85分なら箱根です。ロマンスカに乗り、日中は湖と火山渓谷を見て、午後には露天風呂に入り、夕方は旅館からの料理を食べます。荷物は駅の保管箱に預け、タオルとバスアメニティだけを手に入れてください。', zh: '箱根距新宿85分钟车程。白天坐浪漫特快上去看看湖泊和火山谷，下午泡露天浴池，晚上吃旅馆的食物。将行李寄存在车站储物柜中，只需携带毛巾和洗漱用品即可。',
     en: 'Eighty-five minutes from Shinjuku and you are in Hakone. Ride the Romancecar up, spend the day at the lake and the volcanic valley, take an open-air bath in the afternoon, and eat a ryokan dinner before the train back. Leave the luggage at the station and carry only a towel.'
@@ -85,9 +85,9 @@ const THEMES = [
 /* ------------------------------------------------------------ 02 미식·시장 */
 {
   id: 'food', emoji: '🍜', tint: '#FFC46B',
-  name: { ko: '미식 · 시장 먹방', ja: 'グルメ・市場食', zh: '美食·市场吃播', en: 'Food markets & eating' },
+  name: { ko: '미식 · 시장 먹방', ja: '市場とグルメ食べ歩き', zh: '市场与美食边走边逛', en: 'Food markets & eating' },
   sub: { ko: '아침 시장에서 밤 골목까지', ja: '朝市から夜の路地まで', zh: '从早市到夜巷', en: 'From the morning market to a night alley' },
-  tag: { ko: '시장 · 라멘 · 타코야키 · 야타이', ja: 'マーケット・ラーメン・たこ焼き・八台', zh: '市场·拉面·章鱼烧·屋台', en: 'Markets, ramen, takoyaki, yatai' },
+  tag: { ko: '시장 · 라멘 · 타코야키 · 야타이', ja: '市場・ラーメン・たこ焼き・屋台', zh: '市场·拉面·章鱼烧·屋台', en: 'Markets, ramen, takoyaki, yatai' },
   intro: {
     ko: '일본 여행에서 가장 확실한 즐거움은 먹는 일입니다. 오사카 난바를 중심으로 구로몬 시장에서 아침을, 신세카이에서 점심을, 도톤보리에서 저녁을 먹는 하루입니다. 이동은 짧고, 먹는 양은 많습니다.', ja: '日本旅行で一番確実な楽しみは食べることです。大阪難波を中心に黒門市場で朝を、新成会でランチを、道頓堀で夕食を食べる一日です。移動は短く、食べる量が多いです。', zh: '在日本旅行最明显的乐趣之一就是吃。这一天以大阪难波为中心，早餐在黑门市场，午餐在新世界，晚餐在道顿堀。路程短，吃的食物量大。',
     en: 'The surest pleasure of a trip to Japan is eating. A day built around Namba in Osaka: breakfast at Kuromon Market, lunch in Shinsekai, dinner in Dotonbori. Short walks, long meals.'
@@ -159,7 +159,7 @@ const THEMES = [
 /* ------------------------------------------------------------ 03 야경·전망대 */
 {
   id: 'night', emoji: '🌃', tint: '#8FA8DB',
-  name: { ko: '야경 · 전망대', ja: '夜景・展望台', zh: '夜景/展望台', en: 'Night views & observatories' },
+  name: { ko: '야경 · 전망대', ja: '夜景・展望台', zh: '夜景与展望台', en: 'Night views & observatories' },
   sub: { ko: '해가 진 뒤의 도시를 오르는 코스', ja: '太陽の後の街を登るコース', zh: '日落后爬城路线', en: 'A day that climbs as the city lights up' },
   tag: { ko: '전망대 · 다리 · 네온', ja: '展望台・橋・ネオン', zh: '观景台、桥梁、霓虹灯', en: 'Observatories, bridges, neon' },
   intro: {
@@ -229,7 +229,7 @@ const THEMES = [
 /* ------------------------------------------------------------ 04 애니·서브컬처 */
 {
   id: 'anime', emoji: '🎮', tint: '#C9B6E4',
-  name: { ko: '애니메이션 · 서브컬처 성지', ja: 'アニメ・サブカルチャー聖地', zh: '动画与亚文化圣地', en: 'Anime & subculture districts' },
+  name: { ko: '애니메이션 · 서브컬처 성지', ja: 'アニメ・サブカル聖地', zh: '动漫与亚文化圣地', en: 'Anime & subculture districts' },
   sub: { ko: '아키하바라에서 나카노까지, 굿즈의 하루', ja: '秋葉原から中野まで、グッズの日', zh: '从秋叶原到中野，一天的货', en: 'Akihabara to Nakano, a day of goods' },
   tag: { ko: '아키하바라 · 이케부쿠로 · 나카노', ja: '秋葉原・池袋・中野', zh: '秋叶原·池袋·中野', en: 'Akihabara, Ikebukuro, Nakano' },
   intro: {
@@ -301,7 +301,7 @@ const THEMES = [
 /* ------------------------------------------------------------ 05 고도(古都) */
 {
   id: 'heritage', emoji: '⛩️', tint: '#D9B98C',
-  name: { ko: '교토 · 나라 고도', ja: '京都・奈良高度', zh: '京都·奈良古镇', en: 'The old capitals: Kyoto & Nara' },
+  name: { ko: '교토 · 나라 고도', ja: '京都・奈良の古都', zh: '京都·奈良古都', en: 'The old capitals: Kyoto & Nara' },
   sub: { ko: '천 년의 절과 골목을 걷는 하루', ja: '千年の寺院と路地を歩く日', zh: '一日走遍千年古刹和小巷', en: 'A day of temples and lanes a thousand years old' },
   tag: { ko: '신사 · 절 · 돌계단 · 사슴', ja: '神社・寺・石階段・鹿', zh: '神社、寺庙、石阶、鹿', en: 'Shrines, temples, stone steps, deer' },
   intro: {
@@ -375,7 +375,7 @@ const THEMES = [
 /* ------------------------------------------------------------ 06 첫 일본 여행 */
 {
   id: 'first', emoji: '🎒', tint: '#8FD0B4',
-  name: { ko: '가성비 · 첫 일본 여행', ja: 'コスパ・初日本旅行', zh: '性价比高·第一次去日本', en: 'A first trip, on a budget' },
+  name: { ko: '가성비 · 첫 일본 여행', ja: 'コスパ重視・初めての日本旅行', zh: '性价比·第一次去日本', en: 'A first trip, on a budget' },
   sub: { ko: '처음 와도 실수하지 않는 하루', ja: '初めて来ても間違えない日', zh: '即使是第一次也不会犯错的一天', en: 'A first day that is hard to get wrong' },
   tag: { ko: '오사카 · 교통 · 예산', ja: '大阪・交通・予算', zh: '大阪·交通·预算', en: 'Osaka, transport, budget' },
   intro: {
@@ -449,7 +449,7 @@ const THEMES = [
 /* ------------------------------------------------------------ 07 후지산·자연 */
 {
   id: 'fuji', emoji: '🗻', tint: '#A8C4E0',
-  name: { ko: '후지산 · 호수 자연', ja: '富士山・湖自然', zh: '富士山·湖自然', en: 'Mount Fuji & the lakes' },
+  name: { ko: '후지산 · 호수 자연', ja: '富士山と湖の自然', zh: '富士山与湖泊自然', en: 'Mount Fuji & the lakes' },
   sub: { ko: '신주쿠에서 버스로, 산과 호수 하루', ja: '新宿からバスで、山と湖の日', zh: '从新宿乘坐巴士一日游山湖', en: 'A bus from Shinjuku to the mountain and the lakes' },
   tag: { ko: '후지산 · 호수 · 전망 · 온천', ja: '富士山・湖・展望・温泉', zh: '富士山、湖泊、景观、温泉', en: 'Fuji, lakes, views, a hot spring' },
   intro: {
@@ -523,7 +523,7 @@ const THEMES = [
 /* ------------------------------------------------------------ 08 홋카이도 */
 {
   id: 'hokkaido', emoji: '❄️', tint: '#9BC2D6',
-  name: { ko: '홋카이도 사계절', ja: '北海道四季', zh: '北海道的四个季节', en: 'Hokkaido through the seasons' },
+  name: { ko: '홋카이도 사계절', ja: '北海道の四季', zh: '北海道的四季', en: 'Hokkaido through the seasons' },
   sub: { ko: '삿포로에서 오타루, 눈과 바다', ja: '札幌から小樽、雪、海', zh: '从札幌到小樽，雪与海', en: 'Sapporo to Otaru, snow and sea' },
   tag: { ko: '눈 · 항구 · 라벤더 · 해산물', ja: '雪・港・ラベンダー・シーフード', zh: '雪、波特酒、薰衣草、海鲜', en: 'Snow, harbours, lavender, seafood' },
   intro: {

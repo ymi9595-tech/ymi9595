@@ -32,7 +32,7 @@
   const HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
   const T = () => UI[state.lang] || UI.ko;
   /* a second line under a name: English for Korean readers, Korean for everyone else */
-  const alt = (o) => (state.lang === 'ko' ? o.en : o.ko);
+  const alt = (o) => (state.lang === 'en' ? o.ko : o.en);
   const cityById = (id) => CITIES.find((c) => c.id === id);
   const themeById = (id) => THEMES.find((t) => t.id === id);
   const themeHash = (id) => '#t-' + id;
