@@ -1964,10 +1964,12 @@
         applyText();
       } catch (err) {
         fallback = true;
+        window.__m3dError = (err && err.stack) || String(err);
         try { console.error('[map3d]', err); } catch (e) {}
         renderFallback();
       }
-    }).catch(function () {
+    }).catch(function (e) {
+      window.__m3dError = (e && e.stack) || String(e);
       fallback = true;
       renderFallback();
     });
