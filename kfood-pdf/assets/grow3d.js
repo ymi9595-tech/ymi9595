@@ -698,12 +698,12 @@
     return TEX.section;
   }
 
-  var PLANTER = { W: 1.46, D: 1.06, H: 0.44, TW: 0.06 };
+  var PLANTER = { W: 1.66, D: 1.14, H: 0.46, TW: 0.06 };
 
   function buildPlanter(opts) {
     var g = new T.Group();
     var root = !!opts.root, water = !!opts.water;
-    var W = root ? 1.42 : PLANTER.W, D = root ? 0.94 : PLANTER.D, H = PLANTER.H, TW = PLANTER.TW;
+    var W = root ? 1.54 : PLANTER.W, D = root ? 0.98 : PLANTER.D, H = PLANTER.H, TW = PLANTER.TW;
     var yBot = -H;
     var wood = woodTexture();
     var woodM = new T.MeshStandardMaterial({ map: wood, color: '#ffffff', roughness: 0.72, metalness: 0.0 });
@@ -725,7 +725,7 @@
     plank(W, H, TW, 0, yMid, -D / 2 + TW / 2);
 
     /* --- front wall (solid, or a window for the cutaway) --- */
-    var winW = 0.80, winTop = -0.048, winBot = -0.355;
+    var winW = 0.86, winTop = -0.050, winBot = -0.372;
     if (!root) {
       plank(W, H, TW, 0, yMid, D / 2 - TW / 2);
     } else {
@@ -2099,7 +2099,7 @@
   var SPECS = [];
 
   function crop(id, tex, make, sc) {
-    SPECS.push({ id: id, tex: tex, make: make, sc: sc || 1 });
+    SPECS.push({ id: id, tex: tex, make: make, sc: sc || 0.90 });
   }
 
   /* common palettes */
@@ -2151,7 +2151,7 @@
       a0: 0.12, b0: 0.56,
       heart: { r: 0.26, h: 0.44, y: 0.03, n: 11, len: 0.56, color: '#dbe6a2', a: 0.50, b: 0.98, seed: 71 }
     });
-  }, 0.84);
+  }, 0.78);
 
   /* ---------------------------------------------------------- 3. 대파 */
   crop('daepa', P.allium, function (map) {
