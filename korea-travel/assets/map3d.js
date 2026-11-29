@@ -21,16 +21,16 @@
      ====================================================================== */
   /* off: 조형물을 핀에서 얼마나 비껴 둘지(지도 단위), lbl: 라벨을 어느 쪽에 붙일지(px) */
   var PLACES = [
-    { id: 'seoul',     lat: 37.5665, lon: 126.9780, model: 'tower',        off: [  1.5, -0.2], lbl: [-56, -6] },
-    { id: 'busan',     lat: 35.1796, lon: 129.0756, model: 'bridge',       off: [  1.7,  0.6], lbl: [ 56,  6] },
-    { id: 'jeju',      lat: 33.4996, lon: 126.5312, model: 'hallasan',     off: [  1.4,  0.2], lbl: [ -8, 26] },
-    { id: 'gyeongju',  lat: 35.8562, lon: 129.2247, model: 'cheomseongdae',off: [  1.5, -0.5], lbl: [ 54, -2] },
-    { id: 'gangneung', lat: 37.7519, lon: 128.8761, model: 'lighthouse',   off: [  1.8,  0.2], lbl: [ 58, -8] },
-    { id: 'jeonju',    lat: 35.8242, lon: 127.1480, model: 'hanok',        off: [ -1.6,  0.2], lbl: [-56,  4] },
-    { id: 'yeosu',     lat: 34.7604, lon: 127.6622, model: 'turtle',       off: [ -1.5,  0.8], lbl: [-54, 12] },
-    { id: 'sokcho',    lat: 38.2070, lon: 128.5918, model: 'seorak',       off: [  1.6,  0.2], lbl: [ 56, -4] },
-    { id: 'damyang',   lat: 35.3214, lon: 126.9882, model: 'bamboo',       off: [ -1.4, -0.2], lbl: [-50,  8] },
-    { id: 'anseong',   lat: 37.0079, lon: 127.2797, model: 'farm',         off: [ -1.5,  0.6], lbl: [ 48, 16] }
+    { id: 'seoul',     lat: 37.5665, lon: 126.9780, model: 'tower',        off: [  1.9, -0.3], rot: -0.30, lbl: [-34, -14] },
+    { id: 'busan',     lat: 35.1796, lon: 129.0756, model: 'bridge',       off: [  2.0,  0.8], rot:  0.34, lbl: [ 34,   8] },
+    { id: 'jeju',      lat: 33.4996, lon: 126.5312, model: 'hallasan',     off: [  1.7,  0.3], rot:  0.10, lbl: [  2,  26] },
+    { id: 'gyeongju',  lat: 35.8562, lon: 129.2247, model: 'cheomseongdae',off: [  1.8, -0.7], rot:  0.20, lbl: [ 32,  -8] },
+    { id: 'gangneung', lat: 37.7519, lon: 128.8761, model: 'lighthouse',   off: [  2.1,  0.3], rot: -0.18, lbl: [ 32, -12] },
+    { id: 'jeonju',    lat: 35.8242, lon: 127.1480, model: 'hanok',        off: [ -1.9,  0.3], rot:  0.42, lbl: [-34,   4] },
+    { id: 'yeosu',     lat: 34.7604, lon: 127.6622, model: 'turtle',       off: [ -1.8,  1.0], rot: -0.36, lbl: [-32,  14] },
+    { id: 'sokcho',    lat: 38.2070, lon: 128.5918, model: 'seorak',       off: [  1.9,  0.3], rot:  0.12, lbl: [ 30, -14] },
+    { id: 'damyang',   lat: 35.3214, lon: 126.9882, model: 'bamboo',       off: [ -1.7, -0.3], rot:  0.26, lbl: [-30,  12] },
+    { id: 'anseong',   lat: 37.0079, lon: 127.2797, model: 'farm',         off: [ -1.8,  0.7], rot: -0.44, lbl: [ 28,  16] }
   ];
 
   /* 이 도시에서 함께 볼 만한 테마 (assets/themes.js 의 id) */
@@ -126,7 +126,7 @@
   ];
 
   /* 제주 한라산 */
-  var HALLASAN = { lat: 33.3617, lon: 126.5292, h: 3.15, w: 2.5 };
+  var HALLASAN = { lat: 33.3617, lon: 126.5292, h: 3.55, w: 2.45 };
 
   /* ======================================================================
      4. 작은 수학 도구
@@ -164,10 +164,11 @@
 
   var state = {
     night: 0, nightTarget: 0, auto: true, hover: null, sel: null, engaged: false,
-    cam: { theta: -0.62, phi: 0.82, radius: 96, tx: 3.2, ty: 1.0, tz: 6.0 },
+    cam: { theta: -0.56, phi: 0.92, radius: 56, tx: 2.6, ty: 1.3, tz: 3.0 },
     anim: null, used: false, intro: true, t: 0, lastFrame: 0
   };
-  var HOME = { theta: -0.62, phi: 0.82, radius: 100, tx: 3.2, ty: 1.0, tz: 7.2 };
+  /* HOME 은 지형을 만든 뒤 실제 해안선에 맞춰 다시 계산합니다(computeHome) */
+  var HOME = { theta: -0.56, phi: 0.92, radius: 56, tx: 2.6, ty: 1.3, tz: 3.0 };
   var narrow = function () { return stage.clientWidth < 760; };
 
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -247,8 +248,38 @@
     labelW = {}; labelH = {};
     var els = labelsBox.querySelectorAll('.m3d-lab');
     for (var k = 0; k < els.length; k++) labelEls[els[k].getAttribute('data-city')] = els[k];
+    renderLeads();
   }
   var labelEls = {};
+
+  /* 라벨과 핀을 잇는 가는 지시선 (SVG) */
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var leadSvg = null, leadEls = {};
+  function ensureLeads() {
+    if (leadSvg || !stage || !labelsBox) return;
+    leadSvg = document.createElementNS(SVGNS, 'svg');
+    leadSvg.setAttribute('class', 'm3d-leads');
+    leadSvg.setAttribute('aria-hidden', 'true');
+    stage.insertBefore(leadSvg, labelsBox);
+  }
+  function renderLeads() {
+    ensureLeads();
+    if (!leadSvg) return;
+    while (leadSvg.firstChild) leadSvg.removeChild(leadSvg.firstChild);
+    leadEls = {};
+    for (var i = 0; i < PLACES.length; i++) {
+      var p = PLACES[i], c = cityData(p.id);
+      if (!c) continue;
+      var ln = document.createElementNS(SVGNS, 'line');
+      ln.setAttribute('stroke', c.tint);
+      ln.setAttribute('stroke-width', '1.15');
+      ln.setAttribute('stroke-linecap', 'round');
+      ln.setAttribute('vector-effect', 'non-scaling-stroke');
+      ln.style.display = 'none';
+      leadSvg.appendChild(ln);
+      leadEls[p.id] = ln;
+    }
+  }
 
   /* ======================================================================
      7. 정보 카드 — 사이트 데이터(CITIES)에서 그대로 만듭니다
@@ -371,7 +402,71 @@
   var STEPS = [0xD8D5A0, 0xC7CC8C, 0xB4C27C, 0xA1B46E, 0x8DA362, 0x7B9258, 0x6C814E, 0xA39B8F, 0xC6C0B6];
 
   var world = {};   /* 만들어 둔 것들 */
-  var PIN_H = 2.15; /* 핀 기둥 높이 */
+  var PIN_H = 2.05; /* 핀 기둥 높이 */
+
+  /* ------------------------------------------------------------ 구도 맞춤
+     해안선 점들을 화면 투영해 보고, 여백 안에 다 들어오는 가장 가까운
+     카메라 거리를 이분 탐색으로 찾습니다. 화면비가 달라도 늘 꽉 차게. */
+  var fitTmp = null;
+  function fitBox() {
+    /* NDC 기준 여백 — 위는 버튼, 아래는 안내·카드 자리를 비워 둡니다 */
+    return narrow()
+      ? { x0: -0.92, x1: 0.92, y0: -0.76, y1: 0.80 }
+      : { x0: -0.93, x1: 0.93, y0: -0.80, y1: 0.82 };
+  }
+  function collectFitPoints() {
+    var out = [];
+    function addRing(ring, step, y) {
+      for (var k = 0; k < ring.pts.length; k += step) {
+        var x = toX(ring.pts[k][0]), z = toZ(ring.pts[k][1]);
+        var yy = y !== undefined ? y : groundAt(x, z) + 0.9;
+        out.push(new THREE.Vector3(x, yy, z));
+      }
+    }
+    var geo = {}, i;
+    for (i = 0; i < KOREA_GEO.length; i++) geo[KOREA_GEO[i].id] = KOREA_GEO[i];
+    if (geo.main) addRing(geo.main, 5);
+    if (geo.jeju) addRing(geo.jeju, 2, 0.9);
+    if (geo.ulleung) addRing(geo.ulleung, 2, 0.9);
+    return out;
+  }
+  function fitsAt(r, box) {
+    var sp = Math.sin(HOME.phi), cp = Math.cos(HOME.phi);
+    camera.position.set(
+      HOME.tx + r * sp * Math.sin(HOME.theta),
+      HOME.ty + r * cp,
+      HOME.tz + r * sp * Math.cos(HOME.theta)
+    );
+    camera.lookAt(HOME.tx, HOME.ty, HOME.tz);
+    camera.updateMatrixWorld();
+    for (var i = 0; i < world.fitPts.length; i++) {
+      fitTmp.copy(world.fitPts[i]).project(camera);
+      if (fitTmp.z > 1) return false;
+      if (fitTmp.x < box.x0 || fitTmp.x > box.x1 || fitTmp.y < box.y0 || fitTmp.y > box.y1) return false;
+    }
+    return true;
+  }
+  function computeHome() {
+    if (!THREE || !world.main) return;
+    fitTmp = new THREE.Vector3();
+    world.fitPts = collectFitPoints();
+    if (!world.fitPts.length) return;
+    var cx = 0, cz = 0;
+    for (var i = 0; i < world.fitPts.length; i++) { cx += world.fitPts[i].x; cz += world.fitPts[i].z; }
+    HOME.tx = cx / world.fitPts.length;
+    HOME.tz = cz / world.fitPts.length;
+    HOME.ty = 1.35;
+    var box = fitBox(), lo = 12, hi = 260;
+    for (var k = 0; k < 28; k++) {
+      var mid = (lo + hi) / 2;
+      if (fitsAt(mid, box)) hi = mid; else lo = mid;
+    }
+    HOME.radius = hi;
+    if (!state.anim) {
+      state.cam.theta = HOME.theta; state.cam.phi = HOME.phi;
+      state.cam.radius = HOME.radius; state.cam.tx = HOME.tx; state.cam.ty = HOME.ty; state.cam.tz = HOME.tz;
+    }
+  }
 
   function buildScene() {
     var __t0 = performance.now();
@@ -425,6 +520,7 @@
     buildSky();
 
     resize();
+    computeHome();
     world.buildMs = Math.round(performance.now() - __t0);
     ready = true;
     stage.classList.add('is-ready');
@@ -454,18 +550,23 @@
         'uniform float uTime, uNight, uR; uniform vec2 uCenter; varying vec2 vP;',
         'void main(){',
         '  float d = length(vP - uCenter) / uR;',
-        '  float a = 1.0 - smoothstep(0.62, 1.0, d);',
-        '  vec3 dayA = vec3(0.616,0.796,0.933), dayB = vec3(0.427,0.647,0.851);',
-        '  vec3 nightA = vec3(0.086,0.116,0.263), nightB = vec3(0.043,0.063,0.157);',
+        '  float a = 1.0 - smoothstep(0.60, 1.0, d);',
+        '  vec3 dayA = vec3(0.631,0.812,0.945), dayB = vec3(0.365,0.588,0.812);',
+        '  vec3 nightA = vec3(0.086,0.116,0.263), nightB = vec3(0.031,0.051,0.137);',
         '  vec3 col = mix(mix(dayA, dayB, smoothstep(0.0,0.9,d)), mix(nightA, nightB, smoothstep(0.0,0.9,d)), uNight);',
-        '  float rings = 0.5 + 0.5 * sin(d * 26.0 - uTime * 0.55);',
-        '  col += rings * 0.012 * mix(1.0, 2.2, uNight);',
-        '  float shimmer = 0.5 + 0.5 * sin(vP.x * 0.9 + uTime * 0.35) * sin(vP.y * 0.8 - uTime * 0.28);',
-        '  col += shimmer * 0.008 * mix(1.0, 2.0, uNight);',
+        '  float w1 = sin(vP.x * 0.55 + uTime * 0.42) * sin(vP.y * 0.62 - uTime * 0.33);',
+        '  float w2 = sin((vP.x + vP.y) * 1.15 - uTime * 0.55);',
+        '  float w3 = sin((vP.x - vP.y * 1.3) * 0.80 + uTime * 0.48);',
+        '  float swell = (w1 * 0.5 + 0.5) * 0.60 + (w2 * 0.5 + 0.5) * 0.25 + (w3 * 0.5 + 0.5) * 0.15;',
+        '  col += (swell - 0.5) * 0.032 * mix(1.0, 1.6, uNight);',
+        '  float crest = pow(max(0.0, w2), 12.0) * (0.35 + 0.65 * smoothstep(0.0, 0.6, d));',
+        '  col += crest * mix(vec3(0.09,0.12,0.15), vec3(0.30,0.38,0.52), uNight);',
+        '  float rings = 0.5 + 0.5 * sin(d * 30.0 - uTime * 0.42);',
+        '  col += rings * 0.008 * mix(1.0, 2.0, uNight);',
         '  float lon = 127.6 + vP.x / 8.371, lat = 36.4 - vP.y / 10.4;',
         '  float gx = abs(fract(lon + 0.5) - 0.5), gy = abs(fract(lat + 0.5) - 0.5);',
         '  float grid = max(1.0 - smoothstep(0.004, 0.012, gx), 1.0 - smoothstep(0.004, 0.012, gy));',
-        '  col -= grid * 0.035 * (1.0 - uNight * 0.55);',
+        '  col -= grid * 0.032 * (1.0 - uNight * 0.55);',
         '  gl_FragColor = vec4(col, a * 0.97);',
         '}'
       ].join('\n')
@@ -570,24 +671,41 @@
     return Math.max(0, h);
   }
 
-  /* 고도 → 색 */
-  var tmpCol = null;
-  var cA = null, cB = null;
-  function landColor(h, n, dIn) {
-    if (!tmpCol) { tmpCol = new THREE.Color(); cA = new THREE.Color(); cB = new THREE.Color(); }
-    /* 해안가 모래톱 */
-    if (dIn !== undefined && dIn < 0.10) {
-      tmpCol.setHex(0xEBDCB8);
-      var ks = 0.96 + n * 0.08;
-      return [tmpCol.r * ks, tmpCol.g * ks, tmpCol.b * ks];
+  /* 고도 → 색 — 해안 모래 · 평야 · 구릉 · 산 · 바위 · 눈, 경사면은 바위빛 */
+  var BAND = [
+    [0.16, 0xE9DFC0], [0.55, 0xD0D7A4], [0.95, 0xBCCC8C], [1.45, 0xA7C07A],
+    [1.95, 0x92AF6C], [2.45, 0x829D5E], [2.88, 0x7A9058], [3.22, 0x9D9585],
+    [3.58, 0xC1BBAD], [3.95, 0xE8E4DB]
+  ];
+  var tmpCol = null, cA = null, cB = null, cC = null, sandCol = null, rockCol = null;
+  function terrainColor(h, d, slope, n, x, z) {
+    if (!tmpCol) {
+      tmpCol = new THREE.Color(); cA = new THREE.Color(); cB = new THREE.Color();
+      cC = new THREE.Color(); sandCol = new THREE.Color(0xF4E8CB); rockCol = new THREE.Color(0xA9A192);
     }
-    var band;
-    if (h > 3.40) band = 8;                         /* 아주 높은 바위 */
-    else if (h > 2.95) band = 7;                    /* 바위 */
-    else band = clamp(Math.floor(h / 0.36), 0, 6);
-    tmpCol.setHex(STEPS[band]);
-    var k2 = 0.97 + n * 0.06;
-    return [tmpCol.r * k2, tmpCol.g * k2, tmpCol.b * k2];
+    var i = 0;
+    while (i < BAND.length - 2 && h > BAND[i + 1][0]) i++;
+    var a = BAND[i], b = BAND[i + 1];
+    var t = clamp((h - a[0]) / (b[0] - a[0]), 0, 1);
+    cA.setHex(a[1]); cB.setHex(b[1]);
+    var c = tmpCol.copy(cA).lerp(cB, t);
+
+    /* 해안 모래톱 */
+    var sandK = 1 - smoothstep(0.05, 0.20, d);
+    if (sandK > 0) c.lerp(sandCol, sandK * 0.92);
+
+    /* 경사가 급한 곳은 바위빛 — 능선이 또렷해집니다 */
+    var rockK = smoothstep(0.70, 1.85, slope) * 0.55;
+    if (rockK > 0) c.lerp(rockCol, rockK);
+
+    /* 낮은 평야는 논밭처럼 잘게 얼룩 */
+    if (h < 1.10 && slope < 0.55) {
+      var q = hash2(Math.floor(x * 1.35), Math.floor(z * 1.35)) - 0.5;
+      var q2 = hash2(Math.floor(z * 0.9) + 77, Math.floor(x * 0.9) + 31) - 0.5;
+      c.offsetHSL(q * 0.012, q2 * 0.05, q * 0.035);
+    }
+    var k2 = 0.965 + n * 0.07;
+    return [c.r * k2, c.g * k2, c.b * k2];
   }
 
   /* 격자 하나로 지형을 만듭니다 */
@@ -597,9 +715,13 @@
     var hgt = new Float32Array(W * Hh);
     var ins = new Uint8Array(W * Hh);
     var ds = new Float32Array(W * Hh);
-    var pos = [], col = [], idx = [];
+    var px = new Float32Array(W * Hh);
+    var pz = new Float32Array(W * Hh);
+    var pos = [], idx = [];
 
     var cellW = Math.min((l1 - l0) / nx * KX, (b1 - b0) / nz * K);
+    var dxw = (l1 - l0) / nx * KX || 1;
+    var dzw = (b1 - b0) / nz * K || 1;
     for (var j = 0; j <= nz; j++) {
       var z = toZ(b0 + (b1 - b0) * j / nz);
       /* 이 줄에서 고리와 만나는 x 들 */
@@ -620,16 +742,11 @@
         var d = dist(x, z);
         /* 해안선에 딱 붙은 점은 고리 위로 스냅 — 격자 계단을 없앱니다 */
         var snapR = 0.62 * cellW;
+        var h, vx = x, vz = z;
         if (d < snapR) {
-          var kk = j * W + ii;
-          hgt[kk] = 0.05; ins[kk] = 1; ds[kk] = d;
-          pos.push(dist.nx, 0.05, dist.nz);
-          var cv0 = landColor(0.05, fbm(x * 0.7 + 11.3, z * 0.7 + 2.9), 0);
-          col.push(cv0[0], cv0[1], cv0[2]);
-          continue;
-        }
-        var h;
-        if (inside) {
+          h = 0.05; inside = true;
+          vx = dist.nx; vz = dist.nz;
+        } else if (inside) {
           var coast = smoothstep(0, 0.55, d);
           var base = 0.28 + heightOf(x, z, d);
           var n = fbm(x * 0.16 + 3.1, z * 0.16 + 7.7);
@@ -644,15 +761,29 @@
           h = -6.0;
         }
         var k = j * W + ii;
+        px[k] = x; pz[k] = z;
         hgt[k] = h; ins[k] = inside ? 1 : 0; ds[k] = d;
-        pos.push(x, h, z);
-        if (inside) {
-          var nv = fbm(x * 0.7 + 11.3, z * 0.7 + 2.9);
-          var c = landColor(h, nv, d);
-          col.push(c[0], c[1], c[2]);
-        } else {
-          col.push(0.42, 0.55, 0.62);
-        }
+        pos.push(vx, h, vz);
+      }
+    }
+
+    /* 색 — 높이·해안 거리·경사·잡음을 함께 봅니다 */
+    var col = new Float32Array(W * Hh * 3);
+    for (var j3 = 0; j3 <= nz; j3++) {
+      for (var i3 = 0; i3 <= nx; i3++) {
+        var k3 = j3 * W + i3, c3 = k3 * 3;
+        if (!ins[k3]) { col[c3] = 0.42; col[c3 + 1] = 0.55; col[c3 + 2] = 0.62; continue; }
+        var hv = hgt[k3], dv = ds[k3];
+        var hL = (i3 > 0) ? hgt[k3 - 1] : hv;
+        var hR = (i3 < nx) ? hgt[k3 + 1] : hv;
+        var hU = (j3 > 0) ? hgt[k3 - W] : hv;
+        var hD = (j3 < nz) ? hgt[k3 + W] : hv;
+        var gx = (hR - hL) / (2 * dxw);
+        var gz = (hD - hU) / (2 * dzw);
+        var slope = Math.sqrt(gx * gx + gz * gz);
+        var nn = fbm(px[k3] * 0.55 + 4.1, pz[k3] * 0.55 + 2.3);
+        var cc = terrainColor(hv, dv, slope, nn, px[k3], pz[k3]);
+        col[c3] = cc[0]; col[c3 + 1] = cc[1]; col[c3 + 2] = cc[2];
       }
     }
     for (var j2 = 0; j2 < nz; j2++) {
@@ -665,7 +796,7 @@
     }
     var geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
     geo.setIndex(idx);
     geo.computeVertexNormals();
     var mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, metalness: 0.0, polygonOffset: true, polygonOffsetFactor: 1.0, polygonOffsetUnits: 1.0 });
@@ -766,6 +897,27 @@
     return m;
   }
 
+  /* 해안 물보라 — 해안선을 따라 옅게 번지는 세 겹의 물결 */
+  function buildFoam(ring) {
+    world.foam = world.foam || [];
+    var specs = [
+      { off: 0.20, y: 0.060, op: 0.42, col: 0xFFFFFF },
+      { off: 0.52, y: 0.048, op: 0.22, col: 0xF2FBFF },
+      { off: 0.95, y: 0.036, op: 0.12, col: 0xEAF7FF }
+    ];
+    for (var s = 0; s < specs.length; s++) {
+      var sp = specs[s];
+      var pts = offsetRing(ring, sp.off);
+      var arr = [];
+      for (var i = 0; i < pts.length; i++) arr.push(pts[i].x, sp.y, pts[i].z);
+      var g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3));
+      var m = new THREE.LineBasicMaterial({ color: sp.col, transparent: true, opacity: sp.op, depthWrite: false });
+      world.ground.add(new THREE.LineLoop(g, m));
+      world.foam.push({ mat: m, base: sp.op, ph: s * 1.7 });
+    }
+  }
+
   /* 작은 섬 — 고리에서 바로 만든 납작한 판 */
   function buildIslet(pts, top) {
     var shape = [];
@@ -800,24 +952,26 @@
     /* 본토 */
     if (main.length) {
       var dist = distanceFn(main);
-      var t = buildTerrain(main, dist, [126.05, 129.68, 34.22, 38.70], narrow() ? 138 : 206, narrow() ? 174 : 262,
+      var t = buildTerrain(main, dist, [126.05, 129.68, 34.22, 38.70], narrow() ? 168 : 264, narrow() ? 212 : 336,
         function (x, z) { return ridgeHeight(x, z); });
       world.main = t;
-      world.contour = buildContours(t, [0.36, 0.72, 1.08, 1.44, 1.80, 2.16, 2.52, 3.20]);
+      world.contour = buildContours(t, [0.30, 0.60, 0.90, 1.20, 1.55, 1.90, 2.25, 2.60, 3.00, 3.40]);
       var mainOut = offsetRing(main, 0.06);
       buildSkirt(mainOut, 0.085, -1.55);
       coastLine(mainOut, 0.12, 0xFFFBEE, 0.9);
+      buildFoam(main);
     }
     /* 제주 */
     if (jeju.length) {
       var d2 = distanceFn(jeju);
-      var tj = buildTerrain(jeju, d2, [126.10, 127.02, 33.14, 33.62], narrow() ? 52 : 70, narrow() ? 34 : 46,
+      var tj = buildTerrain(jeju, d2, [126.10, 127.02, 33.14, 33.62], narrow() ? 62 : 86, narrow() ? 40 : 58,
         function (x, z) { return hallasanHeight(x, z); });
       world.jeju = tj;
-      buildContours(tj, [0.36, 0.72, 1.08, 1.44, 1.80, 2.16, 2.52, 3.20]);
+      buildContours(tj, [0.30, 0.60, 0.90, 1.20, 1.55, 1.90, 2.25, 2.60, 3.00, 3.40]);
       var jejuOut = offsetRing(jeju, 0.06);
       buildSkirt(jejuOut, 0.085, -1.55);
       coastLine(jejuOut, 0.12, 0xFFFBEE, 0.9);
+      buildFoam(jeju);
     }
     /* 작은 섬들 */
     var isl = ['geoje', 'ganghwa', 'jindo', 'wando', 'namhae', 'anmyeon', 'ulleung'];
@@ -889,168 +1043,352 @@
     ico: function (r, d) { return new THREE.IcosahedronGeometry(r, d || 0); }
   };
 
+  /* 조형물 — 도시마다 하나씩. put(b, 기하, 색, x,y,z, rx,ry,rz, 크기)
+     L 에는 밤에 켜질 불빛 자리([x,y,z,색,크기])를 담아 둡니다. */
+  function tree(b, x, z, s, hex) {
+    put(b, G.cyl(0.025 * s, 0.035 * s, 0.26 * s, 5), 0x8A6A4C, x, 0.16 * s, z);
+    put(b, G.ico(0.19 * s, 1), hex || 0x86B478, x, 0.42 * s, z, 0, 0, 0, [1, 0.82, 1]);
+  }
+
   var MODELS = {
-    /* N서울타워 + 남산 + 경복궁 처마 */
-    tower: function (b) {
-      put(b, G.cyl(0.86, 0.86, 0.05, 16), 0xE9DCBE, 0, 0.02, 0);
-      put(b, G.cone(1.0, 0.46, 11), 0xCFDCA6, 0, 0.26, 0);
-      /* 경복궁 처마 */
-      put(b, G.box(0.72, 0.2, 0.5), 0xF6EBD4, 0, 0.6, 0.1);
-      put(b, G.cone(0.55, 0.22, 4), 0x4E4A48, 0, 0.8, 0.1, 0, Math.PI / 4, 0);
-      put(b, G.box(0.4, 0.04, 0.07), 0x3C3936, 0, 0.92, 0.1);
-      put(b, G.box(0.2, 0.12, 0.06), 0xA8563C, 0, 0.5, 0.36);
+    /* 남산 · N서울타워 · 경복궁 */
+    tower: function (b, L) {
+      put(b, G.cyl(0.96, 1.00, 0.06, 18), 0xEFE2C6, 0, 0.03, 0);
+      /* 남산 둔덕 */
+      put(b, G.cone(1.06, 0.54, 12), 0xC4D6A0, 0, 0.30, 0);
+      put(b, G.cone(0.74, 0.30, 10), 0xB6CB92, 0, 0.66, 0);
+      /* 경복궁 — 기단 · 전각 · 처마 · 용마루 */
+      put(b, G.box(0.92, 0.06, 0.58), 0xE9DDC4, 0, 0.57, 0.22);
+      put(b, G.box(0.64, 0.20, 0.38), 0xF6EBD5, 0, 0.70, 0.22);
+      put(b, G.box(0.80, 0.05, 0.50), 0x5A5550, 0, 0.83, 0.22);
+      put(b, G.cone(0.54, 0.20, 4), 0x4E4A48, 0, 0.95, 0.22, 0, Math.PI / 4, 0, [1, 1, 0.64]);
+      put(b, G.box(0.44, 0.04, 0.05), 0x3C3936, 0, 1.03, 0.22);
+      put(b, G.box(0.14, 0.11, 0.03), 0xB25B3E, -0.18, 0.72, 0.43);
+      put(b, G.box(0.14, 0.11, 0.03), 0xB25B3E, 0.18, 0.72, 0.43);
+      /* 궁담 */
+      put(b, G.box(0.88, 0.12, 0.05), 0xE6D9BE, 0, 0.61, -0.14);
+      put(b, G.box(0.92, 0.04, 0.08), 0x55504B, 0, 0.70, -0.14);
       /* N서울타워 */
-      put(b, G.cyl(0.14, 0.2, 0.5, 12), 0xF1ECE4, 0, 1.16, -0.1);
-      put(b, G.cyl(0.06, 0.11, 1.0, 12), 0xEFE8DF, 0, 1.9, -0.1);
-      put(b, G.cyl(0.26, 0.2, 0.14, 14), 0xE6E1EE, 0, 2.46, -0.1);
-      put(b, G.cyl(0.19, 0.22, 0.1, 14), 0xDCD6E8, 0, 2.58, -0.1);
-      put(b, G.cyl(0.1, 0.14, 0.16, 12), 0xD5CEE4, 0, 2.7, -0.1);
-      put(b, G.cyl(0.02, 0.03, 0.46, 6), 0xC9C2D2, 0, 3.0, -0.1);
+      put(b, G.cyl(0.17, 0.24, 0.42, 12), 0xF2EDE6, 0, 1.40, -0.30);
+      put(b, G.cyl(0.09, 0.13, 0.90, 12), 0xEDE6DC, 0, 1.88, -0.30);
+      put(b, G.cyl(0.30, 0.24, 0.16, 16), 0xE7E2F0, 0, 2.38, -0.30);
+      put(b, G.cyl(0.22, 0.26, 0.10, 16), 0xDCD6E8, 0, 2.51, -0.30);
+      put(b, G.cyl(0.12, 0.16, 0.18, 12), 0xD5CEE4, 0, 2.65, -0.30);
+      put(b, G.cyl(0.026, 0.036, 0.54, 6), 0xC9C2D2, 0, 3.01, -0.30);
+      put(b, G.sph(0.05, 6, 6), 0xE8604C, 0, 3.31, -0.30);
+      /* 남산 숲 */
+      tree(b, -0.62, 0.46, 1.0, 0x7FAF6C); tree(b, 0.66, 0.62, 0.86, 0x8CBB74);
+      tree(b, -0.82, -0.34, 0.78, 0x7AA867); tree(b, 0.78, -0.10, 0.72, 0x86B478);
+      tree(b, 0.30, 0.60, 0.66, 0x93C07C);
+      L.push([0, 2.40, -0.30, 0xFFE6B0, 1.7]);
+      L.push([0, 3.33, -0.30, 0xFF6B54, 0.85]);
+      L.push([0, 0.98, 0.22, 0xFFD49A, 1.0]);
     },
-    /* 광안대교 */
-    bridge: function (b) {
-      put(b, G.cyl(0.98, 0.98, 0.05, 18), 0xC7E3F4, 0, 0.02, 0);
-      put(b, G.box(2.4, 0.05, 0.24), 0xF7F3EC, 0, 0.92, 0, 0, 0, 0.02);
-      put(b, G.box(0.06, 1.2, 0.06), 0xFBF7F0, -0.5, 0.6, 0);
-      put(b, G.box(0.06, 1.2, 0.06), 0xFBF7F0, 0.5, 0.6, 0);
-      for (var i = 0; i < 5; i++) {
-        var x = -1.05 + i * 0.44;
-        var hgt = 1.15 - Math.abs(x + 0.06) * 0.55;
-        put(b, G.box(0.012, hgt, 0.012), 0xEDE7F2, x, 0.95 + hgt / 2 - 0.06, 0, 0, 0, 0.1);
+
+    /* 광안대교 · 해운대 */
+    bridge: function (b, L) {
+      put(b, G.cyl(1.02, 1.04, 0.06, 20), 0xC9E4F5, 0, 0.03, 0);
+      /* 다리 본체 */
+      put(b, G.box(2.52, 0.06, 0.26), 0xF8F4EC, 0, 0.92, 0);
+      put(b, G.box(2.52, 0.03, 0.30), 0xD9E6F2, 0, 0.88, 0);
+      /* 주탑 두 기 */
+      put(b, G.box(0.075, 1.42, 0.075), 0xFDFAF3, -0.62, 0.75, 0);
+      put(b, G.box(0.075, 1.42, 0.075), 0xFDFAF3, 0.62, 0.75, 0);
+      put(b, G.box(0.10, 0.05, 0.10), 0xFFD7A8, -0.62, 1.48, 0);
+      put(b, G.box(0.10, 0.05, 0.10), 0xFFD7A8, 0.62, 1.48, 0);
+      /* 케이블 */
+      for (var i = 0; i < 7; i++) {
+        var fx = -1.22 + i * 0.40;
+        var hh = 0.30 + 0.90 * (1 - Math.abs(fx) / 1.26);
+        put(b, G.box(0.012, hh, 0.012), 0xF0EAF4, fx, 0.95 + hh / 2, 0, 0, 0, 0.06);
       }
-      put(b, G.box(0.36, 0.07, 0.14), 0xE9DCC8, 1.45, 0.42, 0.25, 0, 0.5, 0);
-      put(b, G.box(0.14, 0.09, 0.11), 0xFFFFFF, 1.45, 0.5, 0.25, 0, 0.5, 0);
+      /* 난간 불빛 */
+      for (var k = 0; k < 9; k++) {
+        L.push([-1.16 + k * 0.29, 0.98, 0, k % 2 ? 0xBFF2FF : 0xFFE2B4, 0.62]);
+      }
+      /* 해운대 해변 — 파라솔 · 빌딩 */
+      put(b, G.box(0.34, 0.07, 0.34), 0xF4E4C8, 1.62, 0.42, 0.36);
+      put(b, G.cone(0.22, 0.16, 8), 0xF08C6A, 1.62, 0.52, 0.36);
+      put(b, G.cyl(0.02, 0.02, 0.34, 5), 0x8A6A4C, 1.62, 0.30, 0.36);
+      put(b, G.box(0.16, 0.52, 0.16), 0xE7E4F0, 1.72, 0.30, -0.30);
+      put(b, G.box(0.13, 0.36, 0.13), 0xDEDAF0, 1.50, 0.22, -0.44);
+      L.push([1.62, 0.52, 0.36, 0xFFC98A, 0.8]);
     },
+
     /* 한라산 · 돌하르방 · 귤나무 */
-    hallasan: function (b) {
-      put(b, G.cyl(0.82, 0.86, 0.06, 16), 0xE6EDBE, 0, 0.03, 0);
-      put(b, G.cyl(0.17, 0.21, 0.5, 12), 0x9E9CA4, 0, 0.3, 0.1);
-      put(b, G.sph(0.17, 12, 10), 0xA6A4AB, 0, 0.66, 0.1);
-      put(b, G.cone(0.23, 0.11, 12), 0x6F6C74, 0, 0.79, 0.1);
-      put(b, G.sph(0.028, 6, 6), 0x4A4750, -0.06, 0.69, 0.24);
-      put(b, G.sph(0.028, 6, 6), 0x4A4750, 0.06, 0.69, 0.24);
-      var trees = [[0.52, 0.22], [0.62, -0.12], [0.4, 0.5]];
+    hallasan: function (b, L) {
+      put(b, G.cyl(0.92, 0.96, 0.06, 18), 0xE7EDC2, 0, 0.03, 0);
+      /* 산체 — 아래는 숲, 위는 바위, 꼭대기는 눈 */
+      put(b, G.cone(0.92, 1.10, 12), 0x8FB273, 0, 0.55, 0);
+      put(b, G.cone(0.62, 0.92, 11), 0x9E9AA6, 0, 1.10, 0);
+      put(b, G.cone(0.30, 0.34, 9), 0xF3F2EE, 0, 1.55, 0);
+      put(b, G.cyl(0.10, 0.13, 0.06, 9), 0x7C7884, 0, 1.70, 0);
+      /* 돌하르방 */
+      put(b, G.cyl(0.19, 0.24, 0.42, 12), 0x9E9CA4, 0.42, 0.29, 0.46);
+      put(b, G.sph(0.19, 12, 10), 0xA6A4AB, 0.42, 0.63, 0.46);
+      put(b, G.cone(0.24, 0.11, 12), 0x6F6C74, 0.42, 0.76, 0.46);
+      put(b, G.sph(0.03, 6, 6), 0x413E48, 0.35, 0.66, 0.61 * 0.99);
+      put(b, G.sph(0.03, 6, 6), 0x413E48, 0.49, 0.66, 0.61 * 0.99);
+      put(b, G.box(0.05, 0.10, 0.05), 0x8E8C94, 0.42, 0.40, 0.60);
+      /* 귤나무 */
+      var trees = [[0.60, -0.34], [0.34, -0.52], [0.72, 0.10], [-0.56, 0.42]];
       for (var i = 0; i < trees.length; i++) {
-        put(b, G.cyl(0.03, 0.04, 0.3, 6), 0x9A7B5A, trees[i][0], 0.15, trees[i][1]);
-        put(b, G.ico(0.24, 1), 0x8FBF7A, trees[i][0], 0.42, trees[i][1], 0, 0, 0, [1, 0.75, 1]);
-        put(b, G.sph(0.045, 6, 6), 0xF29A44, trees[i][0] + 0.12, 0.46, trees[i][1] + 0.1);
-        put(b, G.sph(0.04, 6, 6), 0xF29A44, trees[i][0] - 0.1, 0.4, trees[i][1] - 0.12);
+        var tx = trees[i][0], tz = trees[i][1];
+        put(b, G.cyl(0.03, 0.04, 0.30, 6), 0x9A7B5A, tx, 0.15, tz);
+        put(b, G.ico(0.23, 1), 0x8FBF7A, tx, 0.42, tz, 0, 0, 0, [1, 0.75, 1]);
+        put(b, G.sph(0.05, 6, 6), 0xF29A44, tx + 0.12, 0.46, tz + 0.09);
+        put(b, G.sph(0.045, 6, 6), 0xF29A44, tx - 0.10, 0.40, tz - 0.11);
+        put(b, G.sph(0.04, 6, 6), 0xF7A94F, tx + 0.02, 0.52, tz - 0.06);
       }
-      put(b, G.tor(0.72, 0.045, 5, 20), 0xB8AD9C, 0, 0.06, 0, Math.PI / 2, 0, 0);
+      /* 돌담 */
+      put(b, G.tor(0.76, 0.04, 5, 22), 0xB8AD9C, 0, 0.06, 0, Math.PI / 2, 0, 0);
+      L.push([0.42, 0.66, 0.62, 0xFFB25C, 0.7]);
+      L.push([-0.30, 0.62, -0.20, 0xFFD08A, 0.5]);
     },
-    /* 첨성대 */
-    cheomseongdae: function (b) {
-      put(b, G.box(0.74, 0.09, 0.74), 0xD9D2C4, 0, 0.05, 0);
-      put(b, G.cyl(0.25, 0.27, 0.07, 14), 0xCFC6B6, 0, 0.13, 0);
-      put(b, G.cyl(0.13, 0.25, 1.02, 14), 0xDDD5C6, 0, 0.68, 0);
-      put(b, G.box(0.42, 0.09, 0.42), 0xD5CCBC, 0, 1.24, 0);
-      put(b, G.cone(0.31, 0.13, 4), 0xC9BFAF, 0, 1.34, 0, 0, Math.PI / 4, 0);
-      put(b, G.cyl(0.03, 0.04, 0.34, 6), 0x8A7F6D, 0.62, 0.17, -0.4);
-      put(b, G.ico(0.26, 1), 0x86B478, 0.62, 0.52, -0.4, 0, 0, 0, [1, 0.8, 1]);
-      put(b, G.cyl(0.03, 0.04, 0.3, 6), 0x8A7F6D, -0.55, 0.15, 0.42);
-      put(b, G.ico(0.22, 1), 0x8FBF7A, -0.55, 0.45, 0.42, 0, 0, 0, [1, 0.8, 1]);
+
+    /* 첨성대 · 불국사 */
+    cheomseongdae: function (b, L) {
+      put(b, G.box(0.90, 0.09, 0.90), 0xD9D2C4, 0, 0.05, 0);
+      /* 첨성대 — 27단의 결을 띠로 */
+      put(b, G.cyl(0.26, 0.28, 0.07, 14), 0xCFC6B6, 0, 0.13, 0);
+      var bands = [[0.24, 0.16], [0.23, 0.16], [0.22, 0.16], [0.21, 0.16], [0.20, 0.16], [0.19, 0.16]];
+      var yb = 0.17;
+      for (var i = 0; i < bands.length; i++) {
+        put(b, G.cyl(bands[i][0], bands[i][0] + 0.01, bands[i][1] - 0.02, 14), i % 2 ? 0xDED6C7 : 0xD3CABA, 0, yb + bands[i][1] / 2, 0);
+        yb += bands[i][1];
+      }
+      put(b, G.box(0.44, 0.09, 0.44), 0xD5CCBC, 0, yb + 0.03, 0);
+      put(b, G.cone(0.32, 0.13, 4), 0xC9BFAF, 0, yb + 0.13, 0, 0, Math.PI / 4, 0);
+      put(b, G.box(0.20, 0.03, 0.05), 0x8A8270, 0, yb - 0.28, 0.21);
+      /* 불국사 다보탑 느낌의 석탑 */
+      put(b, G.box(0.42, 0.08, 0.42), 0xD6CEBE, 0.72, 0.09, -0.34);
+      put(b, G.cyl(0.12, 0.15, 0.24, 8), 0xDCD4C4, 0.72, 0.25, -0.34);
+      put(b, G.box(0.26, 0.04, 0.26), 0xCFC6B5, 0.72, 0.39, -0.34);
+      put(b, G.cyl(0.07, 0.09, 0.22, 8), 0xD8D0C0, 0.72, 0.52, -0.34);
+      put(b, G.cone(0.10, 0.16, 6), 0xC8BFAE, 0.72, 0.70, -0.34);
+      put(b, G.sph(0.035, 6, 6), 0xB8AE9C, 0.72, 0.80, -0.34);
+      /* 소나무 · 돌담 */
+      tree(b, -0.66, 0.44, 1.05, 0x7AA867);
+      tree(b, -0.52, -0.54, 0.86, 0x86B478);
+      tree(b, 0.50, 0.50, 0.72, 0x93C07C);
+      put(b, G.tor(0.66, 0.04, 5, 20), 0xB3A894, 0, 0.06, 0, Math.PI / 2, 0, 0);
+      L.push([0.72, 0.40, -0.34, 0xFFD9A2, 0.55]);
+      L.push([0, 0.60, 0.20, 0xFFCE92, 0.55]);
     },
-    /* 강릉 등대 · 커피 · 소나무 */
-    lighthouse: function (b) {
-      put(b, G.cyl(0.72, 0.72, 0.05, 16), 0xCDE6F3, 0, 0.02, 0);
-      put(b, G.cyl(0.13, 0.2, 1.1, 14), 0xFBF7F0, 0, 0.58, 0);
-      put(b, G.cyl(0.155, 0.165, 0.17, 14), 0xE8604C, 0, 0.74, 0);
-      put(b, G.cyl(0.145, 0.145, 0.18, 12), 0xFFF3C9, 0, 1.24, 0);
-      put(b, G.cone(0.21, 0.2, 12), 0xE8604C, 0, 1.43, 0);
-      put(b, G.cyl(0.165, 0.165, 0.02, 14), 0xD9D3E0, 0, 1.17, 0);
-      put(b, G.cyl(0.17, 0.14, 0.2, 14), 0xFFFFFF, 0.5, 0.14, 0.28);
-      put(b, G.tor(0.08, 0.025, 5, 12), 0xFFFFFF, 0.68, 0.16, 0.28, 0, 0, Math.PI / 2);
-      put(b, G.cyl(0.26, 0.26, 0.02, 14), 0xF3EFE8, 0.5, 0.03, 0.28);
-      put(b, G.cyl(0.03, 0.045, 0.42, 6), 0x8A6A4C, -0.48, 0.22, 0.3);
-      put(b, G.cone(0.3, 0.62, 7), 0x6F9E76, -0.48, 0.72, 0.3);
-      put(b, G.cyl(0.025, 0.04, 0.3, 6), 0x8A6A4C, -0.75, 0.16, -0.1);
-      put(b, G.cone(0.24, 0.5, 7), 0x7BA882, -0.75, 0.56, -0.1);
+
+    /* 경포대 · 커피 · 소나무 */
+    lighthouse: function (b, L) {
+      put(b, G.cyl(0.94, 0.98, 0.06, 20), 0xD2E8F4, 0, 0.03, 0);
+      /* 등대 */
+      put(b, G.cyl(0.20, 0.30, 0.22, 14), 0xF3EEE6, -0.06, 0.15, 0.02);
+      put(b, G.cyl(0.13, 0.21, 1.10, 14), 0xFBF7F0, -0.06, 0.80, 0.02);
+      put(b, G.cyl(0.155, 0.165, 0.17, 14), 0xE8604C, -0.06, 0.96, 0.02);
+      put(b, G.cyl(0.145, 0.145, 0.18, 12), 0xFFF3C9, -0.06, 1.46, 0.02);
+      put(b, G.cone(0.21, 0.20, 12), 0xE8604C, -0.06, 1.65, 0.02);
+      put(b, G.cyl(0.165, 0.165, 0.02, 14), 0xD9D3E0, -0.06, 1.39, 0.02);
+      put(b, G.box(0.03, 0.03, 0.03), 0xE8604C, -0.06, 1.78, 0.02);
+      /* 경포대 — 기둥 위 누각 */
+      put(b, G.box(0.56, 0.06, 0.40), 0xE3D3B4, 0.58, 0.09, -0.26);
+      for (var c = 0; c < 4; c++) {
+        put(b, G.box(0.045, 0.26, 0.045), 0x8A5B44, 0.38 + (c % 2) * 0.40, 0.25, -0.42 + Math.floor(c / 2) * 0.30);
+      }
+      put(b, G.box(0.50, 0.04, 0.34), 0xD9C8A6, 0.58, 0.40, -0.26);
+      put(b, G.cone(0.40, 0.20, 4), 0x4E4A48, 0.58, 0.53, -0.26, 0, Math.PI / 4, 0, [1, 1, 0.74]);
+      put(b, G.box(0.30, 0.03, 0.04), 0x3C3936, 0.58, 0.60, -0.26);
+      /* 커피 한 잔 + 김이 */
+      put(b, G.cyl(0.17, 0.20, 0.03, 14), 0xF3EFE8, 0.50, 0.05, 0.36);
+      put(b, G.cyl(0.12, 0.14, 0.17, 14), 0xFFFFFF, 0.50, 0.14, 0.36);
+      put(b, G.tor(0.07, 0.02, 5, 12), 0xFFFFFF, 0.66, 0.16, 0.36, 0, 0, Math.PI / 2);
+      put(b, G.cyl(0.10, 0.10, 0.01, 12), 0x8A5B3A, 0.50, 0.225, 0.36);
+      put(b, G.sph(0.035, 6, 6), 0xF3EFE8, 0.53, 0.30, 0.40);
+      put(b, G.sph(0.03, 6, 6), 0xF3EFE8, 0.49, 0.36, 0.33);
+      /* 소나무 숲 */
+      put(b, G.cyl(0.03, 0.045, 0.40, 6), 0x8A6A4C, -0.62, 0.21, 0.42);
+      put(b, G.cone(0.28, 0.60, 7), 0x6F9E76, -0.62, 0.70, 0.42);
+      put(b, G.cone(0.22, 0.44, 7), 0x7BA882, -0.62, 0.98, 0.42);
+      put(b, G.cyl(0.025, 0.04, 0.30, 6), 0x8A6A4C, -0.78, 0.16, -0.16);
+      put(b, G.cone(0.23, 0.48, 7), 0x7BA882, -0.78, 0.56, -0.16);
+      put(b, G.cyl(0.022, 0.035, 0.26, 6), 0x8A6A4C, 0.28, 0.14, 0.62);
+      put(b, G.cone(0.19, 0.40, 7), 0x86B478, 0.28, 0.47, 0.62);
+      L.push([-0.06, 1.48, 0.02, 0xFFF0BE, 1.5]);
+      L.push([0.50, 0.24, 0.36, 0xFFCE92, 0.6]);
+      L.push([0.58, 0.46, -0.26, 0xFFD9A2, 0.8]);
     },
+
     /* 전주 한옥 대문 · 비빔밥 */
-    hanok: function (b) {
-      put(b, G.cyl(0.86, 0.86, 0.05, 16), 0xEBDCBC, 0, 0.02, 0);
-      put(b, G.box(1.5, 0.08, 0.9), 0xD8CBB2, 0, 0.07, 0);             /* 돌 기단 */
-      put(b, G.box(1.24, 0.42, 0.09), 0xF3E6CC, 0, 0.32, -0.28);       /* 담 */
-      put(b, G.box(1.3, 0.07, 0.15), 0x4A4642, 0, 0.55, -0.28);        /* 담 기와 */
-      put(b, G.box(0.1, 0.5, 0.1), 0x8A5B44, -0.32, 0.34, 0.2);        /* 기둥 */
-      put(b, G.box(0.1, 0.5, 0.1), 0x8A5B44, 0.32, 0.34, 0.2);
-      put(b, G.cone(0.8, 0.34, 4), 0x4E4A48, 0, 0.72, -0.02, 0, Math.PI / 4, 0);  /* 팔작지붕 */
-      put(b, G.box(0.62, 0.06, 0.1), 0x3C3936, 0, 0.9, -0.02);         /* 용마루 */
-      put(b, G.box(0.16, 0.1, 0.16), 0xA8563C, -0.62, 0.63, 0.34);     /* 처마 끝 */
-      put(b, G.box(0.16, 0.1, 0.16), 0xA8563C, 0.62, 0.63, 0.34);
+    hanok: function (b, L) {
+      put(b, G.cyl(0.94, 0.96, 0.06, 18), 0xEBDCBC, 0, 0.03, 0);
+      put(b, G.box(1.52, 0.08, 0.96), 0xD8CBB2, 0, 0.07, 0);
+      /* 행랑채 담 */
+      put(b, G.box(1.30, 0.44, 0.10), 0xF3E6CC, 0, 0.33, -0.30);
+      put(b, G.box(1.36, 0.06, 0.16), 0x4A4642, 0, 0.57, -0.30);
+      put(b, G.box(1.20, 0.03, 0.05), 0x9A8B74, 0, 0.14, -0.24);
+      /* 대문 기둥 · 문짝 */
+      put(b, G.box(0.11, 0.56, 0.11), 0x8A5B44, -0.34, 0.37, 0.22);
+      put(b, G.box(0.11, 0.56, 0.11), 0x8A5B44, 0.34, 0.37, 0.22);
+      put(b, G.box(0.30, 0.40, 0.05), 0x7E4A34, -0.16, 0.34, 0.22);
+      put(b, G.box(0.30, 0.40, 0.05), 0x7E4A34, 0.16, 0.34, 0.22);
+      put(b, G.sph(0.035, 6, 6), 0xD9C06A, 0, 0.34, 0.25);
+      /* 팔작지붕 두 겹 */
+      put(b, G.box(0.96, 0.05, 0.66), 0x5A5550, 0, 0.68, 0.0);
+      put(b, G.cone(0.86, 0.36, 4), 0x4E4A48, 0, 0.86, 0.0, 0, Math.PI / 4, 0, [1, 1, 0.70]);
+      put(b, G.box(0.70, 0.05, 0.09), 0x3C3936, 0, 1.02, 0.0);
+      put(b, G.box(0.10, 0.10, 0.14), 0xA8563C, -0.72, 0.66, 0.30);
+      put(b, G.box(0.10, 0.10, 0.14), 0xA8563C, 0.72, 0.66, 0.30);
+      /* 청사초롱 */
+      put(b, G.cyl(0.055, 0.06, 0.14, 8), 0xE05A46, -0.52, 0.48, 0.30);
+      put(b, G.cyl(0.055, 0.06, 0.14, 8), 0xE05A46, 0.52, 0.48, 0.30);
       /* 비빔밥 한 그릇 */
-      put(b, G.cyl(0.22, 0.14, 0.13, 14), 0xFFFDF7, 0.62, 0.14, 0.5);
-      put(b, G.cyl(0.17, 0.13, 0.05, 14), 0xF0E4C8, 0.62, 0.2, 0.5);
-      put(b, G.sph(0.05, 6, 6), 0xD9663F, 0.57, 0.22, 0.5);
-      put(b, G.sph(0.045, 6, 6), 0x7FA84E, 0.66, 0.22, 0.47);
-      put(b, G.sph(0.04, 6, 6), 0xE8C25A, 0.63, 0.22, 0.55);
+      put(b, G.cyl(0.24, 0.15, 0.15, 16), 0xFFFDF7, 0.66, 0.15, 0.52);
+      put(b, G.cyl(0.19, 0.14, 0.05, 16), 0xF0E4C8, 0.66, 0.22, 0.52);
+      put(b, G.sph(0.055, 6, 6), 0xD9663F, 0.60, 0.24, 0.52);
+      put(b, G.sph(0.05, 6, 6), 0x7FA84E, 0.70, 0.24, 0.48);
+      put(b, G.sph(0.045, 6, 6), 0xE8C25A, 0.67, 0.24, 0.58);
+      put(b, G.sph(0.035, 6, 6), 0x8A5B3A, 0.73, 0.23, 0.55);
+      /* 나무 */
+      tree(b, -0.72, 0.48, 0.86, 0x86B478);
+      tree(b, 0.86, -0.04, 0.7, 0x93C07C);
+      L.push([-0.52, 0.48, 0.30, 0xFF8C62, 0.85]);
+      L.push([0.52, 0.48, 0.30, 0xFF8C62, 0.85]);
+      L.push([0, 0.34, 0.24, 0xFFD9A2, 0.7]);
     },
-    /* 여수 거북선 */
-    turtle: function (b) {
-      put(b, G.cyl(0.76, 0.76, 0.05, 16), 0xC9E4F3, 0, 0.02, 0);
-      put(b, G.box(1.0, 0.2, 0.38), 0x6E5B4A, 0, 0.16, 0);
-      put(b, G.cone(0.2, 0.3, 6), 0x6E5B4A, 0.63, 0.18, 0, 0, 0, -Math.PI / 2);
-      put(b, G.sph(0.34, 12, 10), 0x7E6C58, 0, 0.3, 0, 0, 0, 0, [1.45, 0.72, 0.92]);
-      put(b, G.box(1.0, 0.03, 0.04), 0x8C7A63, 0, 0.42, 0);
-      put(b, G.cone(0.12, 0.26, 7), 0x8A7256, 0.52, 0.42, 0, Math.PI / 2.6, 0, 0);
-      put(b, G.cyl(0.022, 0.022, 0.85, 6), 0x6B5844, -0.1, 0.7, 0);
-      put(b, G.box(0.02, 0.42, 0.46), 0xF6EFE4, -0.1, 0.78, 0);
+
+    /* 여수 거북선 · 돌산대교 */
+    turtle: function (b, L) {
+      put(b, G.cyl(0.96, 0.98, 0.06, 20), 0xCBE6F4, 0, 0.03, 0);
+      /* 거북선 */
+      put(b, G.box(1.06, 0.20, 0.40), 0x6E5B4A, 0, 0.16, 0.10);
+      put(b, G.cone(0.20, 0.30, 6), 0x6E5B4A, 0.66, 0.18, 0.10, 0, 0, -Math.PI / 2);
+      put(b, G.sph(0.35, 12, 10), 0x7E6C58, 0, 0.30, 0.10, 0, 0, 0, [1.42, 0.72, 0.9]);
+      put(b, G.box(1.04, 0.03, 0.04), 0x8C7A63, 0, 0.42, 0.10);
+      /* 용머리 */
+      put(b, G.cone(0.12, 0.28, 7), 0x8A7256, 0.56, 0.44, 0.10, Math.PI / 2.6, 0, 0);
+      put(b, G.sph(0.045, 6, 6), 0xE8C25A, 0.70, 0.52, 0.10);
+      /* 돛 · 깃발 */
+      put(b, G.cyl(0.022, 0.022, 0.88, 6), 0x6B5844, -0.12, 0.72, 0.10);
+      put(b, G.box(0.02, 0.44, 0.48), 0xF6EFE4, -0.12, 0.80, 0.10);
+      put(b, G.box(0.02, 0.10, 0.20), 0xE05A46, -0.12, 1.10, 0.30);
+      /* 노 */
       for (var i = 0; i < 3; i++) {
-        put(b, G.box(0.5, 0.02, 0.02), 0x6B5844, -0.2 + i * 0.12, 0.13, 0.26, 0, 0.4, 0.12);
-        put(b, G.box(0.5, 0.02, 0.02), 0x6B5844, -0.2 + i * 0.12, 0.13, -0.26, 0, -0.4, 0.12);
+        put(b, G.box(0.54, 0.02, 0.02), 0x6B5844, -0.22 + i * 0.13, 0.13, 0.30, 0, 0.4, 0.12);
+        put(b, G.box(0.54, 0.02, 0.02), 0x6B5844, -0.22 + i * 0.13, 0.13, -0.10, 0, -0.4, 0.12);
       }
+      /* 돌산대교 — 케이블 한 줄 */
+      put(b, G.box(1.10, 0.04, 0.10), 0xF7F3EC, -0.10, 0.52, -0.62, 0, 0.12, 0);
+      put(b, G.box(0.05, 0.82, 0.05), 0xFBF7F0, -0.60, 0.44, -0.62);
+      put(b, G.box(0.05, 0.82, 0.05), 0xFBF7F0, 0.40, 0.44, -0.62);
+      for (var c = 0; c < 5; c++) {
+        put(b, G.box(0.010, 0.40, 0.010), 0xEDE7F2, -0.44 + c * 0.20, 0.70, -0.62);
+      }
+      /* 케이블카 한 칸 */
+      put(b, G.box(0.004, 0.55, 0.004), 0x9AA0B0, 0.05, 0.90, -0.62, 0, 0, 0.5);
+      put(b, G.box(0.10, 0.10, 0.08), 0xF0A94C, -0.06, 1.00, -0.62);
+      L.push([-0.06, 1.00, -0.62, 0xFFD07A, 0.8]);
+      L.push([-0.12, 1.02, 0.10, 0xFFF0C2, 0.8]);
+      L.push([0.56, 0.52, 0.10, 0xFF6B54, 0.5]);
     },
-    /* 설악산 · 등대 */
-    seorak: function (b) {
-      put(b, G.cyl(0.86, 0.86, 0.05, 16), 0xE9E7DC, 0, 0.02, 0);
-      put(b, G.cone(0.55, 1.85, 7), 0xB9B2C4, 0, 0.93, 0);
-      put(b, G.cone(0.42, 1.45, 7), 0xC2BBCB, 0.62, 0.72, 0.12);
-      put(b, G.cone(0.36, 1.15, 7), 0xB4ADBF, -0.55, 0.58, -0.08);
-      put(b, G.cone(0.2, 0.36, 7), 0xFFF8FF, 0, 1.66, 0);
-      put(b, G.cone(0.15, 0.28, 7), 0xFFF8FF, 0.62, 1.32, 0.12);
-      put(b, G.cone(0.13, 0.24, 7), 0xFFF8FF, -0.55, 1.03, -0.08);
-      put(b, G.cyl(0.08, 0.11, 0.62, 10), 0xFBF7F0, 0.95, 0.32, 0.45);
-      put(b, G.cone(0.12, 0.13, 10), 0xE8604C, 0.95, 0.68, 0.45);
-      put(b, G.cyl(0.075, 0.075, 0.1, 10), 0xFFF3C9, 0.95, 0.6, 0.45);
+
+    /* 설악산 울산바위 */
+    seorak: function (b, L) {
+      put(b, G.cyl(0.94, 0.98, 0.06, 18), 0xE9E7DC, 0, 0.03, 0);
+      /* 울산바위 — 뾰족한 바위 기둥들 */
+      put(b, G.cone(0.58, 1.95, 7), 0xB9B2C4, -0.04, 0.98, 0);
+      put(b, G.cone(0.44, 1.52, 7), 0xC2BBCB, 0.64, 0.76, 0.14);
+      put(b, G.cone(0.38, 1.20, 7), 0xB4ADBF, -0.62, 0.60, -0.10);
+      put(b, G.cone(0.30, 0.86, 6), 0xC8C1D2, 0.34, 0.44, -0.52);
+      /* 눈 */
+      put(b, G.cone(0.21, 0.38, 7), 0xFFFBF6, -0.04, 1.76, 0);
+      put(b, G.cone(0.16, 0.30, 7), 0xFFFBF6, 0.64, 1.39, 0.14);
+      put(b, G.cone(0.13, 0.24, 7), 0xFFFBF6, -0.62, 1.09, -0.10);
+      /* 숲 */
+      tree(b, 0.80, 0.52, 0.9, 0x6F9E76);
+      tree(b, -0.82, 0.44, 0.8, 0x7AA867);
+      tree(b, 0.44, 0.72, 0.66, 0x86B478);
+      tree(b, -0.36, 0.70, 0.6, 0x93C07C);
+      /* 등산로 표지 */
+      put(b, G.cyl(0.02, 0.02, 0.26, 5), 0x8A6A4C, 0.86, 0.13, -0.20);
+      put(b, G.box(0.14, 0.06, 0.02), 0xE05A46, 0.86, 0.26, -0.20);
+      L.push([0.86, 0.27, -0.20, 0xFF7B62, 0.5]);
     },
-    /* 담양 대나무숲 */
-    bamboo: function (b) {
-      put(b, G.cyl(0.78, 0.78, 0.05, 16), 0xDFEBC8, 0, 0.02, 0);
-      var stalks = [[-0.45, 0.2, 1.5], [-0.15, -0.28, 1.75], [0.16, 0.3, 1.4], [0.42, -0.1, 1.62],
-        [0.05, -0.02, 1.85], [-0.3, 0.5, 1.3], [0.3, 0.5, 1.25], [-0.05, 0.55, 1.45]];
+
+    /* 담양 죽녹원 */
+    bamboo: function (b, L) {
+      put(b, G.cyl(0.92, 0.94, 0.06, 18), 0xDFEBC8, 0, 0.03, 0);
+      /* 흙길 */
+      put(b, G.cyl(0.44, 0.48, 0.03, 16), 0xCBBE9A, 0, 0.06, 0.10);
+      var stalks = [
+        [-0.52, 0.26, 1.62], [-0.20, -0.34, 1.86], [0.18, 0.34, 1.50],
+        [0.46, -0.16, 1.72], [0.04, -0.04, 1.95], [-0.36, 0.56, 1.38],
+        [0.34, 0.56, 1.32], [-0.06, 0.62, 1.55], [0.62, 0.30, 1.44],
+        [-0.66, -0.10, 1.30], [0.10, 0.14, 1.70]
+      ];
       for (var i = 0; i < stalks.length; i++) {
         var s = stalks[i];
-        put(b, G.cyl(0.032, 0.042, s[2], 6), i % 2 ? 0x8FBE6C : 0x7FAF63, s[0], s[2] / 2 + 0.05, s[1], 0.03 * (i - 3), 0, 0.03 * (i % 3));
-        put(b, G.ico(0.22, 1), 0xA9CE7C, s[0] + 0.02 * i, s[2] * 0.92 + 0.1, s[1], 0, 0, 0, [1.15, 0.5, 1.15]);
+        put(b, G.cyl(0.030, 0.040, s[2], 6), i % 2 ? 0x8FBE6C : 0x7FAF63, s[0], s[2] / 2 + 0.05, s[1], 0.03 * (i - 5), 0, 0.03 * (i % 3));
+        /* 마디 */
+        put(b, G.cyl(0.036, 0.036, 0.012, 6), 0xA8C980, s[0], s[2] * 0.55, s[1]);
+        put(b, G.cyl(0.036, 0.036, 0.012, 6), 0xA8C980, s[0], s[2] * 0.78, s[1]);
+        /* 잎 */
+        put(b, G.ico(0.24, 1), 0xA9CE7C, s[0] + 0.02 * i, s[2] * 0.94 + 0.08, s[1], 0, 0.4 * i, 0, [1.2, 0.42, 1.2]);
+        put(b, G.ico(0.18, 1), 0xBCDB8E, s[0] - 0.06, s[2] * 0.84, s[1] + 0.06, 0, 0, 0, [1.1, 0.4, 1.1]);
       }
-      put(b, G.tor(0.5, 0.045, 5, 16), 0x9BC47E, 0, 0.95, 0.1, Math.PI / 2, 0, 0);
+      /* 대숲 사이 길 안내 */
+      put(b, G.cyl(0.02, 0.02, 0.30, 5), 0x8A6A4C, 0.72, 0.15, 0.56);
+      put(b, G.box(0.13, 0.05, 0.02), 0x6E9E5A, 0.72, 0.29, 0.56);
+      put(b, G.tor(0.54, 0.04, 5, 16), 0x9BC47E, 0, 0.06, 0.10, Math.PI / 2, 0, 0);
+      L.push([0.72, 0.30, 0.56, 0xFFE3A8, 0.5]);
+      L.push([-0.30, 1.10, 0.40, 0xFFD08A, 0.45]);
     },
-    /* 안성 농장 — 집 · 사일로 · 포도밭 */
-    farm: function (b) {
-      put(b, G.cyl(0.9, 0.9, 0.05, 16), 0xE6EFC6, 0, 0.02, 0);
-      put(b, G.box(0.68, 0.4, 0.5), 0xF7EEDA, -0.18, 0.26, -0.06);
-      put(b, G.cone(0.62, 0.34, 4), 0xC4553C, -0.18, 0.62, -0.06, 0, Math.PI / 4, 0);
-      put(b, G.box(0.14, 0.2, 0.02), 0x8A5B44, -0.18, 0.16, 0.2);
-      put(b, G.cyl(0.12, 0.12, 0.56, 12), 0xE7E0D2, 0.55, 0.3, -0.22);
-      put(b, G.cone(0.14, 0.16, 12), 0xB0A896, 0.55, 0.66, -0.22);
-      /* 포도밭 두 줄 + 울타리 */
+
+    /* 안성 농장 — 집 · 사일로 · 비닐하우스 · 포도밭 · 남사당 */
+    farm: function (b, L) {
+      put(b, G.cyl(0.96, 1.00, 0.06, 20), 0xE6EFC6, 0, 0.03, 0);
+      /* 농가 */
+      put(b, G.box(0.64, 0.40, 0.48), 0xF7EEDA, -0.30, 0.26, -0.14);
+      put(b, G.cone(0.60, 0.34, 4), 0xC4553C, -0.30, 0.62, -0.14, 0, Math.PI / 4, 0, [1, 1, 0.82]);
+      put(b, G.box(0.12, 0.20, 0.02), 0x8A5B44, -0.30, 0.16, 0.11);
+      put(b, G.box(0.08, 0.08, 0.02), 0xBFE4F2, -0.46, 0.32, 0.11);
+      put(b, G.box(0.08, 0.08, 0.02), 0xBFE4F2, -0.10, 0.32, 0.11);
+      /* 사일로 */
+      put(b, G.cyl(0.11, 0.11, 0.54, 12), 0xE7E0D2, 0.46, 0.30, -0.30);
+      put(b, G.cone(0.13, 0.16, 12), 0xB0A896, 0.46, 0.65, -0.30);
+      put(b, G.cyl(0.112, 0.112, 0.02, 12), 0xC9BFAE, 0.46, 0.44, -0.30);
+      /* 비닐하우스 두 동 */
+      for (var h = 0; h < 2; h++) {
+        var hx = -0.62 + h * 0.30;
+        put(b, G.cyl(0.09, 0.09, 0.56, 10), 0xDCEBF2, hx, 0.16, 0.52, Math.PI / 2, 0, 0, [1, 1, 0.62]);
+        put(b, G.cyl(0.092, 0.092, 0.02, 10), 0xF2FAFD, hx, 0.20, 0.24);
+      }
+      /* 포도밭 두 줄 */
       for (var r = 0; r < 2; r++) {
         for (var i = 0; i < 3; i++) {
-          var x = -0.55 + i * 0.42, z = 0.34 + r * 0.24;
-          put(b, G.cyl(0.018, 0.018, 0.26, 5), 0x8A7B5A, x, 0.16, z);
-          put(b, G.sph(0.1, 7, 6), 0x7B5AA6, x, 0.34, z, 0, 0, 0, [1, 1.3, 1]);
+          var x = 0.10 + i * 0.30, z = 0.16 + r * 0.24;
+          put(b, G.cyl(0.016, 0.016, 0.24, 5), 0x8A7B5A, x, 0.14, z);
+          put(b, G.sph(0.10, 7, 6), 0x7B5AA6, x, 0.32, z, 0, 0, 0, [1, 1.3, 1]);
+          put(b, G.sph(0.035, 6, 6), 0x9A78C4, x + 0.05, 0.36, z + 0.04);
         }
       }
+      /* 남사당 장터 천막 + 깃발 */
+      put(b, G.cone(0.24, 0.22, 6), 0xF2E3C2, 0.62, 0.14, 0.52);
+      put(b, G.cyl(0.02, 0.02, 0.34, 5), 0x8A6A4C, 0.86, 0.17, 0.62);
+      put(b, G.box(0.03, 0.10, 0.14), 0xE05A46, 0.86, 0.32, 0.64);
+      put(b, G.box(0.03, 0.08, 0.12), 0x4C8BC4, 0.86, 0.40, 0.64);
+      /* 울타리 */
       for (var f = 0; f < 3; f++) {
-        put(b, G.box(0.5, 0.05, 0.04), 0xD9C6A4, -0.6 + f * 0.5, 0.1, 0.72);
-        put(b, G.box(0.04, 0.16, 0.04), 0xD9C6A4, -0.82 + f * 0.5, 0.08, 0.72);
+        put(b, G.box(0.44, 0.04, 0.04), 0xD9C6A4, -0.60 + f * 0.46, 0.10, 0.80);
+        put(b, G.box(0.04, 0.14, 0.04), 0xD9C6A4, -0.80 + f * 0.46, 0.08, 0.80);
       }
+      tree(b, 0.82, 0.10, 0.7, 0x86B478);
+      L.push([-0.44, 0.30, 0.12, 0xFFD08A, 0.75]);
+      L.push([-0.08, 0.30, 0.12, 0xFFD08A, 0.75]);
+      L.push([0.62, 0.15, 0.52, 0xFFC98A, 0.65]);
     }
   };
 
   function buildProps() {
     world.pins = {};
     world.glowMats = [];
+    world.lamps = [];
     var tex = softTex('rgba(255,255,255,1)', 'rgba(255,255,255,0)');
 
     for (var i = 0; i < PLACES.length; i++) {
@@ -1067,23 +1405,39 @@
       /* 조형물 */
       if (MODELS[p.model]) {
         var b = new Builder();
-        MODELS[p.model](b);
+        var L = [];
+        MODELS[p.model](b, L);
         var mg = new THREE.Mesh(b.geo(), new THREE.MeshStandardMaterial({
-          vertexColors: true, roughness: 0.78, metalness: 0.03, flatShading: true
+          vertexColors: true, roughness: 0.74, metalness: 0.04, flatShading: true
         }));
         var mgY = groundAt(x + p.off[0], z + p.off[1]) - y;
-        mg.position.set(p.off[0], Math.max(mgY, -0.2), p.off[1]);
+        mg.position.set(p.off[0], Math.max(mgY, -0.22), p.off[1]);
         mg.castShadow = false; mg.receiveShadow = true;   /* 모형 그림자는 그림자 지도에서 자국을 남겨 끕니다 */
-        mg.scale.setScalar(narrow() ? 1.25 : 1.55);
-        mg.rotation.y = -0.25;
+        mg.scale.setScalar(narrow() ? 1.92 : 2.16);
+        mg.rotation.y = p.rot !== undefined ? p.rot : -0.25;
+        (world.modelMats || (world.modelMats = [])).push(mg.material);
         grp.add(mg);
+
+        /* 밤에 켜지는 불빛 */
+        for (var li = 0; li < L.length; li++) {
+          var lm = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: tex, color: L[li][3] !== undefined ? L[li][3] : 0xFFE0A8,
+            transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0
+          }));
+          var ls = L[li][4] || 1;
+          lm.scale.set(ls, ls, 1);
+          lm.position.set(L[li][0], L[li][1], L[li][2]);
+          lm.userData.ph = Math.random() * 6.28;
+          mg.add(lm);
+          world.lamps.push(lm);
+        }
       }
 
       /* 받침 그림자 */
       var sh = new THREE.Sprite(new THREE.SpriteMaterial({
-        map: softTex('rgba(120,100,130,0.55)', 'rgba(120,100,130,0)'), transparent: true, depthWrite: false, opacity: 0.5
+        map: softTex('rgba(120,100,130,0.55)', 'rgba(120,100,130,0)'), transparent: true, depthWrite: false, opacity: 0.46
       }));
-      sh.scale.set(2.6, 2.6, 1);
+      sh.scale.set(3.5, 3.5, 1);
       sh.position.set(0, 0.06, 0);
       sh.center.set(0.5, 0.5);
       grp.add(sh);
@@ -1136,7 +1490,7 @@
     /* 구름 */
     var ct = cloudTex();
     world.clouds = [];
-    var seeds = [[-30, 12, -12, 9], [22, 13, -26, 10], [34, 11, 18, 8], [-22, 14, 28, 9]];
+    var seeds = [[-48, 17, -22, 10], [36, 19, -40, 11], [50, 16, 28, 9], [-38, 20, 42, 10]];
     for (var i = 0; i < seeds.length; i++) {
       var s = new THREE.Sprite(new THREE.SpriteMaterial({ map: ct, transparent: true, depthWrite: false, opacity: 0.42 }));
       s.position.set(seeds[i][0], seeds[i][1], seeds[i][2]);
@@ -1202,6 +1556,8 @@
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    /* 아직 손대지 않았으면 새 화면비에 맞춰 전체 보기를 다시 맞춥니다 */
+    if (world.fitPts && !state.used && !state.anim) computeHome();
   }
 
   function applyCamera() {
@@ -1216,9 +1572,9 @@
   }
 
   function startIntro() {
-    state.cam.radius = narrow() ? 150 : 140;
-    state.cam.phi = 1.12;
-    state.cam.theta = HOME.theta - 0.6;
+    state.cam.radius = HOME.radius * 1.55;
+    state.cam.phi = 1.14;
+    state.cam.theta = HOME.theta - 0.55;
     state.anim = {
       t0: performance.now(), dur: 1900,
       from: { theta: state.cam.theta, phi: state.cam.phi, radius: state.cam.radius, tx: state.cam.tx, ty: state.cam.ty, tz: state.cam.tz },
@@ -1227,8 +1583,11 @@
   }
 
   function homeTarget() {
-    var h = { theta: HOME.theta, phi: HOME.phi, radius: narrow() ? HOME.radius * 1.12 : HOME.radius, tx: HOME.tx, ty: HOME.ty, tz: HOME.tz };
-    return h;
+    return {
+      theta: HOME.theta, phi: HOME.phi,
+      radius: HOME.radius * (narrow() ? 1.04 : 1.0),
+      tx: HOME.tx, ty: HOME.ty, tz: HOME.tz
+    };
   }
 
   function flyTo(id) {
@@ -1239,17 +1598,17 @@
       theta: state.cam.theta, phi: state.cam.phi, radius: state.cam.radius,
       tx: state.cam.tx, ty: state.cam.ty, tz: state.cam.tz
     };
-    var rad = narrow() ? 40 : 34;
-    var th = from.theta, ph = 0.70;
+    var rad = narrow() ? 26 : 23;
+    var th = from.theta, ph = narrow() ? 0.80 : 0.76;
     var sx = Math.sin(th), cx = Math.cos(th), sp = Math.sin(ph), cp = Math.cos(ph);
-    var tx = x, ty = groundAt(x, z) + 1.4, tz = z;
+    var tx = x, ty = groundAt(x, z) + 2.1, tz = z;
     if (narrow()) {
       /* 아래에서 올라오는 카드 — 도시를 화면 위쪽에 (시선을 아래로 내립니다) */
-      tx += sx * cp * 7.0; ty -= sp * 7.0; tz += cx * cp * 7.0;
-      ty = Math.max(ty, 0.6);
+      tx += sx * cp * 3.4; ty -= sp * 3.4; tz += cx * cp * 3.4;
+      ty = Math.max(ty, 0.7);
     } else {
       /* 오른쪽 카드 — 도시를 왼쪽에 */
-      tx += cx * 6.2; tz += -sx * 6.2;
+      tx += cx * 4.7; tz += -sx * 4.7;
     }
     state.anim = {
       t0: performance.now(), dur: 1150, from: from,
@@ -1327,7 +1686,7 @@
         var dist = Math.hypot(a.x - b.x, a.y - b.y);
         if (lastPinch) {
           var ratio = dist / lastPinch;
-          state.cam.radius = clamp(state.cam.radius / ratio, 24, 170);
+          state.cam.radius = clamp(state.cam.radius / ratio, 13, 200);
         }
         lastPinch = dist;
         dragMoved += Math.abs(dx) + Math.abs(dy);
@@ -1355,14 +1714,14 @@
       markUsed();
       state.auto = false; syncAuto();
       state.anim = null;
-      state.cam.radius = clamp(state.cam.radius * Math.exp(e.deltaY * 0.0012), 24, 170);
+      state.cam.radius = clamp(state.cam.radius * Math.exp(e.deltaY * 0.0012), 13, 200);
     }, { passive: false });
 
     canvas.addEventListener('pointerenter', function () { if (state.engaged) canvas.style.cursor = 'grab'; });
     stage.addEventListener('pointerleave', function () { state.engaged = false; });
 
     canvas.addEventListener('dblclick', function (e) {
-      state.cam.radius = clamp(state.cam.radius * 0.72, 24, 170);
+      state.cam.radius = clamp(state.cam.radius * 0.72, 13, 200);
     });
 
     canvas.addEventListener('keydown', function (e) {
@@ -1372,8 +1731,8 @@
       else if (k === 'ArrowRight') c.theta -= 0.12;
       else if (k === 'ArrowUp') c.phi = clamp(c.phi - 0.07, 0.22, 1.34);
       else if (k === 'ArrowDown') c.phi = clamp(c.phi + 0.07, 0.22, 1.34);
-      else if (k === '+' || k === '=') c.radius = clamp(c.radius * 0.9, 24, 170);
-      else if (k === '-' || k === '_') c.radius = clamp(c.radius * 1.1, 24, 170);
+      else if (k === '+' || k === '=') c.radius = clamp(c.radius * 0.9, 13, 200);
+      else if (k === '-' || k === '_') c.radius = clamp(c.radius * 1.1, 13, 200);
       else if (k === 'Home') { goHome(); }
       else hit = false;
       if (hit) { e.preventDefault(); markUsed(); state.anim = null; state.auto = false; syncAuto(); }
@@ -1416,13 +1775,17 @@
   /* ======================================================================
      12. 라벨 배치 — 겹치면 다른 자리로, 그래도 안 되면 숨김
      ====================================================================== */
-  var CAND = [[0, -14], [58, 0], [-58, 0], [0, 24], [44, -20], [-44, -20], [44, 22], [-44, 22], [0, -34], [78, -6], [-78, -6]];
+  var CAND = [
+    [0, -15], [24, -13], [26, 0], [-24, -13], [-26, 0],
+    [0, 15], [20, 16], [-20, 16], [0, -27], [36, -8], [-36, -8],
+    [32, 14], [-32, 14], [0, 28]
+  ];
   var labelW = {}, labelH = {}, labelRects = [];
 
   function updateLabels() {
     if (!ready || !labelEls) return;
     var w = stage.clientWidth, h = stage.clientHeight;
-    var scale = clamp(1.1 - (state.cam.radius - 40) * 0.0032, 0.78, 1.1);
+    var scale = clamp(1.05 - (state.cam.radius - 34) * 0.0022, 0.80, 1.06);
     labelRects.length = 0;
 
     /* 버튼·카드가 있는 자리는 라벨이 비켜 갑니다 */
@@ -1448,10 +1811,16 @@
       var p = order[i], el = labelEls[p.id];
       if (!el) continue;
       var pin = world.pins[p.id];
-      if (!pin) { el.style.display = 'none'; continue; }
-      var v = new THREE.Vector3(pin.x, pin.base + 2.35, pin.z).project(camera);
-      if (v.z > 1) { el.style.display = 'none'; continue; }
+      var lead = leadEls[p.id];
+      if (!pin) { el.style.display = 'none'; if (lead) lead.style.display = 'none'; continue; }
+
+      /* 핀 머리의 화면 좌표 — 라벨은 언제나 이 점에 매답립니다 */
+      var v = new THREE.Vector3(pin.x, pin.base + PIN_H + 0.1, pin.z).project(camera);
+      if (v.z > 1) { el.style.display = 'none'; if (lead) lead.style.display = 'none'; continue; }
       var sx = (v.x * 0.5 + 0.5) * w, sy = (-v.y * 0.5 + 0.5) * h;
+      if (sx < -40 || sx > w + 40 || sy < -40 || sy > h + 40) {
+        el.style.display = 'none'; if (lead) lead.style.display = 'none'; continue;
+      }
 
       var lw = labelW[p.id], lh = labelH[p.id];
       if (lw === undefined) {
@@ -1461,8 +1830,8 @@
       }
       lw *= scale; lh *= scale;
 
-      var pref = p.lbl;
-      var tries = [[pref[0] * scale, pref[1] * scale]].concat(CAND.map(function (c) { return [c[0] * scale, c[1] * scale]; }));
+      var tries = [[p.lbl[0] * scale, p.lbl[1] * scale]];
+      for (var ci = 0; ci < CAND.length; ci++) tries.push([CAND[ci][0] * scale, CAND[ci][1] * scale]);
       var placed = null;
       for (var k = 0; k < tries.length; k++) {
         var cx = sx + tries[k][0], cy = sy + tries[k][1];
@@ -1474,14 +1843,34 @@
           if (box.l < o.r + 3 && box.r > o.l - 3 && box.t < o.b + 2 && box.b > o.t - 2) { hit = true; break; }
         }
         if (hit) continue;
+        /* 핀 머리를 라벨이 덮지 않도록 */
+        if (sx > box.l - 3 && sx < box.r + 3 && sy > box.t - 3 && sy < box.b + 3) continue;
         placed = { x: cx, y: cy, box: box };
         break;
       }
-      if (!placed) { el.style.display = 'none'; continue; }
+      if (!placed) {
+        /* 마지막으로 지시선 없이 핀 옆에 붙입니다 */
+        var fx = clamp(sx + (p.lbl[0] > 0 ? 30 : -30) * scale, lw / 2 + 4, w - lw / 2 - 4);
+        var fy = clamp(sy - 12 * scale, lh + 4, h - 4);
+        placed = { x: fx, y: fy, box: { l: fx - lw / 2, r: fx + lw / 2, t: fy - lh, b: fy } };
+      }
       labelRects.push(placed.box);
       el.style.display = '';
       el.style.transform = 'translate3d(' + placed.x.toFixed(1) + 'px,' + placed.y.toFixed(1) + 'px,0) translate(-50%,-100%) scale(' + scale.toFixed(3) + ')';
       el.style.opacity = '1';
+
+      /* 지시선 — 핀 머리에서 라벨 가장 가까운 변까지 */
+      if (lead) {
+        var b2 = placed.box;
+        var ax = clamp(sx, b2.l, b2.r), ay = clamp(sy, b2.t, b2.b);
+        var dd = Math.hypot(ax - sx, ay - sy);
+        if (dd < 2 || dd > 150) { lead.style.display = 'none'; }
+        else {
+          lead.setAttribute('x1', sx.toFixed(1)); lead.setAttribute('y1', sy.toFixed(1));
+          lead.setAttribute('x2', ax.toFixed(1)); lead.setAttribute('y2', ay.toFixed(1));
+          lead.style.display = '';
+        }
+      }
     }
   }
 
@@ -1531,7 +1920,13 @@
       world.main.mat.emissive.setHex(0x1B2450);
       world.main.mat.emissiveIntensity = 0.0 + 0.55 * n;
     }
-    if (world.contour) world.contour.opacity = 0.2 - 0.09 * n;
+    if (world.contour) world.contour.opacity = 0.24 - 0.10 * n;
+    if (world.foam) {
+      for (var fi = 0; fi < world.foam.length; fi++) {
+        var f = world.foam[fi];
+        f.mat.opacity = f.base * (0.72 + 0.28 * Math.sin(state.t * 0.75 + f.ph)) * (1 - 0.28 * n);
+      }
+    }
     if (world.skirtMats) {
       for (var si = 0; si < world.skirtMats.length; si++) {
         world.skirtMats[si].color.setRGB(1 - 0.55 * n, 1 - 0.57 * n, 1 - 0.42 * n);
@@ -1551,11 +1946,25 @@
       p.head.position.y = PIN_H + 0.1 + Math.sin(state.t * 1.4 + p.x * 0.7) * 0.04;
     }
 
+    /* 조형물의 밤 불빛 */
+    if (world.lamps) {
+      for (var lq = 0; lq < world.lamps.length; lq++) {
+        var lp = world.lamps[lq];
+        lp.material.opacity = n * (0.55 + 0.45 * (0.5 + 0.5 * Math.sin(state.t * 1.7 + lp.userData.ph)));
+      }
+    }
+    if (world.modelMats) {
+      for (var mq = 0; mq < world.modelMats.length; mq++) {
+        world.modelMats[mq].emissive.setHex(0x1E2244);
+        world.modelMats[mq].emissiveIntensity = 0.55 * n;
+      }
+    }
+
     /* 구름 */
     for (var i = 0; i < world.clouds.length; i++) {
       var c = world.clouds[i];
       c.position.x += dt * c.userData.speed * 0.5;
-      if (c.position.x > 44) c.position.x = -40;
+      if (c.position.x > 58) c.position.x = -52;
       c.material.opacity = 0.34 - n * 0.16;
       c.material.color.setRGB(1 - n * 0.45, 1 - n * 0.4, 1 - n * 0.2);
     }
