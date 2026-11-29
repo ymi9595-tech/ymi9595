@@ -510,57 +510,34 @@
       c.beginPath(); c.arc(-0.62 * r, -0.62 * r, 0.05 * r, 0, 6.2832); c.stroke();
     },
 
-    /* 나비 한 쌍 */
+    /* 나비 한 쌍 — two butterflies, a couple */
     butterflies: function (c, r) {
-      function one(sc, flip) {
+      function one(x, y, sc, rot) {
         c.save();
-        c.scale(flip ? -sc : sc, sc);
+        c.translate(x * r, y * r);
+        c.rotate(rot);
+        c.scale(sc, sc);
         /* body */
         c.beginPath();
-        c.moveTo(0, -0.30 * r);
-        c.quadraticCurveTo(0.06 * r, 0, 0, 0.34 * r);
+        c.moveTo(0, -0.17 * r);
+        c.quadraticCurveTo(0.035 * r, 0, 0, 0.21 * r);
         c.stroke();
         /* antennae */
         c.beginPath();
-        c.moveTo(0, -0.30 * r);
-        c.quadraticCurveTo(0.16 * r, -0.46 * r, 0.26 * r, -0.60 * r);
-        c.moveTo(0, -0.30 * r);
-        c.quadraticCurveTo(-0.16 * r, -0.46 * r, -0.26 * r, -0.60 * r);
+        c.moveTo(0, -0.17 * r);
+        c.quadraticCurveTo(0.10 * r, -0.27 * r, 0.17 * r, -0.35 * r);
+        c.moveTo(0, -0.17 * r);
+        c.quadraticCurveTo(-0.10 * r, -0.27 * r, -0.17 * r, -0.35 * r);
         c.stroke();
-        /* upper wing */
-        c.beginPath();
-        c.moveTo(0, -0.18 * r);
-        c.bezierCurveTo(0.30 * r, -0.62 * r, 0.78 * r, -0.58 * r, 0.70 * r, -0.20 * r);
-        c.bezierCurveTo(0.64 * r, 0.02 * r, 0.28 * r, 0.04 * r, 0, -0.02 * r);
-        c.closePath(); c.stroke();
-        /* lower wing */
-        c.beginPath();
-        c.moveTo(0, 0.02 * r);
-        c.bezierCurveTo(0.34 * r, 0.04 * r, 0.56 * r, 0.26 * r, 0.42 * r, 0.50 * r);
-        c.bezierCurveTo(0.30 * r, 0.66 * r, 0.06 * r, 0.50 * r, 0, 0.30 * r);
-        c.closePath(); c.stroke();
-        /* wing veins */
-        c.beginPath();
-        c.moveTo(0.10 * r, -0.10 * r); c.quadraticCurveTo(0.40 * r, -0.34 * r, 0.62 * r, -0.24 * r);
-        c.moveTo(0.12 * r, 0.14 * r); c.quadraticCurveTo(0.34 * r, 0.22 * r, 0.44 * r, 0.40 * r);
-        c.stroke();
+        /* four wings */
+        leaf(c, 0.02 * r, -0.10 * r, 0.42 * r, -0.32 * r, 0.13 * r); c.stroke();
+        leaf(c, -0.02 * r, -0.10 * r, -0.42 * r, -0.32 * r, -0.13 * r); c.stroke();
+        leaf(c, 0.02 * r, 0.03 * r, 0.30 * r, 0.26 * r, 0.10 * r); c.stroke();
+        leaf(c, -0.02 * r, 0.03 * r, -0.30 * r, 0.26 * r, -0.10 * r); c.stroke();
         c.restore();
       }
-      one(0.86, false);
-      one(0.86, true);
-      c.save();
-      c.translate(0, -0.02 * r);
-      c.scale(0.52, 0.52);
-      c.beginPath();
-      c.moveTo(0, -0.30 * r);
-      c.quadraticCurveTo(0.06 * r, 0, 0, 0.34 * r);
-      c.stroke();
-      c.beginPath();
-      c.moveTo(0, -0.18 * r);
-      c.bezierCurveTo(0.30 * r, -0.62 * r, 0.78 * r, -0.58 * r, 0.70 * r, -0.20 * r);
-      c.bezierCurveTo(0.64 * r, 0.02 * r, 0.28 * r, 0.04 * r, 0, -0.02 * r);
-      c.closePath(); c.stroke();
-      c.restore();
+      one(0.06, 0.06, 0.92, 0.06);
+      one(-0.34, -0.30, 0.52, -0.34);
     },
 
     /* 잉어 — carp above the water */
