@@ -1,0 +1,652 @@
+[
+  {
+    "id": "first",
+    "emoji": "🦁",
+    "tint": "#F0704C",
+    "name": { "ko": "첫 방문 클래식", "en": "First-timer's classic", "ja": "初めての定番", "zh": "初次到访经典" },
+    "sub": { "ko": "머라이언 · 마리나 베이 · 가든스", "en": "Merlion · Marina Bay · Gardens", "ja": "マーライオン・マリーナベイ・ガーデンズ", "zh": "鱼尾狮·滨海湾·花园" },
+    "tag": { "ko": "하루에 싱가포르의 얼굴을 다 보는 코스", "en": "The whole postcard in one day", "ja": "一日でシンガポールの顔を全部見るコース", "zh": "一天看完新加坡的门面" },
+    "intro": {
+      "ko": "처음 싱가포르에 오면 이 코스 하나면 됩니다. 머라이언에서 시작해 만을 한 바퀴 돌고, 해 질 무렵 가든스 바이 더 베이로 넘어가 야경으로 마무리합니다. 이동은 대부분 걸어서 되고, 힘들면 MRT 한두 정거장으로 끊습니다.",
+      "en": "If it is your first time in Singapore, this is the one course you need. Start at the Merlion, walk a loop around the bay, move to Gardens by the Bay before sunset and finish with the lights. Almost all of it is on foot, with a stop or two on the MRT when the heat wins."
+    },
+    "transport": { "ko": "도보 + MRT", "en": "Walk + MRT" },
+    "duration": { "ko": "약 11시간", "en": "About 11 hours" },
+    "hub": {
+      "ko": "래플스 플레이스역 (NS26·EW14)",
+      "en": "Raffles Place MRT (NS26·EW14)",
+      "ja": "ラッフルズ・プレイス駅（NS26・EW14）",
+      "zh": "莱佛士坊站（NS26·EW14）",
+      "q": "Raffles Place MRT Station Singapore",
+      "note": {
+        "ko": "노스사우스선과 이스트웨스트선이 만나는 다운타운 한가운데 역입니다. H출구로 나오면 머라이언 파크까지 5분. 짐은 역 보관함에 맡기고 가볍게 시작하세요.",
+        "en": "Right in the middle of downtown, where the North South and East West lines cross. Exit H puts you five minutes from Merlion Park. Leave the bag in a station locker."
+      }
+    },
+    "seasons": [
+      { "ko": "첫 방문", "en": "First visit" },
+      { "ko": "도보 중심", "en": "Mostly walking" },
+      { "ko": "야경", "en": "Evening lights" }
+    ],
+    "places": [
+      { "region": "bay", "hot": true, "name": { "ko": "머라이언 파크", "en": "Merlion Park", "ja": "マーライオンパーク", "zh": "鱼尾狮公园" }, "q": "Merlion Park Singapore", "note": { "ko": "싱가포르의 상징. 오전이 사람이 적고 빛이 좋습니다.", "en": "The symbol of the city — quieter and better lit in the morning." } },
+      { "region": "bay", "hot": true, "name": { "ko": "가든스 바이 더 베이", "en": "Gardens by the Bay", "ja": "ガーデンズ・バイ・ザ・ベイ", "zh": "滨海湾花园" }, "q": "Gardens by the Bay Singapore", "note": { "ko": "두 돔과 슈퍼트리. 저녁 7:45·8:45 가든 랩소디.", "en": "Two domes and the Supertrees; Garden Rhapsody at 7:45 and 8:45." } },
+      { "region": "bay", "hot": true, "name": { "ko": "마리나 베이 샌즈 스카이파크", "en": "Marina Bay Sands SkyPark", "ja": "マリーナベイ・サンズ・スカイパーク", "zh": "滨海湾金沙空中花园" }, "q": "Marina Bay Sands SkyPark Observation Deck", "note": { "ko": "56층 전망대. 일몰 30분 전이 가장 좋습니다.", "en": "The Level 56 deck — best half an hour before sunset." } },
+      { "region": "bay", "name": { "ko": "싱가포르 플라이어", "en": "Singapore Flyer", "ja": "シンガポール・フライヤー", "zh": "新加坡摩天观景轮" }, "q": "Singapore Flyer", "note": { "ko": "한 바퀴 30분. 만 전체를 내려다봅니다.", "en": "Thirty minutes a turn, looking down on the whole bay." } },
+      { "region": "bay", "name": { "ko": "클라크 키", "en": "Clarke Quay", "ja": "クラーク・キー", "zh": "克拉码头" }, "q": "Clarke Quay Singapore", "note": { "ko": "쇼가 끝난 뒤 한 잔. 강변 불빛이 예쁩니다.", "en": "A last drink after the shows, with the river lit up." } }
+    ],
+    "course": {
+      "title": { "ko": "머라이언에서 야경까지, 하루에 다", "en": "Merlion to night lights in one day", "ja": "マーライオンから夜景まで一日で", "zh": "从鱼尾狮到夜景，一天走完" },
+      "meta": { "ko": "8곳 · 약 11시간 · 도보 7km", "en": "8 stops · about 11 hours · 7 km on foot", "ja": "8か所・約11時間・徒歩7km", "zh": "8个地点，约11小时，步行7公里" },
+      "steps": [
+        {
+          "phase": "start", "time": "09:00",
+          "name": { "ko": "머라이언 파크", "en": "Merlion Park", "ja": "マーライオンパーク", "zh": "鱼尾狮公园" },
+          "q": "Merlion Park Singapore",
+          "move": { "ko": "출발", "en": "Start" },
+          "desc": { "ko": "래플스 플레이스역 H출구에서 5분. 동상 앞에서 사진을 한 장 남기고 만을 따라 걷기 시작합니다.", "en": "Five minutes from Raffles Place exit H. Take the photograph, then start walking the bay." }
+        },
+        {
+          "phase": "morning", "time": "09:40",
+          "name": { "ko": "에스플러네이드 · 헬릭스 브리지", "en": "Esplanade & Helix Bridge", "ja": "エスプラネード・ヘリックスブリッジ", "zh": "滨海艺术中心·螺旋桥" },
+          "q": "Esplanade Theatres on the Bay Singapore",
+          "move": { "ko": "도보 12분", "en": "Walk 12 min" },
+          "desc": { "ko": "만을 왼쪽에 두고 걷습니다. 헬릭스 브리지에서 아트사이언스 뮤지엄과 샌즈가 한 장면에 들어옵니다.", "en": "Walk with the bay on your left; from the Helix Bridge the ArtScience Museum and the towers line up in one frame." }
+        },
+        {
+          "phase": "morning", "time": "10:30",
+          "name": { "ko": "가든스 바이 더 베이 · 두 돔", "en": "Gardens by the Bay · two domes", "ja": "ガーデンズ・バイ・ザ・ベイ・2つのドーム", "zh": "滨海湾花园·两大温室" },
+          "q": "Gardens by the Bay Flower Dome Singapore",
+          "move": { "ko": "도보 15분", "en": "Walk 15 min" },
+          "desc": { "ko": "플라워 돔과 클라우드 포레스트. 오전에는 사람이 적어 천천히 봅니다. 두 돔 성인 S$46.", "en": "Flower Dome and Cloud Forest, quieter in the morning. S$46 adult for both domes." }
+        },
+        {
+          "phase": "lunch", "time": "12:30",
+          "name": { "ko": "베이프런트 점심", "en": "Lunch at Bayfront", "ja": "ベイフロントで昼食", "zh": "海湾舫午餐" },
+          "q": "Rasapura Masters Marina Bay Sands",
+          "move": { "ko": "도보 10분", "en": "Walk 10 min" },
+          "desc": { "ko": "샌즈 지하 푸드코트에서 치킨라이스나 국수. 1인 S$10~18.", "en": "Chicken rice or noodles at the Sands food court, S$10–18 a head." }
+        },
+        {
+          "phase": "afternoon", "time": "14:00",
+          "name": { "ko": "슈퍼트리 그로브 · 스카이웨이", "en": "Supertree Grove & Skyway", "ja": "スーパーツリー・グローブ・スカイウェイ", "zh": "擎天树林·空中步道" },
+          "q": "Supertree Grove Gardens by the Bay",
+          "move": { "ko": "도보 8분", "en": "Walk 8 min" },
+          "desc": { "ko": "나무 구조물 아래를 걷고, 스카이웨이(성인 S$14)에 올라 22m 높이에서 만을 봅니다.", "en": "Walk beneath the trees, then climb the Skyway (S$14 adult) for the bay at 22 m." }
+        },
+        {
+          "phase": "afternoon", "time": "15:30",
+          "name": { "ko": "아트사이언스 뮤지엄", "en": "ArtScience Museum", "ja": "アートサイエンス・ミュージアム", "zh": "艺术科学博物馆" },
+          "q": "ArtScience Museum Singapore",
+          "move": { "ko": "도보 12분", "en": "Walk 12 min" },
+          "desc": { "ko": "비가 오거나 더우면 여기서 한 시간 반. teamLab 전시가 시원합니다. 성인 S$35부터.", "en": "Ninety minutes indoors if it rains or the heat peaks — teamLab, and strong air-conditioning. From S$35." }
+        },
+        {
+          "phase": "evening", "time": "17:30",
+          "name": { "ko": "스카이파크 전망대", "en": "SkyPark Observation Deck", "ja": "スカイパーク展望台", "zh": "空中花园观景台" },
+          "q": "Marina Bay Sands SkyPark Observation Deck",
+          "move": { "ko": "도보 12분", "en": "Walk 12 min" },
+          "desc": { "ko": "일몰 30분 전에 올라가 낮과 밤을 한 번에. 17시 이후 성인 S$39.", "en": "Go up half an hour before sunset and see both day and night. After 5 p.m. it is S$39." }
+        },
+        {
+          "phase": "evening", "time": "19:45",
+          "name": { "ko": "스펙트라 · 가든 랩소디", "en": "Spectra & Garden Rhapsody", "ja": "スペクトラ・ガーデンラプソディ", "zh": "光谱秀·花园狂想曲" },
+          "q": "Spectra Light and Water Show Marina Bay Sands",
+          "move": { "ko": "도보 8분", "en": "Walk 8 min" },
+          "desc": { "ko": "20시 스펙트라(15분, 무료)를 보고 20:45 가든 랩소디로 이동합니다. 두 쇼 사이 40분.", "en": "Spectra at 8 (fifteen minutes, free), then Garden Rhapsody at 8:45 — forty minutes between them." }
+        },
+        {
+          "phase": "return", "time": "21:30",
+          "name": { "ko": "베이프런트역", "en": "Bayfront MRT", "ja": "ベイフロント駅", "zh": "海湾舫站" },
+          "q": "Bayfront MRT Station Singapore",
+          "move": { "ko": "도보 10분", "en": "Walk 10 min" },
+          "desc": { "ko": "다운타운선으로 숙소까지. 더 있고 싶으면 클라크 키까지 걸어가세요.", "en": "Downtown Line home, or walk on to Clarke Quay if you are not done." }
+        }
+      ]
+    },
+    "food": [
+      { "slot": { "ko": "아침", "en": "Breakfast" }, "emoji": "🍞", "dish": { "ko": "카야 토스트", "en": "Kaya toast" }, "note": { "ko": "S$5~8. 커피 한 잔과 함께.", "en": "S$5–8 with a coffee." } },
+      { "slot": { "ko": "점심", "en": "Lunch" }, "emoji": "🍗", "dish": { "ko": "치킨라이스", "en": "Chicken rice" }, "note": { "ko": "푸드코트 한 그릇 S$6~10.", "en": "S$6–10 a bowl in a food court." } },
+      { "slot": { "ko": "간식", "en": "Snack" }, "emoji": "🍧", "dish": { "ko": "아이스 캉콩", "en": "Ice kachang" }, "note": { "ko": "오후 더위에 S$3~5.", "en": "S$3–5 against the afternoon heat." } },
+      { "slot": { "ko": "저녁", "en": "Dinner" }, "emoji": "🦀", "dish": { "ko": "칠리 크랩 · 사테", "en": "Chilli crab & satay" }, "note": { "ko": "강변에서 여럿이 나눠 먹기.", "en": "Shared at a riverside table." } }
+    ],
+    "conds": [
+      { "k": { "ko": "복장", "en": "What to wear" }, "v": { "ko": "반팔·반바지에 모자. 사원에 들를 계획이면 얇은 스카프.", "en": "Shorts and a hat; a light scarf if you add a temple." } },
+      { "k": { "ko": "비", "en": "Rain" }, "v": { "ko": "오후 소나기가 잦습니다. 우산보다 얇은 우비가 편합니다.", "en": "Afternoon showers are common; a thin rain jacket beats an umbrella." } },
+      { "k": { "ko": "예산", "en": "Budget" }, "v": { "ko": "1인 S$100~150 (두 돔·스카이파크·식사 포함).", "en": "S$100–150 a head including both domes, SkyPark and meals." } }
+    ],
+    "photos": [
+      { "file": "th-first", "cap": { "ko": "머라이언과 마리나 베이", "en": "The Merlion and Marina Bay", "ja": "マーライオンとマリーナベイ", "zh": "鱼尾狮与滨海湾" } },
+      { "file": "marina-p2", "cap": { "ko": "슈퍼트리 그로브", "en": "Supertree Grove", "ja": "スーパーツリー・グローブ", "zh": "擎天树林" } },
+      { "file": "marina-cover", "cap": { "ko": "저녁의 마리나 베이 샌즈", "en": "Marina Bay Sands in the evening", "ja": "夕暮れのマリーナベイ・サンズ", "zh": "傍晚的滨海湾金沙" } },
+      { "file": "marina-p4", "cap": { "ko": "헬릭스 브리지", "en": "Helix Bridge", "ja": "ヘリックスブリッジ", "zh": "螺旋桥" } }
+    ],
+    "tip": { "ko": "스펙트라 20시, 가든 랩소디 20:45. 순서를 바꾸면 둘 다 놓칩니다. 자리는 15분 전에 잡으세요.", "en": "Spectra at 8, Garden Rhapsody at 8:45 — reverse them and you miss both. Claim a spot fifteen minutes early." }
+  },
+  {
+    "id": "universal",
+    "emoji": "🎡",
+    "tint": "#D9543C",
+    "name": { "ko": "센토사 액티비티", "en": "Sentosa adrenaline", "ja": "セントーサ・アクティビティ", "zh": "圣淘沙玩乐" },
+    "sub": { "ko": "유니버설 · 루지 · 해변", "en": "Universal · luge · beach", "ja": "ユニバーサル・ルージュ・ビーチ", "zh": "环球影城·滑车·海滩" },
+    "tag": { "ko": "놀이기구부터 해변 일몰까지", "en": "From the rides to the sunset on the sand", "ja": "アトラクションからビーチの夕日まで", "zh": "从过山车到海滩日落" },
+    "intro": {
+      "ko": "센토사에서 하루를 가장 알차게 쓰는 순서입니다. 아침 일찍 유니버설 스튜디오에 들어가 오후 2시까지 놀이기구를 몰아 타고, 수족관과 루지로 몸을 식힌 뒤 해변에서 해를 봅니다. 아이와 함께라면 수족관을 점심 뒤로 미루세요.",
+      "en": "The fullest way to spend a Sentosa day: into Universal Studios early, rides until two, then the aquarium and the luge to cool down, and the beach for sunset. With children, push the aquarium after lunch."
+    },
+    "transport": { "ko": "모노레일 + 도보", "en": "Monorail + walking" },
+    "duration": { "ko": "약 12시간", "en": "About 12 hours" },
+    "hub": {
+      "ko": "비보시티 3층 · 센토사 익스프레스",
+      "en": "VivoCity L3 · Sentosa Express",
+      "ja": "ビボシティ3階・セントーサ・エクスプレス",
+      "zh": "怡丰城3楼·圣淘沙捷运",
+      "q": "VivoCity Singapore",
+      "note": {
+        "ko": "하버프런트역에서 비보시티로 바로 이어집니다. 3층 Lobby L에서 모노레일, 1인 S$4. 09시 전에 도착하면 개장 줄을 앞에서 설 수 있습니다.",
+        "en": "HarbourFront MRT leads straight into VivoCity. The monorail leaves from Lobby L on Level 3, S$4 a person; arrive before nine to be near the front of the opening queue."
+      }
+    },
+    "seasons": [
+      { "ko": "놀이공원", "en": "Theme park" },
+      { "ko": "가족", "en": "Family" },
+      { "ko": "해변", "en": "Beach" }
+    ],
+    "places": [
+      { "region": "south", "hot": true, "name": { "ko": "유니버설 스튜디오 싱가포르", "en": "Universal Studios Singapore", "ja": "ユニバーサル・スタジオ・シンガポール", "zh": "新加坡环球影城" }, "q": "Universal Studios Singapore", "note": { "ko": "10시 개장. 성인 S$76~89, 어린이 S$69.", "en": "Opens at 10. S$76–89 adult, S$69 child." } },
+      { "region": "south", "hot": true, "name": { "ko": "싱가포르 오셔나리움", "en": "Singapore Oceanarium", "ja": "シンガポール・オセアナリウム", "zh": "新加坡海洋馆" }, "q": "Singapore Oceanarium Sentosa", "note": { "ko": "성인 S$55. 3~4시간.", "en": "S$55 adult; three to four hours." } },
+      { "region": "south", "name": { "ko": "스카이라인 루지", "en": "Skyline Luge", "ja": "スカイライン・ルージュ", "zh": "天际线斜坡滑车" }, "q": "Skyline Luge Sentosa", "note": { "ko": "리프트로 올라가 루지로 내려오기. 2회권 추천.", "en": "Chairlift up, luge down; two rides is right." } },
+      { "region": "south", "name": { "ko": "실로소 해변", "en": "Siloso Beach", "ja": "シロソビーチ", "zh": "西乐索海滩" }, "q": "Siloso Beach Sentosa", "note": { "ko": "해 질 무렵 산책. 발 담그기 좋습니다.", "en": "Walk it at sunset, feet in the water." } },
+      { "region": "south", "name": { "ko": "윙스 오브 타임", "en": "Wings of Time", "ja": "ウィングス・オブ・タイム", "zh": "时光之翼" }, "q": "Wings of Time Sentosa", "note": { "ko": "19:40·20:40 야외 쇼. 지정석.", "en": "Outdoor show at 7:40 and 8:40, assigned seats." } }
+    ],
+    "course": {
+      "title": { "ko": "개장과 함께 들어가 해변에서 마무리", "en": "In at opening, out on the beach", "ja": "開園と同時に入り、ビーチで締める", "zh": "开园就进，海滩收尾" },
+      "meta": { "ko": "6곳 · 약 12시간 · 모노레일 2회", "en": "6 stops · about 12 hours · 2 monorail rides", "ja": "6か所・約12時間・モノレール2回", "zh": "6个地点，约12小时，单轨2次" },
+      "steps": [
+        {
+          "phase": "start", "time": "08:50",
+          "name": { "ko": "비보시티 → 센토사", "en": "VivoCity → Sentosa", "ja": "ビボシティ→セントーサ", "zh": "怡丰城→圣淘沙" },
+          "q": "VivoCity Singapore", "move": { "ko": "출발", "en": "Start" },
+          "desc": { "ko": "3층 Lobby L에서 모노레일. 개장 10분 전에 유니버설 게이트에 서려면 09시 전 출발이 좋습니다.", "en": "Monorail from Lobby L, Level 3 — leave before nine to be at the Universal gate ten minutes before opening." }
+        },
+        {
+          "phase": "morning", "time": "09:10",
+          "name": { "ko": "유니버설 스튜디오", "en": "Universal Studios", "ja": "ユニバーサル・スタジオ", "zh": "环球影城" },
+          "q": "Universal Studios Singapore", "move": { "ko": "모노레일 1정거장", "en": "1 monorail stop" },
+          "desc": { "ko": "10시 개장과 함께 입장. 트랜스포머·미이라·쥬라기 공원 순서로. 점심 전에 큰 것들을 끝냅니다.", "en": "In at ten. Transformers, the Mummy, Jurassic World in that order — clear the big ones before lunch." }
+        },
+        {
+          "phase": "lunch", "time": "13:00",
+          "name": { "ko": "RWS 푸드스트리트", "en": "RWS Food Street", "ja": "RWSフードストリート", "zh": "名胜世界美食街" },
+          "q": "Malaysian Food Street Resorts World Sentosa", "move": { "ko": "도보 5분", "en": "Walk 5 min" },
+          "desc": { "ko": "국수·논야·사테. 1인 S$10~15. 30분만 피크를 비켜도 자리가 납니다.", "en": "Noodles, nasi lemak, satay, S$10–15 — shift half an hour and there is a table." }
+        },
+        {
+          "phase": "afternoon", "time": "14:15",
+          "name": { "ko": "싱가포르 오셔나리움", "en": "Singapore Oceanarium", "ja": "シンガポール・オセアナリウム", "zh": "新加坡海洋馆" },
+          "q": "Singapore Oceanarium Sentosa", "move": { "ko": "도보 8분", "en": "Walk 8 min" },
+          "desc": { "ko": "실내에서 두 시간 반. 냉방이 강해 오후 더위를 피하기 좋습니다. 성인 S$55.", "en": "Two and a half hours indoors, strong air-conditioning — the answer to the afternoon heat. S$55 adult." }
+        },
+        {
+          "phase": "afternoon", "time": "16:30",
+          "name": { "ko": "스카이라인 루지", "en": "Skyline Luge", "ja": "スカイライン・ルージュ", "zh": "天际线斜坡滑车" },
+          "q": "Skyline Luge Sentosa", "move": { "ko": "모노레일 임비아", "en": "Monorail to Imbiah" },
+          "desc": { "ko": "리프트로 올라가 루지로 내려옵니다. 2회면 충분하고, 마지막은 해 질 무렵이 재미있습니다.", "en": "Lift up, luge down. Two runs is enough; the last one as the light goes is the fun one." }
+        },
+        {
+          "phase": "evening", "time": "17:45",
+          "name": { "ko": "실로소 해변", "en": "Siloso Beach", "ja": "シロソビーチ", "zh": "西乐索海滩" },
+          "q": "Siloso Beach Sentosa", "move": { "ko": "비치 셔틀 5분", "en": "Beach shuttle 5 min" },
+          "desc": { "ko": "모래 위에서 해를 보고 저녁. 해변 식당이나 편의점 김밥으로 가볍게.", "en": "Sunset on the sand, then a light dinner at a beach place." }
+        },
+        {
+          "phase": "evening", "time": "19:00",
+          "name": { "ko": "윙스 오브 타임", "en": "Wings of Time", "ja": "ウィングス・オブ・タイム", "zh": "时光之翼" },
+          "q": "Wings of Time Sentosa", "move": { "ko": "도보 10분", "en": "Walk 10 min" },
+          "desc": { "ko": "19:40 쇼. 20분. 좌석이 지정되어 있어 일찍 가서 줄 설 필요는 없습니다.", "en": "The 7:40 show, twenty minutes. Seats are assigned, so no need to queue early." }
+        },
+        {
+          "phase": "return", "time": "20:30",
+          "name": { "ko": "비보시티", "en": "VivoCity", "ja": "ビボシティ", "zh": "怡丰城" },
+          "q": "HarbourFront MRT Station Singapore", "move": { "ko": "모노레일", "en": "Monorail" },
+          "desc": { "ko": "비치역에서 모노레일로 돌아와 하버프런트역. 막차 24시.", "en": "Beach Station back by monorail to HarbourFront; the last train is at midnight." }
+        }
+      ]
+    },
+    "food": [
+      { "slot": { "ko": "아침", "en": "Breakfast" }, "emoji": "☕", "dish": { "ko": "카야 토스트", "en": "Kaya toast" }, "note": { "ko": "비보시티에서 S$5~8.", "en": "At VivoCity, S$5–8." } },
+      { "slot": { "ko": "점심", "en": "Lunch" }, "emoji": "🍜", "dish": { "ko": "락사 · 논야", "en": "Laksa & nasi lemak" }, "note": { "ko": "RWS 푸드스트리트 S$10~15.", "en": "RWS food street, S$10–15." } },
+      { "slot": { "ko": "간식", "en": "Snack" }, "emoji": "🥥", "dish": { "ko": "코코넛 아이스크림", "en": "Coconut ice cream" }, "note": { "ko": "해변에서 S$5.", "en": "S$5 on the beach." } },
+      { "slot": { "ko": "저녁", "en": "Dinner" }, "emoji": "🍔", "dish": { "ko": "비치 버거", "en": "Beach burgers" }, "note": { "ko": "실로소 해변가에서.", "en": "Along Siloso Beach." } }
+    ],
+    "conds": [
+      { "k": { "ko": "복장", "en": "What to wear" }, "v": { "ko": "수영복 위에 입을 가벼운 옷과 슬리퍼. 락커를 쓰면 짐이 줄어듭니다.", "en": "Light clothes over swimwear and sandals; a locker lightens the day." } },
+      { "k": { "ko": "비", "en": "Rain" }, "v": { "ko": "놀이기구는 대부분 비에 멈춥니다. 수족관을 오후로 미루면 안전합니다.", "en": "Most rides stop in heavy rain — keeping the aquarium for the afternoon is the safe order." } },
+      { "k": { "ko": "예산", "en": "Budget" }, "v": { "ko": "1인 S$150~200 (USS·수족관·루지 포함).", "en": "S$150–200 a head including Universal, the aquarium and the luge." } }
+    ],
+    "photos": [
+      { "file": "th-universal", "cap": { "ko": "유니버설 스튜디오", "en": "Universal Studios", "ja": "ユニバーサル・スタジオ", "zh": "环球影城" } },
+      { "file": "sentosa-cover", "cap": { "ko": "케이블카에서 본 섬", "en": "The island from the cable car", "ja": "ケーブルカーから見た島", "zh": "缆车上看岛屿" } },
+      { "file": "sentosa-p2", "cap": { "ko": "실로소 해변", "en": "Siloso Beach", "ja": "シロソビーチ", "zh": "西乐索海滩" } },
+      { "file": "sentosa-p4", "cap": { "ko": "윙스 오브 타임", "en": "Wings of Time", "ja": "ウィングス・オブ・タイム", "zh": "时光之翼" } }
+    ],
+    "tip": { "ko": "유니버설 입장권은 날짜 지정입니다. 비 오는 날로 바꿀 수 없으니 일기예보를 보고 사세요. 익스프레스 패스는 주말에만 값어치가 있습니다.", "en": "Universal tickets are dated and non-refundable — check the forecast before you buy. Express Pass earns its price mostly at weekends." }
+  },
+  {
+    "id": "food",
+    "emoji": "🍜",
+    "tint": "#C9622E",
+    "name": { "ko": "호커 미식", "en": "Hawker food day", "ja": "ホーカー美食", "zh": "熟食中心美食" },
+    "sub": { "ko": "맥스웰 · 테카 · 올드 에어포트", "en": "Maxwell · Tekka · Old Airport Road", "ja": "マクスウェル・テッカ・オールドエアポート", "zh": "麦士威·竹脚·旧机场路" },
+    "tag": { "ko": "싱가포르 사람들이 매일 먹는 것", "en": "What Singapore actually eats every day", "ja": "シンガポールの人が毎日食べているもの", "zh": "新加坡人每天真正在吃的" },
+    "intro": {
+      "ko": "싱가포르의 진짜 식당은 호커센터입니다. 맥스웰의 치킨라이스, 테카의 인도식, 올드 에어포트 로드의 로컬 백반까지 — 하루에 네 끼를 조금씩 나눠 먹는 코스입니다. 관광지보다 값이 싸고, 대신 줄과 자리 싸움이 있습니다.",
+      "en": "Singapore's real restaurant is the hawker centre. Chicken rice at Maxwell, Indian food at Tekka, local rice plates at Old Airport Road — four small meals across one day. Cheaper than the tourist places, with queues and table-hunting instead."
+    },
+    "transport": { "ko": "MRT + 도보", "en": "MRT + walking" },
+    "duration": { "ko": "약 10시간", "en": "About 10 hours" },
+    "hub": {
+      "ko": "맥스웰역 (TE18)",
+      "en": "Maxwell MRT (TE18)",
+      "ja": "マクスウェル駅（TE18）",
+      "zh": "麦士威站（TE18）",
+      "q": "Maxwell MRT Station Singapore",
+      "note": {
+        "ko": "톰슨-이스트코스트선. A출구로 나오면 맥스웰 푸드센터가 바로 앞입니다. 아침 8시 반이면 대부분의 가게가 문을 엽니다.",
+        "en": "Thomson–East Coast Line; exit A faces Maxwell Food Centre. By half past eight most stalls are open."
+      }
+    },
+    "seasons": [
+      { "ko": "미식", "en": "Food" },
+      { "ko": "저예산", "en": "Low budget" },
+      { "ko": "현지인", "en": "Local" }
+    ],
+    "places": [
+      { "region": "bay", "hot": true, "name": { "ko": "맥스웰 푸드센터", "en": "Maxwell Food Centre", "ja": "マクスウェル・フードセンター", "zh": "麦士威熟食中心" }, "q": "Maxwell Food Centre Singapore", "note": { "ko": "티엔티엔 치킨라이스, 죽, 생강차.", "en": "Tian Tian chicken rice, congee, ginger tea." } },
+      { "region": "bay", "hot": true, "name": { "ko": "차이나타운 컴플렉스", "en": "Chinatown Complex", "ja": "チャイナタウン・コンプレックス", "zh": "牛车水大厦" }, "q": "Chinatown Complex Market Singapore", "note": { "ko": "2층 푸드센터. claypot rice와 국수.", "en": "The upstairs food centre — claypot rice and noodles." } },
+      { "region": "heritage", "hot": true, "name": { "ko": "테카 센터", "en": "Tekka Centre", "ja": "テッカ・センター", "zh": "竹脚中心" }, "q": "Tekka Centre Singapore", "note": { "ko": "도사·비리아니·테 타릭.", "en": "Dosa, biryani, teh tarik." } },
+      { "region": "bay", "name": { "ko": "라우 파 삿", "en": "Lau Pa Sat", "ja": "ラウ・パ・サット", "zh": "老巴刹" }, "q": "Lau Pa Sat Singapore", "note": { "ko": "저녁 7시부터 사테 거리가 열립니다.", "en": "The satay street opens at seven in the evening." } },
+      { "region": "east", "name": { "ko": "올드 에어포트 로드", "en": "Old Airport Road", "ja": "オールド・エアポート・ロード", "zh": "旧机场路" }, "q": "Old Airport Road Food Centre", "note": { "ko": "로컬 백반과 로락. 줄이 길지만 빠릅니다.", "en": "Local rice plates and rojak; long queues that move fast." } }
+    ],
+    "course": {
+      "title": { "ko": "아침부터 저녁까지 네 끼", "en": "Four meals, morning to night", "ja": "朝から夜まで四食", "zh": "从早到晚四顿" },
+      "meta": { "ko": "6곳 · 약 10시간 · MRT 4회", "en": "6 stops · about 10 hours · 4 MRT rides", "ja": "6か所・約10時間・MRT4回", "zh": "6个地点，约10小时，地铁4次" },
+      "steps": [
+        {
+          "phase": "start", "time": "08:30",
+          "name": { "ko": "맥스웰 푸드센터", "en": "Maxwell Food Centre", "ja": "マクスウェル・フードセンター", "zh": "麦士威熟食中心" },
+          "q": "Maxwell Food Centre Singapore", "move": { "ko": "출발", "en": "Start" },
+          "desc": { "ko": "아침부터 치킨라이스를 먹는 사람이 많습니다. 티엔티엔은 10시에 열고 월요일 휴무. 대신 다른 죽집과 생강차로 시작해도 좋습니다.", "en": "Plenty of people eat chicken rice for breakfast. Tian Tian opens at ten and closes Mondays; start with congee and ginger tea instead." }
+        },
+        {
+          "phase": "morning", "time": "10:00",
+          "name": { "ko": "차이나타운 컴플렉스", "en": "Chinatown Complex", "ja": "チャイナタウン・コンプレックス", "zh": "牛车水大厦" },
+          "q": "Chinatown Complex Market Singapore", "move": { "ko": "도보 8분", "en": "Walk 8 min" },
+          "desc": { "ko": "2층 푸드센터에서 claypot rice 한 그릇. 1층 시장에서 건어물과 향신료를 구경합니다.", "en": "A claypot rice at the upstairs food centre, then the wet market below for dried goods and spices." }
+        },
+        {
+          "phase": "lunch", "time": "12:00",
+          "name": { "ko": "라우 파 삿", "en": "Lau Pa Sat", "ja": "ラウ・パ・サット", "zh": "老巴刹" },
+          "q": "Lau Pa Sat Singapore", "move": { "ko": "MRT 1정거장 + 도보 5분", "en": "1 MRT stop + 5 min walk" },
+          "desc": { "ko": "철제 구조의 오래된 시장 건물. 점심에는 주변 직장인들로 가득합니다. 사테는 저녁에 더 좋습니다.", "en": "The old iron market hall, packed with office workers at lunch. Satay is better here after dark." }
+        },
+        {
+          "phase": "afternoon", "time": "14:00",
+          "name": { "ko": "테카 센터", "en": "Tekka Centre", "ja": "テッカ・センター", "zh": "竹脚中心" },
+          "q": "Tekka Centre Singapore", "move": { "ko": "MRT 2정거장", "en": "2 MRT stops" },
+          "desc": { "ko": "오후 간식으로 도사와 테 타릭. 사리 가게와 화환 가게를 구경합니다. S$5 안쪽.", "en": "Dosa and teh tarik for the afternoon, then the sari and garland stalls. Under S$5." }
+        },
+        {
+          "phase": "afternoon", "time": "16:00",
+          "name": { "ko": "캄퐁 글램 산책", "en": "Walk Kampong Glam", "ja": "カンポン・グラム散歩", "zh": "甘榜格南散步" },
+          "q": "Arab Street Singapore", "move": { "ko": "MRT 2정거장", "en": "2 MRT stops" },
+          "desc": { "ko": "술탄 모스크와 하지 레인. 다음 끼까지 걸어서 소화합니다.", "en": "Sultan Mosque and Haji Lane — walk off lunch before the next meal." }
+        },
+        {
+          "phase": "evening", "time": "18:00",
+          "name": { "ko": "올드 에어포트 로드", "en": "Old Airport Road", "ja": "オールド・エアポート・ロード", "zh": "旧机场路" },
+          "q": "Old Airport Road Food Centre", "move": { "ko": "MRT + 버스 25분", "en": "MRT + bus 25 min" },
+          "desc": { "ko": "싱가포르에서 가장 큰 푸드센터 중 하나. 로락과 백반, 국수. 저녁 7시 전에 가면 줄이 짧습니다.", "en": "One of the biggest food centres on the island — rojak, rice plates, noodles. Before seven the queues are shorter." }
+        },
+        {
+          "phase": "return", "time": "20:00",
+          "name": { "ko": "다운타운으로", "en": "Back downtown", "ja": "ダウンタウンへ", "zh": "回市区" },
+          "q": "Dakota MRT Station Singapore", "move": { "ko": "MRT", "en": "MRT" },
+          "desc": { "ko": "다코타역(CC8)에서 서클선으로. 배가 부르면 걸어서 소화하세요.", "en": "Dakota MRT (CC8) on the Circle Line — walk a little if you are full." }
+        }
+      ]
+    },
+    "food": [
+      { "slot": { "ko": "아침", "en": "Breakfast" }, "emoji": "🍚", "dish": { "ko": "치킨라이스 · 죽", "en": "Chicken rice & congee" }, "note": { "ko": "S$5~8.", "en": "S$5–8." } },
+      { "slot": { "ko": "점심", "en": "Lunch" }, "emoji": "🍲", "dish": { "ko": "클레이팟 라이스", "en": "Claypot rice" }, "note": { "ko": "S$6~10.", "en": "S$6–10." } },
+      { "slot": { "ko": "간식", "en": "Snack" }, "emoji": "🫓", "dish": { "ko": "도사 · 테 타릭", "en": "Dosa & teh tarik" }, "note": { "ko": "S$5 안쪽.", "en": "Under S$5." } },
+      { "slot": { "ko": "저녁", "en": "Dinner" }, "emoji": "🥗", "dish": { "ko": "로락 · 국수", "en": "Rojak & noodles" }, "note": { "ko": "S$6~12.", "en": "S$6–12." } }
+    ],
+    "conds": [
+      { "k": { "ko": "현금", "en": "Cash" }, "v": { "ko": "카드도 되지만 작은 가게는 현금이 확실합니다. S$50이면 하루 충분.", "en": "Cards mostly work, but small stalls prefer cash; S$50 covers the day." } },
+      { "k": { "ko": "시간", "en": "Timing" }, "v": { "ko": "11:30~13:00은 피하세요. 30분만 비켜도 줄이 절반입니다.", "en": "Avoid 11:30–1; half an hour either side halves the queue." } },
+      { "k": { "ko": "예절", "en": "Etiquette" }, "v": { "ko": "트레이를 반납하고, 자리는 티슈 대신 눈으로 잡습니다. 사진은 상인에게 먼저.", "en": "Return your tray, claim seats with a look rather than tissue, and ask before photographing stalls." } }
+    ],
+    "photos": [
+      { "file": "th-food", "cap": { "ko": "호커센터 안", "en": "Inside a hawker centre", "ja": "ホーカーセンターの中", "zh": "熟食中心内部" } },
+      { "file": "chinatown-p1", "cap": { "ko": "차이나타운 상점가", "en": "Chinatown lanes", "ja": "チャイナタウンの路地", "zh": "牛车水巷子" } },
+      { "file": "kampong-p3", "cap": { "ko": "테카 센터 시장", "en": "Tekka Centre market", "ja": "テッカ・センターの市場", "zh": "竹脚中心市场" } },
+      { "file": "chinatown-p2", "cap": { "ko": "저녁의 클라크 키", "en": "Clarke Quay in the evening", "ja": "夕方のクラーク・キー", "zh": "傍晚的克拉码头" } }
+    ],
+    "tip": { "ko": "월요일에 문을 닫는 유명 가게가 많습니다. 티엔티엔도 월요일 휴무이니, 월요일이면 다른 가게로 대체하세요.", "en": "Many famous stalls close on Mondays — Tian Tian included. Have a backup if your day is a Monday." }
+  },
+  {
+    "id": "rainy",
+    "emoji": "🌧️",
+    "tint": "#4E7FA8",
+    "name": { "ko": "비 오는 날", "en": "Rainy-day indoors", "ja": "雨の日の屋内", "zh": "雨天室内" },
+    "sub": { "ko": "수족관 · 아트사이언스 · 주얼", "en": "Aquarium · ArtScience · Jewel", "ja": "水族館・アートサイエンス・ジュエル", "zh": "海洋馆·艺术科学·星耀" },
+    "tag": { "ko": "우산 없이 하루를 보내는 법", "en": "A whole day without an umbrella", "ja": "傘なしで一日を過ごす方法", "zh": "不带伞过一天的方法" },
+    "intro": {
+      "ko": "싱가포르의 비는 오후에 몰아서 짧게 내립니다. 이 코스는 이동을 MRT와 실내 통로로만 잇고, 비가 와도 멈추지 않는 곳만 골랐습니다. 아이와 함께라면 더 편한 순서입니다.",
+      "en": "Singapore's rain comes in short afternoon bursts. This course links everything by MRT and covered walkways, and only stops at places that do not care about the weather. Easier still with children."
+    },
+    "transport": { "ko": "MRT + 실내 통로", "en": "MRT + covered walkways" },
+    "duration": { "ko": "약 9시간", "en": "About 9 hours" },
+    "hub": {
+      "ko": "베이프런트역 (CE1·DT16)",
+      "en": "Bayfront MRT (CE1·DT16)",
+      "ja": "ベイフロント駅（CE1・DT16）",
+      "zh": "海湾舫站（CE1·DT16）",
+      "q": "Bayfront MRT Station Singapore",
+      "note": {
+        "ko": "B출구가 가든스, C·D출구가 샌즈 몰과 연결됩니다. 비가 오면 지하 통로로 거의 다 이어집니다.",
+        "en": "Exit B connects to the Gardens, exits C and D to the Sands mall; in rain, the underground links cover most of it."
+      }
+    },
+    "seasons": [
+      { "ko": "우기", "en": "Wet season" },
+      { "ko": "가족", "en": "Family" },
+      { "ko": "실내", "en": "Indoors" }
+    ],
+    "places": [
+      { "region": "south", "hot": true, "name": { "ko": "싱가포르 오셔나리움", "en": "Singapore Oceanarium", "ja": "シンガポール・オセアナリウム", "zh": "新加坡海洋馆" }, "q": "Singapore Oceanarium Sentosa", "note": { "ko": "실내 수족관, 3~4시간. 성인 S$55.", "en": "Indoor aquarium, three to four hours, S$55 adult." } },
+      { "region": "bay", "hot": true, "name": { "ko": "아트사이언스 뮤지엄", "en": "ArtScience Museum", "ja": "アートサイエンス・ミュージアム", "zh": "艺术科学博物馆" }, "q": "ArtScience Museum Singapore", "note": { "ko": "teamLab 전시. 17시 입장 마감.", "en": "teamLab exhibitions; last entry around 5." } },
+      { "region": "east", "hot": true, "name": { "ko": "주얼 캐노피 파크", "en": "Jewel Canopy Park", "ja": "ジュエル・キャノピー・パーク", "zh": "星耀星空花园" }, "q": "Jewel Canopy Park", "note": { "ko": "5층 실내 놀이 정원. 성인 S$8.", "en": "The Level 5 indoor play garden, S$8." } },
+      { "region": "bay", "name": { "ko": "마리나 베이 샌즈 몰", "en": "Marina Bay Sands mall", "ja": "マリーナベイ・サンズ・モール", "zh": "滨海湾金沙商场" }, "q": "The Shoppes at Marina Bay Sands", "note": { "ko": "지하运河과 푸드코트. 비 피하기 좋습니다.", "en": "Underground canal and food court — a good rain shelter." } },
+      { "region": "bay", "name": { "ko": "싱가포르 플라이어", "en": "Singapore Flyer", "ja": "シンガポール・フライヤー", "zh": "新加坡摩天观景轮" }, "q": "Singapore Flyer", "note": { "ko": "캡슐 안은 비를 맞지 않습니다. 성인 S$46.", "en": "The capsule keeps you dry; S$46 adult." } }
+    ],
+    "course": {
+      "title": { "ko": "비를 피해 만과 공항을 잇는 하루", "en": "Bay to airport, out of the rain", "ja": "雨を避けて湾と空港をつなぐ一日", "zh": "避开雨水，串起海湾与机场" },
+      "meta": { "ko": "5곳 · 약 9시간 · MRT 3회", "en": "5 stops · about 9 hours · 3 MRT rides", "ja": "5か所・約9時間・MRT3回", "zh": "5个地点，约9小时，地铁3次" },
+      "steps": [
+        {
+          "phase": "start", "time": "09:30",
+          "name": { "ko": "아트사이언스 뮤지엄", "en": "ArtScience Museum", "ja": "アートサイエンス・ミュージアム", "zh": "艺术科学博物馆" },
+          "q": "ArtScience Museum Singapore", "move": { "ko": "출발", "en": "Start" },
+          "desc": { "ko": "베이프런트역 D출구에서 도보 5분. 비가 오는 날 아침은 여기서 시작하세요. teamLab 전시는 두 시간이면 충분합니다.", "en": "Five minutes from Bayfront exit D. On a wet morning, start here — two hours covers teamLab." }
+        },
+        {
+          "phase": "morning", "time": "11:30",
+          "name": { "ko": "샌즈 몰 · 지하 운하", "en": "Sands mall & canal", "ja": "サンズ・モール・地下運河", "zh": "金沙商场·地下运河" },
+          "q": "The Shoppes at Marina Bay Sands", "move": { "ko": "실내 도보 5분", "en": "5 min indoors" },
+          "desc": { "ko": "지하에 보트가 다니는 운하가 있습니다. 점심은 푸드코트나 라사푸라에서. 비가 그치기를 기다리기 좋습니다.", "en": "There is a canal with boats in the basement; lunch at the food court. A good place to wait out a shower." }
+        },
+        {
+          "phase": "afternoon", "time": "13:30",
+          "name": { "ko": "싱가포르 오셔나리움", "en": "Singapore Oceanarium", "ja": "シンガポール・オセアナリウム", "zh": "新加坡海洋馆" },
+          "q": "Singapore Oceanarium Sentosa", "move": { "ko": "MRT + 모노레일 30분", "en": "MRT + monorail 30 min" },
+          "desc": { "ko": "비 오는 오후의 정답. 실내에서 두세 시간, 아이와 함께라면 더 오래. 성인 S$55.", "en": "The answer to a wet afternoon: two or three hours indoors, longer with children. S$55 adult." }
+        },
+        {
+          "phase": "afternoon", "time": "16:30",
+          "name": { "ko": "주얼 창이", "en": "Jewel Changi", "ja": "ジュエル・チャンギ", "zh": "星耀樟宜" },
+          "q": "Jewel Changi Airport", "move": { "ko": "MRT + 모노레일 40분", "en": "MRT + monorail 40 min" },
+          "desc": { "ko": "실내 폭포와 숲. 비가 와도 폭포는 더 멋집니다. 캐노피 파크는 5층.", "en": "The indoor waterfall and forest — rain only improves the waterfall. Canopy Park is on level 5." }
+        },
+        {
+          "phase": "evening", "time": "18:30",
+          "name": { "ko": "주얼에서 저녁", "en": "Dinner at Jewel", "ja": "ジュエルで夕食", "zh": "星耀晚餐" },
+          "q": "Jewel Changi Food Court", "move": { "ko": "도보 5분", "en": "Walk 5 min" },
+          "desc": { "ko": "B2 푸드코트에서 로컬 음식. 20시 라이트 쇼를 보고 나옵니다.", "en": "Local food on B2, then the 8 p.m. light show before you leave." }
+        },
+        {
+          "phase": "return", "time": "20:30",
+          "name": { "ko": "창이공항역", "en": "Changi Airport MRT", "ja": "チャンギ空港駅", "zh": "樟宜机场站" },
+          "q": "Changi Airport MRT Station Singapore", "move": { "ko": "도보 5분", "en": "Walk 5 min" },
+          "desc": { "ko": "MRT로 시내까지 40분. 비행기가 있으면 그대로 체크인 카운터로.", "en": "Forty minutes back downtown by MRT, or straight to check-in if you are flying." }
+        }
+      ]
+    },
+    "food": [
+      { "slot": { "ko": "아침", "en": "Breakfast" }, "emoji": "🥐", "dish": { "ko": "카야 토스트", "en": "Kaya toast" }, "note": { "ko": "샌즈 몰에서 S$6~9.", "en": "At the Sands mall, S$6–9." } },
+      { "slot": { "ko": "점심", "en": "Lunch" }, "emoji": "🍜", "dish": { "ko": "拉克萨 · 국수", "en": "Laksa & noodles" }, "note": { "ko": "푸드코트 S$10~15.", "en": "Food court, S$10–15." } },
+      { "slot": { "ko": "간식", "en": "Snack" }, "emoji": "🍩", "dish": { "ko": "주얼 디저트", "en": "Jewel desserts" }, "note": { "ko": "B2에 디저트 가게가 많습니다.", "en": "Plenty of dessert on B2." } },
+      { "slot": { "ko": "저녁", "en": "Dinner" }, "emoji": "🍗", "dish": { "ko": "치킨라이스", "en": "Chicken rice" }, "note": { "ko": "주얼 B2, S$11 세트.", "en": "Jewel B2, S$11 set." } }
+    ],
+    "conds": [
+      { "k": { "ko": "준비물", "en": "Pack" }, "v": { "ko": "접이식 우산과 방수 파우치. 신발은 젖어도 되는 것으로.", "en": "A folding umbrella and a waterproof pouch; shoes that can get wet." } },
+      { "k": { "ko": "이동", "en": "Getting around" }, "v": { "ko": "MRT 역과 몰이 지하로 이어지는 구간이 많습니다. 지도를 미리 보고 실내 동선을 잡으세요.", "en": "Many MRT stations link underground to malls — plan the indoor route on the map." } },
+      { "k": { "ko": "예산", "en": "Budget" }, "v": { "ko": "1인 S$120~160 (수족관·아트사이언스·캐노피 포함).", "en": "S$120–160 a head including the aquarium, ArtScience and Canopy Park." } }
+    ],
+    "photos": [
+      { "file": "th-rainy", "cap": { "ko": "아트사이언스 뮤지엄", "en": "ArtScience Museum", "ja": "アートサイエンス・ミュージアム", "zh": "艺术科学博物馆" } },
+      { "file": "changi-cover", "cap": { "ko": "주얼 레인 보텍스", "en": "Jewel Rain Vortex", "ja": "ジュエル・レイン・ボルテックス", "zh": "星耀雨漩涡" } },
+      { "file": "sentosa-p3", "cap": { "ko": "오셔나리움", "en": "The Oceanarium", "ja": "オセアナリウム", "zh": "海洋馆" } },
+      { "file": "changi-p1", "cap": { "ko": "주얼 내부", "en": "Inside Jewel", "ja": "ジュエル内部", "zh": "星耀内部" } }
+    ],
+    "tip": { "ko": "우기는 11월~1월, 소나기는 보통 30~60분입니다. 일정을 미리 취소하지 말고 한 시간만 기다려 보세요.", "en": "The wet season runs November to January, and showers usually last thirty to sixty minutes — wait one out rather than cancelling the day." }
+  },
+  {
+    "id": "night",
+    "emoji": "🌙",
+    "tint": "#4A4E8C",
+    "name": { "ko": "야경 & 나이트 사파리", "en": "Lights & Night Safari", "ja": "夜景＆ナイトサファリ", "zh": "夜景与夜间动物园" },
+    "sub": { "ko": "스카이파크 · 만다이", "en": "SkyPark · Mandai", "ja": "スカイパーク・マンダイ", "zh": "空中花园·万礼" },
+    "tag": { "ko": "해 질 때부터 자정까지", "en": "From sunset to midnight", "ja": "日没から真夜中まで", "zh": "从日落到午夜" },
+    "intro": {
+      "ko": "싱가포르의 밤은 두 가지 얼굴입니다. 하나는 마리나 베이의 유리와 조명, 다른 하나는 만다이 숲의 어둠과 동물 소리입니다. 이 코스는 해 질 무렵 전망대에서 시작해 나이트 사파리에서 끝납니다. 이동이 길어 택시를 한 번 쓰면 편합니다.",
+      "en": "Singapore's night has two faces: the glass and light of Marina Bay, and the dark and animal sounds of Mandai. This course starts on a rooftop at sunset and ends in the Night Safari. One taxi in the middle makes it easy."
+    },
+    "transport": { "ko": "MRT + 버스 + 택시", "en": "MRT + bus + taxi" },
+    "duration": { "ko": "약 7시간 (17시~24시)", "en": "About 7 hours (5 p.m.–midnight)" },
+    "hub": {
+      "ko": "베이프런트역 (CE1·DT16)",
+      "en": "Bayfront MRT (CE1·DT16)",
+      "ja": "ベイフロント駅（CE1・DT16）",
+      "zh": "海湾舫站（CE1·DT16）",
+      "q": "Bayfront MRT Station Singapore",
+      "note": {
+        "ko": "낮에는 가든스를, 밤에는 스카이파크와 쇼를 위해 여기서 시작합니다. 만다이로 갈 때는 그랩이 40분·S$25 전후로 편합니다.",
+        "en": "Start here for the Gardens by day and the SkyPark and shows by night. A Grab to Mandai takes about forty minutes and S$25."
+      }
+    },
+    "seasons": [
+      { "ko": "야경", "en": "Night views" },
+      { "ko": "동물", "en": "Animals" },
+      { "ko": "늦은 귀가", "en": "Late finish" }
+    ],
+    "places": [
+      { "region": "bay", "hot": true, "name": { "ko": "마리나 베이 샌즈 스카이파크", "en": "Marina Bay Sands SkyPark", "ja": "マリーナベイ・サンズ・スカイパーク", "zh": "滨海湾金沙空中花园" }, "q": "Marina Bay Sands SkyPark Observation Deck", "note": { "ko": "일몰과 야경을 한 번에. 17시 이후 S$39.", "en": "Sunset and city lights at once; S$39 after 5 p.m." } },
+      { "region": "bay", "hot": true, "name": { "ko": "스펙트라 · 가든 랩소디", "en": "Spectra & Garden Rhapsody", "ja": "スペクトラ・ガーデンラプソディ", "zh": "光谱秀·花园狂想曲" }, "q": "Spectra Light and Water Show Marina Bay Sands", "note": { "ko": "20시, 20:45. 둘 다 무료.", "en": "8 p.m. and 8:45, both free." } },
+      { "region": "north", "hot": true, "name": { "ko": "나이트 사파리", "en": "Night Safari", "ja": "ナイトサファリ", "zh": "夜间野生动物园" }, "q": "Night Safari Singapore", "note": { "ko": "18~24시. 성인 S$58, 트램 포함.", "en": "6 p.m. to midnight, S$58 adult including the tram." } },
+      { "region": "bay", "name": { "ko": "클라크 키", "en": "Clarke Quay", "ja": "クラーク・キー", "zh": "克拉码头" }, "q": "Clarke Quay Singapore", "note": { "ko": "강변 야경과 마지막 한 잔.", "en": "River lights and a last drink." } },
+      { "region": "north", "name": { "ko": "싱가포르 동물원", "en": "Singapore Zoo", "ja": "シンガポール動物園", "zh": "新加坡动物园" }, "q": "Singapore Zoo", "note": { "ko": "낮에 오면 사파리와 함께 볼 수 있습니다.", "en": "Come in the day and pair it with the Safari." } }
+    ],
+    "course": {
+      "title": { "ko": "전망대 일몰에서 나이트 사파리까지", "en": "Rooftop sunset to the Night Safari", "ja": "展望台の夕日からナイトサファリまで", "zh": "从观景台日落到夜间动物园" },
+      "meta": { "ko": "6곳 · 약 7시간 · 택시 1회", "en": "6 stops · about 7 hours · 1 taxi", "ja": "6か所・約7時間・タクシー1回", "zh": "6个地点，约7小时，出租车1次" },
+      "steps": [
+        {
+          "phase": "start", "time": "17:00",
+          "name": { "ko": "스카이파크 전망대", "en": "SkyPark Observation Deck", "ja": "スカイパーク展望台", "zh": "空中花园观景台" },
+          "q": "Marina Bay Sands SkyPark Observation Deck", "move": { "ko": "출발", "en": "Start" },
+          "desc": { "ko": "일몰 30분 전에 올라갑니다. 56층에서 만과 도시, 그리고 멀리 항구까지. 17시 이후 성인 S$39.", "en": "Up half an hour before sunset: the bay, the city grid and the port beyond. S$39 after 5 p.m." }
+        },
+        {
+          "phase": "evening", "time": "18:15",
+          "name": { "ko": "가든스 산책", "en": "Gardens walk", "ja": "ガーデンズ散歩", "zh": "花园散步" },
+          "q": "Gardens by the Bay Singapore", "move": { "ko": "도보 12분", "en": "Walk 12 min" },
+          "desc": { "ko": "해가 진 뒤 슈퍼트리 아래를 걷습니다. 조명이 켜지면 낮과 전혀 다른 얼굴입니다.", "en": "Walk under the Supertrees after sunset — the lights make it a different place." }
+        },
+        {
+          "phase": "evening", "time": "19:00",
+          "name": { "ko": "베이프런트 저녁", "en": "Dinner at Bayfront", "ja": "ベイフロントで夕食", "zh": "海湾舫晚餐" },
+          "q": "Rasapura Masters Marina Bay Sands", "move": { "ko": "도보 8분", "en": "Walk 8 min" },
+          "desc": { "ko": "쇼 전에 40분 안에 먹을 수 있는 것. 푸드코트나 샌즈 몰 식당.", "en": "Something you can finish in forty minutes before the shows — food court or a mall restaurant." }
+        },
+        {
+          "phase": "evening", "time": "19:45",
+          "name": { "ko": "스펙트라 & 가든 랩소디", "en": "Spectra & Garden Rhapsody", "ja": "スペクトラ・ガーデンラプソディ", "zh": "光谱秀·花园狂想曲" },
+          "q": "Spectra Light and Water Show Marina Bay Sands", "move": { "ko": "도보 8분", "en": "Walk 8 min" },
+          "desc": { "ko": "20시 스펙트라, 20:45 가든 랩소디. 15분짜리 두 쇼 사이에 자리를 옮깁니다.", "en": "Spectra at 8, Garden Rhapsody at 8:45 — two fifteen-minute shows, one short walk apart." }
+        },
+        {
+          "phase": "evening", "time": "21:00",
+          "name": { "ko": "만다이로 이동", "en": "To Mandai", "ja": "マンダイへ移動", "zh": "前往万礼" },
+          "q": "Night Safari Singapore", "move": { "ko": "택시 40분", "en": "Taxi 40 min" },
+          "desc": { "ko": "그랩이나 택시로 40분, S$25 전후. MRT로 가려면 카티브역에서 M2 버스로 갈아탑니다.", "en": "Grab or taxi, forty minutes and about S$25; by MRT, change to the M2 bus at Khatib." }
+        },
+        {
+          "phase": "evening", "time": "21:45",
+          "name": { "ko": "나이트 사파리", "en": "Night Safari", "ja": "ナイトサファリ", "zh": "夜间野生动物园" },
+          "q": "Night Safari Singapore", "move": { "ko": "도보 2분", "en": "Walk 2 min" },
+          "desc": { "ko": "트램 30분과 산책로 1~2개. 입장 마감 23:15, 트램 막차 23:20. 성인 S$58.", "en": "A thirty-minute tram and one or two walking trails. Last entry 11:15 p.m., last tram 11:20. S$58 adult." }
+        },
+        {
+          "phase": "return", "time": "23:00",
+          "name": { "ko": "숙소로", "en": "Back to the hotel", "ja": "宿へ", "zh": "回酒店" },
+          "q": "Night Safari Singapore", "move": { "ko": "택시 40분", "en": "Taxi 40 min" },
+          "desc": { "ko": "만다이에는 심야 대중교통이 드뭅니다. 택시 승강장에서 그랩을 부르세요.", "en": "Late public transport at Mandai is thin — call a Grab from the taxi stand." }
+        }
+      ]
+    },
+    "food": [
+      { "slot": { "ko": "저녁", "en": "Dinner" }, "emoji": "🍜", "dish": { "ko": "푸드코트 국수", "en": "Food court noodles" }, "note": { "ko": "쇼 전 40분 안에. S$10~15.", "en": "In forty minutes before the show, S$10–15." } },
+      { "slot": { "ko": "간식", "en": "Snack" }, "emoji": "🍦", "dish": { "ko": "아이스크림", "en": "Ice cream" }, "note": { "ko": "사파리 입구에서.", "en": "At the Safari entrance." } },
+      { "slot": { "ko": "야식", "en": "Late bite" }, "emoji": "🍢", "dish": { "ko": "사테", "en": "Satay" }, "note": { "ko": "시내로 돌아와 클라크 키에서.", "en": "Back in town at Clarke Quay." } }
+    ],
+    "conds": [
+      { "k": { "ko": "복장", "en": "What to wear" }, "v": { "ko": "긴 바지와 모기 기피제. 사파리는 숲이라 모기가 있습니다.", "en": "Long trousers and mosquito repellent — the Safari is forest." } },
+      { "k": { "ko": "시간", "en": "Timing" }, "v": { "ko": "사파리 입장 마감 23:15. 21:45에 도착하면 트램과 산책로 하나가 적당합니다.", "en": "Safari last entry is 11:15; arriving at 9:45 leaves time for the tram and one trail." } },
+      { "k": { "ko": "예산", "en": "Budget" }, "v": { "ko": "1인 S$120~150 (전망대·사파리·택시 포함).", "en": "S$120–150 a head including the deck, Safari and taxi." } }
+    ],
+    "photos": [
+      { "file": "th-night", "cap": { "ko": "마리나 베이의 밤", "en": "Marina Bay at night", "ja": "マリーナベイの夜", "zh": "滨海湾夜色" } },
+      { "file": "marina-cover", "cap": { "ko": "샌즈와 만", "en": "The Sands and the bay", "ja": "サンズと湾", "zh": "金沙与海湾" } },
+      { "file": "marina-p2", "cap": { "ko": "밤의 슈퍼트리", "en": "Supertrees after dark", "ja": "夜のスーパーツリー", "zh": "夜晚的擎天树" } },
+      { "file": "chinatown-p2", "cap": { "ko": "클라크 키", "en": "Clarke Quay", "ja": "クラーク・キー", "zh": "克拉码头" } }
+    ],
+    "tip": { "ko": "나이트 사파리는 입장 시간대를 고르는 예약제입니다. 21:00 이후 시간대를 미리 예약하면 이동이 늦어도 안전합니다.", "en": "Night Safari sells timed entry — book a slot after 9 p.m. and a late taxi cannot cost you the visit." }
+  },
+  {
+    "id": "heritage",
+    "emoji": "🏘️",
+    "tint": "#A05A3C",
+    "name": { "ko": "페라나칸 골목", "en": "Peranakan lanes", "ja": "プラナカンの路地", "zh": "土生华人巷弄" },
+    "sub": { "ko": "카통 · 티옹 바루 · 캄퐁 글램", "en": "Katong · Tiong Bahru · Kampong Glam", "ja": "カトン・ティオンバル・カンポングラム", "zh": "加东·中峇鲁·甘榜格南" },
+    "tag": { "ko": "색과 타일, 오래된 동네의 오후", "en": "Colour, tile and old neighbourhood afternoons", "ja": "色とタイル、古い街の午後", "zh": "色彩、花砖与老街区的午后" },
+    "intro": {
+      "ko": "관광지 사이에 남은 오래된 동네를 걷는 코스입니다. 카통의 파스텔 셔터하우스, 티옹 바루의 1930년대 아파트, 캄퐁 글램의 모스크와 벽화. 사진을 좋아한다면 하루가 짧습니다.",
+      "en": "A day in the old neighbourhoods left between the sights: Katong's pastel shophouses, Tiong Bahru's 1930s flats, Kampong Glam's mosque and murals. If you like photographing streets, the day is short."
+    },
+    "transport": { "ko": "MRT + 도보 + 버스", "en": "MRT + walking + bus" },
+    "duration": { "ko": "약 9시간", "en": "About 9 hours" },
+    "hub": {
+      "ko": "파야 레바르역 (EW8·CC9)",
+      "en": "Paya Lebar MRT (EW8·CC9)",
+      "ja": "パヤ・レバー駅（EW8・CC9）",
+      "zh": "巴耶利峇站（EW8·CC9）",
+      "q": "Paya Lebar MRT Station Singapore",
+      "note": {
+        "ko": "이스트웨스트선과 서클선이 만나는 역. 카통까지 도보 15분이거나 버스 두 정거장입니다.",
+        "en": "East West meets Circle Line here; Katong is a fifteen-minute walk or two bus stops away."
+      }
+    },
+    "seasons": [
+      { "ko": "사진", "en": "Photography" },
+      { "ko": "골목", "en": "Backstreets" },
+      { "ko": "카페", "en": "Cafés" }
+    ],
+    "places": [
+      { "region": "east", "hot": true, "name": { "ko": "쿤셍 로드 셔터하우스", "en": "Koon Seng Road shophouses", "ja": "クンセン・ロードの店屋", "zh": "坤成路店屋" }, "q": "Koon Seng Road Singapore", "note": { "ko": "파스텔 색 셔터하우스. 카통의 대표 사진.", "en": "Pastel shophouses — the photograph of Katong." } },
+      { "region": "bay", "hot": true, "name": { "ko": "페라나칸 박물관", "en": "Peranakan Museum", "ja": "プラナカン博物館", "zh": "土生文化馆" }, "q": "Peranakan Museum Singapore", "note": { "ko": "타일·가구·자수. 1시간이면 알찹니다.", "en": "Tile, furniture and embroidery; an hour is rich." } },
+      { "region": "bay", "hot": true, "name": { "ko": "티옹 바루", "en": "Tiong Bahru", "ja": "ティオン・バル", "zh": "中峇鲁" }, "q": "Tiong Bahru Singapore", "note": { "ko": "1930년대 아파트, 빵집, 카페.", "en": "1930s flats, bakeries, cafés." } },
+      { "region": "heritage", "name": { "ko": "술탄 모스크", "en": "Sultan Mosque", "ja": "サルタン・モスク", "zh": "苏丹回教堂" }, "q": "Sultan Mosque Singapore", "note": { "ko": "금색 돔과 주변 상점가.", "en": "The gold dome and the lanes around it." } },
+      { "region": "heritage", "name": { "ko": "하지 레인", "en": "Haji Lane", "ja": "ハジ・レーン", "zh": "哈芝巷" }, "q": "Haji Lane Singapore", "note": { "ko": "벽화와 작은 숍.", "en": "Murals and small shops." } }
+    ],
+    "course": {
+      "title": { "ko": "카통에서 캄퐁 글램까지, 색을 따라", "en": "Katong to Kampong Glam, following colour", "ja": "カトンからカンポン・グラムまで色をたどる", "zh": "从加东到甘榜格南，跟着颜色走" },
+      "meta": { "ko": "6곳 · 약 9시간 · MRT 3회", "en": "6 stops · about 9 hours · 3 MRT rides", "ja": "6か所・約9時間・MRT3回", "zh": "6个地点，约9小时，地铁3次" },
+      "steps": [
+        {
+          "phase": "start", "time": "09:30",
+          "name": { "ko": "파야 레바르역", "en": "Paya Lebar MRT", "ja": "パヤ・レバー駅", "zh": "巴耶利峇站" },
+          "q": "Paya Lebar MRT Station Singapore", "move": { "ko": "출발", "en": "Start" },
+          "desc": { "ko": "여기서 카통 방향으로 걸어 들어갑니다. 아침에는 상점이 적어 골목이 조용합니다.", "en": "Walk from here into Katong; in the morning the lanes are quiet and the shutters still down." }
+        },
+        {
+          "phase": "morning", "time": "09:50",
+          "name": { "ko": "쿤셍 로드", "en": "Koon Seng Road", "ja": "クンセン・ロード", "zh": "坤成路" },
+          "q": "Koon Seng Road Singapore", "move": { "ko": "도보 12분", "en": "Walk 12 min" },
+          "desc": { "ko": "파스텔 색 셔터하우스가 이어지는 골목. 사람이 사는 집이니 문 앞에서는 조용히, 사진은 길에서.", "en": "A lane of pastel shophouses. People live here — keep quiet by the doors and photograph from the street." }
+        },
+        {
+          "phase": "morning", "time": "10:40",
+          "name": { "ko": "카통 커피 & 카페", "en": "Katong coffee", "ja": "カトンのコーヒー", "zh": "加东咖啡" },
+          "q": "Katong Singapore cafés", "move": { "ko": "도보 5분", "en": "Walk 5 min" },
+          "desc": { "ko": "카통은 카페와 빵집이 많은 동네입니다. 카야 토스트나 코피 한 잔으로 쉬어 갑니다.", "en": "Katong is a neighbourhood of cafés and bakeries — a kaya toast and a kopi." }
+        },
+        {
+          "phase": "lunch", "time": "12:00",
+          "name": { "ko": "카통 락사", "en": "Katong laksa", "ja": "カトンのラクサ", "zh": "加东叻沙" },
+          "q": "Katong Laksa Singapore", "move": { "ko": "도보 5분", "en": "Walk 5 min" },
+          "desc": { "ko": "카통은 락사로 유명합니다. 숟가락만으로 먹는 짧은 면. S$6~8.", "en": "Katong is famous for laksa — short noodles you eat with a spoon, S$6–8." }
+        },
+        {
+          "phase": "afternoon", "time": "13:30",
+          "name": { "ko": "페라나칸 박물관", "en": "Peranakan Museum", "ja": "プラナカン博物館", "zh": "土生文化馆" },
+          "q": "Peranakan Museum Singapore", "move": { "ko": "버스 + MRT 30분", "en": "Bus + MRT 30 min" },
+          "desc": { "ko": "페라나칸 문화의 타일·가구·자수. 월요일 휴관이니 확인하세요. 1시간 반.", "en": "Peranakan tile, furniture and embroidery — closed Mondays, so check. Ninety minutes." }
+        },
+        {
+          "phase": "afternoon", "time": "15:30",
+          "name": { "ko": "티옹 바루", "en": "Tiong Bahru", "ja": "ティオン・バル", "zh": "中峇鲁" },
+          "q": "Tiong Bahru Singapore", "move": { "ko": "MRT 2정거장", "en": "2 MRT stops" },
+          "desc": { "ko": "1930년대 아파트 골목과 동네 빵집. 시장 위 푸드센터도 있습니다.", "en": "1930s flats, a neighbourhood bakery, and a food centre above the market." }
+        },
+        {
+          "phase": "evening", "time": "17:30",
+          "name": { "ko": "술탄 모스크", "en": "Sultan Mosque", "ja": "サルタン・モスク", "zh": "苏丹回教堂" },
+          "q": "Sultan Mosque Singapore", "move": { "ko": "MRT 20분", "en": "MRT 20 min" },
+          "desc": { "ko": "해 질 무렵의 금색 돔. 예배 시간은 관람을 피하고, 어깨와 무릎을 가립니다.", "en": "The gold dome at dusk; avoid prayer times, and cover shoulders and knees." }
+        },
+        {
+          "phase": "evening", "time": "18:30",
+          "name": { "ko": "캄퐁 글램 저녁", "en": "Dinner in Kampong Glam", "ja": "カンポン・グラムで夕食", "zh": "甘榜格南晚餐" },
+          "q": "Arab Street Singapore restaurants", "move": { "ko": "도보 5분", "en": "Walk 5 min" },
+          "desc": { "ko": "아랍 스트리트에서 터키·중동 음식이나 인도 커리. 하지 레인 벽화는 밤에도 좋습니다.", "en": "Turkish or Middle Eastern food on Arab Street, or an Indian curry; Haji Lane's murals work at night too." }
+        },
+        {
+          "phase": "return", "time": "20:00",
+          "name": { "ko": "부기스역", "en": "Bugis MRT", "ja": "ブギス駅", "zh": "武吉士站" },
+          "q": "Bugis MRT Station Singapore", "move": { "ko": "도보 5분", "en": "Walk 5 min" },
+          "desc": { "ko": "다운타운선으로 숙소까지. 더 걸으려면 차임스까지 10분입니다.", "en": "Downtown Line home, or ten minutes on foot to Chijmes if you want one more stop." }
+        }
+      ]
+    },
+    "food": [
+      { "slot": { "ko": "아침", "en": "Breakfast" }, "emoji": "🍞", "dish": { "ko": "카야 토스트", "en": "Kaya toast" }, "note": { "ko": "카통 카페에서 S$5~8.", "en": "At a Katong café, S$5–8." } },
+      { "slot": { "ko": "점심", "en": "Lunch" }, "emoji": "🍜", "dish": { "ko": "카통 락사", "en": "Katong laksa" }, "note": { "ko": "S$6~8. 숟가락으로 먹는 짧은 면.", "en": "S$6–8, short noodles eaten with a spoon." } },
+      { "slot": { "ko": "간식", "en": "Snack" }, "emoji": "🧁", "dish": { "ko": "티옹 바루 빵집", "en": "Tiong Bahru bakery" }, "note": { "ko": "동네 빵집에서 S$3~6.", "en": "S$3–6 at the neighbourhood bakery." } },
+      { "slot": { "ko": "저녁", "en": "Dinner" }, "emoji": "🥙", "dish": { "ko": "터키·중동 음식", "en": "Turkish & Middle Eastern" }, "note": { "ko": "아랍 스트리트에서 1인 S$15~25.", "en": "On Arab Street, S$15–25 a head." } }
+    ],
+    "conds": [
+      { "k": { "ko": "복장", "en": "What to wear" }, "v": { "ko": "모스크를 위해 어깨·무릎을 가리는 옷. 편한 신발.", "en": "Shoulders and knees covered for the mosque, and easy shoes." } },
+      { "k": { "ko": "사진", "en": "Photography" }, "v": { "ko": "사람이 사는 골목입니다. 문 앞에서는 조용히, 얼굴은 허락을 받고.", "en": "These lanes are homes — quiet by the doors, and ask before faces." } },
+      { "k": { "ko": "예산", "en": "Budget" }, "v": { "ko": "1인 S$60~90 (박물관·식사 포함).", "en": "S$60–90 a head including the museum and meals." } }
+    ],
+    "photos": [
+      { "file": "th-heritage", "cap": { "ko": "쿤셍 로드 셔터하우스", "en": "Koon Seng Road shophouses", "ja": "クンセン・ロードの店屋", "zh": "坤成路店屋" } },
+      { "file": "kampong-cover", "cap": { "ko": "술탄 모스크", "en": "Sultan Mosque", "ja": "サルタン・モスク", "zh": "苏丹回教堂" } },
+      { "file": "kampong-p1", "cap": { "ko": "하지 레인", "en": "Haji Lane", "ja": "ハジ・レーン", "zh": "哈芝巷" } },
+      { "file": "orchard-p4", "cap": { "ko": "에메랄드 힐", "en": "Emerald Hill", "ja": "エメラルド・ヒル", "zh": "翡翠山" } }
+    ],
+    "tip": { "ko": "페라나칸 박물관은 월요일 휴관입니다. 카통 셔터하우스는 아침 10시 이전이 사람이 가장 적습니다.", "en": "The Peranakan Museum closes on Mondays, and Katong's shophouses are emptiest before ten." }
+  }
+]

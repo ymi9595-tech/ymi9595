@@ -190,6 +190,84 @@
       ]
     },
 
+
+    /* ── singapore-travel — 열대의 햇빛과 오후 소나기, 오래 걷는 하루 ── */
+    singapore: {
+      title: {
+        ko: '싱가포르에서 쓸 것',
+        en: 'Worth packing for Singapore',
+        ja: 'シンガポールで使うもの',
+        zh: '去新加坡用得上的东西'
+      },
+      lead: {
+        ko: '열대의 햇빛과 오후 소나기, 하루 만 보도 십 킬로미터를 걷는 여행을 기준으로 여섯 가지만 골랐습니다. 링크는 아마존 검색으로 열립니다. 이미 있는 것은 그대로 가져오셔도 충분합니다.',
+        en: 'Six things chosen for tropical sun, afternoon showers and ten-kilometre walking days. Each link opens an Amazon search — bring what you already own.',
+        ja: '熱帯の日差しと午後のスコール、一日に十キロ歩く旅を基準に六つだけ選びました。リンクはAmazonの検索に開きます。すでにお持ちのものはそのままで十分です。',
+        zh: '按热带的日晒、午后阵雨和一天走十公里的行程，只挑了六样。链接会打开亚马逊搜索；已经有的直接带去就够。'
+      },
+      items: [
+        {
+          q: 'UK type G travel adapter', em: '🔌',
+          name: { ko: '영국식 3구 어댑터 (G타입)', en: 'UK Type G travel adapter', ja: '英国式3ピン変換プラグ（Gタイプ）', zh: '英标三脚转换插头（G型）' },
+          desc: {
+            ko: '싱가포르 콘센트는 영국식 3구(G)에 230V입니다. 한국 플러그는 그대로 꽂히지 않으니 이 하나가 먼저 필요합니다.',
+            en: 'Singapore sockets are UK Type G at 230V. A Korean or European plug will not fit, so this is the first thing to pack.',
+            ja: 'シンガポールのコンセントは英国式3ピン（G）の230V。韓国やヨーロッパのプラグはそのままでは入らないので、これが第一に必要です。',
+            zh: '新加坡插座是英标三脚（G型）230V，韩国或欧洲插头插不进去，这个要最先准备。'
+          }
+        },
+        {
+          q: 'portable handheld fan rechargeable', em: '🌀',
+          name: { ko: '휴대용 선풍기', en: 'Rechargeable handheld fan', ja: '携帯扇風機', zh: '便携小风扇' },
+          desc: {
+            ko: '낮 31도, 습도 80%의 거리를 걷다 보면 작은 바람 하나가 하루를 바꿉니다. 목에 거는 형이 양손이 자유로워 좋습니다.',
+            en: 'Walking a 31°C street at 80% humidity, a small breeze changes the day. A neck-hanging one keeps both hands free.',
+            ja: '31度・湿度80%の道を歩くと、小さな風が一日を変えます。首かけ式なら両手が空きます。',
+            zh: '31度、湿度80%的街上走一会儿，一点风就能救一天。挂脖式能空出双手。'
+          }
+        },
+        {
+          q: 'UV protection umbrella parasol', em: '🌂',
+          name: { ko: '양산 (자외선 차단)', en: 'UV parasol', ja: '日傘（UVカット）', zh: '防晒伞' },
+          desc: {
+            ko: '우산 겸용이면 오후 소나기도 함께 막습니다. 접이식이 가방에 들어가기 좋습니다.',
+            en: 'A UV parasol that also stops the afternoon shower; a folding one fits in a day bag.',
+            ja: '雨にも使えるUV日傘なら午後のスコールも防げます。折りたたみがバッグに入れやすい。',
+            zh: '能挡雨的防晒伞连午后阵雨一起解决，折叠款好放包里。'
+          }
+        },
+        {
+          q: 'waterproof phone pouch', em: '📱',
+          name: { ko: '방수 휴대폰 파우치', en: 'Waterproof phone pouch', ja: '防水スマホケース', zh: '手机防水袋' },
+          desc: {
+            ko: '센토사 해변과 갑작스러운 소나기 모두에. 터치가 되는 것을 고르세요.',
+            en: 'For Sentosa beaches and sudden showers — pick one you can still touch through.',
+            ja: 'セントーサのビーチにも突然のスコールにも。タッチ操作できるものを。',
+            zh: '圣淘沙海滩和突如其来的阵雨都用得上，选能触屏的。'
+          }
+        },
+        {
+          q: 'power bank 10000mah', em: '🔋',
+          name: { ko: '보조배터리 · 10,000mAh', en: 'Power bank, 10,000mAh', ja: 'モバイルバッテリー 10,000mAh', zh: '移动电源 10,000mAh' },
+          desc: {
+            ko: '지도와 사진, 그랩 호출까지 하루 종일 켜 두면 배터리가 먼저 떨어집니다. 10,000mAh면 하루는 넉넉합니다.',
+            en: 'Maps, photos and Grab calls all day empty a phone before dinner. 10,000mAh covers a full day.',
+            ja: '地図・写真・Grabの呼び出しを一日中使うと夕方前に電池が尽きます。10,000mAhあれば一日もちます。',
+            zh: '地图、拍照、叫 Grab 开一整天，手机撑不到晚饭。10,000mAh 够用一天。'
+          }
+        },
+        {
+          q: 'walking shoe insoles cushion', em: '👟',
+          name: { ko: '쿠션 깔창', en: 'Cushioned insoles', ja: 'クッション中敷き', zh: '缓震鞋垫' },
+          desc: {
+            ko: '하루 십 킬로미터를 걷는 코스입니다. 얇은 운동화에 깔창 하나면 발바닥이 덜 아픕니다.',
+            en: 'These courses run to ten kilometres a day; one pair of insoles in thin trainers saves the soles of your feet.',
+            ja: '一日十キロ歩くコースです。薄いスニーカーに中敷き一枚で足裏が楽になります。',
+            zh: '这些路线一天要走十公里，薄底运动鞋加一副鞋垫，脚底会轻松很多。'
+          }
+        }
+      ]
+    },
     /* ── playground — 인쇄한 도안에 직접 칠하고 쓰는 도구 ── */
     /* ── japan-travel — 일본 하루 코스, 떠나기 전에 ── */
     japan: {

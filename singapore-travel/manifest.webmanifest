@@ -1,0 +1,32 @@
+{
+  "name": "당장 가볼까? · 싱가포르 하루 코스",
+  "short_name": "당장 가볼까? SG",
+  "description": "창이공항이나 시내 MRT역에서 시작하는 싱가포르 당일치기 코스 — 마리나 베이, 센토사, 차이나타운, 리틀 인디아, 오차드, 창이 여섯 동네와 여섯 가지 테마.",
+  "id": "/ymi9595/singapore-travel/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF7F0",
+  "theme_color": "#FFF7F0",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": [
+    "travel",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
