@@ -83,7 +83,7 @@
   border-radius: var(--r-lg);
   border: 1px solid #F2DFD2;
   background:
-    radial-gradient(120% 90% at 50% 0%, #FFF6EC 0%, #FDEAE1 46%, #F1E8FA 100%);
+    radial-gradient(120% 92% at 50% 0%, #FFFCF6 0%, #FDF1E6 46%, #F3EAFA 100%);
   box-shadow: var(--shadow-2);
   touch-action: pan-y;
 }
@@ -131,7 +131,8 @@
   transition: opacity .5s ease; white-space: nowrap;
   pointer-events: none;
 }
-.hall-hint.off, .hall-hint.on { opacity: 0; }
+.hall-hint.off { opacity: 0; }
+.hall-hint.on { opacity: 1; }
 
 .hall-fallback-note {
   position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 4;
@@ -153,6 +154,14 @@
   background: linear-gradient(140deg, #FFEFE5, #FFE0D3);
 }
 .hc-em { font-size: 14px; }
+.hc-n {
+  width: 17px; height: 17px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 9.5px; font-weight: 800; line-height: 1;
+  color: #A85637; background: #FBE0D2;
+  transition: background .15s ease, color .15s ease;
+}
+.hall-chip.on .hc-n { color: #fff; background: #E0714D; }
 
 /* 오른쪽 패널 */
 .hall-panel {
