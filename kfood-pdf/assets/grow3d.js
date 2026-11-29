@@ -406,8 +406,8 @@
         var zsp = -(o.arch || 0) * Math.pow(s, 1.55) + (o.sCurve ? o.sCurve * Math.sin(PI * s) * 0.5 : 0);
         pts.push(new T.Vector3(0, s * o.len, zsp * o.len + 0.004));
       }
-      ribMesh = new T.Mesh(tubeGeo(pts, Math.max(0.005, o.len * 0.020), Math.max(0.0015, o.len * 0.005), 5),
-        smat(o.ribColor || '#d9e6bc', { rough: 0.6 }));
+      ribMesh = new T.Mesh(tubeGeo(pts, Math.max(0.004, o.len * 0.011), Math.max(0.0012, o.len * 0.003), 5),
+        smat(o.ribColor || '#cfdcae', { rough: 0.72 }));
       bHold.add(ribMesh);
     }
 
@@ -770,9 +770,10 @@
 
     /* soil surface: a low mound and crumbs */
     var R = rng(root ? 401 : 307), i;
-    var mound = new T.Mesh(ellip(root ? 0.38 : 0.52, 1.0, 0.20, 0.74, 22, 12), soilM);
-    mound.position.set(0, -0.045, root ? zSection + 0.02 : 0);
-    g.add(mound);
+    /* a shallow crest of loose soil at the planting point */
+    var crest = new T.Mesh(ellip(root ? 0.30 : 0.34, 1.0, 0.10, 0.8, 20, 10), soilM2);
+    crest.position.set(0, -0.012, root ? zSection + 0.03 : 0);
+    g.add(crest);
     var crumbs = new T.Group();
     var cN = 40;
     for (i = 0; i < cN; i++) {
@@ -838,7 +839,7 @@
       W: W, D: D, H: H,
       surface: root ? zSection + 0.035 : 0,
       zCut: root ? zSection + 0.035 : 0,
-      plateAt: [-W / 2 + 0.30, D / 2 - 0.26],
+      plateAt: [-W / 2 + 0.26, -D / 2 + 0.20],
       soilTop: 0
     };
   }
@@ -2059,11 +2060,11 @@
   /* ---------------------------------------------------------- 1. 상추 */
   crop('lettuce', P.lightGreen, function (map) {
     return rosette({
-      seed: 31, n: 18, map: map, len: 0.60, lenMin: 0.26, lenPow: 0.80, asp: 1.10,
-      shape: 'spoon', cup: 0.55, fold: 0.20, droop: 0.05, und: 0.12, arch: 0.48,
-      wave: 0.15, waveF: 3, twist: 0.10, rib: 0.06, petiole: 0.14, pw: 0.016, pcolor: '#cfe2a8',
-      tiltOut: 1.02, tiltIn: 0.22, dist: 0.055, dist0: 0.01, yStep: 0.028,
-      a0: 0.10, b0: 0.62, rough: 0.58
+      seed: 31, n: 20, map: map, len: 0.60, lenMin: 0.22, lenPow: 0.85, asp: 1.10,
+      shape: 'spoon', cup: 0.34, fold: 0.08, droop: 0.26, und: 0.18, undF: 2.6, arch: 0.52,
+      wave: 0.18, waveF: 3, twist: 0.08, rib: 0.04, petiole: 0.13, pw: 0.016, pcolor: '#cfe2a8',
+      tiltOut: 1.26, tiltIn: 0.24, tiltPow: 1.0, dist: 0.05, dist0: 0.01, yStep: 0.024,
+      a0: 0.10, b0: 0.62, rough: 0.70
     });
   });
 
@@ -2871,7 +2872,7 @@
     scene.add(hemi);
     var amb = new T.AmbientLight(0xffffff, 0.16);
     scene.add(amb);
-    var keyL = new T.DirectionalLight(0xfff2d8, 1.62);
+    var keyL = new T.DirectionalLight(0xfff2d8, 1.48);
     keyL.position.set(-3.1, 5.0, 3.2);
     keyL.castShadow = true;
     keyL.shadow.mapSize.width = 1024; keyL.shadow.mapSize.height = 1024;
@@ -3080,7 +3081,7 @@
 
       state.wet = Math.max(0, state.wet - dt * 0.16);
       state.sun = Math.max(0, state.sun - dt * 0.28);
-      keyL.intensity = 1.62 + 0.40 * state.sun;
+      keyL.intensity = 1.48 + 0.40 * state.sun;
       hemi.intensity = 0.58 + 0.14 * state.sun;
       sunLight.intensity = 2.4 * state.sun;
       if (planter) {
