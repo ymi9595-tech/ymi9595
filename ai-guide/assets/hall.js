@@ -1943,7 +1943,7 @@
     var botBody = new THREE.Group();
     bot.add(botBody);
 
-    var bodyMat = mat(0xFFF0DD, { roughness: 0.88 });
+    var bodyMat = mat(0xFFF0DD, { roughness: 0.88, emissive: 0xFFDFC0, emissiveIntensity: 0.14 });
     var body = new THREE.Mesh(SP(0.46, 36, 26), bodyMat);
     body.scale.set(1, 0.98, 0.93);
     body.position.y = 0.54;
@@ -2271,7 +2271,7 @@
         lastPick = tsec;
         pickYaw = Math.atan2(hit.node.position.x, hit.node.position.z);
         if (auto) {
-          tv.az = pickYaw + 0.62;
+          tv.az = pickYaw + 0.5;
           autoPause = 4.2;
         }
         burst(new THREE.Vector3(hit.node.position.x, hit.baseY * 0.55, hit.node.position.z));
