@@ -674,7 +674,7 @@
     if (TEX.section) return TEX.section;
     var W = 384, H = 200, c = cv2(W, H), x = c.getContext('2d'), R = rng(515);
     var g = x.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#4e3622'); g.addColorStop(0.45, '#402a19'); g.addColorStop(1, '#2f1f12');
+    g.addColorStop(0, '#6a4c30'); g.addColorStop(0.45, '#5a3e26'); g.addColorStop(1, '#452e1c');
     x.fillStyle = g; x.fillRect(0, 0, W, H);
     /* soft horizontal strata */
     var i;
@@ -707,7 +707,7 @@
     }
     /* vignette so the slice reads as receding into the box */
     var vg = x.createRadialGradient(W / 2, H / 2, H * 0.15, W / 2, H / 2, W * 0.62);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(20,12,6,0.55)');
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(20,12,6,0.38)');
     x.fillStyle = vg; x.fillRect(0, 0, W, H);
     TEX.section = tex(c, [1, 1]);
     return TEX.section;
@@ -2608,8 +2608,8 @@
       seed: 88, rootKind: 'taper', root: { r: 0.078, len: 0.30, color: '#e07b2a', shoulder: '#c9a05a', curve: 0.008, seed: 880 },
       rootA: 0.50, rootB: 1,
       top: featherRosette({
-        seed: 881, n: 17, map: map, len: 0.42, lenMin: 0.20, pairs: 5, leafA: 0.075, sub: 3,
-        leafShape: 'pinna', leafAsp: 1.30, angle: 1.15, petiole: 0.07, tiltOut: 1.02, tiltIn: 0.14,
+        seed: 881, n: 18, map: map, len: 0.40, lenMin: 0.20, pairs: 5, leafA: 0.095, sub: 3,
+        leafShape: 'pinna', leafAsp: 0.42, angle: 1.20, petiole: 0.07, tiltOut: 1.02, tiltIn: 0.14,
         stemColor: '#7fa653', arch: 0.12, a0: 0.14, b0: 0.62
       })
     });
