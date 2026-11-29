@@ -305,11 +305,11 @@ textarea{resize:vertical;min-height:64px;line-height:1.6}
   body::before{display:none}
   .shell,.foot,#danbi-guide-bar,.toast,.dbn-bar,.dbn-toast,.dbn-sheet,.dbn-welcome{display:none !important}
   #printArea{display:block !important}
-  .sheet{width:190mm;height:268mm;break-inside:avoid;
-    display:flex;flex-direction:column;justify-content:center}
+  .sheet{width:190mm}
   .sheet + .sheet{break-before:page;page-break-before:always}
+  .sheet-grid{margin-bottom:10mm}
   .sheet-cap{
-    height:6mm;font-size:7pt;letter-spacing:.02em;color:#555;
+    height:8mm;font-size:7pt;letter-spacing:.02em;color:#555;
     font-family:'Gowun Dodum',sans-serif;display:flex;align-items:center;justify-content:space-between;
   }
   .sheet-grid{display:grid;grid-template-columns:repeat(3,60mm);grid-auto-rows:100mm}
