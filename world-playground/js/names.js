@@ -194,7 +194,7 @@
      kw: ['クヮ', 'クィ', 'ク', 'クェ', 'クォ']
   };
   var KANA_V = { a: 0, i: 1, u: 2, e: 3, o: 4, ya: 0, yu: 2, yo: 4, ye: 3, yeo: 4, yi: 1, yae: 3, wa: 0, we: 3, wi: 1, wo: 4, wu: 2 };
-  var KANA_CODA = { n: 'ン', m: 'ム', ng: 'ング', l: 'ル', k: 'ク', t: 'ト', p: 'プ', s: 'ス', b: 'ブ', d: 'ド', g: 'グ', f: 'フ', v: 'ヴ', r: 'ル', z: 'ズ', ks: 'クス' };
+  var KANA_CODA = { n: 'ン', m: 'ム', ng: 'ン', l: 'ル', k: 'ク', t: 'ト', p: 'プ', s: 'ス', b: 'ブ', d: 'ド', g: 'グ', f: 'フ', v: 'ヴ', r: 'ル', z: 'ズ', ks: 'クス' };
 
   function katakana(syl) {
     var out = '', pending = '';
@@ -276,7 +276,10 @@
     syl.forEach(function (s) {
       if (s.gap) { out += ' '; return; }
       var viCo = s.vo === 'yeo' ? '' : (VI_CO[s.co] || '');
-      out += (VI_ON[s.on] != null ? VI_ON[s.on] : s.on) + (VI_VO[s.vo] || 'a') + viCo;
+      var viOn = (VI_ON[s.on] != null ? VI_ON[s.on] : s.on);
+      if (!viOn && /^y/.test(s.vo || '')) viOn = 'y';
+      if (!viOn && /^w/.test(s.vo || '')) viOn = 'v';
+      out += viOn + (VI_VO[s.vo] || 'a') + viCo;
     });
     return out.trim();
   }
@@ -284,7 +287,7 @@
   /* --------------------------------------------------- 7 · Arabic */
   var AR_ON = { b: 'ب', p: 'ب', m: 'م', f: 'ف', v: 'ف', d: 'د', t: 'ت', n: 'ن', l: 'ل', r: 'ر', g: 'غ', k: 'ك', h: 'ه', j: 'ج', ch: 'تش', s: 'س', sh: 'ش', z: 'ز', w: 'و', y: 'ي', th: 'ث', '': '', kw: 'كو' };
   var AR_VO = { a: 'ا', e: 'ي', i: 'ي', o: 'و', u: 'و', ai: 'اي', ei: 'ي', au: 'او', ou: 'و', oi: 'وي', io: 'يو', ia: 'يا', iu: 'يو',
-    ya: 'يا', yeo: 'يو', yo: 'يو', yu: 'يو', ye: 'يه', wa: 'وا', we: 'وي', wi: 'وي', wo: 'و', wu: 'و' };
+    ya: 'يا', yeo: 'و', yo: 'يو', yu: 'يو', ye: 'يه', wa: 'وا', we: 'وي', wi: 'وي', wo: 'و', wu: 'و' };
   var AR_CO = { n: 'ن', m: 'م', ng: 'نج', l: 'ل', k: 'ك', t: 'ت', p: 'ب', s: 'س', b: 'ب', d: 'د', g: 'غ', r: 'ر', f: 'ف', v: 'ف', z: 'ز', ch: 'تش', ks: 'كس' };
 
   function arabic(syl) {
@@ -294,7 +297,11 @@
       if (s.gap) { out += ' '; return; }
       var on = AR_ON[s.on] != null ? AR_ON[s.on] : s.on;
       var vo = AR_VO[s.vo] || 'ا';
-      if (!on && first) { /* initial vowel needs a seat */
+      if (!on && /^y/.test(s.vo || '')) {
+        out += 'ي' + vo;
+      } else if (!on && /^w/.test(s.vo || '')) {
+        out += 'و' + vo;
+      } else if (!on && first) { /* initial vowel needs a seat */
         on = (s.vo === 'a' || s.vo === 'o' || s.vo === 'u') ? 'أ' : 'إ';
         out += on + (vo === 'ا' ? '' : vo);
       } else {
@@ -325,6 +332,8 @@
     syl.forEach(function (s) {
       if (s.gap) { out += ' '; return; }
       var on = TH_ON[s.on] != null ? TH_ON[s.on] : 'อ';
+      if (!s.on && /^y/.test(s.vo || '')) on = 'ย';
+      if (!s.on && /^w/.test(s.vo || '')) on = 'ว';
       var v = TH_V[s.vo] || TH_V.a;
       out += v.pre + on + v.post + (s.co && TH_CO[s.co] ? TH_CO[s.co] : '');
     });
@@ -364,7 +373,10 @@
     var out = '';
     syl.forEach(function (s) {
       if (s.gap) { out += ' '; return; }
-      out += (RU_ON[s.on] != null ? RU_ON[s.on] : s.on) + (RU_V[s.vo] || 'а') + (RU_CO[s.co] || '');
+      var ruOn = (RU_ON[s.on] != null ? RU_ON[s.on] : s.on);
+      if (!ruOn && /^y/.test(s.vo || '')) ruOn = 'й';
+      if (!ruOn && /^w/.test(s.vo || '')) ruOn = 'в';
+      out += ruOn + (RU_V[s.vo] || 'а') + (RU_CO[s.co] || '');
     });
     return out.trim();
   }
@@ -379,7 +391,10 @@
     var out = '';
     syl.forEach(function (s) {
       if (s.gap) { out += ' '; return; }
-      out += (FR_ON[s.on] != null ? FR_ON[s.on] : s.on) + (FR_V[s.vo] || 'a') + (FR_CO[s.co] || '');
+      var frOn = (FR_ON[s.on] != null ? FR_ON[s.on] : s.on);
+      if (!frOn && /^y/.test(s.vo || '')) frOn = 'y';
+      if (!frOn && /^w/.test(s.vo || '')) frOn = 'ou';
+      out += frOn + (FR_V[s.vo] || 'a') + (FR_CO[s.co] || '');
     });
     return out.trim();
   }
