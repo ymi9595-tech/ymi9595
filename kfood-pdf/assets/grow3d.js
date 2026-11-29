@@ -279,6 +279,32 @@
     return g;
   }
 
+  /* Merge transformed geometries into one — one draw call per compound leaf. */
+  function mergeGeos(items) {
+    var pos = [], nor = [], uvs = [], idx = [], off = 0, i, k;
+    for (var q = 0; q < items.length; q++) {
+      var it = items[q];
+      var g = it.g.clone();
+      if (it.m) g.applyMatrix4(it.m);
+      var p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv;
+      for (i = 0; i < p.count; i++) {
+        pos.push(p.getX(i), p.getY(i), p.getZ(i));
+        nor.push(n.getX(i), n.getY(i), n.getZ(i));
+        uvs.push(u ? u.getX(i) : 0, u ? u.getY(i) : 0);
+      }
+      if (g.index) { for (k = 0; k < g.index.count; k++) idx.push(g.index.getX(k) + off); }
+      else { for (k = 0; k < p.count; k++) idx.push(k + off); }
+      off += p.count;
+      g.dispose();
+    }
+    var out = new T.BufferGeometry();
+    out.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+    out.setAttribute('normal', new T.Float32BufferAttribute(nor, 3));
+    out.setAttribute('uv', new T.Float32BufferAttribute(uvs, 2));
+    out.setIndex(idx);
+    return out;
+  }
+
   /* polyline that leans out by `lean` and bends further by `bend` at the tip */
   function spine(o) {
     var n = o.steps || 12, pts = [], p = new T.Vector3(o.x || 0, o.y || 0, o.z || 0);
@@ -466,17 +492,20 @@
       smat(o.stemColor || '#6f9a4a', { rough: 0.8 }));
     holder.add(rachis);
 
-    var pairs = o.pairs || 3, leafA = o.leafA == null ? 0.16 : o.leafA, kids = [];
+    var pairs = o.pairs || 3, leafA = o.leafA == null ? 0.16 : o.leafA;
     var mat = o.map ? leafSet(o.map, o.rough)[0] : leafMat('#ffffff', null, o.rough);
     var sub = o.sub || 0;
-    function blade(parentG, len, asp, rot) {
-      var m = new T.Mesh(leafGeo({
-        shape: o.leafShape || 'pinna', len: len, asp: asp, cup: 0.26, fold: 0.12,
-        droop: 0.05, und: 0.06, arch: 0.30, twist: 0.06, wave: 0.06, waveF: 2, rib: 0.02, nu: 12, nv: 8
-      }), mat);
-      m.rotation.x = rot;
-      parentG.add(m);
-      return m;
+    var geo = leafGeo({
+      shape: o.leafShape || 'pinna', len: leafA, asp: o.leafAsp || 1, cup: 0.26, fold: 0.12,
+      droop: 0.05, und: 0.06, arch: 0.30, twist: 0.06, wave: 0.06, waveF: 2, rib: 0.02, nu: 10, nv: 6
+    });
+    var parts = [], m4 = new T.Matrix4(), q4 = new T.Quaternion(), e3 = new T.Euler(), v3 = new T.Vector3();
+    function put(x, y, z, ry, rx, sc) {
+      e3.set(rx, ry, 0, 'YXZ');
+      q4.setFromEuler(e3);
+      v3.set(sc, sc, sc);
+      m4.compose(new T.Vector3(x, y, z), q4, v3);
+      parts.push({ g: geo, m: m4.clone() });
     }
     for (var p = 0; p < pairs; p++) {
       var t = (p + 1) / (pairs + 0.9);
@@ -487,43 +516,27 @@
         var base = sgn * (o.angle || 1.0);
         if (sub) {
           for (var sb = -1; sb <= 1; sb++) {
-            var lg = new T.Group();
-            lg.position.set(0, y, zz);
-            lg.rotation.y = base + sb * 0.42;
-            lg.rotation.x = -(o.lift || 0.25) - Math.abs(sb) * 0.10;
-            holder.add(lg);
-            var m = blade(lg, leafA * sc * (1 - 0.16 * Math.abs(sb)), o.leafAsp || 1, 0);
-            kids.push({ g: lg, m: m, sc: sc });
+            put(0, y, zz, base + sb * 0.40, -(o.lift || 0.25) - Math.abs(sb) * 0.10,
+              sc * (1 - 0.16 * Math.abs(sb)));
           }
         } else {
-          var lg2 = new T.Group();
-          lg2.position.set(0, y, zz);
-          lg2.rotation.y = base;
-          lg2.rotation.x = -(o.lift || 0.25);
-          holder.add(lg2);
-          var m2 = blade(lg2, leafA * sc, o.leafAsp || 1, 0);
-          kids.push({ g: lg2, m: m2, sc: sc });
+          put(0, y, zz, base, -(o.lift || 0.25), sc);
         }
       });
     }
-    var tg = new T.Group();
-    tg.position.set(0, pet + len, o.arch ? -o.arch * len : 0);
-    holder.add(tg);
+    var yT = pet + len, zT = o.arch ? -o.arch * len : 0;
     if (sub) {
       for (var st = -1; st <= 1; st++) {
-        var tg2 = new T.Group();
-        tg2.rotation.y = st * 0.42;
-        tg2.rotation.x = -(o.lift || 0.25) * 0.6;
-        tg.add(tg2);
-        var tm2 = blade(tg2, leafA * (1 - 0.12 * Math.abs(st)), o.leafAsp || 1, 0);
-        kids.push({ g: tg2, m: tm2, sc: 1 });
+        put(0, yT, zT, st * 0.40, -(o.lift || 0.25) * 0.6, 1 - 0.12 * Math.abs(st));
       }
     } else {
-      var tm = blade(tg, leafA * 1.05, o.leafAsp || 1, 0);
-      kids.push({ g: tg, m: tm, sc: 1 });
+      put(0, yT, zT, 0, 0, 1.05);
     }
+    var blades = new T.Mesh(mergeGeos(parts), mat);
+    holder.add(blades);
 
-    var e = { pv: pv, holder: holder, rachis: rachis, kids: kids, tilt: tilt, a: o.a == null ? 0 : o.a, b: o.b == null ? 1 : o.b };
+    var e = { pv: pv, holder: holder, rachis: rachis, blades: blades, tilt: tilt,
+      a: o.a == null ? 0 : o.a, b: o.b == null ? 1 : o.b };
     e.set = function (k) {
       var on = k > 0.004;
       pv.visible = on;
@@ -531,11 +544,7 @@
       var open = sstep(0.1, 1, k);
       holder.rotation.x = lerp(tilt * 0.32, tilt, open);
       rachis.scale.set(0.5 + 0.5 * k, 0.25 + 0.75 * k, 0.5 + 0.5 * k);
-      for (var q = 0; q < kids.length; q++) {
-        var c = kids[q];
-        c.m.scale.setScalar(0.2 + 0.8 * k);
-        c.g.visible = k > 0.16;
-      }
+      blades.scale.setScalar(0.2 + 0.8 * k);
     };
     return e;
   }
