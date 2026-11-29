@@ -482,7 +482,7 @@
     if ('outputEncoding' in renderer && THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
     if (THREE.ACESFilmicToneMapping) {
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.0;
+      renderer.toneMappingExposure = 0.82;
     }
     if (renderer.shadowMap) {
       renderer.shadowMap.enabled = true;
@@ -720,8 +720,8 @@
     var view = { az: HOME.az, pol: HOME.pol, dist: HOME.dist };
     var tv = { az: HOME.az, pol: HOME.pol, dist: HOME.dist };
 
-    scene.add(new THREE.HemisphereLight(0xFFF3E4, 0xD2AE8A, 0.34));
-    var sun = new THREE.DirectionalLight(0xFFD9A0, 1.12);
+    scene.add(new THREE.HemisphereLight(0xFFF2E0, 0xCEA985, 0.26));
+    var sun = new THREE.DirectionalLight(0xFFD79A, 1.15);
     sun.position.set(4.4, 5.6, 3.6);
     try {
       sun.castShadow = true;
@@ -734,10 +734,10 @@
       if ('radius' in sun.shadow) sun.shadow.radius = 3;
     } catch (e) {}
     scene.add(sun);
-    var fill = new THREE.DirectionalLight(0xCFDDFF, 0.22);
+    var fill = new THREE.DirectionalLight(0xCFDDFF, 0.16);
     fill.position.set(-4.3, 3.1, -3.4);
     scene.add(fill);
-    var warmFill = new THREE.PointLight(0xFFC88E, 0.5, 11, 2);
+    var warmFill = new THREE.PointLight(0xFFC88E, 0.42, 11, 2);
     warmFill.position.set(0, 1.7, 0.2);
     scene.add(warmFill);
 
@@ -1300,7 +1300,7 @@
     });
 
     /* ── 기둥 · 링 · 전구 ── */
-    var colGeo = geo(new THREE.CylinderGeometry(0.098, 0.116, 1.62, 18));
+    var colGeo = geo(new THREE.CylinderGeometry(0.098, 0.116, 2.02, 18));
     var colMat = mat(0xFFFFFF, { map: marbleTex, roughness: 0.78 });
     var bulbMat = mat(0xFFE6B4, { emissive: 0xFFB863, emissiveIntensity: 0.9, roughness: 0.45 });
     var cords = [];
@@ -1313,11 +1313,11 @@
       bx(g, 0.34, 0.05, 0.34, MAT.cream2, 0, 0.025, 0);
       cy(g, 0.155, 0.185, 0.09, 20, MAT.cream2, 0, 0.09, 0);
       var shaft = new THREE.Mesh(colGeo, colMat);
-      shaft.position.y = 0.96;
+      shaft.position.y = 1.16;
       g.add(shaft);
-      cy(g, 0.15, 0.12, 0.06, 20, MAT.cream2, 0, 1.8, 0);
-      bx(g, 0.3, 0.06, 0.3, MAT.cream2, 0, 1.86, 0);
-      bx(g, 0.34, 0.035, 0.34, MAT.cream2, 0, 1.9, 0);
+      cy(g, 0.15, 0.12, 0.06, 20, MAT.cream2, 0, 2.2, 0);
+      bx(g, 0.3, 0.06, 0.3, MAT.cream2, 0, 2.26, 0);
+      bx(g, 0.34, 0.035, 0.34, MAT.cream2, 0, 2.3, 0);
       if (i % 2 === 0) {
         cy(g, 0.13, 0.1, 0.16, 14, MAT.terra, 0.22, 0.08, 0.06);
         for (var k = 0; k < 6; k++) {
@@ -1330,25 +1330,25 @@
 
     var ringBeam = new THREE.Mesh(TO(ROOM - 0.24, 0.045, 8, 96), MAT.woodD);
     ringBeam.rotation.x = Math.PI / 2;
-    ringBeam.position.y = 1.93;
+    ringBeam.position.y = 2.38;
     scene.add(ringBeam);
     var ringInner = new THREE.Mesh(TO(ROOM - 0.29, 0.012, 6, 96), MAT.brass);
     ringInner.rotation.x = Math.PI / 2;
-    ringInner.position.y = 1.895;
+    ringInner.position.y = 2.345;
     scene.add(ringInner);
 
     ANGLES.forEach(function (th, i) {
       var a = th + BAY / 2;
       var x = Math.sin(a) * (ROOM - 0.32), z = Math.cos(a) * (ROOM - 0.32);
-      cy(scene, 0.005, 0.005, 0.2, 6, MAT.ink, x, 1.83, z);
-      sp(scene, 0.05, bulbMat, x, 1.7, z, 1, 1.16, 1);
+      cy(scene, 0.005, 0.005, 0.26, 6, MAT.ink, x, 2.25, z);
+      sp(scene, 0.05, bulbMat, x, 2.1, z, 1, 1.16, 1);
       var gl = glowSprite(glowTex, 0.66, 0.66, 0.45, 0xFFC98A);
-      gl.position.set(x, 1.7, z);
+      gl.position.set(x, 2.1, z);
       scene.add(gl);
       if (i % 2 === 0) {
         for (var k = 0; k < 7; k++) {
           var t = k / 7;
-          leaf(scene, x + Math.sin(k * 1.7) * 0.07, 1.89 - t * 0.33, z + Math.cos(k * 1.3) * 0.07,
+          leaf(scene, x + Math.sin(k * 1.7) * 0.07, 2.34 - t * 0.33, z + Math.cos(k * 1.3) * 0.07,
             new THREE.Vector3(Math.sin(k * 1.7) * 0.6, -0.75, Math.cos(k * 1.3) * 0.6), 0.5, k);
         }
       }
@@ -2178,7 +2178,7 @@
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pts.size >= 2) {
         var d = dist2();
-        if (lastDist) tv.dist = clamp(tv.dist - (d - lastDist) * 0.02, 4.6, 10.2);
+        if (lastDist) tv.dist = clamp(tv.dist - (d - lastDist) * 0.02, 5.0, 11.0);
         lastDist = d;
         return;
       }
@@ -2204,7 +2204,7 @@
     canvas.addEventListener('pointerleave', function () { setHover(null); }, sig);
     canvas.addEventListener('wheel', function (e) {
       e.preventDefault();
-      tv.dist = clamp(tv.dist + e.deltaY * 0.004, 4.6, 10.2);
+      tv.dist = clamp(tv.dist + e.deltaY * 0.004, 5.0, 11.0);
       stopAuto();
     }, { passive: false, signal: ac.signal });
 
@@ -2297,8 +2297,8 @@
       view.dist += (tv.dist - view.dist) * Math.min(1, dt * 6);
 
       var aspect = camera.aspect || 1;
-      var needV = 2 * Math.atan(3.5 / (view.dist * aspect)) * 180 / Math.PI;
-      var fov = clamp(Math.max(42, needV * 1.05), 42, 74);
+      var needV = 2 * Math.atan(3.5 / (HOME.dist * aspect)) * 180 / Math.PI;
+      var fov = clamp(Math.max(42, needV * 1.05), 42, 68);
       if (Math.abs(camera.fov - fov) > 0.15) { camera.fov = fov; camera.updateProjectionMatrix(); }
 
       var sp2 = Math.sin(view.pol), cp = Math.cos(view.pol);
@@ -2454,7 +2454,7 @@
 
     return {
       focus: focus,
-      zoom: function (d) { tv.dist = clamp(tv.dist + d, 4.6, 10.2); stopAuto(); },
+      zoom: function (d) { tv.dist = clamp(tv.dist + d, 5.0, 11.0); stopAuto(); },
       reset: function () { tv.az = HOME.az; tv.pol = HOME.pol; tv.dist = HOME.dist; autoPause = 0; },
       setAuto: function (v) { auto = !!v; updateRotBtn(auto); },
       setLang: function (l) { lang_now = l; pillRefs.forEach(drawPill); },
