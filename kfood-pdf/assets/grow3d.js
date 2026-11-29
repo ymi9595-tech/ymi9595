@@ -70,7 +70,7 @@
     /* sheen along the midrib */
     var sh = x.createLinearGradient(W * 0.22, 0, W * 0.78, 0);
     sh.addColorStop(0, 'rgba(255,255,238,0)');
-    sh.addColorStop(0.5, 'rgba(255,255,232,' + (o.sheen == null ? 0.08 : o.sheen) + ')');
+    sh.addColorStop(0.5, 'rgba(255,255,232,' + (o.sheen == null ? 0.045 : o.sheen) + ')');
     sh.addColorStop(1, 'rgba(255,255,238,0)');
     x.fillStyle = sh; x.fillRect(0, 0, W, H);
 
@@ -116,9 +116,9 @@
       x.beginPath(); x.moveTo(cx, H); x.lineTo(cx, H * 0.05); x.stroke();
     }
     /* the base of a leaf sits in the plant's own shade */
-    var bs = x.createLinearGradient(0, H, 0, H * 0.72);
-    bs.addColorStop(0, 'rgba(26,44,16,0.34)'); bs.addColorStop(1, 'rgba(26,44,16,0)');
-    x.fillStyle = bs; x.fillRect(0, H * 0.72, W, H * 0.28);
+    var bs = x.createLinearGradient(0, H, 0, H * 0.50);
+    bs.addColorStop(0, 'rgba(22,40,14,0.46)'); bs.addColorStop(0.55, 'rgba(22,40,14,0.16)'); bs.addColorStop(1, 'rgba(22,40,14,0)');
+    x.fillStyle = bs; x.fillRect(0, H * 0.50, W, H * 0.50);
     /* darker rim: thicker tissue at the margin */
     var rim = x.createLinearGradient(0, 0, W, 0);
     rim.addColorStop(0, 'rgba(26,52,24,0.18)'); rim.addColorStop(0.07, 'rgba(26,52,24,0)');
@@ -2108,11 +2108,11 @@
 
   /* common palettes */
   var P = {
-    lightGreen: { base: '#cfe2a4', mid: '#8cc45a', tip: '#4f8a39', rib: 'rgba(212,232,168,0.80)', ribW: 0.030, ribFade: 0.50, vein: 'rgba(236,248,214,0.34)', veinN: 10 },
-    midGreen: { base: '#c3d894', mid: '#6fa845', tip: '#3f7233', rib: 'rgba(228,242,196,0.75)', ribW: 0.026, ribFade: 0.45, vein: 'rgba(226,242,200,0.30)', veinN: 9 },
+    lightGreen: { base: '#b0cc80', mid: '#8cc45a', tip: '#4f8a39', rib: 'rgba(212,232,168,0.80)', ribW: 0.030, ribFade: 0.50, vein: 'rgba(236,248,214,0.34)', veinN: 10 },
+    midGreen: { base: '#a8c479', mid: '#6fa845', tip: '#3f7233', rib: 'rgba(228,242,196,0.75)', ribW: 0.026, ribFade: 0.45, vein: 'rgba(226,242,200,0.30)', veinN: 9 },
     darkGreen: { base: '#a8c47c', mid: '#4f8339', tip: '#2c5626', rib: 'rgba(210,232,180,0.72)', ribW: 0.024, ribFade: 0.40, vein: 'rgba(200,226,170,0.26)', veinN: 9 },
     blueGreen: { base: '#b7cfae', mid: '#5d8f6f', tip: '#3a6350', rib: 'rgba(226,240,226,0.60)', ribW: 0.022, ribFade: 0.40, vein: 'rgba(220,238,220,0.24)', veinN: 8 },
-    napa: { base: '#cfe2a2', mid: '#84b257', tip: '#4e7f3a', rib: 'rgba(246,250,232,0.92)', ribW: 0.050, ribFade: 0.50, vein: 'rgba(238,248,220,0.34)', veinN: 8, sheen: 0.05 },
+    napa: { base: '#a9c67e', mid: '#84b257', tip: '#4e7f3a', rib: 'rgba(246,250,232,0.92)', ribW: 0.050, ribFade: 0.50, vein: 'rgba(238,248,220,0.34)', veinN: 8, sheen: 0.05 },
     chard: { base: '#dbe8b0', mid: '#4e8a46', tip: '#2f6234', rib: 'rgba(206,72,58,0.92)', ribW: 0.055, ribFade: 0.62, vein: 'rgba(212,110,96,0.30)', veinN: 9 },
     spinach: { base: '#c6d9a0', mid: '#3f7a4a', tip: '#25502e', rib: 'rgba(206,158,168,0.62)', ribW: 0.026, ribFade: 0.48, vein: 'rgba(190,214,168,0.28)', veinN: 9 },
     perilla: { base: '#b9d090', mid: '#4f8a46', tip: '#2f5f2c', rib: 'rgba(214,232,186,0.62)', ribW: 0.024, ribFade: 0.42, vein: 'rgba(206,228,180,0.28)', veinN: 9 },
