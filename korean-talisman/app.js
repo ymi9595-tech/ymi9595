@@ -81,21 +81,21 @@
 
   /* ---------------------------------------------------------------- palette */
   var PAPERS = [
-    { id: 'ivory',   base: '#F6EEDA', light: '#FCF7EA', deep: '#E9DABB', ink: '#2C2420', soft: 'rgba(44,36,32,.66)', dark: false,
+    { id: 'ivory',   base: '#F6EEDA', light: '#FCF7EA', deep: '#E9DABB', ink: '#2C2420', soft: 'rgba(44,36,32,.66)', dark: false, foilK: 1.0,
       name: { en: 'Ivory hanji', ko: '미색 한지', ja: '生成り', zh: '米白' } },
-    { id: 'white',   base: '#FBF8F0', light: '#FFFEFB', deep: '#EEE7D8', ink: '#262220', soft: 'rgba(38,34,32,.62)', dark: false,
+    { id: 'white',   base: '#FBF8F0', light: '#FFFEFB', deep: '#EEE7D8', ink: '#262220', soft: 'rgba(38,34,32,.62)', dark: false, foilK: 1.0,
       name: { en: 'White paper', ko: '백지', ja: '白', zh: '白纸' } },
-    { id: 'ochre',   base: '#F0DFB4', light: '#F9EED2', deep: '#DDC48C', ink: '#382B18', soft: 'rgba(56,43,24,.66)', dark: false,
+    { id: 'ochre',   base: '#F0DFB4', light: '#F9EED2', deep: '#DDC48C', ink: '#382B18', soft: 'rgba(56,43,24,.66)', dark: false, foilK: 0.68,
       name: { en: 'Golden hanji', ko: '황지', ja: '黄土', zh: '黄纸' } },
-    { id: 'blush',   base: '#F2D9D0', light: '#FCEAE3', deep: '#E2BFB2', ink: '#47292A', soft: 'rgba(71,41,42,.64)', dark: false,
+    { id: 'blush',   base: '#F2D9D0', light: '#FCEAE3', deep: '#E2BFB2', ink: '#47292A', soft: 'rgba(71,41,42,.64)', dark: false, foilK: 0.9,
       name: { en: 'Peach hanji', ko: '연분홍 한지', ja: '桃色', zh: '桃粉' } },
-    { id: 'crimson', base: '#B93B2E', light: '#C9483A', deep: '#9A2F24', ink: '#FBF1DE', soft: 'rgba(251,241,222,.7)', dark: true,
+    { id: 'crimson', base: '#B93B2E', light: '#C9483A', deep: '#9A2F24', ink: '#FBF1DE', soft: 'rgba(251,241,222,.7)', dark: true, foilK: 1.12,
       name: { en: 'Crimson', ko: '다홍지', ja: '緋色', zh: '朱红' } },
-    { id: 'indigo',  base: '#2E4A69', light: '#3A577A', deep: '#22374C', ink: '#F3E9D2', soft: 'rgba(243,233,210,.68)', dark: true,
+    { id: 'indigo',  base: '#2E4A69', light: '#3A577A', deep: '#22374C', ink: '#F3E9D2', soft: 'rgba(243,233,210,.68)', dark: true, foilK: 1.1,
       name: { en: 'Indigo', ko: '쪽빛', ja: '藍', zh: '靛蓝' } },
-    { id: 'jade',    base: '#3E6B58', light: '#4C7C67', deep: '#2E5243', ink: '#F4EBD8', soft: 'rgba(244,235,216,.68)', dark: true,
+    { id: 'jade',    base: '#3E6B58', light: '#4C7C67', deep: '#2E5243', ink: '#F4EBD8', soft: 'rgba(244,235,216,.68)', dark: true, foilK: 1.1,
       name: { en: 'Jade', ko: '옥색', ja: '青磁', zh: '玉色' } },
-    { id: 'ink',     base: '#262430', light: '#33303C', deep: '#191720', ink: '#EADFC6', soft: 'rgba(234,223,198,.66)', dark: true,
+    { id: 'ink',     base: '#262430', light: '#33303C', deep: '#191720', ink: '#EADFC6', soft: 'rgba(234,223,198,.66)', dark: true, foilK: 1.14,
       name: { en: 'Ink black', ko: '먹지', ja: '墨', zh: '墨黑' } }
   ];
   var PAPER = {};
@@ -413,15 +413,27 @@
   }
 
   /* ------------------------------------------------------------------ foil */
-  function foilStyle(c, f) {
+  /* the same foil reads differently on a light, a golden or a dark sheet */
+  function shade(hex, k) {
+    var h = hex.replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var r = Math.round(clamp(parseInt(h.slice(0, 2), 16) * k, 0, 255));
+    var g = Math.round(clamp(parseInt(h.slice(2, 4), 16) * k, 0, 255));
+    var b = Math.round(clamp(parseInt(h.slice(4, 6), 16) * k, 0, 255));
+    return 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
+
+  function foilStyle(c, f, paper) {
+    var k = (paper && paper.foilK) || 1;
     var g = c.createLinearGradient(40, 24, W - 70, H - 30);
-    g.addColorStop(0.00, f.hi);
-    g.addColorStop(0.16, f.from);
-    g.addColorStop(0.34, f.mid);
-    g.addColorStop(0.50, f.from);
-    g.addColorStop(0.68, f.mid);
-    g.addColorStop(0.86, f.to);
-    g.addColorStop(1.00, f.from);
+    var hi = k > 1 ? '#FFFFFF' : shade(f.hi, k);
+    g.addColorStop(0.00, hi);
+    g.addColorStop(0.16, shade(f.from, k));
+    g.addColorStop(0.34, shade(f.mid, k));
+    g.addColorStop(0.50, shade(f.from, k));
+    g.addColorStop(0.68, shade(f.mid, k));
+    g.addColorStop(0.86, shade(f.to, k));
+    g.addColorStop(1.00, shade(f.from, k));
     return g;
   }
 
@@ -843,8 +855,8 @@
   };
 
   /* ------------------------------------------------------------------ frame */
-  function drawFrame(c, f) {
-    var grad = foilStyle(c, f);
+  function drawFrame(c, f, paper) {
+    var grad = foilStyle(c, f, paper);
     c.save();
     c.lineJoin = 'round';
 
@@ -1042,9 +1054,9 @@
     c.fillRect(0, 0, W, H);
 
     /* ---- frame ---- */
-    drawFrame(c, foil);
+    drawFrame(c, foil, paper);
 
-    var foilGrad = foilStyle(c, foil);
+    var foilGrad = foilStyle(c, foil, paper);
     var ink = paper.ink;
     var soft = paper.soft;
     var emboss = paper.dark ? 'rgba(0,0,0,.30)' : 'rgba(60,40,20,.16)';
@@ -1264,9 +1276,9 @@
     c.drawImage(paperTexture(paper), 0, 0);
     c.restore();
 
-    drawFrame(c, foil);
+    drawFrame(c, foil, paper);
 
-    var foilGrad = foilStyle(c, foil);
+    var foilGrad = foilStyle(c, foil, paper);
     var ink = paper.ink;
     var soft = paper.soft;
 
