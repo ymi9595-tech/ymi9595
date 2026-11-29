@@ -39,6 +39,7 @@
     { slug: 'hanok-lantern',     name: 'Wish Before It Flies',   glyph: '등' },
     { slug: 'korea-vibe',        name: 'Jeong 4-in-1',           glyph: '정' },
     { slug: 'korean-fortune',    name: 'Korean Fortune Card',    glyph: '복' },
+    { slug: 'korean-talisman',   name: 'Korean Folk Talisman',   glyph: '符' },
     { slug: 'modern-seoul',      name: 'Modern Seoul Playbook',  glyph: '서' },
     { slug: 'korea-5day-mission', name: 'Korea 5-Day Journey',   glyph: '길' },
     { slug: 'korean-mood',       name: 'Korean Mood Cards',      glyph: '달' },
