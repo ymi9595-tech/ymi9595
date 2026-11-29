@@ -588,9 +588,6 @@ html[lang="ko"] .brand-text small{letter-spacing:-.01em}
   .brand-text small{display:none}
   .danbi-back .danbi-back-tx{display:none}
   .danbi-back{padding:8px;width:34px;height:34px;justify-content:center;border-radius:50%}
-  .top-btn{padding:0;width:34px;height:34px;justify-content:center;border-radius:50%}
-  .top-btn--install{padding:0}
-  .top-btn .top-btn-tx{display:none}
   .tabs{top:59px;gap:6px;padding:8px 0 10px}
   .tab{padding:6px 11px 6px 7px;gap:7px}
   .tab-ico{width:26px;height:26px;border-radius:9px}
@@ -605,6 +602,11 @@ html[lang="ko"] .brand-text small{letter-spacing:-.01em}
   .mem-front .mem-glyph{font-size:16px}
   .controls{gap:11px}
   .ctrl-block{padding:12px 13px}
+}
+@media (max-width:680px){
+  .top-btn{padding:0;width:34px;height:34px;justify-content:center;border-radius:50%}
+  .top-btn--install{padding:0}
+  .top-btn .top-btn-tx{display:none}
 }
 @media (max-width:430px){
   .top{gap:8px}
