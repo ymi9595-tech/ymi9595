@@ -717,7 +717,7 @@
     paint: function (P) {
       var c = P.c, skin = P.skin, a = c.a, b = c.b, g = c.c;
 
-      var dressD = 'M200 144c-17 0-30 6-33 17-3 14-4 34-4 56 1 18 2 34 2 52-1 44-1 108-1 152 0 24 0 44 1 58h70c1-14 1-34 1-58 0-44 0-108-1-152 0-18 1-34 2-52 0-22-1-42-4-56-3-11-16-17-33-17z';
+      var dressD = 'M200 144c-17 0-30 6-33 17-3 14-4 34-4 56 1 18 2 34 2 52-1 44-1 110-1 158 0 30 0 56 1 74h70c1-18 1-44 1-74 0-48 0-114-1-158 0-18 1-34 2-52 0-22-1-42-4-56-3-11-16-17-33-17z';
       var dress = '<path d="' + dressD + '" fill="url(#tw-a)"/>' +
         '<clipPath id="tw-clip"><path d="' + dressD + '"/></clipPath>' +
         '<g clip-path="url(#tw-clip)">' +
@@ -730,7 +730,7 @@
         '</g>' +
         /* gold piping down the slit and hem */
         '<path d="M236 400v148" stroke="url(#tw-g)" stroke-width="2"/>' +
-        '<path d="M165 516h70" stroke="url(#tw-g)" stroke-width="2" opacity=".8"/>';
+        '<path d="M166 552h68" stroke="url(#tw-g)" stroke-width="2" opacity=".8"/>';
 
       /* diagonal placket with frog buttons */
       var placket = '<path d="M200 152c-8 0-14 2-17 6 6 26 12 62 15 96 1 6 2 8 4 8" fill="none" stroke="url(#tw-g)" stroke-width="2.4"/>' +
@@ -764,11 +764,11 @@
     headwear: function (c) {
       var g = c.b;
       return '<g>' +
-        '<path d="M214 122c14-2 24 2 28 10" stroke="' + shade(g, -10) + '" stroke-width="2.4" fill="none"/>' +
-        '<path d="M240 132c4-2 8 0 9 4" stroke="' + shade(g, -10) + '" stroke-width="2" fill="none"/>' +
-        '<circle cx="250" cy="140" r="3.4" fill="' + shade(g, 10) + '"/>' +
-        '<circle cx="242" cy="128" r="5" fill="' + shade(g, 26) + '" stroke="' + shade(g, -14) + '" stroke-width="1"/>' +
-        '<path d="M238 128h8" stroke="' + shade(g, -30) + '" stroke-width=".8"/>' +
+        '<path d="M206 102c8-4 15-3 19 3" stroke="' + shade(g, -12) + '" stroke-width="2.2" fill="none"/>' +
+        '<path d="M226 108c3 3 4 7 3 10" stroke="' + shade(g, -12) + '" stroke-width="1.4" fill="none"/>' +
+        '<circle cx="229" cy="121" r="2.8" fill="' + shade(g, 8) + '"/>' +
+        '<circle cx="224" cy="100" r="4.4" fill="' + shade(g, 24) + '" stroke="' + shade(g, -14) + '" stroke-width="1"/>' +
+        '<path d="M220 100h8" stroke="' + shade(g, -30) + '" stroke-width=".8"/>' +
         '</g>';
     },
     prop: function (c) {
