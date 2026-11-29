@@ -813,8 +813,8 @@
     /* soil surface: a low mound and crumbs */
     var R = rng(root ? 401 : 307), i;
     /* a shallow crest of loose soil at the planting point */
-    var crest = new T.Mesh(ellip(root ? 0.30 : 0.34, 1.0, 0.12, 0.8, 20, 10), soilM);
-    crest.position.set(0, -0.028, root ? zSection + 0.03 : 0);
+    var crest = new T.Mesh(ellip(root ? 0.22 : 0.34, 1.0, 0.10, 0.7, 20, 10), soilM);
+    crest.position.set(0, -0.030, root ? zSection - 0.04 : 0);
     g.add(crest);
     var crumbs = new T.Group();
     var cN = 40;
