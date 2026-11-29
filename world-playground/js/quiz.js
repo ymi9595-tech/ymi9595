@@ -279,7 +279,7 @@
       '<b>' + (WP.lang === 'ko' ? '여덟 나라를 짝지어 보세요' : 'Pair each country with its landmark') + '</b>' +
       '<span>· ' + (WP.lang === 'ko' ? '움직임' : 'moves') + ' <b id="memMoves">' + mem.moves + '</b></span>' +
       '<span>· <b id="memTime">' + timeText() + '</b></span>' +
-      '<span>· ' + mem.matched + '/' + PAIRS.length + '</span></div>';
+      '<span>· <b id="memMatched">' + mem.matched + '</b>/' + PAIRS.length + '</span></div>';
 
     var cards = mem.deck.map(function (c, i) {
       var isOpen = mem.open.indexOf(i) !== -1 || c.matched;
@@ -334,6 +334,8 @@
       if (a.pair === b.pair && a.side !== b.side) {
         a.matched = b.matched = true;
         mem.matched++;
+        var mEl = WP.q('#memMatched');
+        if (mEl) mEl.textContent = mem.matched;
         setTimeout(function () {
           WP.qa('.mem-card').forEach(function (n) {
             var k = parseInt(n.getAttribute('data-i'), 10);
