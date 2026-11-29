@@ -14,6 +14,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./farmcal.css">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -881,11 +882,17 @@
       <button class="toggle" id="favOnly" type="button" aria-pressed="false">
         <span class="star" aria-hidden="true">★</span> 별표 찜만 보기
       </button>
-      <button class="pwa-add" id="pwaBtn" type="button" aria-haspopup="dialog">
-        <span class="em" aria-hidden="true">📱</span>
-        <span class="pwa-tx pwa-tx-l">홈 화면에 추가</span>
-        <span class="pwa-tx pwa-tx-s">홈 화면 추가</span>
+      <div class="head-acts">
+      <button class="share-btn" id="shareBtn" type="button">
+        <span class="em" aria-hidden="true">🔗</span>
+        <span class="share-tx">공유하기</span>
       </button>
+      <button class="pwa-add" id="pwaBtn" type="button" aria-haspopup="dialog">
+        <span class="em" aria-hidden="true">📲</span>
+        <span class="pwa-tx pwa-tx-l">바탕화면 추가</span>
+        <span class="pwa-tx pwa-tx-s">바탕화면</span>
+      </button>
+      </div>
     </div>
   </header>
 
@@ -907,6 +914,12 @@
     </button>
     <button class="view-tab" type="button" role="tab" id="tabActs" data-view="activities" aria-selected="false" aria-controls="actView" tabindex="-1">
       <span class="em" aria-hidden="true">🗺️</span>내 활동 현황<span class="vcount" data-c="activities" hidden>0</span>
+    </button>
+    <button class="view-tab" type="button" role="tab" id="tabFarmcal" data-view="farmcal" aria-selected="false" aria-controls="farmcalView" tabindex="-1">
+      <span class="em" aria-hidden="true">📅</span>농사달력
+    </button>
+    <button class="view-tab" type="button" role="tab" id="tabAgro" data-view="agroai" aria-selected="false" aria-controls="agroaiView" tabindex="-1">
+      <span class="em" aria-hidden="true">🌾</span>농업사이트·AI
     </button>
   </nav>
 
@@ -1093,6 +1106,70 @@
       <div class="loading"><span class="sp" aria-hidden="true"></span>활동 현황을 불러오는 중…</div>
     </div>
   </div><!-- /actView -->
+
+  <!-- ══ 📅 농사달력 ══════════════════════════════ -->
+  <div class="view" id="farmcalView" role="tabpanel" aria-labelledby="tabFarmcal" hidden>
+    <section class="fc-hero">
+      <span class="fc-kicker">🌱 안성 · 중부지방 · 노지재배 기준</span>
+      <h2>📅 안성·중부지방 농사달력</h2>
+      <p>보내주신 인쇄물 3장(<b>과수·특용수 11종</b> · <b>노지 나물 15종</b> · <b>밭작물 13종</b>)을 그대로 옮겼습니다. 달을 고르면 그 달에 할 일만 모아 보여 드리고, 카드는 그 달에 할 일이 없는 작물을 흐리게 표시합니다.</p>
+      <div class="fc-legend" aria-hidden="true">
+        <span class="fc-lg"><i style="background:#8E74B8"></i>전정</span>
+        <span class="fc-lg"><i style="background:#DE8FA6"></i>꽃관리</span>
+        <span class="fc-lg"><i style="background:#DE9A54"></i>열매솎기</span>
+        <span class="fc-lg"><i style="background:#D9B94C"></i>봉지씌우기</span>
+        <span class="fc-lg"><i style="background:#6B96C2"></i>삽목</span>
+        <span class="fc-lg"><i style="background:#84AF7C"></i>약제 살포</span>
+        <span class="fc-lg"><i style="background:#A98457"></i>파종·정식</span>
+        <span class="fc-lg"><i style="background:#BF5A4E"></i>수확</span>
+      </div>
+    </section>
+
+    <section class="fc-filter" aria-label="작물군과 달 고르기">
+      <div class="fc-filter-row">
+        <span class="fc-flab">작물군</span>
+        <div class="fc-chips">
+          <button class="fc-chip" type="button" data-group="all" aria-pressed="true">전체</button>
+          <button class="fc-chip" type="button" data-group="fruit" aria-pressed="false">🍑 과수·특용수<span class="n">11</span></button>
+          <button class="fc-chip" type="button" data-group="namul" aria-pressed="false">🌿 노지 나물<span class="n">15</span></button>
+          <button class="fc-chip" type="button" data-group="field" aria-pressed="false">🥬 밭작물<span class="n">13</span></button>
+        </div>
+      </div>
+      <div class="fc-filter-row">
+        <span class="fc-flab">달</span>
+        <div class="fc-months-wrap">
+          <div class="fc-chips">
+            <button class="fc-chip m" type="button" data-any="1" aria-pressed="false">전체</button>
+            <button class="fc-chip m" type="button" data-month="1" aria-pressed="false">1월</button>
+            <button class="fc-chip m" type="button" data-month="2" aria-pressed="false">2월</button>
+            <button class="fc-chip m" type="button" data-month="3" aria-pressed="false">3월</button>
+            <button class="fc-chip m" type="button" data-month="4" aria-pressed="false">4월</button>
+            <button class="fc-chip m" type="button" data-month="5" aria-pressed="false">5월</button>
+            <button class="fc-chip m" type="button" data-month="6" aria-pressed="false">6월</button>
+            <button class="fc-chip m" type="button" data-month="7" aria-pressed="false">7월</button>
+            <button class="fc-chip m" type="button" data-month="8" aria-pressed="false">8월</button>
+            <button class="fc-chip m" type="button" data-month="9" aria-pressed="false">9월</button>
+            <button class="fc-chip m" type="button" data-month="10" aria-pressed="false">10월</button>
+            <button class="fc-chip m" type="button" data-month="11" aria-pressed="false">11월</button>
+            <button class="fc-chip m" type="button" data-month="12" aria-pressed="false">12월</button>
+          </div>
+        </div>
+      </div>
+      <p class="fc-hint">띠의 색은 1월부터 12월까지의 작업 시기입니다. 같은 달을 한 번 더 누르면 12개월 달력이 처음처럼 모두 보입니다.</p>
+    </section>
+
+    <div id="fcBody"><div class="loading"><span class="sp" aria-hidden="true"></span>달력을 펼치는 중…</div></div>
+  </div><!-- /farmcalView -->
+
+  <!-- ══ 🌾 농업사이트·AI 가이드 ═════════════════════ -->
+  <div class="view" id="agroaiView" role="tabpanel" aria-labelledby="tabAgro" hidden>
+    <section class="fc-hero">
+      <span class="fc-kicker">🌾 공식 사이트 · AI 활용</span>
+      <h2>🌾 농업사이트 · AI 가이드</h2>
+      <p>농사 정보를 찾는 공식 사이트와, 그 정보를 <b>AI로 내 농장 일에 쓰는 방법</b>을 한 번에 모았습니다. 복사용 프롬프트 5개는 <b>📋 복사</b> 버튼으로 바로 붙여 넣을 수 있습니다.</p>
+    </section>
+    <div id="agBody"><div class="loading"><span class="sp" aria-hidden="true"></span>가이드를 펼치는 중…</div></div>
+  </div><!-- /agroaiView -->
 
   <footer class="page-foot" id="pageFoot">단비랩 Idea Vault</footer>
 </div>
@@ -3263,6 +3340,8 @@
 })();
 </script>
 
+<script src="./farmcal.js"></script>
+
 <script>
 /* ── 보기 전환 (아이디어 창고 ↔ 내 스크랩) ───────────────── */
 (function () {
@@ -3275,9 +3354,15 @@
     todos: document.getElementById('todoView'),
     drawer: document.getElementById('drawerView'),
     reports: document.getElementById('reportsView'),
-    activities: document.getElementById('actView')
+    activities: document.getElementById('actView'),
+    farmcal: document.getElementById('farmcalView'),
+    agroai: document.getElementById('agroaiView')
   };
   if (!tabs.length) return;
+
+  /* 주소 끝(#farmcal · #agroai)으로 탭을 바로 열 수 있게 합니다. */
+  var HASH = { farmcal: 'farmcal', agroai: 'agroai', agriai: 'agroai' };
+  function nameHash(v) { return v === 'ideas' ? '' : '#' + v; }
 
   function set(v, focusTab) {
     if (!views[v]) v = 'ideas';
@@ -3293,7 +3378,13 @@
     document.body.dataset.view = v;
     document.body.classList.toggle('view-ideas', v === 'ideas');
     try { localStorage.setItem(KEY, v); } catch (e) {}
-    var hook = { scraps: '__scrapsShown', todos: '__todoShown', drawer: '__drawerShown', reports: '__reportShown', activities: '__actsShown' }[v];
+    try {
+      var want = nameHash(v);
+      if ((location.hash || '') !== want) {
+        history.replaceState(null, '', location.pathname + location.search + want);
+      }
+    } catch (e) {}
+    var hook = { scraps: '__scrapsShown', todos: '__todoShown', drawer: '__drawerShown', reports: '__reportShown', activities: '__actsShown', farmcal: '__farmcalShown', agroai: '__agroaiShown' }[v];
     if (hook && typeof window[hook] === 'function') window[hook]();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -3314,6 +3405,12 @@
     var s = localStorage.getItem(KEY);
     if (s && views[s]) saved = s;
   } catch (e) {}
+  var fromHash = HASH[(location.hash || '').replace('#', '')];
+  if (fromHash && views[fromHash]) saved = fromHash;
+  window.addEventListener('hashchange', function () {
+    var v = HASH[(location.hash || '').replace('#', '')];
+    if (v && views[v] && document.body.dataset.view !== v) set(v);
+  });
   set(saved);
 })();
 </script>
@@ -3501,6 +3598,66 @@
       }).catch(function () {});
     });
   }
+})();
+</script>
+
+<script>
+/* ── 공유하기 — 모바일은 공유 시트, 그 밖에는 링크 복사 ─────── */
+(function () {
+  'use strict';
+  var btn = document.getElementById('shareBtn');
+  if (!btn) return;
+
+  var NAME = {
+    ideas: '아이디어 창고', scraps: '내 스크랩', todos: '할 일', drawer: '복사 서랍',
+    reports: '일일 결산', activities: '내 활동 현황',
+    farmcal: '안성·중부지방 농사달력', agroai: '농업사이트·AI 가이드'
+  };
+
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('on'); }, 1900);
+  }
+
+  function copy(text, done) {
+    function legacy() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, legacy);
+    } else legacy();
+  }
+
+  btn.addEventListener('click', function () {
+    var view = document.body.dataset.view || 'ideas';
+    var name = NAME[view] || '아이디어 창고';
+    var title = '나만의 아이디어 창고 · ' + name;
+    var url = location.href;
+
+    if (navigator.share) {
+      navigator.share({ title: title, text: '단비랩 ' + name, url: url }).catch(function () {});
+      return;
+    }
+    copy(url, function (ok) {
+      toast(ok ? '링크가 복사되었어요!' : '주소창의 주소를 복사해 주세요');
+    });
+  });
 })();
 </script>
 </body>

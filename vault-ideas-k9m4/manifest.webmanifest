@@ -1,7 +1,7 @@
 {
   "name": "나만의 아이디어 창고",
   "short_name": "아이디어 창고",
-  "description": "매일 아침 자동으로 모은 사업 아이디어 — 분야별로 골라 보고, 별표를 누르면 실행 메모장에 담깁니다.",
+  "description": "매일 아침 자동으로 모은 사업 아이디어와 안성·중부지방 농사달력, 농업사이트·AI 가이드를 한 곳에서 봅니다.",
   "id": "/ymi9595/vault-ideas-k9m4/",
   "start_url": "./",
   "scope": "./",
@@ -11,7 +11,7 @@
   "theme_color": "#FBF6EE",
   "lang": "ko",
   "dir": "ltr",
-  "categories": ["productivity", "business"],
+  "categories": ["productivity", "business", "lifestyle"],
   "icons": [
     {
       "src": "icon-192.png",
@@ -26,7 +26,7 @@
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
