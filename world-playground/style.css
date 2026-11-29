@@ -94,8 +94,8 @@ img,svg{display:block;max-width:100%}
 .top-btn:hover{background:#fff;border-color:rgba(255,126,95,.45);color:var(--ink);transform:translateY(-1px)}
 .top-btn:active{transform:translateY(0)}
 .top-btn:focus-visible{outline:2px solid rgba(255,126,95,.55);outline-offset:2px}
-.top-btn-ico{display:grid;place-items:center;width:15px;height:15px;flex:none;color:currentColor;opacity:.9}
-.top-btn-ico svg{width:15px;height:15px}
+.top-btn-ico{display:grid;place-items:center;width:16px;height:16px;flex:none;color:currentColor;opacity:.9}
+.top-btn-ico svg{width:16px;height:16px}
 .top-btn--install{
   color:#fff;border-color:transparent;
   background:linear-gradient(145deg,#FFA98A,#F4704C);
