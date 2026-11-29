@@ -99,7 +99,9 @@ const UI = {
     bookAlso: '책 더 보기',
     countryKR: '한국',
     countryJP: '일본',
-    countrySG: '싱가포르'
+    countrySG: '싱가포르',
+    countryTW: '대만',
+    countryVN: '베트남',
   },
   en: {
     brand: 'Go Now?',
@@ -180,7 +182,9 @@ const UI = {
     bookAlso: 'More books',
     countryKR: 'Korea',
     countryJP: 'Japan',
-    countrySG: 'Singapore'
+    countrySG: 'Singapore',
+    countryTW: 'Taiwan',
+    countryVN: 'Vietnam',
   }
 };
 

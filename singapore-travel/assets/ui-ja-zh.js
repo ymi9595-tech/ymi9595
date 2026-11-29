@@ -122,6 +122,8 @@
       countryKR: '韓国',
       countryJP: '日本',
       countrySG: 'シンガポール',
+      countryTW: '台湾',
+      countryVN: 'ベトナム',
       ariaCountry: '国を選ぶ'
     },
     zh: {
@@ -238,6 +240,8 @@
       countryKR: '韩国',
       countryJP: '日本',
       countrySG: '新加坡',
+      countryTW: '台湾',
+      countryVN: '越南',
       ariaCountry: '选择国家'
     }
   });

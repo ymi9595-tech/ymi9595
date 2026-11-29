@@ -1,0 +1,122 @@
+{
+  "city:taipei": {
+    "budget": {
+      "ko": "1인 NT$1,600~1,900 — 지하철·버스 150, 101 전망대 600, 식사·야시장 700, 간식·차 300 안팎",
+      "en": "NT$1,600–1,900 a head — NT$150 for the MRT and buses, NT$600 for the 101 observatory, NT$700 of meals and night market, NT$300 of snacks and tea"
+    },
+    "back": {
+      "ko": "지하철은 자정 무렵까지 다닙니다. 공항으로 갈 때는 타이베이역에서 공항철도(A1)를 타면 35~50분, NT$150입니다.",
+      "en": "Trains run until around midnight. For the airport, the Airport MRT leaves Taipei Main (A1) every few minutes: 35–50 minutes, NT$150."
+    }
+  },
+  "city:jiufen": {
+    "budget": {
+      "ko": "1인 NT$900~1,200 — 기차·버스 300, 핑시선 1일권 80, 천등 250, 식사 400 안팎",
+      "en": "NT$900–1,200 a head — NT$300 for trains and buses, NT$80 for the Pingxi pass, NT$250 for a lantern, NT$400 of food"
+    },
+    "back": {
+      "ko": "루이팡발 타이베이행 구간차는 20시대에 두세 대, 21시대 막차가 있습니다. 놓치면 지룽을 거쳐 가는 버스가 23시 전후까지 있습니다.",
+      "en": "Two or three locals leave Ruifang for Taipei around eight, with a last one near nine. If you miss it, buses via Keelung run until about eleven."
+    }
+  },
+  "city:taichung": {
+    "budget": {
+      "ko": "1인 NT$2,300~2,600 — 고속철 왕복 1,400, 시내 버스 100, 가오메이 택시 450(나눠 타면 1인 150), 식사·야시장 600",
+      "en": "NT$2,300–2,600 a head — NT$1,400 return on the high-speed rail, NT$100 of city buses, NT$450 for the Gaomei taxi (NT$150 each if shared), NT$600 of food"
+    },
+    "back": {
+      "ko": "타이베이행 고속철 막차는 타이중역 22시 30분 무렵입니다. 펑자에서 고속철역까지 버스로 40분을 잡으세요.",
+      "en": "The last high-speed train to Taipei leaves Taichung around 22:30. Allow forty minutes by bus from Fengjia to the HSR station."
+    }
+  },
+  "city:kaohsiung": {
+    "budget": {
+      "ko": "1인 NT$2,600~3,000 — 고속철 왕복 2,980은 별도, 시내 교통·페리 200, 영사관 99, 식사 700 안팎",
+      "en": "NT$2,600–3,000 a head on the ground — NT$2,980 for the return high-speed rail is separate — with NT$200 of transport and ferry, NT$99 for the consulate, NT$700 of food"
+    },
+    "back": {
+      "ko": "타이베이행 고속철 막차는 左營 22시 전후입니다. 시내 지하철은 23시 30분 무렵까지.",
+      "en": "The last high-speed train to Taipei leaves Zuoying around ten; the city MRT runs until about 23:30."
+    }
+  },
+  "city:hualien": {
+    "budget": {
+      "ko": "1인 NT$1,500~1,800 — 기차 왕복 880, 310번 버스 100, 식사·야시장 600, 입장료 거의 없음",
+      "en": "NT$1,500–1,800 a head — NT$880 return by train, NT$100 for bus 310, NT$600 of food, almost no admission fees"
+    },
+    "back": {
+      "ko": "화롄발 타이베이행 막차는 20시 전후입니다. 하루 묵는다면 다음 날 아침 칭수이 절벽으로 이어가세요.",
+      "en": "The last train from Hualien to Taipei goes around eight. If you stay the night, go on to Qingshui Cliff in the morning."
+    }
+  },
+  "theme:first": {
+    "budget": {
+      "ko": "1인 NT$1,700~2,000 — 고궁 350, 101 600, 지하철·식사 800 안팎",
+      "en": "NT$1,700–2,000 a head — NT$350 for the Palace Museum, NT$600 for 101, NT$800 of transport and food"
+    },
+    "back": {
+      "ko": "라오허에서 쑹산선으로 20분이면 타이베이역입니다. 막차는 자정 무렵.",
+      "en": "Twenty minutes on the Songshan line from Raohe to Taipei Main; trains until around midnight."
+    }
+  },
+  "theme:nightmarket": {
+    "budget": {
+      "ko": "1인 NT$700~900 — 네 곳에서 나눠 먹고 지하철로 이동합니다",
+      "en": "NT$700–900 a head — four markets, four small meals, all by MRT"
+    },
+    "back": {
+      "ko": "스린에서 劍潭역 紅線으로 4정거장. 야시장은 자정까지 하지만 22시 이후에는 노점이 줄어듭니다.",
+      "en": "Four stops on the Red line from Jiantan. Markets stay open to midnight, but stalls thin out after ten."
+    }
+  },
+  "theme:tea": {
+    "budget": {
+      "ko": "1인 NT$900~1,200 — 차 두 번 600, 곤돌라 120, 식사 300 안팎",
+      "en": "NT$900–1,200 a head — NT$600 for two teas, NT$120 for the gondola, NT$300 of food"
+    },
+    "back": {
+      "ko": "마오콩 곤돌라 막차는 21시 전후입니다. 19시 30분에는 내려오세요.",
+      "en": "The last gondola down from Maokong is around nine — start down by 19:30."
+    }
+  },
+  "theme:lantern": {
+    "budget": {
+      "ko": "1인 NT$800~1,000 — 기차·버스 300, 천등 250, 식사 400 안팎",
+      "en": "NT$800–1,000 a head — NT$300 of trains and buses, NT$250 for the lantern, NT$400 of food"
+    },
+    "back": {
+      "ko": "지우펀발 타이베이행 버스(1062)는 21시 전후까지, 루이팡발 기차는 22시 전후까지 있습니다.",
+      "en": "Buses from Jiufen to Taipei (1062) run until about nine; trains from Ruifang until about ten."
+    }
+  },
+  "theme:hotspring": {
+    "budget": {
+      "ko": "1인 NT$600~1,200 — 대중탕 60~100 또는 프라이빗 800부터, 식사 300",
+      "en": "NT$600–1,200 a head — NT$60–100 for a public bath or from NT$800 private, NT$300 of food"
+    },
+    "back": {
+      "ko": "新北投역에서 北投역으로 한 정거장, 타이베이역까지 30분. 막차는 자정 무렵입니다.",
+      "en": "One stop from Xinbeitou to Beitou, then thirty minutes to Taipei Main; trains until around midnight."
+    }
+  },
+  "theme:harbour": {
+    "budget": {
+      "ko": "1인 NT$800~1,000 — 기차·버스 250, 허핑다오 120, 식사 500 안팎",
+      "en": "NT$800–1,000 a head — NT$250 of trains and buses, NT$120 for Heping Island, NT$500 of food"
+    },
+    "back": {
+      "ko": "지룽발 타이베이행 구간차는 20~30분 간격으로 23시 전후까지 있습니다.",
+      "en": "Locals from Keelung to Taipei every twenty to thirty minutes until about eleven."
+    }
+  },
+  "theme:family": {
+    "budget": {
+      "ko": "1인 NT$1,200~1,500 — 박물관 80, 체험 두 개 800, 식사 300. 택배비 별도",
+      "en": "NT$1,200–1,500 a head — NT$80 for the museum, NT$800 for two workshops, NT$300 of food; posting extra"
+    },
+    "back": {
+      "ko": "싼샤발 타이베이행 버스는 20분 간격으로 22시 전후까지. 기차로 돌아가려면 잉거역까지 버스 20분.",
+      "en": "Buses from Sanxia to Taipei every twenty minutes until about ten; for the train, twenty minutes by bus back to Yingge."
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "id": "jiufen",
+  "emoji": "🏮",
+  "region": "north",
+  "tint": "#E0A44C",
+  "name": { "ko": "지우펀·예스진지", "en": "Jiufen & Pingxi" },
+  "sub": { "ko": "지우펀 · 스펀 · 핑시선", "en": "Jiufen, Shifen & the Pingxi line" },
+  "tag": { "ko": "산 위의 홍등 골목, 철길 위의 천등", "en": "Red lanterns on a hillside, sky lanterns on the tracks" },
+  "intro": {
+    "ko": "루이팡역에서 버스로 15분 오르면 산비탈에 집이 겹겹이 붙은 지우펀이 나옵니다. 좁은 계단 골목에 홍등이 걸리고, 비가 오면 계곡 안개가 골목 끝까지 들어옵니다. 다시 내려와 핑시선 기차를 타면 허우퉁의 고양이, 스펀의 철길 천등, 징퉁의 탄광 마을이 한 줄로 이어집니다. 하루에 두 곳을 다 보려면 오전 9시 전에 루이팡에 도착해야 합니다.",
+    "en": "Fifteen minutes by bus from Ruifang and the houses of Jiufen stack up the hillside, red lanterns over narrow stone steps and, on a wet day, cloud coming up the valley to the end of the alley. Back down, the Pingxi line links Houtong's cats, the sky lanterns on Shifen's tracks and Jingtong's old coal town. To do both halves in a day, be in Ruifang before nine."
+  },
+  "transport": { "ko": "기차 + 버스 + 핑시선", "en": "Train + bus + Pingxi line" },
+  "duration": { "ko": "약 12시간", "en": "About 12 hours" },
+  "seasons": [
+    { "ko": "연중", "en": "All year" },
+    { "ko": "비 오는 날 운치", "en": "Misty in rain" },
+    { "ko": "주말은 붐빔", "en": "Crowded weekends" }
+  ],
+  "hub": {
+    "ko": "루이팡역 (瑞芳車站)",
+    "en": "Ruifang Station",
+    "q": "瑞芳車站",
+    "note": {
+      "ko": "타이베이역에서 구간차로 50분, 이지카드로 NT$50 안팎입니다. 역 앞에서 788·1062번 버스가 지우펀으로 올라가고(15분), 핑시선은 이 역에서 갈아탑니다. 짐은 역 코인로커에 맡기세요 — 지우펀 계단으로 끌고 갈 수 없습니다.",
+      "en": "Fifty minutes from Taipei Main on a local train, around NT$50 on an EasyCard. Buses 788 and 1062 leave in front of the station for Jiufen (15 minutes), and the Pingxi line starts here. Leave bags in the station lockers — you cannot wheel them up Jiufen's steps."
+    }
+  },
+  "courses": [
+    {
+      "title": { "ko": "지우펀 홍등 골목과 스펀 천등", "en": "Jiufen's lantern lanes and a Shifen sky lantern" },
+      "meta": { "ko": "9곳 · 약 12시간 · 기차 4회", "en": "9 stops · about 12 hours · four trains" },
+      "steps": [
+        {
+          "phase": "start", "time": "08:30",
+          "name": { "ko": "타이베이역 4A 승강장", "en": "Taipei Main Station, platform 4A" },
+          "q": "台北車站",
+          "move": { "ko": "출발", "en": "Start" },
+          "desc": {
+            "ko": "동부 간선(宜蘭 방면) 구간차를 타고 루이팡까지. 앉아서 가려면 4A 승강장에 10분 일찍 서세요. 차 안에서 아침 도시락을 사 먹어도 좋습니다.",
+            "en": "Take an east-coast local (towards Yilan) to Ruifang. To get a seat, be on platform 4A ten minutes early. A station lunchbox is a fine breakfast on board."
+          }
+        },
+        {
+          "phase": "morning", "time": "09:40",
+          "name": { "ko": "루이팡역 앞 버스", "en": "The bus from Ruifang Station" },
+          "q": "瑞芳火車站 公車站",
+          "move": { "ko": "기차 50분 + 버스 15분", "en": "Train 50 min + bus 15 min" },
+          "desc": {
+            "ko": "역을 나와 왼쪽 정류장에서 788번(지우펀행)이나 1062번을 탑니다. 산길로 15분, 창밖에 기차역과 바다가 번갈아 보입니다.",
+            "en": "Outside the station, the stop on the left takes bus 788 or 1062 up to Jiufen. Fifteen minutes of hill road, with the railway and the sea trading places out of the window."
+          }
+        },
+        {
+          "phase": "morning", "time": "10:10",
+          "name": { "ko": "지우펀 계단 골목", "en": "Jiufen's stepped lanes" },
+          "q": "九份老街",
+          "move": { "ko": "버스 15분", "en": "Bus 15 min" },
+          "desc": {
+            "ko": "버스에서 내려 7-11 옆 계단으로 들어가면 豎崎路 골목입니다. 홍등이 줄지어 걸린 계단이 지우펀의 그 사진이고, 10시에는 아직 사진이 깨끗합니다. 오후에는 여기서 걸을 수 없을 만큼 붐빕니다.",
+            "en": "Off the bus, take the steps beside the convenience store into Shuchi Road — the lantern-hung staircase that is the picture of Jiufen. At ten it is still clean enough to photograph; by afternoon you can barely walk it."
+          },
+          "photo": "jiufen-p3"
+        },
+        {
+          "phase": "lunch", "time": "12:20",
+          "name": { "ko": "지우펀 점심", "en": "Lunch in Jiufen" },
+          "q": "九份 芋圓",
+          "move": { "ko": "도보 5분", "en": "Walk 5 min" },
+          "desc": {
+            "ko": "토란 경단(芋圓)과 산나물 요리, 그리고 찻집 한 곳. 계곡 쪽 창가 자리에 앉으면 안개가 골목을 넘어오는 게 보입니다. 찻집은 1인 NT$300 안팎부터.",
+            "en": "Taro balls, mountain vegetables, and one teahouse. Take a window seat towards the valley and watch the cloud come over the roofs. Teahouses start around NT$300 a person."
+          }
+        },
+        {
+          "phase": "afternoon", "time": "14:00",
+          "name": { "ko": "루이팡역 · 핑시선 1일권", "en": "Ruifang, and the Pingxi day pass" },
+          "q": "瑞芳車站",
+          "move": { "ko": "버스 15분", "en": "Bus 15 min" },
+          "desc": {
+            "ko": "다시 버스로 내려와 역 매표소에서 핑시선 1일권(NT$80)을 삽니다. 이권이면 허우퉁·스펀·징퉁을 마음대로 오르내릴 수 있습니다. 열차는 한 시간에 두세 대입니다.",
+            "en": "Bus back down and buy the Pingxi Line one-day pass at the station (NT$80). It lets you hop on and off at Houtong, Shifen and Jingtong; trains run two or three an hour."
+          }
+        },
+        {
+          "phase": "afternoon", "time": "14:40",
+          "name": { "ko": "허우퉁 고양이 마을", "en": "Houtong cat village" },
+          "q": "猴硐貓村",
+          "move": { "ko": "기차 6분", "en": "Train 6 min" },
+          "desc": {
+            "ko": "폐광 마을에 고양이가 사는 곳. 역 위 보행교를 건너면 고양이 다리와 마을 골목이 이어집니다. 간식은 사지 말고, 고양이를 안아 들지 마세요.",
+            "en": "A former coal town where the cats stayed. Cross the footbridge over the tracks and the cat bridge leads into the lanes. Do not feed them and do not pick them up."
+          },
+          "photo": "jiufen-p2"
+        },
+        {
+          "phase": "afternoon", "time": "16:00",
+          "name": { "ko": "스펀 천등", "en": "Shifen sky lanterns" },
+          "q": "十分老街 天燈",
+          "move": { "ko": "기차 12분", "en": "Train 12 min" },
+          "desc": {
+            "ko": "철길 위에서 천등을 올립니다. 4면 한 개 NT$250 안팎이고, 면마다 색을 달리해 소원을 적습니다. 기차가 오면 피하고, 다 쓴 천등은 하늘로 올라가는 걸 끝까지 보세요. 폭포까지는 도보 20분.",
+            "en": "Lanterns go up from the tracks themselves: around NT$250 for four sides, each in a different colour for a different wish. Step clear when a train comes, and watch yours until it is out of sight. Shifen waterfall is twenty minutes on foot."
+          },
+          "photo": "jiufen-p1"
+        },
+        {
+          "phase": "evening", "time": "17:40",
+          "name": { "ko": "징퉁 탄광 마을", "en": "Jingtong coal town" },
+          "q": "菁桐車站",
+          "move": { "ko": "기차 10분", "en": "Train 10 min" },
+          "desc": {
+            "ko": "핑시선의 종점. 나무 역사와 탄광 폐터널, 그리고 기차가 다니던 흔적이 남아 있습니다. 해 질 무렵 역에 불이 들어오면 영화 세트장 같습니다.",
+            "en": "The end of the line: a wooden station, a disused mine tunnel and the marks of the old railway. At dusk, when the station lights come on, it looks like a film set."
+          }
+        },
+        {
+          "phase": "evening", "time": "19:00",
+          "name": { "ko": "루이팡 저녁", "en": "Dinner in Ruifang" },
+          "q": "瑞芳 美食",
+          "move": { "ko": "기차 20분", "en": "Train 20 min" },
+          "desc": {
+            "ko": "루이팡 시장 골목에서 龍鳳腿(고기·생선 소시지 튀김)와 番薯粿(고구마 떡)를. 지우펀보다 값이 절반이고 줄도 짧습니다.",
+            "en": "In the market lanes: longfengtui, a fried meat-and-fish sausage, and sweet-potato cakes. Half the price of Jiufen and a quarter of the queue."
+          }
+        },
+        {
+          "phase": "return", "time": "20:20",
+          "name": { "ko": "타이베이역", "en": "Taipei Main Station" },
+          "q": "台北車站",
+          "move": { "ko": "기차 50분", "en": "Train 50 min" },
+          "desc": {
+            "ko": "루이팡발 타이베이행 구간차는 20시대에 두세 대 있습니다. 놓치면 21시대 막차를 확인하고, 그 뒤에는 지우펀행 버스로 지룽을 거쳐 돌아오는 방법도 있습니다.",
+            "en": "Two or three locals leave Ruifang for Taipei around eight. If you miss them, check the last trains at nine; after that, buses via Keelung still run."
+          }
+        }
+      ]
+    }
+  ],
+  "food": [
+    { "slot": { "ko": "아침", "en": "Breakfast" }, "emoji": "🍱", "dish": { "ko": "타이완 철도 도시락", "en": "Taiwanese railway lunchbox" }, "note": { "ko": "타이베이역 매표소 옆 台鐵便當. 차 안에서 김이 오르는 돼지고기 덮밥.", "en": "The TRA lunchbox counter by the ticket hall — pork over rice, still steaming on the train." } },
+    { "slot": { "ko": "점심", "en": "Lunch" }, "emoji": "🍡", "dish": { "ko": "토란 경단 · 산나물", "en": "Taro balls · mountain greens" }, "note": { "ko": "지우펀 계단 골목의 작은 가게들. 뜨거운 것과 얼음 넣은 것 둘 다 있습니다.", "en": "The small shops along Jiufen's steps do them hot and over ice." } },
+    { "slot": { "ko": "간식", "en": "Snack" }, "emoji": "🥜", "dish": { "ko": "스펀 땅콩 아이스크림롤", "en": "Shifen peanut ice-cream roll" }, "note": { "ko": "얇은 크레이프에 땅콩가루와 아이스크림, 파슬리까지. 철길 옆에서.", "en": "Shaved peanut candy and ice cream in a thin crepe, with coriander — beside the tracks." } },
+    { "slot": { "ko": "저녁", "en": "Dinner" }, "emoji": "🍠", "dish": { "ko": "룽펑투이 · 고구마 떡", "en": "Longfengtui · sweet-potato cake" }, "note": { "ko": "루이팡 시장 골목. 튀김 두 개에 NT$100 안팎.", "en": "Ruifang market lanes; two fried things for around NT$100." } }
+  ],
+  "photos": [
+    { "file": "jiufen-cover", "cap": { "ko": "지우펀 아메이 찻집과 홍등", "en": "A-Mei Teahouse and the lanterns, Jiufen" } },
+    { "file": "jiufen-p1", "cap": { "ko": "스펀 철길 위의 천등", "en": "A sky lantern on the tracks at Shifen" } },
+    { "file": "jiufen-p2", "cap": { "ko": "허우퉁 고양이 마을", "en": "Houtong cat village" } },
+    { "file": "jiufen-p3", "cap": { "ko": "지우펀 豎崎路 계단", "en": "The Shuchi Road steps, Jiufen" } },
+    { "file": "jiufen-p4", "cap": { "ko": "핑시선 기차", "en": "A Pingxi line train" } }
+  ],
+  "also": [
+    { "name": { "ko": "진과스 금광 박물관", "en": "Jinguashi Gold Museum" }, "q": "黃金博物館", "desc": { "ko": "지우펀에서 버스 10분. 일본식 광산 사무소와 220kg 금괴. 무료 구역이 넓습니다.", "en": "Ten minutes by bus from Jiufen: a Japanese-era mining office and a 220 kg gold bar. Much of it is free." } },
+    { "name": { "ko": "스펀 폭포", "en": "Shifen Waterfall" }, "q": "十分瀑布", "desc": { "ko": "타이완에서 가장 넓은 폭포. 스펀역에서 도보 20분, 무료.", "en": "Taiwan's widest waterfall, twenty minutes' walk from Shifen station, free." } },
+    { "name": { "ko": "지룽 야시장", "en": "Keelung Miaokou night market" }, "q": "基隆廟口夜市", "desc": { "ko": "루이팡에서 기차 15분. 타이완에서 가장 오래된 야시장 중 하나.", "en": "Fifteen minutes by train from Ruifang; one of Taiwan's oldest night markets." } }
+  ],
+  "tip": {
+    "ko": "지우펀은 오전 10시 전이 사진도 걷기도 가장 좋습니다. 주말 오후에는 버스 대기 30분이 기본이고, 비 오는 날 계단은 미끄럽습니다. 핑시선 1일권은 루이팡역에서만 사고, 열차 시각표를 사진으로 찍어 두세요.",
+    "en": "Jiufen is best before ten, for both photographs and walking. Weekend afternoons mean thirty-minute bus queues, and the steps are slippery in rain. Buy the Pingxi pass at Ruifang and photograph the timetable."
+  }
+}

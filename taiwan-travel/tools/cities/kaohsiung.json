@@ -1,0 +1,163 @@
+{
+  "id": "kaohsiung",
+  "emoji": "⛴️",
+  "region": "south",
+  "tint": "#5C9BD1",
+  "name": { "ko": "가오슝", "en": "Kaohsiung" },
+  "sub": { "ko": "가오슝 항 · 치진 · 롄츠탄", "en": "Kaohsiung Harbour, Cijin & Lotus Pond" },
+  "tag": { "ko": "바다를 건너는 5분, 항구 도시의 하루", "en": "Five minutes across the water, a day in a port city" },
+  "intro": {
+    "ko": "가오슝은 대만에서 두 번째로 큰 도시이고, 처음부터 끝까지 항구 도시입니다. 롄츠탄 연못가의 용과 호랑이 탑에서 시작해 옛 창고를 고친 駁二 예술특구, 페리로 5분 거리의 치진 섬, 서자만의 일몰, 그리고 류허 야시장까지 하루가 이어집니다. 타이베이보다 확실히 덥고, 그래서 11월에서 3월이 걷기 좋은 계절입니다.",
+    "en": "Kaohsiung is Taiwan's second city and a port from end to end. Start at the Dragon and Tiger Pagodas on Lotus Pond, carry on through the warehouses of the Pier-2 art district, cross five minutes of water to Cijin, watch the sun go down at Sizihwan, and finish at Liuhe night market. It is reliably hotter than Taipei, which makes November to March the walking season."
+  },
+  "transport": { "ko": "지하철 + 페리 + 도보", "en": "MRT + ferry + walking" },
+  "duration": { "ko": "약 11시간", "en": "About 11 hours" },
+  "seasons": [
+    { "ko": "11~3월", "en": "November to March" },
+    { "ko": "항구 야경", "en": "Harbour nights" },
+    { "ko": "여름은 더움", "en": "Hot summers" }
+  ],
+  "hub": {
+    "ko": "가오슝역 (高雄車站)",
+    "en": "Kaohsiung Main Station",
+    "q": "高雄車站",
+    "note": {
+      "ko": "타이베이에서 고속철로 1시간 35분(NT$1,490)이면 左營에 닿고, 左營에서 지하철 紅線으로 10분이면 가오슝역입니다. 대만철도로 오면 시내 한가운데에 바로 내립니다. 짐은 역 코인로커에.",
+      "en": "High-speed rail from Taipei reaches Zuoying in about 1 hour 35 minutes (NT$1,490); the Red MRT line takes ten minutes from there to Kaohsiung Main. TRA trains put you in the middle of town directly. Use the station lockers."
+    }
+  },
+  "courses": [
+    {
+      "title": { "ko": "롄츠탄에서 치진, 서자만 일몰까지", "en": "Lotus Pond, Cijin and sunset at Sizihwan" },
+      "meta": { "ko": "9곳 · 약 11시간 · 지하철 5회 · 페리 1회", "en": "9 stops · about 11 hours · five MRT rides, one ferry" },
+      "steps": [
+        {
+          "phase": "start", "time": "09:00",
+          "name": { "ko": "가오슝역", "en": "Kaohsiung Main Station" },
+          "q": "高雄車站",
+          "move": { "ko": "출발", "en": "Start" },
+          "desc": {
+            "ko": "지하철 紅線으로 左營까지 세 정거장. 이지카드는 그대로 쓰고, 하루 종일 지하철·버스·페리를 오갑니다.",
+            "en": "Three stops on the Red line to Zuoying. The same EasyCard covers the MRT, buses and the ferry all day."
+          }
+        },
+        {
+          "phase": "morning", "time": "09:35",
+          "name": { "ko": "롄츠탄 · 용호탑", "en": "Lotus Pond · Dragon and Tiger Pagodas" },
+          "q": "蓮池潭 龍虎塔",
+          "move": { "ko": "지하철 8분 + 도보 15분", "en": "MRT 8 min + walk 15 min" },
+          "desc": {
+            "ko": "연못 위로 다리가 이어지고, 용 입으로 들어가 호랑이 입으로 나오는 탑이 서 있습니다. 무료, 08:00~18:00. 아침에는 연못에 사찰이 비치고 산책하는 사람만 있습니다.",
+            "en": "Bridges cross the pond to pagodas you enter through a dragon's mouth and leave through a tiger's. Free, 8 to 6. In the morning the temples are mirrored in the water and only walkers are about."
+          },
+          "photo": "kaohsiung-p1"
+        },
+        {
+          "phase": "morning", "time": "10:50",
+          "name": { "ko": "춘추각 · 공자묘", "en": "Spring and Autumn Pavilion" },
+          "q": "春秋閣 高雄",
+          "move": { "ko": "도보 10분", "en": "Walk 10 min" },
+          "desc": {
+            "ko": "연못 북쪽의 육각 정자 두 채와 다리. 그 옆 공자묘는 붉은 담장에 노란 지붕으로, 사람이 적어 사진이 깨끗합니다.",
+            "en": "Two hexagonal pavilions and a zigzag bridge on the north shore; beside them the Confucius Temple, red walls and yellow roof, with few people and clean photographs."
+          }
+        },
+        {
+          "phase": "lunch", "time": "11:50",
+          "name": { "ko": "옌청 점심", "en": "Lunch in Yancheng" },
+          "q": "鹽埕 美食",
+          "move": { "ko": "지하철 15분", "en": "MRT 15 min" },
+          "desc": {
+            "ko": "오래된 항구 동네입니다. 오리 고기 덮밥, 어묵, 虱目魚(우유고기) 국물이 기본. 골목 국수집은 11시 30분부터 줄이 생깁니다.",
+            "en": "The old port neighbourhood: duck rice, fish balls, milkfish soup. The noodle shops in the lanes start queueing at half eleven."
+          }
+        },
+        {
+          "phase": "afternoon", "time": "13:00",
+          "name": { "ko": "駁二 예술특구", "en": "Pier-2 Art Center" },
+          "q": "駁二藝術特區",
+          "move": { "ko": "지하철 3분 + 도보 5분", "en": "MRT 3 min + walk 5 min" },
+          "desc": {
+            "ko": "항구 창고를 고친 예술 구역. 야외 조형물은 무료로 볼 수 있고, 전시는 대개 NT$100~200입니다. 창고 사이로 경전철이 지나갑니다.",
+            "en": "Harbour warehouses turned art district. The outdoor sculptures are free; exhibitions run NT$100–200. The light rail passes between the warehouses."
+          },
+          "photo": "kaohsiung-p2"
+        },
+        {
+          "phase": "afternoon", "time": "14:20",
+          "name": { "ko": "치진 섬", "en": "Cijin Island" },
+          "q": "旗津",
+          "move": { "ko": "도보 8분 + 페리 5분", "en": "Walk 8 min + ferry 5 min" },
+          "desc": {
+            "ko": "鼓山 페리에서 5분, 요금 NT$30 안팎입니다. 섬에 내려 자전거를 빌리면(시간당 NT$100 안팎) 해변 길을 한 바퀴 돌 수 있습니다. 해산물 건어물 골목과 등대, 검은 모래 해변이 있습니다.",
+            "en": "Five minutes from Gushan pier for around NT$30. Rent a bike on the island (about NT$100 an hour) and ride the coast road: a dried-seafood lane, a lighthouse and a black-sand beach."
+          },
+          "photo": "kaohsiung-p3"
+        },
+        {
+          "phase": "afternoon", "time": "16:10",
+          "name": { "ko": "서자만 · 다구 영국영사관", "en": "Sizihwan & the British Consulate" },
+          "q": "打狗英國領事館",
+          "move": { "ko": "페리 5분 + 도보 15분", "en": "Ferry 5 min + walk 15 min" },
+          "desc": {
+            "ko": "언덕 위 붉은 벽돌 건물(입장 NT$99)에서 항구 입구가 한눈에 보입니다. 그 아래 서자만 해변에서 일몰을 봅니다 — 겨울 일몰은 17시 20분 무렵.",
+            "en": "The red-brick consulate on the hill (NT$99) looks straight down the harbour mouth. Below it, Sizihwan beach is the sunset seat — around 17:20 in winter."
+          }
+        },
+        {
+          "phase": "evening", "time": "17:50",
+          "name": { "ko": "광룽 부두 · 항구 야경", "en": "Guangrong Pier · harbour lights" },
+          "q": "光榮碼頭",
+          "move": { "ko": "경전철 20분", "en": "Light rail 20 min" },
+          "desc": {
+            "ko": "경전철로 光榮碼頭에 내리면 85 빌딩과 항구 다리가 불을 켭니다. 바람이 시원하고, 사진 찍기 좋은 자리는 다리 위입니다.",
+            "en": "Off the light rail at Guangrong Pier, the 85 Sky Tower and the harbour bridge switch on. The breeze is cool and the bridge is the photograph."
+          }
+        },
+        {
+          "phase": "evening", "time": "18:40",
+          "name": { "ko": "류허 야시장", "en": "Liuhe Night Market" },
+          "q": "六合夜市",
+          "move": { "ko": "지하철 12분", "en": "MRT 12 min" },
+          "desc": {
+            "ko": "아름다운 섬(美麗島)역 1번 출구 바로 앞. 파파야 우유, 해산물 죽, 오징어 수프가 유명합니다. 폭이 좁아 한 줄로 서서 먹습니다.",
+            "en": "Straight out of Formosa Boulevard station, exit 1. Papaya milk, seafood porridge and squid soup are the standards; it is narrow enough that you eat standing in a line."
+          },
+          "photo": "kaohsiung-p4"
+        },
+        {
+          "phase": "return", "time": "20:30",
+          "name": { "ko": "가오슝역", "en": "Kaohsiung Main Station" },
+          "q": "高雄車站",
+          "move": { "ko": "지하철 5분", "en": "MRT 5 min" },
+          "desc": {
+            "ko": "紅線으로 두 정거장. 타이베이행 고속철 막차는 左營에서 22시 전후에 끊깁니다. 다음 날 아침 출발이라면 역 근처에 묵는 편이 편합니다.",
+            "en": "Two stops on the Red line. The last high-speed train to Taipei leaves Zuoying around ten; if you leave in the morning, stay near the station."
+          }
+        }
+      ]
+    }
+  ],
+  "food": [
+    { "slot": { "ko": "아침", "en": "Breakfast" }, "emoji": "🍚", "dish": { "ko": "우유고기 죽 · 단백질 수프", "en": "Milkfish congee · egg soup" }, "note": { "ko": "가오슝 아침은 생선으로 시작합니다. 사발에 NT$80 안팎.", "en": "Kaohsiung mornings start with fish — around NT$80 a bowl." } },
+    { "slot": { "ko": "점심", "en": "Lunch" }, "emoji": "🦆", "dish": { "ko": "오리 고기 덮밥 · 어묵", "en": "Duck rice · fish balls" }, "note": { "ko": "옌청 골목. 1인 NT$120이면 배부릅니다.", "en": "The Yancheng lanes; NT$120 fills you." } },
+    { "slot": { "ko": "간식", "en": "Snack" }, "emoji": "🍧", "dish": { "ko": "큰 그릇 빙수", "en": "A bucket of shaved ice" }, "note": { "ko": "치진 섬에서 둘이 먹어도 큰 그릇 하나. NT$100 안팎.", "en": "On Cijin one bowl feeds two — around NT$100." } },
+    { "slot": { "ko": "저녁", "en": "Dinner" }, "emoji": "🥤", "dish": { "ko": "파파야 우유 · 해산물 죽", "en": "Papaya milk · seafood porridge" }, "note": { "ko": "류허 야시장. 파파야 우유는 17시 이후가 진합니다.", "en": "At Liuhe; the papaya milk is thickest after five." } }
+  ],
+  "photos": [
+    { "file": "kaohsiung-cover", "cap": { "ko": "가오슝 항과 85 빌딩", "en": "Kaohsiung harbour and the 85 Sky Tower" } },
+    { "file": "kaohsiung-p1", "cap": { "ko": "롄츠탄 용호탑", "en": "The Dragon and Tiger Pagodas" } },
+    { "file": "kaohsiung-p2", "cap": { "ko": "駁二 예술특구", "en": "Pier-2 Art Center" } },
+    { "file": "kaohsiung-p3", "cap": { "ko": "치진 섬 해안", "en": "The coast of Cijin" } },
+    { "file": "kaohsiung-p4", "cap": { "ko": "류허 야시장", "en": "Liuhe Night Market" } }
+  ],
+  "also": [
+    { "name": { "ko": "포광산", "en": "Fo Guang Shan" }, "q": "佛光山", "desc": { "ko": "거대한 불교 사원. 左營에서 버스 40분, 무료지만 반나절이 듭니다.", "en": "A vast Buddhist monastery, forty minutes by bus from Zuoying. Free, but it takes half a day." } },
+    { "name": { "ko": "웨이우잉 국립예술문화센터", "en": "Weiwuying" }, "q": "衛武營國家藝術文化中心", "desc": { "ko": "지붕이 하나로 이어진 공연장. 로비와 공원은 무료.", "en": "A concert hall under one sweeping roof; lobby and park are free." } },
+    { "name": { "ko": "치산", "en": "Qishan" }, "q": "旗山老街", "desc": { "ko": "바나나의 고장. 옛 거리와 老街 건물이 남아 있습니다.", "en": "Banana country, with an old street of colonial-era shopfronts." } }
+  ],
+  "tip": {
+    "ko": "가오슝은 5~9월에 35도까지 오릅니다. 걷는 코스는 11월~3월에 잡고, 여름에는 오전·저녁으로 나눠 움직이세요. 페리는 이지카드로 탈 수 있고, 치진 섬 자전거는 17시 이후 반납 시간을 확인하세요.",
+    "en": "Kaohsiung reaches 35°C from May to September. Plan the walking between November and March, and split summer days into morning and evening. The ferry takes the EasyCard; check the bike return time on Cijin after five."
+  }
+}

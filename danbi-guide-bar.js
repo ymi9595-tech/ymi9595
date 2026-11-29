@@ -1,7 +1,7 @@
 /* ==========================================================================
-   단비랩 · K-가이드 — 다섯 사이트 공통 연결 띠 (DanbiLab · K-Guide)
+   단비랩 · K-가이드 — 사이트 공통 연결 띠 (DanbiLab · K-Guide)
    --------------------------------------------------------------------------
-   ai-guide / korea-travel / japan-travel / singapore-travel / playground 의 하단에 같은 모양의
+   ai-guide / korea-travel / japan-travel / singapore-travel / taiwan-travel / playground 의 하단에 같은 모양의
    연결 띠를 그립니다. 각 페이지에 아래 한 줄을 두고,
 
      <div id="danbi-guide-bar" data-base="../" data-lang="ko"></div>
@@ -11,7 +11,7 @@
    (놀이터는 영어가 기본이고 한글 부제를 함께 보여 줍니다.)
 
    · 무료·무가입·무광고 철학 한 줄
-   · 다섯 사이트를 바로 오가는 링크 (지금 보고 있는 곳 표시)
+   · 사이트를 바로 오가는 링크 (지금 보고 있는 곳 표시)
    · KR/EN 연동: 링크를 누를 때 두 사이트의 언어 저장값을 같이 맞춰,
      영어로 보던 사람이 넘어가도 영어로 열립니다.
    · 이용 안내 한 줄 + '이용 안내 · Legal & Privacy' 단추 → 일곱 가지 전문
@@ -45,17 +45,26 @@
       koSub: '6개 동네 · 6가지 테마', enSub: '6 quarters · 6 themes'
     },
     {
+      key: 'taiwan-travel', folder: 'taiwan-travel/', emoji: '🇹🇼',
+      ko: '대만 하루 코스', en: 'Day-trip Taiwan',
+      koSub: '5개 곳 · 7가지 테마', enSub: '5 places · 7 themes'
+    },
+    {
       key: 'playground', folder: 'playground/', emoji: '🎡',
       ko: '단비 놀이터', en: 'Playground',
       koSub: '한국 문화 17코너', enSub: '17 Korean corners'
     }
   ];
 
+  /* 사이트 수가 늘어도 문구가 맞도록 숫자를 셉니다 */
+  var KO_NUM = ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟'][SITES.length] || String(SITES.length);
+  var EN_NUM = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][SITES.length] || String(SITES.length);
+
   var COPY = {
     ko: {
       kicker: '단비랩 · K-가이드',
-      lead: '다섯 사이트를 한 줄로 이어 두었습니다. 보고 싶은 곳을 누르면 바로 넘어갑니다.',
-      philosophy: '무료 · 회원가입 없음 · 광고 없음 — 단비랩이 만든 다섯 개의 무료 사이트',
+      lead: KO_NUM + ' 개의 사이트를 한 줄로 이어 두었습니다. 보고 싶은 곳을 누르면 바로 넘어갑니다.',
+      philosophy: '무료 · 회원가입 없음 · 광고 없음 — 단비랩이 만든 ' + KO_NUM + '개의 무료 사이트',
       here: '지금 보는 곳',
       langNote: 'Korean',
       legalLine: '무료 · 무가입 · 익명 방문 집계만 사용 · 독립 정보 사이트 · 제휴 링크 포함(클룩·아마존)',
@@ -65,8 +74,8 @@
     },
     en: {
       kicker: 'DanbiLab · K-Guide',
-      lead: 'Five free sites, one line apart — press the one you want and you are there.',
-      philosophy: 'Free · no sign-up · no ads — five free sites made by DanbiLab',
+      lead: EN_NUM.charAt(0).toUpperCase() + EN_NUM.slice(1) + ' free sites, one line apart — press the one you want and you are there.',
+      philosophy: 'Free · no sign-up · no ads — ' + EN_NUM + ' free sites made by DanbiLab',
       here: 'You are here',
       langNote: 'English',
       legalLine: 'Free · no sign-up · anonymous visit counts only · an independent guide · affiliate links included (Klook, Amazon)',

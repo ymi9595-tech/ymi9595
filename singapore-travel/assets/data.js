@@ -166,6 +166,8 @@ const UI = {
     heroThemeBtn: '테마 전체 보기',
     legalBtn: '이용 안내 · Legal & Privacy',
     countrySG: '싱가포르',
+    countryTW: '대만',
+    countryVN: '베트남',
     ariaCountry: '나라 선택'
   },
   en: {
@@ -279,6 +281,8 @@ const UI = {
     heroThemeBtn: 'All themes',
     legalBtn: 'Legal & Privacy',
     countrySG: 'Singapore',
+    countryTW: 'Taiwan',
+    countryVN: 'Vietnam',
     ariaCountry: 'Choose a country'
   }
 };

@@ -1,0 +1,152 @@
+{
+  "id": "hualien",
+  "emoji": "🏔️",
+  "region": "east",
+  "tint": "#8CB56B",
+  "name": { "ko": "화롄·타이루거", "en": "Hualien & Taroko" },
+  "sub": { "ko": "화롄 · 타이루거 · 치싱탄", "en": "Hualien, Taroko & Qixingtan" },
+  "tag": { "ko": "대리석 협곡 입구에서 태평양 해변까지", "en": "From the marble gorge mouth to the Pacific shore" },
+  "intro": {
+    "ko": "화롄은 산과 바다가 10분 거리에서 만나는 곳입니다. 기차에서 내려 버스로 50분이면 타이루거 협곡 입구의 대리석 벽이 나오고, 다시 내려오면 자갈 해변 치싱탄의 태평양이 나옵니다. 다만 2024년 4월 지진 이후 협곡 안쪽 보행로(사카당·옌쯔커우·주취둥·장춘사)는 아직 닫혀 있습니다 — 지금 갈 수 있는 곳을 정확히 알고 가는 게 이 코스의 핵심입니다.",
+    "en": "In Hualien the mountains and the sea are ten minutes apart. Forty minutes by bus from the station and you are under the marble walls at the mouth of Taroko Gorge; come back down and the Pacific is at Qixingtan's pebble beach. Note what is closed: since the April 2024 earthquake the inner gorge trails — Shakadang, Yanzikou, Jiuqudong, Changchun Shrine — are still shut, so knowing exactly what is open is the point of this day."
+  },
+  "transport": { "ko": "기차 + 버스 + 도보", "en": "Train + bus + walking" },
+  "duration": { "ko": "약 13시간", "en": "About 13 hours" },
+  "seasons": [
+    { "ko": "연중", "en": "All year" },
+    { "ko": "비 많은 편", "en": "Rainy" },
+    { "ko": "태풍 후 확인", "en": "Check after typhoons" }
+  ],
+  "hub": {
+    "ko": "화롄역 (花蓮車站)",
+    "en": "Hualien Station",
+    "q": "花蓮車站",
+    "note": {
+      "ko": "타이베이에서 太魯閣호·普悠瑪호로 2시간, NT$440입니다. 이 열차는 두 주 전부터 예약이 차니 미리 표를 잡으세요. 역 앞에서 台灣好行 310번이 타이루거 방문자센터까지 갑니다. 짐은 역 코인로커에.",
+      "en": "Two hours and NT$440 from Taipei on the Taroko or Puyuma Express — these sell out two weeks ahead, so book early. Bus 310 (Taiwan Tourist Shuttle) leaves in front of the station for the Taroko visitor centre. Lockers at the station."
+    }
+  },
+  "courses": [
+    {
+      "title": { "ko": "타이루거 입구와 치싱탄, 그리고 야시장", "en": "Taroko's open mouth, Qixingtan, then the night market" },
+      "meta": { "ko": "8곳 · 약 13시간 · 기차 2회", "en": "8 stops · about 13 hours · two trains" },
+      "steps": [
+        {
+          "phase": "start", "time": "07:30",
+          "name": { "ko": "타이베이역", "en": "Taipei Main Station" },
+          "q": "台北車站",
+          "move": { "ko": "출발", "en": "Start" },
+          "desc": {
+            "ko": "동부 간선 太魯閣호. 창가 오른쪽에 앉으면 란양평야와 태평양이 번갈아 지나갑니다. 차 안에서 도시락을 사 두세요 — 화롄에 닿으면 바로 버스로 갈아타야 합니다.",
+            "en": "The Taroko Express down the east coast. Sit on the right for the Lanyang plain and then the Pacific. Buy a lunchbox on board — you change straight to the bus at Hualien."
+          }
+        },
+        {
+          "phase": "morning", "time": "09:40",
+          "name": { "ko": "화롄역 · 310번 버스", "en": "Hualien Station · bus 310" },
+          "q": "花蓮車站",
+          "move": { "ko": "기차 2시간", "en": "Train 2 hours" },
+          "desc": {
+            "ko": "역 앞 정류장에서 310번(타이루거선)을 탑니다. 배차가 1시간 안팎이니 시간표를 먼저 확인하세요. 짐은 역 로커에 맡기고 가벼운 배낭만.",
+            "en": "Bus 310 for Taroko leaves from the stop in front of the station, roughly hourly — check the timetable first. Bags in the locker, one light pack."
+          }
+        },
+        {
+          "phase": "morning", "time": "10:50",
+          "name": { "ko": "타이루거 방문자센터", "en": "Taroko Visitor Centre" },
+          "q": "太魯閣遊客中心",
+          "move": { "ko": "버스 50분", "en": "Bus 50 min" },
+          "desc": {
+            "ko": "대지 위에 전시관·매점·화장실이 모여 있습니다. 08:30~17:00, 매월 둘째 월요일 휴관. 여기서 오늘 열린 보행로 목록을 확인하세요 — 폐쇄 구간이 매달 바뀝니다.",
+            "en": "The terrace holds the exhibition hall, a shop and toilets: 8:30 to 5, closed the second Monday of the month. Ask here for today's list of open trails — the closures change month to month."
+          }
+        },
+        {
+          "phase": "morning", "time": "11:20",
+          "name": { "ko": "타이루거 대지 보행로", "en": "Taroko Terrace trail" },
+          "q": "太魯閣台地步道",
+          "move": { "ko": "도보 3분", "en": "Walk 3 min" },
+          "desc": {
+            "ko": "방문자센터를 한 바퀴 도는 1km 보행로(부분 개방). 계곡 입구의 대리석 벽이 정면으로 보이고, 원숭이가 가끔 지나갑니다. 음식은 드러내지 말고 먹이를 주지 마세요.",
+            "en": "A one-kilometre loop around the terrace, partly open. The marble wall at the gorge mouth fills the view, and macaques sometimes cross. Keep food out of sight and do not feed them."
+          },
+          "photo": "hualien-p1"
+        },
+        {
+          "phase": "lunch", "time": "12:20",
+          "name": { "ko": "점심", "en": "Lunch" },
+          "q": "太魯閣遊客中心",
+          "move": { "ko": "도보 2분", "en": "Walk 2 min" },
+          "desc": {
+            "ko": "방문자센터 매점에서 간단히, 또는 버스로 화롄 시내에 돌아가 扁食(만두 수프) 한 그릇. 협곡 안에는 식당이 거의 없습니다.",
+            "en": "Something at the visitor centre shop, or ride back into Hualien for a bowl of wonton soup (扁食). There is almost nothing to eat inside the gorge."
+          }
+        },
+        {
+          "phase": "afternoon", "time": "13:10",
+          "name": { "ko": "得卡倫 보행로", "en": "Dekalun trail" },
+          "q": "得卡倫步道",
+          "move": { "ko": "도보 5분", "en": "Walk 5 min" },
+          "desc": {
+            "ko": "대지에서 산으로 오르는 1.3km 계단길, 고저차 300m. 중간 전망대에서 협곡 입구가 내려다보입니다. 체력이 보통이면 전망대에서 돌아오세요 — 위쪽은 그늘이 적습니다.",
+            "en": "A 1.3 km stair climb from the terrace, 300 m of ascent. The middle viewpoint looks down on the gorge mouth; turn around there unless you are fit — there is little shade above it."
+          }
+        },
+        {
+          "phase": "afternoon", "time": "15:10",
+          "name": { "ko": "치싱탄", "en": "Qixingtan" },
+          "q": "七星潭",
+          "move": { "ko": "버스 40분 (화롄역에서 308번)", "en": "Bus 40 min (308 from Hualien station)" },
+          "desc": {
+            "ko": "화롄 시내 북쪽의 자갈 해변. 파도가 검은 자갈을 굴리는 소리가 이 해변의 특징입니다. 200m만 들어가도 발목이 잠기니 해변에서는 발만 담그세요.",
+            "en": "A pebble beach north of the city where the surf rolls black stones — that sound is the point. The drop is steep: ankle-deep only, right at the edge."
+          },
+          "photo": "hualien-p2"
+        },
+        {
+          "phase": "evening", "time": "18:00",
+          "name": { "ko": "동다먼 야시장", "en": "Dongdamen Night Market" },
+          "q": "東大門夜市",
+          "move": { "ko": "버스 20분", "en": "Bus 20 min" },
+          "desc": {
+            "ko": "원주민 요리 구역과 일반 야시장 구역이 나뉘어 있습니다. 烤魷魚(구운 오징어), 대나무통밥, 剝皮辣椒雞湯(고추 닭탕)을 먹어 보세요. 18시부터 23시.",
+            "en": "Split into an indigenous food section and the usual night-market rows: grilled squid, rice in bamboo, and chicken soup with peeled chillies. From 6 p.m. to 11."
+          },
+          "photo": "hualien-p3"
+        },
+        {
+          "phase": "return", "time": "19:40",
+          "name": { "ko": "화롄역 → 타이베이", "en": "Hualien back to Taipei" },
+          "q": "花蓮車站",
+          "move": { "ko": "버스 15분", "en": "Bus 15 min" },
+          "desc": {
+            "ko": "야시장에서 역까지 버스 15분. 타이베이행 막차는 20시 전후에 끊기니 미리 표를 확인하세요. 하루 묵는다면 다음 날 아침 清水斷崖로 이어가기 좋습니다.",
+            "en": "Fifteen minutes back to the station; the last train to Taipei goes around eight, so check tickets early. Staying the night? Qingshui Cliff is the next morning."
+          }
+        }
+      ]
+    }
+  ],
+  "food": [
+    { "slot": { "ko": "아침", "en": "Breakfast" }, "emoji": "🍱", "dish": { "ko": "철도 도시락", "en": "Railway lunchbox" }, "note": { "ko": "기차 안에서. 池上 쌀로 지은 도시락이 유명합니다.", "en": "On the train; the Chishang-rice lunchbox is the one to get." } },
+    { "slot": { "ko": "점심", "en": "Lunch" }, "emoji": "🥟", "dish": { "ko": "편식 (만두 수프)", "en": "Bianshi wonton soup" }, "note": { "ko": "화롄 시내의 얇은 만두 수프 한 그릇, NT$80 안팎.", "en": "Hualien's thin-skinned wonton soup, around NT$80 a bowl." } },
+    { "slot": { "ko": "간식", "en": "Snack" }, "emoji": "🍦", "dish": { "ko": "땅콩 아이스크림 · 찹쌀떡", "en": "Peanut ice cream · mochi" }, "note": { "ko": "화롄의 찹쌀떡(麻糬)은 부드럽고, 땅콩 아이스크림과 잘 맞습니다.", "en": "Hualien's mochi is soft, and it goes with peanut ice cream." } },
+    { "slot": { "ko": "저녁", "en": "Dinner" }, "emoji": "🦑", "dish": { "ko": "원주민 요리 · 구운 오징어", "en": "Indigenous dishes · grilled squid" }, "note": { "ko": "동다먼 야시장 원주민 구역에서.", "en": "In the indigenous section at Dongdamen." } }
+  ],
+  "photos": [
+    { "file": "hualien-cover", "cap": { "ko": "칭수이 절벽", "en": "Qingshui Cliff" } },
+    { "file": "hualien-p1", "cap": { "ko": "타이루거 협곡 입구", "en": "The mouth of Taroko Gorge" } },
+    { "file": "hualien-p2", "cap": { "ko": "치싱탄 자갈 해변", "en": "Qixingtan's pebble beach" } },
+    { "file": "hualien-p3", "cap": { "ko": "동다먼 야시장", "en": "Dongdamen Night Market" } },
+    { "file": "hualien-p4", "cap": { "ko": "리우강 협곡의 대리석 벽", "en": "The marble walls of Liwu gorge" } }
+  ],
+  "also": [
+    { "name": { "ko": "칭수이 절벽 · 충더 전망대", "en": "Qingshui Cliff · Chongde viewpoint" }, "q": "清水斷崖", "desc": { "ko": "산벽이 태평양으로 곧장 떨어지는 곳. 신청역에서 택시 15분. 지진·비 후에는 통제될 수 있습니다.", "en": "Where the mountain falls straight into the Pacific; fifteen minutes by taxi from Xincheng. Closed after quakes or heavy rain." } },
+    { "name": { "ko": "리위탄", "en": "Liyu Lake" }, "q": "鯉魚潭", "desc": { "ko": "화롄 남쪽의 호수. 자전거로 한 바퀴 40분.", "en": "A lake south of town; forty minutes around by bike." } },
+    { "name": { "ko": "루이수이 온천", "en": "Ruisui hot springs" }, "q": "瑞穗溫泉", "desc": { "ko": "화롄 남부의 온천 마을. 기차로 1시간, 하루 묵을 때.", "en": "A hot-spring town an hour south by train — for a night rather than a day." } }
+  ],
+  "tip": {
+    "ko": "타이루거는 지금 '일부 개방'입니다. 2026년 11월 기준으로 사카당·옌쯔커우·주취둥·장춘사·훠란팅은 폐쇄, 대지 보행로와 더카룬, 톈샹 일부만 열려 있습니다. 天祥은 버스가 없어 차량·투어로만 갈 수 있고, 台8線은 하루 다섯 번(06:30~08:00, 10:00~10:05, 12:00~13:00, 15:00~15:05, 17:00~18:00)만 통행됩니다. 출발 전 관리처의 '公路步道開放' 페이지를 꼭 보세요.",
+    "en": "Taroko is only partly open. As of November 2026 Shakadang, Yanzikou, Jiuqudong, Changchun Shrine and Huoran Pavilion are closed; only the terrace trail, Dekalun and parts of Tianxiang are walkable. Tianxiang has no bus — car or tour only — and Route 8 opens five times a day (06:30–08:00, 10:00–10:05, 12:00–13:00, 15:00–15:05, 17:00–18:00). Check the park's road-and-trail page before you go."
+  }
+}

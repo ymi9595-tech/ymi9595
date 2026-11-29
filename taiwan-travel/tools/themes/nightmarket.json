@@ -1,0 +1,67 @@
+{
+  "id": "nightmarket",
+  "emoji": "🍢",
+  "tint": "#E07A3F",
+  "name": { "ko": "야시장 미식", "en": "Night-market crawl" },
+  "sub": { "ko": "닝샤 · 화시제 · 라오허 · 스린", "en": "Ningxia · Huaxi · Raohe · Shilin" },
+  "tag": { "ko": "네 곳을 걸으며 저녁을 네 번 먹는 하루", "en": "Four markets, four dinners" },
+  "intro": {
+    "ko": "대만의 야시장은 관광지가 아니라 저녁 식당입니다. 이 코스는 네 곳을 골라 15시 30분부터 밤 10시까지 조금씩 먹으며 걷습니다. 대다오청에서 말린 오징어 냄새로 시작해 닝샤의 굴오믈렛, 화시제의 뱀탕 골목(무섭다면 지나가기만), 라오허의 후추빵, 스린의 닭튀김으로 끝납니다. 한 곳에서 배불리 먹지 말고 네 번 나눠 드세요.",
+    "en": "Taiwan's night markets are not attractions; they are the dinner table. This course walks four of them from 15:30 to ten, eating a little at each: dried squid in the air at Dadaocheng, oyster omelette at Ningxia, Huaxi's snake-soup lane (walk past if you like), the pepper bun at Raohe, fried chicken at Shilin. Do not fill up in one place — eat four times."
+  },
+  "seasons": [
+    { "ko": "저녁 코스", "en": "An evening course" },
+    { "ko": "연중", "en": "All year" },
+    { "ko": "비 와도 됨", "en": "Works in rain" }
+  ],
+  "transport": { "ko": "지하철 + 도보", "en": "MRT + walking" },
+  "duration": { "ko": "약 7시간", "en": "About 7 hours" },
+  "hub": {
+    "ko": "타이베이역 (台北車站)",
+    "en": "Taipei Main Station",
+    "q": "台北車站",
+    "note": {
+      "ko": "닝샤 야시장은 中山역에서 도보 8분, 대다오청은 北門역에서 10분입니다. 15시에 역에서 나와 北門역 방향으로 걸으면 동선이 자연스럽습니다.",
+      "en": "Ningxia market is eight minutes on foot from Zhongshan station, Dadaocheng ten from Beimen. Leave the station at three and walk towards Beimen."
+    }
+  },
+  "places": [
+    { "region": "north", "hot": true, "name": { "ko": "닝샤 야시장", "en": "Ningxia Night Market" }, "q": "寧夏夜市", "note": { "ko": "17:00~01:00, 中山역 1번 출구. 굴오믈렛과 돼지간 탕.", "en": "5 p.m. to 1 a.m., Zhongshan exit 1 — oyster omelette and pork-liver soup." } },
+    { "region": "north", "hot": true, "name": { "ko": "화시제 야시장", "en": "Huaxi Street Night Market" }, "q": "華西街夜市", "note": { "ko": "龍山寺 옆. 뱀탕 골목으로 유명하지만 다른 노점도 많습니다.", "en": "Beside Longshan Temple; famous for its snake-soup lane, but plenty of other stalls." } },
+    { "region": "north", "hot": true, "name": { "ko": "라오허 야시장", "en": "Raohe Night Market" }, "q": "饒河街觀光夜市", "note": { "ko": "17:00~24:00, 松山역 5번 출구.", "en": "5 p.m. to midnight, Songshan exit 5." } },
+    { "region": "north", "hot": true, "name": { "ko": "스린 야시장", "en": "Shilin Night Market" }, "q": "士林夜市", "note": { "ko": "16:00~24:00, 劍潭역 1번 출구. 가장 크고 가장 붐빕니다.", "en": "4 p.m. to midnight, Jiantan exit 1 — the biggest and busiest." } },
+    { "region": "north", "name": { "ko": "대다오청 · 디화제", "en": "Dadaocheng & Dihua Street" }, "q": "迪化街", "note": { "ko": "해 질 무렵이 가장 예쁜 오래된 상가 거리.", "en": "The old shop street, prettiest at dusk." } }
+  ],
+  "course": {
+    "title": { "ko": "디화제에서 스린까지, 네 번의 저녁", "en": "Dihua Street to Shilin: four dinners" },
+    "meta": { "ko": "8곳 · 약 7시간 · 지하철 4회", "en": "8 stops · about 7 hours · four MRT rides" },
+    "steps": [
+      { "phase": "start", "time": "15:30", "name": { "ko": "타이베이역 · 北門역", "en": "Taipei Main · Beimen" }, "q": "北門站", "move": { "ko": "출발", "en": "Start" }, "desc": { "ko": "지하철 한 정거장. 北門역 2번 출구로 나오면 옛 성문이 보이고, 그 너머가 디화제입니다.", "en": "One stop on the MRT. Beimen exit 2 puts the old city gate in front of you, and Dihua Street beyond it." } },
+      { "phase": "afternoon", "time": "15:50", "name": { "ko": "디화제 · 대다오청", "en": "Dihua Street, Dadaocheng" }, "q": "迪化街 台北", "move": { "ko": "도보 10분", "en": "Walk 10 min" }, "desc": { "ko": "말린 오징어·한약·차·건어물이 늘어선 오래된 상가 거리. 워밍업으로 땅콩 과자 하나, 찻집에서 한 잔. 해가 지기 전 처마선이 예쁩니다.", "en": "Old shopfronts stacked with dried squid, herbs, tea and dried fish. Warm up with a peanut brittle and a glass of tea; the eaves are at their best before sunset." }, "photo": "th-tea" },
+      { "phase": "evening", "time": "17:00", "name": { "ko": "닝샤 야시장", "en": "Ningxia Night Market" }, "q": "寧夏夜市", "move": { "ko": "지하철 8분", "en": "MRT 8 min" }, "desc": { "ko": "1차 저녁. 蚵仔煎(굴오믈렛), 豬肝湯(돼지간 탕), 麻油雞(참기름 닭탕)을 한 접시씩. 길이가 400m라 끝까지 걸어 보세요.", "en": "First dinner: oyster omelette, pork-liver soup, sesame-oil chicken, a plate of each. The street is 400 m long — walk the whole thing." }},
+      { "phase": "evening", "time": "18:20", "name": { "ko": "화시제 야시장", "en": "Huaxi Street Night Market" }, "q": "華西街夜市", "move": { "ko": "지하철 6분", "en": "MRT 6 min" }, "desc": { "ko": "아치형 지붕 아래 노점이 이어집니다. 뱀탕집은 구경만 해도 되고, 胡椒餅(후추빵)과 麻糬(찹쌀떡)은 꼭 드세요.", "en": "Stalls under an arched roof. Look at the snake shops if you like; do eat the pepper bun and the mochi." } },
+      { "phase": "evening", "time": "19:10", "name": { "ko": "룽산사 야간", "en": "Longshan Temple at night" }, "q": "龍山寺 台北", "move": { "ko": "도보 3분", "en": "Walk 3 min" }, "desc": { "ko": "밤의 사당은 낮과 다릅니다. 등불 아래에서 기도하는 사람들, 향 연기, 종소리. 21시 45분까지 열려 있습니다.", "en": "The temple at night is another place: lantern light, incense, bells, people praying. Open until 21:45." } },
+      { "phase": "evening", "time": "20:00", "name": { "ko": "라오허 야시장", "en": "Raohe Night Market" }, "q": "饒河街觀光夜市", "move": { "ko": "지하철 8분", "en": "MRT 8 min" }, "desc": { "ko": "3차. 입구 후추빵은 줄이 길어도 10분, 그다음 약초탕과 오징어국수. 쑹산역 5번 출구 바로 앞입니다.", "en": "Third stop: ten minutes in the entrance queue for the pepper bun, then herbal soup and squid noodles. Songshan exit 5 is at the gate." }},
+      { "phase": "evening", "time": "21:00", "name": { "ko": "스린 야시장", "en": "Shilin Night Market" }, "q": "士林夜市", "move": { "ko": "지하철 12분", "en": "MRT 12 min" }, "desc": { "ko": "마지막. 大雞排(닭튀김)과 珍珠奶茶, 그리고 地瓜球(고구마 볼). 지하 식당가와 골목이 이어져 있어 끝이 잘 안 보입니다.", "en": "The last one: a big fried chicken cutlet, bubble tea, sweet-potato balls. The basement food hall and the lanes run into each other — it is hard to find the end." }},
+      { "phase": "return", "time": "22:20", "name": { "ko": "타이베이역", "en": "Taipei Main Station" }, "q": "台北車站", "move": { "ko": "지하철 8분", "en": "MRT 8 min" }, "desc": { "ko": "劍潭역에서 紅線으로 4정거장. 막차는 자정 무렵까지 있습니다.", "en": "Four stops on the Red line from Jiantan; trains until around midnight." } }
+    ]
+  },
+  "food": [
+    { "slot": { "ko": "1차", "en": "First" }, "emoji": "🦪", "dish": { "ko": "굴오믈렛 · 돼지간 탕", "en": "Oyster omelette · pork-liver soup" }, "note": { "ko": "닝샤. 1접시 NT$70~100.", "en": "Ningxia; NT$70–100 a plate." } },
+    { "slot": { "ko": "2차", "en": "Second" }, "emoji": "🥮", "dish": { "ko": "후추빵 · 찹쌀떡", "en": "Pepper bun · mochi" }, "note": { "ko": "화시제. 후추빵은 갓 나온 것만 사세요.", "en": "Huaxi; only buy a pepper bun straight from the oven." } },
+    { "slot": { "ko": "3차", "en": "Third" }, "emoji": "🦑", "dish": { "ko": "약초탕 · 오징어국수", "en": "Herbal soup · squid noodles" }, "note": { "ko": "라오허 안쪽.", "en": "Deep inside Raohe." } },
+    { "slot": { "ko": "4차", "en": "Fourth" }, "emoji": "🍗", "dish": { "ko": "닭튀김 · 고구마 볼", "en": "Fried chicken · sweet-potato balls" }, "note": { "ko": "스린. 닭튀김은 둘이 나눠도 큽니다.", "en": "Shilin; one cutlet is enough for two." } }
+  ],
+  "conds": [
+    { "k": { "ko": "저녁만 비운 날", "en": "A free evening" }, "v": { "ko": "15시 30분에 시작해 22시에 끝납니다.", "en": "Runs 15:30 to 22:00." } },
+    { "k": { "ko": "비 오는 날", "en": "Rainy day" }, "v": { "ko": "화시제와 스린은 지붕이 있어 우산만 있으면 됩니다.", "en": "Huaxi and Shilin are covered; an umbrella covers the rest." } },
+    { "k": { "ko": "예산", "en": "Budget" }, "v": { "ko": "1인 NT$600~800이면 네 곳을 다 먹습니다.", "en": "NT$600–800 eats all four markets." } }
+  ],
+  "photos": [
+    { "file": "th-nightmarket", "cap": { "ko": "야시장 노점", "en": "Night-market stalls" } },
+    { "file": "taipei-p4", "cap": { "ko": "라오허 야시장", "en": "Raohe Night Market" } },
+    { "file": "kaohsiung-p4", "cap": { "ko": "류허 야시장", "en": "Liuhe Night Market" } },
+    { "file": "taichung-p3", "cap": { "ko": "펑자 야시장", "en": "Fengjia Night Market" } }
+  ],
+  "tip": { "ko": "야시장은 18~20시가 가장 붐빕니다. 값은 대부분 정찰제이고 현금이 편합니다 — 1,000 NT$짜리는 잘 안 받습니다. 쓰레기는 노점 옆 봉투에.", "en": "Peak crush is 18:00–20:00. Prices are mostly fixed and cash is easier — NT$1,000 notes are unwelcome. Bin your rubbish in the bags beside the stalls." }
+}

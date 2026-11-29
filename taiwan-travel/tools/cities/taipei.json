@@ -1,0 +1,163 @@
+{
+  "id": "taipei",
+  "emoji": "🏙️",
+  "region": "north",
+  "tint": "#F0704C",
+  "name": { "ko": "타이베이", "en": "Taipei" },
+  "sub": { "ko": "타이베이 · 신베이 시내", "en": "Taipei & New Taipei" },
+  "tag": { "ko": "용산사에서 라오허 야시장까지, 한 도시의 하루", "en": "Longshan Temple to Raohe night market in a day" },
+  "intro": {
+    "ko": "타이베이는 하루면 충분합니다 — 적어도 한 바퀴는. 타이베이역에서 지하철 두 정거장이면 1738년의 용산사가 나오고, 그 옆으로 시먼딩의 네온, 중정기념당의 넓은 광장, 융캉제의 우육면, 다안삼림공원의 그늘, 101의 유리 엘리베이터, 라오허의 후추빵까지 한 줄로 이어집니다. 도보와 지하철만으로 이어지는 동선이라, 비가 와도 우산 하나로 하루가 됩니다.",
+    "en": "Taipei gives you a whole loop in a day. Two MRT stops from Taipei Main Station is Longshan Temple, founded in 1738; from there the day runs through Ximending's neon, the wide square at Chiang Kai-shek Memorial Hall, beef noodles on Yongkang Street, the shade of Daan Forest Park, the glass lift at Taipei 101 and a pepper bun at Raohe. It all links up on foot and by MRT, so one umbrella covers a rainy day."
+  },
+  "transport": { "ko": "지하철 + 도보", "en": "MRT + walking" },
+  "duration": { "ko": "약 11시간", "en": "About 11 hours" },
+  "seasons": [
+    { "ko": "연중", "en": "All year" },
+    { "ko": "겨울·봄이 걷기 좋음", "en": "Best walking Nov–Apr" },
+    { "ko": "비 오는 날", "en": "Rainy days" }
+  ],
+  "hub": {
+    "ko": "타이베이역 (台北車站)",
+    "en": "Taipei Main Station",
+    "q": "台北車站",
+    "note": {
+      "ko": "공항철도(A1)·고속철·대만철도·지하철 2개 노선이 한 건물에서 만납니다. 지하 1층 상가에서 이지카드(悠遊卡)를 사고, 코인로커에 짐을 맡기세요. 공항철도로 타이위안 공항에서 35~50분, NT$150입니다.",
+      "en": "Airport MRT (A1), high-speed rail, TRA and two MRT lines all meet inside one building. Buy an EasyCard in the B1 arcade and leave the bag in a coin locker. From Taoyuan Airport it is 35–50 minutes and NT$150 on the airport line."
+    }
+  },
+  "courses": [
+    {
+      "title": { "ko": "용산사에서 라오허 야시장까지", "en": "Longshan Temple to Raohe night market" },
+      "meta": { "ko": "9곳 · 약 11시간 · 지하철 6회", "en": "9 stops · about 11 hours · six MRT rides" },
+      "steps": [
+        {
+          "phase": "start", "time": "09:00",
+          "name": { "ko": "타이베이역", "en": "Taipei Main Station" },
+          "q": "台北車站",
+          "move": { "ko": "출발", "en": "Start" },
+          "desc": {
+            "ko": "지하 1층에서 이지카드를 사고(카드값 NT$100 + 충전) 짐을 맡깁니다. 지하 상가와 지하철 표지가 복잡하니, 파란색 板南線(반난선) 표지를 따라가세요.",
+            "en": "Buy an EasyCard in B1 (NT$100 for the card, plus top-up) and drop the bag in a locker. The underground arcade is a maze — follow the blue Bannan Line signs."
+          }
+        },
+        {
+          "phase": "morning", "time": "09:20",
+          "name": { "ko": "룽산사 (용산사)", "en": "Longshan Temple" },
+          "q": "龍山寺 台北",
+          "move": { "ko": "지하철 4분", "en": "MRT 4 min" },
+          "desc": {
+            "ko": "반난선으로 두 정거장. 1738년에 세운 사당으로, 아침에는 지역 어른들이 기도하고 종이 울립니다. 무료이고 06:00부터 열며, 폭포와 연못이 있는 앞마당이 가장 조용합니다.",
+            "en": "Two stops on the Bannan Line. A temple from 1738 where the neighbourhood's elders pray and bells ring in the morning. Free, open from 6 a.m.; the courtyard with the waterfall and pond is quietest now."
+          },
+          "photo": "taipei-p1"
+        },
+        {
+          "phase": "morning", "time": "10:20",
+          "name": { "ko": "시먼딩", "en": "Ximending" },
+          "q": "西門町",
+          "move": { "ko": "지하철 3분", "en": "MRT 3 min" },
+          "desc": {
+            "ko": "한 정거장이면 청년 거리입니다. 붉은 벽돌의 옛 극장 西門紅樓을 중심으로 거리 공연과 편집숍이 늘어섭니다. 12시 전에는 한산해서 사진이 잘 나옵니다.",
+            "en": "One stop to Taipei's youth quarter. Street performers and small shops circle the red-brick Ximen Red House, an old theatre. Before noon it is empty enough for photographs."
+          }
+        },
+        {
+          "phase": "morning", "time": "11:10",
+          "name": { "ko": "중정기념당", "en": "Chiang Kai-shek Memorial Hall" },
+          "q": "中正紀念堂",
+          "move": { "ko": "지하철 6분", "en": "MRT 6 min" },
+          "desc": {
+            "ko": "샤오난먼선 두 정거장. 흰 대리석과 파란 지붕의 기념당이 넓은 광장 끝에 서 있고, 양옆에 국립극장과 음악청이 마주 봅니다. 경비병 교대는 매시 정각, 무료이며 09:00~18:00입니다.",
+            "en": "Two stops on the Songshan-Xindian line. White marble under a blue roof at the end of a wide square, with the National Theater and Concert Hall facing each other across it. The guard change is on the hour; free, 9 a.m. to 6 p.m."
+          },
+          "photo": "taipei-p2"
+        },
+        {
+          "phase": "lunch", "time": "12:40",
+          "name": { "ko": "융캉제 점심", "en": "Lunch on Yongkang Street" },
+          "q": "永康街",
+          "move": { "ko": "지하철 5분", "en": "MRT 5 min" },
+          "desc": {
+            "ko": "동먼역 5번 출구에서 골목으로 들어가면 우육면집과 딤섬집이 줄지어 있습니다. 12시 30분~13시 30분이 가장 붐비니 조금 일찍 또는 늦게. 식후에는 골목 안 망고빙수집.",
+            "en": "Out of Dongmen exit 5 and into the lanes: beef noodle shops and dim sum counters one after another. Half past twelve to half past one is the crush — go early or late, and finish with mango shaved ice down a side alley."
+          }
+        },
+        {
+          "phase": "afternoon", "time": "14:00",
+          "name": { "ko": "다안삼림공원", "en": "Daan Forest Park" },
+          "q": "大安森林公園",
+          "move": { "ko": "지하철 4분", "en": "MRT 4 min" },
+          "desc": {
+            "ko": "도심 한가운데 26헥타르의 숲. 연못가 벤치와 느티나무 그늘이 타이베이에서 가장 시원한 자리입니다. 다리에 힘을 빼고 30분만 앉아 있으면 오후가 가벼워집니다.",
+            "en": "Twenty-six hectares of trees in the middle of the city. The benches by the pond and the camphor shade are the coolest seat in Taipei — half an hour here resets the afternoon."
+          }
+        },
+        {
+          "phase": "afternoon", "time": "15:00",
+          "name": { "ko": "타이베이 101 전망대", "en": "Taipei 101 observatory" },
+          "q": "台北101 觀景台",
+          "move": { "ko": "지하철 6분", "en": "MRT 6 min" },
+          "desc": {
+            "ko": "89층 전망대 성인 NT$600, 10:00~21:00(마지막 입장 20:15). 2026년 7월부터 매표소와 입구가 사무동 1층으로 옮겼으니 쇼핑몰 5층으로 올라가지 마세요. 2027년 1월 18일부터 일반권이 NT$800으로 오릅니다.",
+            "en": "The 89th-floor deck is NT$600 for adults, 10 a.m. to 9 p.m. (last entry 8:15). Since July 2026 the ticket desk and entrance have moved to the office tower's ground floor — do not go up to the mall's fifth floor. The standard ticket rises to NT$800 on 18 January 2027."
+          },
+          "photo": "taipei-p3"
+        },
+        {
+          "phase": "afternoon", "time": "16:50",
+          "name": { "ko": "쑹산문화창의단지", "en": "Songshan Cultural Park" },
+          "q": "松山文創園區",
+          "move": { "ko": "지하철 8분", "en": "MRT 8 min" },
+          "desc": {
+            "ko": "옛 담배공장을 고친 공원. 붉은 벽돌 창고마다 전시와 서점, 카페가 들어와 있고, 연못 앞 잔디에서 101이 다시 보입니다. 전시는 무료인 것도 많습니다.",
+            "en": "A tobacco factory turned park: brick warehouses hold exhibitions, a bookshop and cafés, and Taipei 101 reappears above the lawn by the pond. Plenty of the shows are free."
+          }
+        },
+        {
+          "phase": "evening", "time": "18:20",
+          "name": { "ko": "라오허 야시장", "en": "Raohe Night Market" },
+          "q": "饒河街觀光夜市",
+          "move": { "ko": "지하철 10분", "en": "MRT 10 min" },
+          "desc": {
+            "ko": "쑹산역 5번 출구를 나오면 바로 야시장 입구입니다. 입구의 후추빵집 줄이 길어도 금방 빠지고, 안쪽으로 약초탕·오징어국수·굴오믈렛이 이어집니다. 17시부터 자정까지.",
+            "en": "Songshan exit 5 opens straight onto the market. The pepper-bun queue at the entrance moves fast; inside come herbal soup, squid noodles and oyster omelette. Open from 5 p.m. to midnight."
+          },
+          "photo": "taipei-p4"
+        },
+        {
+          "phase": "return", "time": "20:40",
+          "name": { "ko": "타이베이역", "en": "Taipei Main Station" },
+          "q": "台北車站",
+          "move": { "ko": "지하철 12분", "en": "MRT 12 min" },
+          "desc": {
+            "ko": "쑹산선으로 한 번에 돌아옵니다. 지하철 막차는 자정 무렵까지 있고, 짐 찾을 시간을 생각해 30분은 남겨 두세요.",
+            "en": "The Songshan line runs straight back. Trains go until around midnight; keep half an hour for collecting your bag."
+          }
+        }
+      ]
+    }
+  ],
+  "food": [
+    { "slot": { "ko": "아침", "en": "Breakfast" }, "emoji": "🥛", "dish": { "ko": "콩국 · 유탸오 · 샤오롱바오", "en": "Soy milk, youtiao, soup dumplings" }, "note": { "ko": "타이베이식 아침은 따뜻한 콩국에 튀긴 반죽. 줄이 길어도 회전이 빠릅니다.", "en": "Taipei breakfast is warm soy milk with fried dough. Queues look worse than they move." } },
+    { "slot": { "ko": "점심", "en": "Lunch" }, "emoji": "🍜", "dish": { "ko": "우육면 · 딤섬", "en": "Beef noodle soup · dim sum" }, "note": { "ko": "융캉제 골목. 국물은 진하고 면은 굵습니다.", "en": "In the Yongkang lanes: dark broth, thick noodles." } },
+    { "slot": { "ko": "간식", "en": "Snack" }, "emoji": "🧋", "dish": { "ko": "버블티 · 망고빙수", "en": "Bubble tea · mango shaved ice" }, "note": { "ko": "타이완이 버블티의 고향입니다. 얼음 양은 '少冰'으로 부탁하세요.", "en": "Taiwan invented bubble tea. Ask for 'less ice' — 少冰." } },
+    { "slot": { "ko": "저녁", "en": "Dinner" }, "emoji": "🌶️", "dish": { "ko": "후추빵 · 굴오믈렛 · 약초탕", "en": "Pepper bun · oyster omelette · herbal soup" }, "note": { "ko": "라오허 야시장에서 한 줄로 이어 먹습니다.", "en": "Eat down one line at Raohe market." } }
+  ],
+  "photos": [
+    { "file": "taipei-cover", "cap": { "ko": "타이베이 101과 신이 스카이라인", "en": "Taipei 101 above the Xinyi skyline" } },
+    { "file": "taipei-p1", "cap": { "ko": "룽산사 앞마당", "en": "The courtyard of Longshan Temple" } },
+    { "file": "taipei-p2", "cap": { "ko": "중정기념당과 광장", "en": "Chiang Kai-shek Memorial Hall" } },
+    { "file": "taipei-p3", "cap": { "ko": "101 전망대에서 본 도시", "en": "The city from the 101 observatory" } },
+    { "file": "taipei-p4", "cap": { "ko": "라오허 야시장 입구", "en": "The entrance to Raohe Night Market" } }
+  ],
+  "also": [
+    { "name": { "ko": "국립고궁박물원", "en": "National Palace Museum" }, "q": "國立故宮博物院", "desc": { "ko": "베이징 자금성의 소장품 70만 점. 입장 NT$350, 반나절이 필요합니다.", "en": "700,000 pieces from the Forbidden City. NT$350 and half a day." } },
+    { "name": { "ko": "단수이", "en": "Tamsui" }, "q": "淡水老街", "desc": { "ko": "지하철 종점, 강과 바다가 만나는 노을. 저녁 코스로 좋습니다.", "en": "The end of the MRT line, where river meets sea at sunset." } },
+    { "name": { "ko": "마오콩 곤돌라", "en": "Maokong Gondola" }, "q": "貓空纜車", "desc": { "ko": "동물원역에서 산 위 찻집까지 20분, 편도 NT$120.", "en": "Twenty minutes from the zoo station to hillside teahouses, NT$120 each way." } }
+  ],
+  "tip": {
+    "ko": "이지카드 한 장이면 지하철·버스·편의점·자전거가 다 됩니다. 지하철 요금은 20~25 NT$ 안팎이고, 101 전망대는 2027년 1월 18일부터 값이 오르니 그 전에 가면 이득입니다.",
+    "en": "One EasyCard covers the MRT, buses, convenience stores and the bike share; a ride is around NT$20–25. The 101 ticket goes up on 18 January 2027, so going before then saves money."
+  }
+}

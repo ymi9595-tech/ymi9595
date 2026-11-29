@@ -1,0 +1,67 @@
+{
+  "id": "lantern",
+  "emoji": "🏮",
+  "tint": "#D9722F",
+  "name": { "ko": "지우펀·스펀 천등", "en": "Jiufen & Shifen lanterns" },
+  "sub": { "ko": "스펀 폭포 · 천등 · 지우펀 야경", "en": "Shifen waterfall · sky lanterns · Jiufen at night" },
+  "tag": { "ko": "오후에 출발해 등불만 보고 오는 코스", "en": "Leave after lunch, come back by lantern light" },
+  "intro": {
+    "ko": "지우펀과 스펀은 낮보다 해 진 뒤가 좋습니다. 13시에 루이팡으로 내려가 핑시선을 타고 스펀 폭포를 보고, 철길 위에서 천등을 올리고, 다시 지우펀으로 올라가 홍등이 켜진 계단 골목에서 저녁을 먹습니다. 낮 코스와 겹치지 않게 짠 반나절 일정입니다.",
+    "en": "Jiufen and Shifen are better after dark. Down to Ruifang at one, the Pingxi line to Shifen waterfall, a sky lantern from the tracks, then back up to Jiufen for dinner among lit lanterns on the steps. A half-day route that does not repeat the daylight course."
+  },
+  "seasons": [
+    { "ko": "오후·저녁", "en": "Afternoon to night" },
+    { "ko": "비 오는 날 운치", "en": "Lovely in rain" },
+    { "ko": "주말 혼잡", "en": "Busy weekends" }
+  ],
+  "transport": { "ko": "기차 + 버스", "en": "Train + bus" },
+  "duration": { "ko": "약 9시간", "en": "About 9 hours" },
+  "hub": {
+    "ko": "루이팡역 (瑞芳車站)",
+    "en": "Ruifang Station",
+    "q": "瑞芳車站",
+    "note": {
+      "ko": "12시 30분 타이베이발 구간차를 타면 13시 20분 루이팡입니다. 여기서 핑시선 1일권(NT$80)을 사고, 저녁에 지우펀에서 내려올 버스 막차 시간을 확인하세요.",
+      "en": "The 12:30 local from Taipei reaches Ruifang at 13:20. Buy the Pingxi day pass (NT$80) and check the last bus down from Jiufen in the evening."
+    }
+  },
+  "places": [
+    { "region": "north", "hot": true, "name": { "ko": "스펀 폭포", "en": "Shifen Waterfall" }, "q": "十分瀑布", "note": { "ko": "타이완에서 가장 넓은 폭포, 무료.", "en": "Taiwan's widest waterfall, free." } },
+    { "region": "north", "hot": true, "name": { "ko": "스펀 천등", "en": "Shifen sky lanterns" }, "q": "十分老街 天燈", "note": { "ko": "4면 NT$250 안팎, 철길 위에서.", "en": "Around NT$250 for four sides, on the tracks." } },
+    { "region": "north", "hot": true, "name": { "ko": "지우펀 계단 골목", "en": "Jiufen's lantern steps" }, "q": "九份老街", "note": { "ko": "해 진 뒤 홍등이 가장 예쁩니다.", "en": "Best once the lanterns are lit." } },
+    { "region": "north", "name": { "ko": "징퉁 탄광 마을", "en": "Jingtong coal town" }, "q": "菁桐車站", "note": { "ko": "핑시선 종점, 나무 역사.", "en": "The end of the line, a wooden station." } },
+    { "region": "north", "name": { "ko": "허우퉁 고양이 마을", "en": "Houtong cat village" }, "q": "猴硐貓村", "note": { "ko": "기차로 두 정거장.", "en": "Two stops back up the line." } }
+  ],
+  "course": {
+    "title": { "ko": "스펀 폭포와 천등, 지우펀 야경", "en": "Shifen waterfall and lanterns, Jiufen at night" },
+    "meta": { "ko": "7곳 · 약 9시간 · 기차 4회", "en": "7 stops · about 9 hours · four trains" },
+    "steps": [
+      { "phase": "start", "time": "12:30", "name": { "ko": "타이베이역", "en": "Taipei Main Station" }, "q": "台北車站", "move": { "ko": "출발", "en": "Start" }, "desc": { "ko": "동부 간선 구간차로 루이팡까지 50분. 차 안에서 도시락을 사 먹고, 창가 자리를 잡으세요.", "en": "Fifty minutes on an east-coast local to Ruifang. Buy a lunchbox and take a window seat." } },
+      { "phase": "afternoon", "time": "13:30", "name": { "ko": "루이팡역 · 핑시선", "en": "Ruifang · the Pingxi line" }, "q": "瑞芳車站", "move": { "ko": "기차 50분", "en": "Train 50 min" }, "desc": { "ko": "1일권 NT$80. 열차는 시간당 두 대 정도라, 스펀에서 내려 다음 열차 시간을 먼저 확인하세요.", "en": "The NT$80 day pass. Trains run about twice an hour — at Shifen, check the next one before you walk off." } },
+      { "phase": "afternoon", "time": "14:10", "name": { "ko": "스펀 폭포", "en": "Shifen Waterfall" }, "q": "十分瀑布", "move": { "ko": "기차 12분 + 도보 20분", "en": "Train 12 min + walk 20 min" }, "desc": { "ko": "철길을 따라 20분 걸으면 넓은 폭포가 나옵니다. 무료이고, 물보라가 시원합니다. 비 온 뒤가 가장 물이 많습니다.", "en": "Twenty minutes along the road from the station and the wide curtain appears. Free, and cool with spray; best after rain." } },
+      { "phase": "afternoon", "time": "15:30", "name": { "ko": "스펀 천등", "en": "Shifen sky lantern" }, "q": "十分老街 天燈", "move": { "ko": "도보 20분", "en": "Walk 20 min" }, "desc": { "ko": "철길 위에서 4면 천등에 소원을 적습니다. 색마다 뜻이 달라(빨강=행운, 노랑=돈, 분홍=사랑) 골라 쓰면 됩니다. 기차가 오면 선로 밖으로 비키세요.", "en": "Write wishes on four sides of a lantern standing on the tracks. Each colour means something — red for luck, yellow for money, pink for love. Step off the rails when a train comes." }},
+      { "phase": "evening", "time": "16:40", "name": { "ko": "징퉁", "en": "Jingtong" }, "q": "菁桐車站", "move": { "ko": "기차 10분", "en": "Train 10 min" }, "desc": { "ko": "핑시선 종점의 나무 역사. 탄광 폐터널과 옛 사무소가 남아 있고, 해 질 무렵 불이 들어오면 영화 같습니다.", "en": "The wooden terminus of the line: a disused mine tunnel, old offices, and lights coming on at dusk." } },
+      { "phase": "evening", "time": "17:50", "name": { "ko": "지우펀 홍등 골목", "en": "Jiufen's lantern lanes" }, "q": "九份老街", "move": { "ko": "기차 25분 + 버스 15분", "en": "Train 25 min + bus 15 min" }, "desc": { "ko": "루이팡으로 돌아와 버스로 지우펀에 오릅니다. 18시가 지나면 계단 골목의 홍등이 켜지고, 안개가 끼면 영화 《천과 지》의 장면이 됩니다.", "en": "Back to Ruifang and up by bus. After six the lanterns on the steps come on, and with a little mist it becomes the film A City of Sadness." }, "photo": "th-lantern" },
+      { "phase": "evening", "time": "18:40", "name": { "ko": "지우펀 저녁", "en": "Dinner in Jiufen" }, "q": "九份 美食", "move": { "ko": "도보 5분", "en": "Walk 5 min" }, "desc": { "ko": "토란 경단과 산나물, 그리고 찻집 한 곳. 창가 자리에서 골목 불빛을 내려다보며 먹습니다.", "en": "Taro balls, mountain greens, and one teahouse. Take the window and look down on the lanterns while you eat." } },
+      { "phase": "return", "time": "20:00", "name": { "ko": "타이베이역", "en": "Taipei Main Station" }, "q": "台北車站", "move": { "ko": "버스 20분 + 기차 50분", "en": "Bus 20 min + train 50 min" }, "desc": { "ko": "지우펀에서 루이팡으로 내려와 기차로 돌아옵니다. 지우펀발 타이베이 직행 버스(1062)도 21시 전후까지 있습니다.", "en": "Bus down to Ruifang, train back. Direct buses from Jiufen to Taipei (1062) also run until about nine." }}
+    ]
+  },
+  "food": [
+    { "slot": { "ko": "점심", "en": "Lunch" }, "emoji": "🍱", "dish": { "ko": "기차 도시락", "en": "Railway lunchbox" }, "note": { "ko": "타이베이역 매표소 옆에서.", "en": "By the ticket hall at Taipei Main." } },
+    { "slot": { "ko": "간식", "en": "Snack" }, "emoji": "🥜", "dish": { "ko": "땅콩 아이스크림롤", "en": "Peanut ice-cream roll" }, "note": { "ko": "스펀 철길 옆.", "en": "Beside the Shifen tracks." } },
+    { "slot": { "ko": "저녁", "en": "Dinner" }, "emoji": "🍡", "dish": { "ko": "토란 경단 · 산나물", "en": "Taro balls · mountain greens" }, "note": { "ko": "지우펀 계단 골목.", "en": "On Jiufen's steps." } },
+    { "slot": { "ko": "야식", "en": "Late" }, "emoji": "🍵", "dish": { "ko": "찻집 차 · 말린 과일", "en": "Teahouse tea · dried fruit" }, "note": { "ko": "지우펀 찻집은 21시까지.", "en": "Jiufen teahouses close around nine." } }
+  ],
+  "conds": [
+    { "k": { "ko": "반나절", "en": "Half a day" }, "v": { "ko": "12시 30분 출발이면 충분합니다.", "en": "Leaving at 12:30 is enough." } },
+    { "k": { "ko": "사진", "en": "Photography" }, "v": { "ko": "홍등과 천등은 해 진 뒤가 훨씬 예쁩니다.", "en": "Lanterns photograph far better after dark." } },
+    { "k": { "ko": "예산", "en": "Budget" }, "v": { "ko": "천등 NT$250 + 기차·버스 NT$300 안팎.", "en": "NT$250 for the lantern plus about NT$300 of trains and buses." } }
+  ],
+  "photos": [
+    { "file": "th-lantern", "cap": { "ko": "저녁의 지우펀", "en": "Jiufen in the evening" } },
+    { "file": "jiufen-p1", "cap": { "ko": "스펀의 천등", "en": "A sky lantern at Shifen" } },
+    { "file": "jiufen-p3", "cap": { "ko": "지우펀 계단", "en": "The Jiufen steps" } },
+    { "file": "jiufen-p4", "cap": { "ko": "핑시선", "en": "The Pingxi line" } }
+  ],
+  "tip": { "ko": "천등은 바람이 센 날 잘 올라가지 않습니다. 비가 와도 대부분의 가게가 지붕 아래에서 팔기 때문에 가능합니다. 지우펀에서 내려오는 막차·막버스 시간을 꼭 확인하세요.", "en": "Sky lanterns struggle in strong wind. Rain is fine — most stalls sell from under a roof. Always check the last bus or train down from Jiufen." }
+}

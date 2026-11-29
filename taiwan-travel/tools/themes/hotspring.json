@@ -1,0 +1,67 @@
+{
+  "id": "hotspring",
+  "emoji": "♨️",
+  "tint": "#C9A0B8",
+  "name": { "ko": "온천 · 힐링", "en": "Hot springs and rest" },
+  "sub": { "ko": "베이터우 · 지열곡", "en": "Beitou · Thermal Valley" },
+  "tag": { "ko": "지하철로 닿는 유황 온천, 하루 반나절", "en": "Sulphur springs a subway ride from town" },
+  "intro": {
+    "ko": "베이터우는 타이베이역에서 지하철로 30분입니다. 유황 냄새가 역에서부터 나고, 1913년 일본식 공중목욕탕을 박물관으로 고친 건물, 김이 오르는 지열곡, 그리고 골목마다 들어앉은 목욕탕이 이어집니다. 오전에 박물관과 지열곡을 보고, 점심을 먹고, 오후에 한 번 몸을 담그고, 강가 산책으로 마무리하는 하루입니다.",
+    "en": "Beitou is thirty minutes from Taipei Main by MRT. The sulphur smell starts at the station: a 1913 Japanese-era bathhouse turned museum, a steaming thermal valley, and bathhouses tucked into every lane. Museum and valley in the morning, lunch, a soak in the afternoon, and a walk along the river to finish."
+  },
+  "seasons": [
+    { "ko": "겨울", "en": "Winter" },
+    { "ko": "비 오는 날", "en": "Rainy days" },
+    { "ko": "비수기 쾌적", "en": "Quiet on weekdays" }
+  ],
+  "transport": { "ko": "지하철 + 도보", "en": "MRT + walking" },
+  "duration": { "ko": "약 8시간", "en": "About 8 hours" },
+  "hub": {
+    "ko": "신베이터우역 (新北投站)",
+    "en": "Xinbeitou Station",
+    "q": "新北投站",
+    "note": {
+      "ko": "타이베이역에서 淡水信義線으로 北投까지 간 뒤 한 정거장 갈아타면 新北投입니다. 역 안내소에서 목욕탕 지도를 받으세요. 수건은 대개 대여 NT$50, 없으면 사야 합니다.",
+      "en": "Tamsui–Xinyi line to Beitou, then one stop up to Xinbeitou. Take a bathhouse map from the station desk; most places rent a towel for NT$50 or expect you to buy one."
+    }
+  },
+  "places": [
+    { "region": "north", "hot": true, "name": { "ko": "베이터우 온천박물관", "en": "Beitou Hot Spring Museum" }, "q": "北投溫泉博物館", "note": { "ko": "무료, 09:00~17:00, 월요일 휴관.", "en": "Free, 9 to 5, closed Mondays." } },
+    { "region": "north", "hot": true, "name": { "ko": "지열곡 (地熱谷)", "en": "Thermal Valley" }, "q": "地熱谷", "note": { "ko": "수증기가 솟는 유황 못. 09:00~17:00.", "en": "A sulphur pool under steam, 9 to 5." } },
+    { "region": "north", "hot": true, "name": { "ko": "대중탕", "en": "Public baths" }, "q": "北投 公共浴池", "note": { "ko": "대중탕 NT$60~100, 프라이빗 욕실 NT$800부터.", "en": "Public baths NT$60–100; private rooms from NT$800." } },
+    { "region": "north", "name": { "ko": "베이터우 도서관", "en": "Beitou Library" }, "q": "北投圖書館", "note": { "ko": "나무로 지은 도서관, 무료.", "en": "A library built of wood, free to enter." } },
+    { "region": "north", "name": { "ko": "우라이 온천", "en": "Wulai" }, "q": "烏來溫泉", "note": { "ko": "산속 온천 마을, 버스로 1시간.", "en": "A mountain hot-spring village, an hour by bus." } }
+  ],
+  "course": {
+    "title": { "ko": "베이터우에서 반나절 몸을 담그는 하루", "en": "A day of soaking in Beitou" },
+    "meta": { "ko": "7곳 · 약 8시간 · 지하철 2회", "en": "7 stops · about 8 hours · two MRT rides" },
+    "steps": [
+      { "phase": "start", "time": "10:00", "name": { "ko": "新北投역", "en": "Xinbeitou Station" }, "q": "新北投站", "move": { "ko": "출발", "en": "Start" }, "desc": { "ko": "역을 나서면 유황 냄새와 함께 개울이 흐릅니다. 개울을 따라 10분 걸으면 박물관입니다.", "en": "Step out and the stream runs beside you with the sulphur smell on it. Ten minutes upstream is the museum." } },
+      { "phase": "morning", "time": "10:20", "name": { "ko": "베이터우 온천박물관", "en": "Beitou Hot Spring Museum" }, "q": "北投溫泉博物館", "move": { "ko": "도보 10분", "en": "Walk 10 min" }, "desc": { "ko": "1913년 일본식 공중목욕탕. 2층 다다미 홀과 1층 욕탕 구조가 그대로 남아 있습니다. 무료, 월요일 휴관.", "en": "A 1913 Japanese public bathhouse: a tatami hall upstairs, the bath structure intact below. Free, closed Mondays." } },
+      { "phase": "morning", "time": "11:20", "name": { "ko": "지열곡", "en": "Thermal Valley" }, "q": "地熱谷", "move": { "ko": "도보 8분", "en": "Walk 8 min" }, "desc": { "ko": "연못 전체가 수증기로 덮여 있습니다. 09:00~17:00, 월요일 휴관. 입구에서 삶은 옥수수(溫泉蛋 대신)를 파는 노점이 있습니다.", "en": "The whole pool disappears into steam. 9 to 5, closed Mondays; stalls at the gate sell corn boiled in the spring water." } },
+      { "phase": "lunch", "time": "12:10", "name": { "ko": "베이터우 점심", "en": "Lunch in Beitou" }, "q": "北投 美食", "move": { "ko": "도보 8분", "en": "Walk 8 min" }, "desc": { "ko": "온천채(溫泉菜, 유황으로 익힌 채소)와 국수. 시장 골목 식당은 1인 NT$150 안팎입니다.", "en": "Spring vegetables and noodles; the market lanes run about NT$150 a head." } },
+      { "phase": "afternoon", "time": "13:30", "name": { "ko": "대중탕 한 번", "en": "A soak" }, "q": "北投 公共浴池", "move": { "ko": "도보 10분", "en": "Walk 10 min" }, "desc": { "ko": "대중탕은 NT$60~100, 프라이빗 욕실은 NT$800부터입니다. 유황물은 옷과 은장식을 변색시키니 빼 두세요. 30~40분이면 충분합니다.", "en": "Public baths are NT$60–100; a private room from NT$800. Sulphur stains clothes and silver, so leave both in the locker. Thirty to forty minutes is enough." }, "photo": "th-hotspring" },
+      { "phase": "afternoon", "time": "15:00", "name": { "ko": "베이터우 도서관 · 개울 산책", "en": "Library and the stream walk" }, "q": "北投圖書館", "move": { "ko": "도보 10분", "en": "Walk 10 min" }, "desc": { "ko": "나무로 지은 도서관(무료)에 들어가 2층 창가에 앉아 보세요. 그 앞 개울 산책로가 20분 이어집니다. 몸이 따뜻한 채로 걷기 좋습니다.", "en": "Step into the wooden library (free) and take the first-floor window; the stream path outside runs twenty minutes, ideal while you are still warm." } },
+      { "phase": "evening", "time": "16:40", "name": { "ko": "石牌 저녁", "en": "Dinner at Shipai" }, "q": "石牌 美食", "move": { "ko": "지하철 8분", "en": "MRT 8 min" }, "desc": { "ko": "한 정거장 내려온 石牌는 시장 골목 식당이 많은 동네입니다. 牛肉麵(우육면) 한 그릇으로 하루를 닫으세요.", "en": "One stop back down, Shipai is a neighbourhood of market-lane restaurants. Close the day with a bowl of beef noodles." } },
+      { "phase": "return", "time": "18:00", "name": { "ko": "타이베이역", "en": "Taipei Main Station" }, "q": "台北車站", "move": { "ko": "지하철 20분", "en": "MRT 20 min" }, "desc": { "ko": "紅線으로 한 번에. 온천 후에는 물을 많이 마시고 일찍 자는 게 좋습니다.", "en": "One ride on the Red line. Drink water after a soak and go to bed early." } }
+    ]
+  },
+  "food": [
+    { "slot": { "ko": "아침", "en": "Breakfast" }, "emoji": "🥛", "dish": { "ko": "콩국 · 토스트", "en": "Soy milk · toast" }, "note": { "ko": "베이터우 시장 골목.", "en": "In the Beitou market lanes." } },
+    { "slot": { "ko": "점심", "en": "Lunch" }, "emoji": "🥬", "dish": { "ko": "온천채 · 국수", "en": "Spring vegetables · noodles" }, "note": { "ko": "유황물로 데친 채소가 이 동네의 별미.", "en": "Vegetables blanched in the spring water are the local speciality." } },
+    { "slot": { "ko": "간식", "en": "Snack" }, "emoji": "🌽", "dish": { "ko": "온천 삶은 옥수수", "en": "Spring-boiled corn" }, "note": { "ko": "지열곡 입구 노점.", "en": "From the stall at the Thermal Valley gate." } },
+    { "slot": { "ko": "저녁", "en": "Dinner" }, "emoji": "🍜", "dish": { "ko": "우육면", "en": "Beef noodle soup" }, "note": { "ko": "石牌 시장 골목.", "en": "Shipai market lanes." } }
+  ],
+  "conds": [
+    { "k": { "ko": "겨울", "en": "Winter" }, "v": { "ko": "10~15도일 때 온천이 가장 좋습니다.", "en": "Best at 10–15°C." } },
+    { "k": { "ko": "비 오는 날", "en": "Rainy day" }, "v": { "ko": "박물관·목욕탕·도서관 모두 실내입니다.", "en": "Museum, baths and library are all indoors." } },
+    { "k": { "ko": "예산", "en": "Budget" }, "v": { "ko": "대중탕 기준 1인 NT$500 안팎.", "en": "About NT$500 with a public bath." } }
+  ],
+  "photos": [
+    { "file": "th-hotspring", "cap": { "ko": "베이터우 목욕탕", "en": "A Beitou bathhouse" } },
+    { "file": "th-hotspring2", "cap": { "ko": "지열곡의 수증기", "en": "Steam at the Thermal Valley" } },
+    { "file": "th-hotspring3", "cap": { "ko": "베이터우 개울", "en": "The Beitou stream" } },
+    { "file": "taipei-cover", "cap": { "ko": "타이베이로 돌아가는 길", "en": "Back towards the city" } }
+  ],
+  "tip": { "ko": "유황 온천은 은 장신구와 밝은 옷을 변색시킵니다. 목욕 전후로 물을 한 컵씩, 술을 마신 뒤에는 들어가지 마세요. 대중탕은 대개 수건 대여가 있고, 프라이빗 욕실은 주말에 예약이 필요합니다.", "en": "Sulphur discolours silver and pale clothes. Drink a glass of water before and after, and never go in after drinking. Public baths usually rent towels; private rooms need booking at weekends." }
+}

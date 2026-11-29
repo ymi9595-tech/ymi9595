@@ -1,0 +1,67 @@
+{
+  "id": "family",
+  "emoji": "🧺",
+  "tint": "#E4A94F",
+  "name": { "ko": "가족 · 체험", "en": "Family hands-on day" },
+  "sub": { "ko": "잉거 도자기 · 싼샤 염색", "en": "Yingge pottery · Sanxia indigo" },
+  "tag": { "ko": "아이 손으로 만드는 하루 — 도자기와 쪽빛 염색", "en": "A day made by hand: clay and indigo" },
+  "intro": {
+    "ko": "기차로 40분이면 잉거입니다. 도자기 박물관에서 옛 가마를 보고, 물레나 손빚기로 그릇 하나를 만들고, 점심 뒤에는 버스로 20분 떨어진 싼샤 옛 거리에서 쪽빛 염색을 합니다. 만든 그릇은 나중에 택배로 받을 수 있고, 염색한 손수건은 그날 들고 나옵니다. 아이와 함께 걷기 좋은 낮은 코스입니다.",
+    "en": "Forty minutes by train is Yingge, Taiwan's pottery town: kilns in a museum, then a bowl thrown or pinched by hand. After lunch, twenty minutes by bus to Sanxia's old street for indigo dyeing. Your pot is posted on later; the dyed cloth comes home that day. A gentle route made for walking with children."
+  },
+  "seasons": [
+    { "ko": "주말 가족", "en": "Family weekends" },
+    { "ko": "비 오는 날", "en": "Rainy days" },
+    { "ko": "연중", "en": "All year" }
+  ],
+  "transport": { "ko": "기차 + 버스 + 도보", "en": "Train + bus + walking" },
+  "duration": { "ko": "약 8시간", "en": "About 8 hours" },
+  "hub": {
+    "ko": "잉거역 (鶯歌車站)",
+    "en": "Yingge Station",
+    "q": "鶯歌車站",
+    "note": {
+      "ko": "타이베이역에서 구간차로 40분, NT$40 안팎입니다. 역에서 박물관까지 도보 10분. 체험은 미리 예약하면 대기 없이 들어갑니다.",
+      "en": "Forty minutes and about NT$40 from Taipei Main on a local. The museum is ten minutes on foot. Book a workshop ahead and you walk straight in."
+    }
+  },
+  "places": [
+    { "region": "north", "hot": true, "name": { "ko": "잉거 세라믹 박물관", "en": "Yingge Ceramics Museum" }, "q": "鶯歌陶瓷博物館", "note": { "ko": "입장 NT$80, 월요일 휴관. 아이 체험실이 따로 있습니다.", "en": "NT$80, closed Mondays, with a hands-on room for children." } },
+    { "region": "north", "hot": true, "name": { "ko": "도자기 체험", "en": "Pottery workshop" }, "q": "鶯歌 手拉坯", "note": { "ko": "물레·손빚기 1시간 NT$300~500, 택배 별도.", "en": "An hour of wheel or hand-building, NT$300–500; posting is extra." } },
+    { "region": "north", "hot": true, "name": { "ko": "싼샤 옛 거리", "en": "Sanxia Old Street" }, "q": "三峽老街", "note": { "ko": "붉은 벽돌 아케이드와 清水祖師廟.", "en": "Red-brick arcades and the Qingshui Zushi temple." } },
+    { "region": "north", "hot": true, "name": { "ko": "쪽빛 염색 체험", "en": "Indigo dyeing workshop" }, "q": "三峽 藍染", "note": { "ko": "손수건 NT$350 안팎, 1시간.", "en": "About NT$350 for a scarf or cloth, one hour." } },
+    { "region": "north", "name": { "ko": "잉거 옛 거리", "en": "Yingge Old Street" }, "q": "鶯歌老街", "note": { "ko": "그릇 가게와 찻집이 늘어선 거리.", "en": "A street of pottery shops and teahouses." } }
+  ],
+  "course": {
+    "title": { "ko": "도자기 빚고 쪽빛으로 물들이는 하루", "en": "Throw a bowl, dye a cloth" },
+    "meta": { "ko": "8곳 · 약 8시간 · 기차 2회 · 버스 2회", "en": "8 stops · about 8 hours · two trains, two buses" },
+    "steps": [
+      { "phase": "start", "time": "09:00", "name": { "ko": "타이베이역", "en": "Taipei Main Station" }, "q": "台北車站", "move": { "ko": "출발", "en": "Start" }, "desc": { "ko": "서쪽 승강장의 잉거·타오위안 방면 구간차. 40분이면 도착하고, 아이와 앉아 갈 수 있습니다.", "en": "The local towards Yingge and Taoyuan from the west platforms. Forty minutes, with seats for the children." } },
+      { "phase": "morning", "time": "09:50", "name": { "ko": "잉거 세라믹 박물관", "en": "Yingge Ceramics Museum" }, "q": "鶯歌陶瓷博物館", "move": { "ko": "기차 40분 + 도보 10분", "en": "Train 40 min + walk 10 min" }, "desc": { "ko": "입장 NT$80. 옛 가마(蛇窯)와 타이완 도자기의 흐름을 한 층에 담았고, 지하 체험실에서 아이들이 흙을 만질 수 있습니다. 월요일 휴관.", "en": "NT$80. A snake kiln and the story of Taiwanese ceramics on one floor, with a basement room where children can get their hands in clay. Closed Mondays." } },
+      { "phase": "morning", "time": "11:10", "name": { "ko": "도자기 체험", "en": "Pottery workshop" }, "q": "鶯歌 手拉坯", "move": { "ko": "도보 8분", "en": "Walk 8 min" }, "desc": { "ko": "물레는 30분이면 그릇 하나, 손빚기는 1시간. 완성품은 굽고 유약을 발라 3~4주 뒤 택배로 옵니다(한국 배송 가능, 비용 별도). 아이는 6세부터 물레를 잡습니다.", "en": "Thirty minutes on the wheel for one bowl, an hour for hand-building. Pieces are fired and glazed, then posted in three or four weeks (international posting costs extra). Children can take the wheel from six." }},
+      { "phase": "lunch", "time": "12:40", "name": { "ko": "잉거 옛 거리 점심", "en": "Lunch on Yingge Old Street" }, "q": "鶯歌老街", "move": { "ko": "도보 8분", "en": "Walk 8 min" }, "desc": { "ko": "그릇 가게 사이에 국수집과 찻집이 있습니다. 1인 NT$150 안팎. 식후에 그릇 가게를 한 바퀴 돌면 값이 생각보다 쌉니다.", "en": "Noodle shops and teahouses among the pottery shops, around NT$150 a head. A lap of the shops afterwards is cheaper than you expect." } },
+      { "phase": "afternoon", "time": "14:00", "name": { "ko": "싼샤 옛 거리", "en": "Sanxia Old Street" }, "q": "三峽老街", "move": { "ko": "버스 20분", "en": "Bus 20 min" }, "desc": { "ko": "붉은 벽돌 아케이드가 200m 이어지고, 끝에 清水祖師廟가 있습니다. 조각이 정교해 아이들과 한 바퀴 돌며 찾아보기 좋습니다.", "en": "Two hundred metres of red-brick arcade ending at the Qingshui Zushi temple, whose carving is worth a slow lap with children." }, "photo": "th-family2" },
+      { "phase": "afternoon", "time": "15:00", "name": { "ko": "쪽빛 염색", "en": "Indigo dyeing" }, "q": "三峽 藍染", "move": { "ko": "도보 5분", "en": "Walk 5 min" }, "desc": { "ko": "싼샤는 옛날 쪽빛 염색 마을이었습니다. 손수건이나 천가방을 묶어 물들이는 1시간 체험, NT$350 안팎. 묶는 방식에 따라 무늬가 달라집니다.", "en": "Sanxia was an indigo-dyeing town. An hour tying and dipping a cloth or tote for about NT$350 — how you tie it decides the pattern." }, "photo": "th-family" },
+      { "phase": "evening", "time": "16:30", "name": { "ko": "싼샤 간식", "en": "A Sanxia snack" }, "q": "三峽 金牛角", "move": { "ko": "도보 5분", "en": "Walk 5 min" }, "desc": { "ko": "싼샤의 金牛角(황금 뿔 빵)은 갓 구운 것이 다릅니다. 하나씩 들고 강변 산책로를 15분 걸으면 하루가 정리됩니다.", "en": "Sanxia's golden-horn bread is another thing straight from the oven. One each, then fifteen minutes on the riverside path." } },
+      { "phase": "return", "time": "17:30", "name": { "ko": "타이베이역", "en": "Taipei Main Station" }, "q": "台北車站", "move": { "ko": "버스 40분 + 지하철", "en": "Bus 40 min + MRT" }, "desc": { "ko": "싼샤에서 타이베이행 버스가 20분 간격으로 있습니다. 恩主公 병원 앞 정류장에서 타면 시내까지 40분.", "en": "Buses to Taipei leave every twenty minutes from the stop by Enzhugong Hospital — forty minutes into the city." } }
+    ]
+  },
+  "food": [
+    { "slot": { "ko": "아침", "en": "Breakfast" }, "emoji": "🥛", "dish": { "ko": "콩국 · 토스트", "en": "Soy milk · toast" }, "note": { "ko": "타이베이역 지하.", "en": "Under Taipei Main Station." } },
+    { "slot": { "ko": "점심", "en": "Lunch" }, "emoji": "🍜", "dish": { "ko": "국수 · 루웨이", "en": "Noodles · braised sides" }, "note": { "ko": "잉거 옛 거리.", "en": "On Yingge Old Street." } },
+    { "slot": { "ko": "간식", "en": "Snack" }, "emoji": "🥐", "dish": { "ko": "진뉴자오 (황금 뿔 빵)", "en": "Jinniujiao horn bread" }, "note": { "ko": "싼샤에서 갓 구운 것.", "en": "Straight from the oven in Sanxia." } },
+    { "slot": { "ko": "저녁", "en": "Dinner" }, "emoji": "🍲", "dish": { "ko": "훠궈 · 만두", "en": "Hotpot · dumplings" }, "note": { "ko": "타이베이로 돌아와 아이와 함께.", "en": "Back in Taipei, with the children." } }
+  ],
+  "conds": [
+    { "k": { "ko": "아이와 함께", "en": "With children" }, "v": { "ko": "이동이 짧고 앉을 곳이 많습니다.", "en": "Short hops and plenty of places to sit." } },
+    { "k": { "ko": "비 오는 날", "en": "Rainy day" }, "v": { "ko": "박물관·체험·아케이드 모두 지붕이 있습니다.", "en": "Museum, workshops and arcade are all covered." } },
+    { "k": { "ko": "예산", "en": "Budget" }, "v": { "ko": "성인 1인 체험 두 개 포함 NT$1,200 안팎.", "en": "About NT$1,200 an adult with both workshops." } }
+  ],
+  "photos": [
+    { "file": "th-family", "cap": { "ko": "쪽빛 염색", "en": "Indigo dyeing" } },
+    { "file": "th-family2", "cap": { "ko": "싼샤 옛 거리", "en": "Sanxia Old Street" } },
+    { "file": "th-family3", "cap": { "ko": "잉거의 도자기", "en": "Pottery at Yingge" } },
+    { "file": "taipei-p1", "cap": { "ko": "타이베이로 돌아오는 길", "en": "On the way back to Taipei" } }
+  ],
+  "tip": { "ko": "도자기 체험은 주말 오전이 가장 붐빕니다. 평일 오전이나 15시 이후가 한산하고, 완성품 택배는 한국까지 보낼 수 있지만 3~4주 걸립니다. 염색한 천은 마르는 데 30분쯤 걸리니 마지막 순서로 두세요.", "en": "Pottery workshops are busiest on weekend mornings; a weekday or after three is calmer. Pieces can be posted to Korea, but allow three to four weeks. Dyed cloth takes half an hour to dry, so leave it last." }
+}

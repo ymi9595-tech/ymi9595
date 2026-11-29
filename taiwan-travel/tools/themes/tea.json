@@ -1,0 +1,67 @@
+{
+  "id": "tea",
+  "emoji": "🍵",
+  "tint": "#8FAE6B",
+  "name": { "ko": "차와 감성 골목", "en": "Tea and old lanes" },
+  "sub": { "ko": "디화제 · 화산1914 · 마오콩", "en": "Dihua Street · Huashan 1914 · Maokong" },
+  "tag": { "ko": "한 잔씩 마시며 오래 걷는 하루", "en": "A day of slow walking and small cups" },
+  "intro": {
+    "ko": "타이베이에서 차는 마시는 것보다 앉아 있는 일에 가깝습니다. 오래된 상가 거리 디화제에서 찻집 하나를 고르고, 옛 술 공장을 고친 화산1914에서 커피를 마시고, 해 질 무렵에는 곤돌라를 타고 산 위 마오콩에 올라 차를 마시며 도시 불빛을 봅니다. 걸음은 느리고 앉는 시간이 많은 코스입니다.",
+    "en": "In Taipei, tea is less about drinking than about sitting. Pick one teahouse on the old shop street of Dihua, take coffee in the converted wine factory at Huashan 1914, and at dusk ride the gondola up to Maokong for tea above the city lights. Slow steps, a lot of sitting."
+  },
+  "seasons": [
+    { "ko": "연중", "en": "All year" },
+    { "ko": "비 오는 날", "en": "Good in rain" },
+    { "ko": "해 질 무렵", "en": "At dusk" }
+  ],
+  "transport": { "ko": "지하철 + 곤돌라 + 도보", "en": "MRT + gondola + walking" },
+  "duration": { "ko": "약 10시간", "en": "About 10 hours" },
+  "hub": {
+    "ko": "북문역 (北門站)",
+    "en": "Beimen Station",
+    "q": "北門站",
+    "note": {
+      "ko": "타이베이역에서 한 정거장. 2번 출구로 나오면 옛 성문과 디화제가 이어집니다. 저녁에는 動物園역에서 마오콩 곤돌라를 타고 내려오니, 하루권 대신 편도로 사는 게 낫습니다.",
+      "en": "One stop from Taipei Main; exit 2 leads to the old gate and Dihua Street. In the evening you come down by the Maokong gondola from the Zoo station, so buy one-way tickets rather than a day pass."
+    }
+  },
+  "places": [
+    { "region": "north", "hot": true, "name": { "ko": "디화제 찻집", "en": "Dihua Street teahouses" }, "q": "迪化街 茶", "note": { "ko": "오래된 상가 안쪽에 작은 찻집이 여럿 있습니다.", "en": "Several small teahouses sit inside the old shopfronts." } },
+    { "region": "north", "hot": true, "name": { "ko": "화산1914 창의문화단지", "en": "Huashan 1914 Creative Park" }, "q": "華山1914文化創意產業園區", "note": { "ko": "옛 주류공장. 무료로 들어가고 카페·서점·전시가 있습니다.", "en": "An old winery, free to enter, with cafés, a bookshop and exhibitions." } },
+    { "region": "north", "hot": true, "name": { "ko": "마오콩 찻집 거리", "en": "Maokong teahouses" }, "q": "貓空 茶", "note": { "ko": "곤돌라 종점에서 도보 10분, 산등성이 찻집들.", "en": "Ten minutes from the gondola terminus, teahouses along the ridge." } },
+    { "region": "north", "name": { "ko": "쑹산문화창의단지", "en": "Songshan Cultural Park" }, "q": "松山文創園區", "note": { "ko": "담배공장을 고친 공원, 서점과 카페.", "en": "A tobacco factory turned park with a bookshop and cafés." } },
+    { "region": "north", "name": { "ko": "다다오청 부두", "en": "Dadaocheng wharf" }, "q": "大稻埕碼頭", "note": { "ko": "강가 노을과 배. 저녁 산책로.", "en": "River sunset and boats; an evening walk." } }
+  ],
+  "course": {
+    "title": { "ko": "디화제 찻집에서 마오콩 야경까지", "en": "Dihua teahouse to Maokong at night" },
+    "meta": { "ko": "8곳 · 약 10시간 · 곤돌라 1회", "en": "8 stops · about 10 hours · one gondola ride" },
+    "steps": [
+      { "phase": "start", "time": "10:00", "name": { "ko": "北門역 · 디화제", "en": "Beimen · Dihua Street" }, "q": "北門站", "move": { "ko": "출발", "en": "Start" }, "desc": { "ko": "성문을 지나 디화제로. 10시에는 상점이 막 문을 열고, 차 상자 뚜껑을 열어 냄새를 맡게 해 줍니다.", "en": "Through the gate onto Dihua Street. At ten the shops are just opening and the tea sellers lift the lids for you to smell." } },
+      { "phase": "morning", "time": "10:40", "name": { "ko": "찻집 한 곳", "en": "One teahouse" }, "q": "迪化街 茶館", "move": { "ko": "도보 5분", "en": "Walk 5 min" }, "desc": { "ko": "골목 안쪽 찻집에서 동방미인(東方美人)이나 우롱 한 잔. 1인 NT$200~350, 다기를 놓고 우려 주는 집이면 앉아서 마시는 시간이 40분쯤 됩니다.", "en": "A teahouse off the main street for Dongfang Meiren or an oolong: NT$200–350 a person, and forty minutes of sitting if they brew it at the table." }, "photo": "th-tea" },
+      { "phase": "lunch", "time": "12:10", "name": { "ko": "디화제 점심", "en": "Lunch on Dihua" }, "q": "迪化街 美食", "move": { "ko": "도보 3분", "en": "Walk 3 min" }, "desc": { "ko": "국수 한 그릇과 滷味(루웨이, 조림 반찬). 오래된 상가 사이 골목 식당이 값싸고 맛있습니다.", "en": "A bowl of noodles and a plate of braised things (滷味). The lanes between the old shops are cheap and good." } },
+      { "phase": "afternoon", "time": "13:20", "name": { "ko": "화산1914", "en": "Huashan 1914" }, "q": "華山1914文化創意產業園區", "move": { "ko": "도보 25분 또는 버스 10분", "en": "Walk 25 min or bus 10 min" }, "desc": { "ko": "붉은 벽돌 공장 사이로 나무가 자랍니다. 전시는 무료인 것도 있고, 카페에 앉아 한 시간을 보내기 좋습니다.", "en": "Trees growing between red-brick factory buildings. Some exhibitions are free, and the cafés are made for an hour of doing nothing." } },
+      { "phase": "afternoon", "time": "15:10", "name": { "ko": "쑹산문화창의단지", "en": "Songshan Cultural Park" }, "q": "松山文創園區", "move": { "ko": "버스 15분", "en": "Bus 15 min" }, "desc": { "ko": "옛 담배공장. 연못 앞 잔디에서 101이 보이고, 안쪽 서점이 조용합니다. 이 사이에 커피 한 잔.", "en": "The old tobacco factory: 101 above the lawn by the pond, a quiet bookshop inside. Coffee in between." } },
+      { "phase": "afternoon", "time": "16:30", "name": { "ko": "마오콩 곤돌라", "en": "Maokong Gondola" }, "q": "貓空纜車", "move": { "ko": "지하철 15분 + 곤돌라 20분", "en": "MRT 15 min + gondola 20 min" }, "desc": { "ko": "動物園역에서 곤돌라로 20분, 편도 NT$120. 유리바닥 칸은 대기 20분이 더 걸립니다. 올라가면서 타이베이 분지가 통째로 내려다보입니다.", "en": "Twenty minutes from the Zoo station, NT$120 each way. The glass-bottomed cabins cost another twenty minutes of queueing. The whole Taipei basin opens up on the way." } },
+      { "phase": "evening", "time": "17:20", "name": { "ko": "마오콩 찻집", "en": "Tea on Maokong" }, "q": "貓空 茶館", "move": { "ko": "도보 10분", "en": "Walk 10 min" }, "desc": { "ko": "산등성이 찻집에서 철관음 한 잔. 해가 지면 도시 불빛이 계곡 아래로 깔립니다. 1인 NT$300부터, 2시간 앉아도 눈치 주지 않습니다.", "en": "Tieguanyin at a ridge teahouse. After sunset the city lights spread out below the valley — from NT$300 a person, and nobody hurries you out after two hours." }, "photo": "th-tea2" },
+      { "phase": "return", "time": "19:40", "name": { "ko": "타이베이역", "en": "Taipei Main Station" }, "q": "台北車站", "move": { "ko": "곤돌라 20분 + 지하철 20분", "en": "Gondola 20 min + MRT 20 min" }, "desc": { "ko": "곤돌라 막차는 21시 전후입니다. 놓치면 버스로 내려와야 하니 19시 30분에는 내려오세요.", "en": "The last gondola down is around nine; miss it and you take the bus. Start down by 19:30." } }
+    ]
+  },
+  "food": [
+    { "slot": { "ko": "아침", "en": "Breakfast" }, "emoji": "🥐", "dish": { "ko": "땅콩 과자 · 콩국", "en": "Peanut brittle · soy milk" }, "note": { "ko": "디화제 상점에서 갓 만든 과자.", "en": "Fresh from the Dihua shops." } },
+    { "slot": { "ko": "점심", "en": "Lunch" }, "emoji": "🍜", "dish": { "ko": "국수 · 루웨이", "en": "Noodles · braised sides" }, "note": { "ko": "골목 식당에서 NT$150 안팎.", "en": "Around NT$150 in a lane shop." } },
+    { "slot": { "ko": "오후", "en": "Afternoon" }, "emoji": "☕", "dish": { "ko": "커피 · 차", "en": "Coffee or tea" }, "note": { "ko": "화산1914와 쑹산의 카페.", "en": "The cafés at Huashan and Songshan." } },
+    { "slot": { "ko": "저녁", "en": "Dinner" }, "emoji": "🍵", "dish": { "ko": "마오콩 차 · 찻집 간식", "en": "Maokong tea · teahouse snacks" }, "note": { "ko": "차와 함께 나오는 말린 과일·견과.", "en": "Dried fruit and nuts that come with the tea." } }
+  ],
+  "conds": [
+    { "k": { "ko": "혼자 걷기", "en": "Walking alone" }, "v": { "ko": "앉는 시간이 많아 혼자여도 어색하지 않습니다.", "en": "Lots of sitting — comfortable on your own." } },
+    { "k": { "ko": "비 오는 날", "en": "Rainy day" }, "v": { "ko": "찻집·공원·곤돌라 모두 비를 피할 수 있습니다.", "en": "Teahouses, the park and the gondola all keep you dry." } },
+    { "k": { "ko": "예산", "en": "Budget" }, "v": { "ko": "차 두 번과 곤돌라 포함 1인 NT$900 안팎.", "en": "About NT$900 with two teas and the gondola." } }
+  ],
+  "photos": [
+    { "file": "th-tea", "cap": { "ko": "디화제의 찻집", "en": "A teahouse on Dihua Street" } },
+    { "file": "th-tea2", "cap": { "ko": "마오콩의 차 상", "en": "A tea table on Maokong" } },
+    { "file": "th-tea3", "cap": { "ko": "화산1914 붉은 벽돌", "en": "The brick yards of Huashan 1914" } },
+    { "file": "taipei-p3", "cap": { "ko": "마오콩에서 본 도시", "en": "The city from Maokong" } }
+  ],
+  "tip": { "ko": "마오콩 곤돌라는 월요일 정비로 쉬는 경우가 있습니다. 방문 전에 운행 여부를 확인하고, 차는 두 번째 우린 잎이 가장 좋습니다 — 첫 잔은 버리세요.", "en": "The Maokong gondola sometimes closes Mondays for maintenance — check before you go. The second brew is the best cup; throw the first away." }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "first",
+  "emoji": "🎒",
+  "tint": "#F0704C",
+  "name": { "ko": "첫 대만 클래식", "en": "First-timer's classic" },
+  "sub": { "ko": "고궁박물원 · 101 · 스린 · 라오허", "en": "Palace Museum · 101 · Shilin · Raohe" },
+  "tag": { "ko": "처음이라면 이 하루면 대만의 얼굴을 다 봅니다", "en": "One day, and you have seen Taiwan's face" },
+  "intro": {
+    "ko": "처음 대만에 오면 이 코스 하나면 됩니다. 오전에는 국립고궁박물원에서 중국 황실의 그릇과 그림을 보고, 점심은 옆 시장에서 먹고, 오후에는 중정기념당과 타이베이 101을 지나 해 질 무렵 산에 올라 도시를 내려다봅니다. 마지막은 라오허 야시장. 이동은 지하철과 짧은 산책로로 끝납니다.",
+    "en": "If it is your first time in Taiwan, this is the one course you need. Imperial porcelain and painting at the National Palace Museum in the morning, lunch in the market beside it, then Chiang Kai-shek Memorial Hall and Taipei 101, and a hilltop at dusk to look back down at the city. Raohe night market closes the day."
+  },
+  "seasons": [
+    { "ko": "첫 방문", "en": "First visit" },
+    { "ko": "실내 위주 오전", "en": "Indoors in the morning" },
+    { "ko": "일몰 산책", "en": "Sunset walk" }
+  ],
+  "transport": { "ko": "지하철 + 도보", "en": "MRT + walking" },
+  "duration": { "ko": "약 11시간", "en": "About 11 hours" },
+  "hub": {
+    "ko": "타이베이역 (台北車站)",
+    "en": "Taipei Main Station",
+    "q": "台北車站",
+    "note": {
+      "ko": "고궁박물원은 타이베이역에서 紅線으로 士林까지 간 뒤 버스로 15분입니다. 08:40까지 역을 나서면 09:20에는 입장할 수 있습니다.",
+      "en": "For the Palace Museum, take the Red line to Shilin then a bus for fifteen minutes. Leave the station by 08:40 and you are inside by 09:20."
+    }
+  },
+  "places": [
+    { "region": "north", "hot": true, "name": { "ko": "국립고궁박물원", "en": "National Palace Museum" }, "q": "國立故宮博物院", "note": { "ko": "입장 NT$350, 09:00~17:00. 가장 유명한 세 점만 봐도 두 시간.", "en": "NT$350, 9 to 5. The three famous pieces alone take two hours." } },
+    { "region": "north", "hot": true, "name": { "ko": "타이베이 101 전망대", "en": "Taipei 101 observatory" }, "q": "台北101 觀景台", "note": { "ko": "89층 성인 NT$600, 마지막 입장 20:15.", "en": "The 89th floor, NT$600, last entry 20:15." } },
+    { "region": "north", "hot": true, "name": { "ko": "중정기념당", "en": "Chiang Kai-shek Memorial Hall" }, "q": "中正紀念堂", "note": { "ko": "매시 정각 위병 교대, 무료.", "en": "Guard change on the hour, free." } },
+    { "region": "north", "hot": true, "name": { "ko": "라오허 야시장", "en": "Raohe Night Market" }, "q": "饒河街觀光夜市", "note": { "ko": "쑹산역 5번 출구, 17시~자정.", "en": "Songshan exit 5, from 5 p.m. to midnight." } },
+    { "region": "north", "name": { "ko": "샹산 (코끼리산)", "en": "Xiangshan (Elephant Mountain)" }, "q": "象山 步道", "note": { "ko": "101이 가장 잘 보이는 20분 등산로. 계단이 가파릅니다.", "en": "A twenty-minute climb with the best view of 101; the steps are steep." } }
+  ],
+  "course": {
+    "title": { "ko": "고궁에서 101, 샹산 일몰, 라오허까지", "en": "Palace Museum, 101, sunset on Xiangshan, Raohe" },
+    "meta": { "ko": "9곳 · 약 11시간 · 지하철 6회", "en": "9 stops · about 11 hours · six MRT rides" },
+    "steps": [
+      { "phase": "start", "time": "08:40", "name": { "ko": "타이베이역", "en": "Taipei Main Station" }, "q": "台北車站", "move": { "ko": "출발", "en": "Start" }, "desc": { "ko": "紅線으로 士林까지 10분, 역 앞 버스로 박물원까지 15분. 이지카드를 미리 충전하세요.", "en": "Ten minutes on the Red line to Shilin, then fifteen by bus to the museum. Top up the EasyCard first." } },
+      { "phase": "morning", "time": "09:20", "name": { "ko": "국립고궁박물원", "en": "National Palace Museum" }, "q": "國立故宮博物院", "move": { "ko": "지하철 + 버스 25분", "en": "MRT + bus 25 min" }, "desc": { "ko": "3층 옥기실과 2층 회화실, 그리고 毛公鼎·翠玉白菜. 단체 관광객은 10시 30분에 몰리니 그 전에 3층부터 보세요.", "en": "Jade on the third floor, painting on the second, and the Mao Gong ding and the jadeite cabbage. Tour groups arrive at 10:30 — take the third floor first." }, "photo": "th-first" },
+      { "phase": "lunch", "time": "12:20", "name": { "ko": "스린 시장 점심", "en": "Lunch at Shilin Market" }, "q": "士林市場", "move": { "ko": "버스 15분", "en": "Bus 15 min" }, "desc": { "ko": "지하 식당가에서 蚵仔煎(굴오믈렛)과 大雞排(닭튀김). 낮에는 야시장보다 훨씬 한산합니다.", "en": "Downstairs: oyster omelette and a big fried chicken cutlet. Far quieter by day than the night market above." } },
+      { "phase": "afternoon", "time": "14:00", "name": { "ko": "중정기념당", "en": "Chiang Kai-shek Memorial Hall" }, "q": "中正紀念堂", "move": { "ko": "지하철 20분", "en": "MRT 20 min" }, "desc": { "ko": "광장이 넓어 사진이 시원합니다. 정각 위병 교대를 맞추려면 14:55에 도착하세요.", "en": "A big square and a clean photograph. Aim to arrive at 14:55 for the hourly guard change." } },
+      { "phase": "afternoon", "time": "15:20", "name": { "ko": "타이베이 101", "en": "Taipei 101" }, "q": "台北101 觀景台", "move": { "ko": "지하철 8분", "en": "MRT 8 min" }, "desc": { "ko": "89층 전망대. 매표소는 사무동 1층입니다(2026년 7월부터). 해 지기 전에 올라가면 낮과 밤을 한 번에 봅니다.", "en": "The 89th floor; the ticket desk is on the office tower's ground floor. Go up before sunset and you get both lights." } },
+      { "phase": "afternoon", "time": "17:00", "name": { "ko": "샹산 일몰", "en": "Sunset on Xiangshan" }, "q": "象山 步道", "move": { "ko": "지하철 10분 + 등산 20분", "en": "MRT 10 min + 20 min climb" }, "desc": { "ko": "101이 정면으로 보이는 바위 전망대. 계단이 가파르고 물을 팔지 않으니 미리 사 두세요. 해는 17시 20분 무렵 집니다.", "en": "A rock ledge facing 101 head-on. The steps are steep and nobody sells water — bring it. Sunset is around 17:20." } },
+      { "phase": "evening", "time": "18:40", "name": { "ko": "라오허 야시장", "en": "Raohe Night Market" }, "q": "饒河街觀光夜市", "move": { "ko": "지하철 12분", "en": "MRT 12 min" }, "desc": { "ko": "입구 후추빵부터. 약초탕과 오징어국수로 저녁을 채우고, 마지막은 망고빙수.", "en": "Pepper bun at the entrance, then herbal soup and squid noodles, and mango ice to finish." } },
+      { "phase": "evening", "time": "20:10", "name": { "ko": "쑹산문화창의단지 야경", "en": "Songshan park after dark" }, "q": "松山文創園區", "move": { "ko": "도보 15분", "en": "Walk 15 min" }, "desc": { "ko": "야시장에서 걸어 10분. 붉은 벽돌 창고에 불이 들어오고 사람이 빠진 101이 다시 보입니다.", "en": "Ten minutes on foot from the market: the brick warehouses lit up and 101 again, with the crowd gone." } },
+      { "phase": "return", "time": "21:00", "name": { "ko": "타이베이역", "en": "Taipei Main Station" }, "q": "台北車站", "move": { "ko": "지하철 10분", "en": "MRT 10 min" }, "desc": { "ko": "쑹산선으로 한 번에. 막차는 자정 무렵입니다.", "en": "One ride on the Songshan line; trains until around midnight." } }
+    ]
+  },
+  "food": [
+    { "slot": { "ko": "아침", "en": "Breakfast" }, "emoji": "🥛", "dish": { "ko": "콩국 · 유탸오", "en": "Soy milk · youtiao" }, "note": { "ko": "역 근처 아침집은 06시에 엽니다.", "en": "Breakfast shops near the station open at six." } },
+    { "slot": { "ko": "점심", "en": "Lunch" }, "emoji": "🦪", "dish": { "ko": "굴오믈렛 · 닭튀김", "en": "Oyster omelette · fried chicken" }, "note": { "ko": "스린 시장 지하.", "en": "Under Shilin Market." } },
+    { "slot": { "ko": "간식", "en": "Snack" }, "emoji": "🍧", "dish": { "ko": "망고빙수", "en": "Mango shaved ice" }, "note": { "ko": "여름이면 곳곳에, 겨울이면 딸기로 바뀝니다.", "en": "Mango in summer, strawberry in winter." } },
+    { "slot": { "ko": "저녁", "en": "Dinner" }, "emoji": "🥟", "dish": { "ko": "후추빵 · 약초탕", "en": "Pepper bun · herbal soup" }, "note": { "ko": "라오허 입구와 안쪽.", "en": "At the entrance and deeper in at Raohe." } }
+  ],
+  "conds": [
+    { "k": { "ko": "처음 방문", "en": "First visit" }, "v": { "ko": "대만의 대표 장면을 한 번에 모았습니다.", "en": "Every signature scene in one line." } },
+    { "k": { "ko": "비 오는 날", "en": "Rainy day" }, "v": { "ko": "오전은 박물원, 오후는 101 실내라 우산만 있으면 됩니다.", "en": "Museum in the morning, 101 indoors after — one umbrella is enough." } },
+    { "k": { "ko": "예산", "en": "Budget" }, "v": { "ko": "입장료 두 곳 NT$950 + 식사·교통 NT$800 안팎.", "en": "Two tickets NT$950 plus about NT$800 for food and transport." } }
+  ],
+  "photos": [
+    { "file": "th-first", "cap": { "ko": "국립고궁박물원", "en": "The National Palace Museum" } },
+    { "file": "taipei-p2", "cap": { "ko": "중정기념당", "en": "Chiang Kai-shek Memorial Hall" } },
+    { "file": "taipei-p3", "cap": { "ko": "101 전망대의 도시", "en": "The city from Taipei 101" } },
+    { "file": "taipei-p4", "cap": { "ko": "라오허 야시장", "en": "Raohe Night Market" } }
+  ],
+  "tip": { "ko": "고궁박물원은 월요일도 열지만(연중무휴) 단체 관광객 시간(10:30~12:00)을 피하는 게 좋습니다. 101은 2027년 1월 18일부터 값이 오릅니다.", "en": "The Palace Museum opens daily, but avoid the tour-group window (10:30–12:00). Taipei 101 raises its ticket on 18 January 2027." }
+}

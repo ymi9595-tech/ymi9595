@@ -268,6 +268,150 @@
         }
       ]
     },
+    /* ── vietnam-travel — 더위와 모기, 물놀이와 긴 이동 하루 ── */
+    vietnam: {
+      title: {
+        ko: '베트남에서 바로 쓰는 여섯 가지',
+        en: 'Six things worth having in Vietnam',
+        ja: 'ベトナムでそのまま使う六つ',
+        zh: '去越南用得上的六样'
+      },
+      lead: {
+        ko: '한낮 33도와 습도, 섬 투어의 물놀이, 그리고 두 시간씩 이어지는 이동을 기준으로 여섯 가지만 골랐습니다. 링크는 아마존 검색으로 열립니다. 이미 있는 것은 그대로 가져오셔도 충분합니다.',
+        en: 'Six things chosen for 33-degree afternoons, boat days and long transfers. Each link opens an Amazon search — bring what you already own.',
+        ja: '昼33度の暑さと湿気、島ツアーの水遊び、二時間続く移動を基準に六つだけ選びました。リンクはAmazonの検索に開きます。すでにお持ちのものはそのままで十分です。',
+        zh: '按白天33度的高温与湿度、出海玩水，以及两小时一段的长途移动，只挑了六样。链接会打开亚马逊搜索；已经有的直接带去就够。'
+      },
+      items: [
+        {
+          q: 'portable handheld fan rechargeable', em: '🌀',
+          name: { ko: '휴대용 선풍기', en: 'Rechargeable handheld fan', ja: '携帯扇風機', zh: '便携小风扇' },
+          desc: {
+            ko: '한낮의 거리와 야시장에서 작은 바람 하나가 하루를 바꿉니다. 목에 거는 형이 양손이 자유로워 좋습니다.',
+            en: 'A small breeze changes an afternoon street or a night market. A neck-hanging one keeps both hands free.',
+            ja: '真昼の道や夜市では、小さな風が一日を変えます。首かけ式なら両手が空きます。',
+            zh: '正午的街上和夜市里，一点风就能救一天。挂脖式能空出双手。'
+          }
+        },
+        {
+          q: 'mosquito repellent spray travel', em: '🦟',
+          name: { ko: '모기 기피제', en: 'Mosquito repellent', ja: '虫よけスプレー', zh: '驱蚊喷雾' },
+          desc: {
+            ko: '해 질 무렵의 강변과 섬에서는 모기가 많습니다. 뎅기열이 있는 지역이니 저녁 외출 전에 뿌리세요.',
+            en: 'Riverbanks and islands fill with mosquitoes at dusk. Dengue is present here, so spray before an evening out.',
+            ja: '夕方の川辺や島は蚊が多いところです。デング熱のある地域なので、夜出かける前に。',
+            zh: '傍晚的河边和海岛蚊子多，这里有登革热，晚上出门前先喷。'
+          }
+        },
+        {
+          q: 'water filter bottle travel', em: '💧',
+          name: { ko: '정수 필터 물병', en: 'Water filter bottle', ja: '浄水ボトル', zh: '滤水水瓶' },
+          desc: {
+            ko: '수돗물은 마시지 않는 나라입니다. 필터 병이 있으면 생수 사는 일이 줄고, 얼음과 물을 걱정하지 않아도 됩니다.',
+            en: 'You do not drink the tap water here. A filter bottle cuts down on buying plastic and eases worries about ice and water.',
+            ja: '水道水は飲まない国です。浄水ボトルがあれば水を買う回数が減り、氷と水の心配も軽くなります。',
+            zh: '这里不喝自来水。带滤水水瓶能少买瓶装水，也不用太担心冰块和水。'
+          }
+        },
+        {
+          q: 'waterproof phone pouch', em: '📱',
+          name: { ko: '방수 휴대폰 파우치', en: 'Waterproof phone pouch', ja: '防水スマホケース', zh: '手机防水袋' },
+          desc: {
+            ko: '섬 투어와 스노클링, 갑작스러운 스콜 모두에. 터치가 되는 것을 고르세요.',
+            en: 'For island tours, snorkelling and sudden downpours — pick one you can still touch through.',
+            ja: '島ツアーにもシュノーケリングにも突然のスコールにも。タッチ操作できるものを。',
+            zh: '出海、浮潜、突如其来的阵雨都用得上，选能触屏的。'
+          }
+        },
+        {
+          q: 'power bank 10000mah', em: '🔋',
+          name: { ko: '보조배터리 · 10,000mAh', en: 'Power bank, 10,000mAh', ja: 'モバイルバッテリー 10,000mAh', zh: '移动电源 10,000mAh' },
+          desc: {
+            ko: '지도와 그랩 호출, 사진까지 하루 종일 켜 두면 배터리가 먼저 떨어집니다. 10,000mAh면 하루는 넉넉합니다.',
+            en: 'Maps, Grab calls and photographs all day empty a phone before dinner. 10,000mAh covers a full day.',
+            ja: '地図・Grabの呼び出し・写真を一日中使うと夕方前に電池が尽きます。10,000mAhあれば一日もちます。',
+            zh: '地图、叫车、拍照开一整天，手机撑不到晚饭。10,000mAh 够用一天。'
+          }
+        },
+        {
+          q: 'travel neck pillow eye mask set', em: '😴',
+          name: { ko: '여행 목베개 세트', en: 'Travel neck pillow set', ja: 'トラベルネックピローセット', zh: '旅行颈枕套装' },
+          desc: {
+            ko: '하노이에서 하롱베이까지, 호치민에서 메콩까지 왕복 서너 시간입니다. 버스와 배에서 이 한 가지가 다릅니다.',
+            en: 'Three to four hours each way from Hanoi to Ha Long or Saigon to the Mekong — this is what makes the bus and the boat bearable.',
+            ja: 'ハノイからハロン湾、ホーチミンからメコンまで往復三〜四時間。バスと船ではこれが違います。',
+            zh: '河内到下龙湾、胡志明到湄公河，来回三四个小时。大巴和船上就差这一件。'
+          }
+        }
+      ]
+    },
+    /* ── taiwan-travel — 110V 콘센트, 오후 소나기, 오래 걷는 하루 ── */
+    taiwan: {
+      title: {
+        ko: '대만에서 바로 쓰는 다섯 가지',
+        en: 'Five things you will use in Taiwan',
+        ja: '台湾でそのまま使う五つ',
+        zh: '在台湾马上用得上的五样'
+      },
+      lead: {
+        ko: '대만 여행에서 실제로 자주 아쉬운 것만 골랐습니다. 아래 링크는 아마존 검색으로 열립니다. 이미 있는 것은 그대로 가져오시면 되고, 편의점에서 사는 편이 나은 것도 있습니다.',
+        en: 'Only the things a Taiwan trip actually misses. Each link opens an Amazon search — bring what you already own, and some of it is cheaper at a convenience store once you land.',
+        ja: '台湾旅行で実際に困りやすいものだけを選びました。リンクはAmazonの検索に開きます。すでにお持ちのものはそのままで十分です。',
+        zh: '只挑了台湾旅行里真正会缺的东西。链接会打开亚马逊搜索；已经有的直接带去就够了。'
+      },
+      items: [
+        {
+          q: 'japan taiwan travel plug adapter type a', em: '🔌',
+          name: { ko: '110V 돼지코 어댑터 (A타입)', en: '110V plug adapter (type A)', ja: '110V変換プラグ（Aタイプ）', zh: '110V转换插头（A型）' },
+          desc: {
+            ko: '대만 콘센트는 일본과 같은 110V 두 구멍(A)입니다. 한국 둥근 플러그는 그대로는 안 들어가니 하나 챙기세요.',
+            en: 'Taiwan uses the same 110V two-flat-pin socket as Japan. A round Korean or European plug will not fit without one of these.',
+            ja: '台湾のコンセントは日本と同じ110Vの平たい二穴（Aタイプ）。丸いプラグはそのままでは入りません。',
+            zh: '台湾插座和日本一样是110V两脚扁孔（A型）。圆头插头不转换就插不进去。'
+          }
+        },
+        {
+          q: 'taiwan esim travel data', em: '📶',
+          name: { ko: 'eSIM · 포켓 와이파이', en: 'eSIM or pocket Wi-Fi', ja: 'eSIM・ポケットWi-Fi', zh: 'eSIM / 随身Wi-Fi' },
+          desc: {
+            ko: '지도와 번역, 택시 호출을 하루 종일 씁니다. eSIM이면 공항에서 줄 서지 않고 내려서 바로 켤 수 있어요.',
+            en: 'Maps, translation and ride-hailing all day. An eSIM is on before you leave the plane — no queue at the airport.',
+            ja: '地図と翻訳、タクシー呼び出しを一日中使います。eSIMなら空港で並ばず、降りてすぐ使えます。',
+            zh: '地图、翻译、叫车要用一整天。eSIM 不用在机场排队，落地就能用。'
+          }
+        },
+        {
+          q: 'walking shoe insoles cushion', em: '👟',
+          name: { ko: '쿠션 깔창', en: 'Cushioned insoles', ja: 'クッション中敷き', zh: '缓震鞋垫' },
+          desc: {
+            ko: '하루 코스는 8~12킬로미터를 걷습니다. 지우펀 계단과 야시장 골목이 특히 발바닥에 옵니다.',
+            en: 'A day course walks eight to twelve kilometres; the Jiufen steps and night-market lanes are hardest on the soles.',
+            ja: '一日コースは8〜12km歩きます。九份の階段と夜市の路地が特に足裏にきます。',
+            zh: '一天路线要走八到十二公里，九份的台阶和夜市巷子最伤脚底。'
+          }
+        },
+        {
+          q: 'folding UV umbrella windproof', em: '🌂',
+          name: { ko: '접이식 양산 겸 우산', en: 'Folding UV umbrella', ja: '折りたたみUV日傘', zh: '折叠防晒伞' },
+          desc: {
+            ko: '대만은 5~9월 햇빛이 강하고, 북부는 겨울에도 비가 잦습니다. 하나로 둘을 막는 접이식이 좋습니다.',
+            en: 'Taiwan’s sun is fierce from May to September, and the north rains in winter too. One folding umbrella covers both.',
+            ja: '台湾は5〜9月の日差しが強く、北部は冬も雨が多いです。一つで両方に効く折りたたみが便利。',
+            zh: '台湾五月到九月日头很毒，北部冬天也多雨。一把折叠伞两样都能挡。'
+          }
+        },
+        {
+          q: 'power bank 10000mah', em: '🔋',
+          name: { ko: '보조배터리 · 10,000mAh', en: 'Power bank, 10,000mAh', ja: 'モバイルバッテリー 10,000mAh', zh: '移动电源 10,000mAh' },
+          desc: {
+            ko: '지도·사진·번역을 하루 종일 켜 두면 저녁 전에 배터리가 떨어집니다. 10,000mAh면 하루는 넉넉합니다.',
+            en: 'Maps, photographs and translation on all day empty a phone before dinner. 10,000mAh covers a full day.',
+            ja: '地図・写真・翻訳を一日中使うと夕方前に電池が尽きます。10,000mAhあれば一日もちます。',
+            zh: '地图、拍照、翻译开一整天，手机撑不到晚饭。10,000mAh 够用一天。'
+          }
+        }
+      ]
+    },
     /* ── playground — 인쇄한 도안에 직접 칠하고 쓰는 도구 ── */
     /* ── japan-travel — 일본 하루 코스, 떠나기 전에 ── */
     japan: {

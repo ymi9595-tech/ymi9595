@@ -1,0 +1,67 @@
+{
+  "id": "harbour",
+  "emoji": "⚓",
+  "tint": "#4E86A8",
+  "name": { "ko": "항구와 야경 · 지룽", "en": "Harbour and lights: Keelung" },
+  "sub": { "ko": "지룽 · 정빈 · 허핑다오", "en": "Keelung · Zhengbin · Heping Island" },
+  "tag": { "ko": "타이베이에서 기차로 50분, 바다 도시 하루", "en": "Fifty minutes by train to a sea town" },
+  "intro": {
+    "ko": "지룽은 타이베이의 항구입니다. 기차로 50분이면 바람에 소금기가 섞이고, 어시장과 컬러 하우스, 파도가 깎은 기암 해안이 차례로 나옵니다. 낮에는 정빈 어항과 허핑다오 해안을 걷고, 해 질 무렵 언덕 위에서 항구를 내려다본 뒤, 미아오커우 야시장에서 저녁을 먹고 돌아옵니다.",
+    "en": "Keelung is Taipei's harbour. Fifty minutes by train and the wind tastes of salt; the fish market, the painted houses and a coast cut by waves follow one another. Walk Zhengbin harbour and the Heping Island shore by day, look down on the port from a hill at dusk, and eat dinner at Miaokou night market before the train back."
+  },
+  "seasons": [
+    { "ko": "연중", "en": "All year" },
+    { "ko": "비 잦음", "en": "Often wet" },
+    { "ko": "일몰", "en": "Sunset" }
+  ],
+  "transport": { "ko": "기차 + 버스 + 도보", "en": "Train + bus + walking" },
+  "duration": { "ko": "약 10시간", "en": "About 10 hours" },
+  "hub": {
+    "ko": "지룽역 (基隆車站)",
+    "en": "Keelung Station",
+    "q": "基隆車站",
+    "note": {
+      "ko": "타이베이역에서 구간차로 45~55분, 이지카드로 NT$60 안팎입니다. 역을 나오면 바로 항구이고, 오른쪽으로 5분 걸으면 미아오커우 야시장입니다.",
+      "en": "Forty-five to fifty-five minutes from Taipei Main on a local, around NT$60 on an EasyCard. The harbour is in front of the station; Miaokou night market is five minutes to the right."
+    }
+  },
+  "places": [
+    { "region": "north", "hot": true, "name": { "ko": "정빈 어항 컬러 하우스", "en": "Zhengbin fishing harbour" }, "q": "正濱漁港", "note": { "ko": "형형색색 집들이 물에 비치는 항구.", "en": "Painted houses mirrored in the harbour." } },
+    { "region": "north", "hot": true, "name": { "ko": "허핑다오 공원", "en": "Heping Island Park" }, "q": "和平島公園", "note": { "ko": "입장 NT$120, 파도가 깎은 기암과 바다 수영장.", "en": "NT$120; wave-cut rock and a seawater pool." } },
+    { "region": "north", "hot": true, "name": { "ko": "미아오커우 야시장", "en": "Miaokou Night Market" }, "q": "基隆廟口夜市", "note": { "ko": "낮에도 열고 밤 12시까지. 타이완에서 가장 오래된 야시장 중 하나.", "en": "Open by day and until midnight; one of Taiwan's oldest night markets." } },
+    { "region": "north", "name": { "ko": "차오징 공원", "en": "Chaojing Park" }, "q": "潮境公園", "note": { "ko": "바다를 향한 언덕 공원, 무료.", "en": "A hill park facing the sea, free." } },
+    { "region": "north", "name": { "ko": "왕유구 (망우곡)", "en": "Wangyou Valley" }, "q": "望幽谷", "note": { "ko": "항구와 바다를 함께 보는 잔디 언덕.", "en": "A grassy valley with both the port and the open sea." } }
+  ],
+  "course": {
+    "title": { "ko": "정빈 어항에서 미아오커우 저녁까지", "en": "Zhengbin harbour to Miaokou dinner" },
+    "meta": { "ko": "8곳 · 약 10시간 · 버스 3회", "en": "8 stops · about 10 hours · three buses" },
+    "steps": [
+      { "phase": "start", "time": "11:00", "name": { "ko": "타이베이역", "en": "Taipei Main Station" }, "q": "台北車站", "move": { "ko": "출발", "en": "Start" }, "desc": { "ko": "서쪽 4번 승강장의 지룽행 구간차. 앉아서 갈 수 있고, 창가에 바다가 먼저 나옵니다.", "en": "The Keelung local from platform 4 west. You will get a seat, and the sea shows up at the window first." } },
+      { "phase": "lunch", "time": "12:00", "name": { "ko": "미아오커우 점심", "en": "Lunch at Miaokou" }, "q": "基隆廟口夜市", "move": { "ko": "기차 55분", "en": "Train 55 min" }, "desc": { "ko": "낮에도 절반쯤 문을 엽니다. 鼎邊趖(쌀 반죽 수프), 天婦羅(어묵 튀김), 泡泡冰(얼음 디저트)을 드세요. 야시장은 저녁에 다시 오니 지금은 가볍게.", "en": "Half the stalls open by day: dingbiancuo (rice-ribbon soup), tempura fish cake, and paopaobing, a slushy dessert. You come back at night — keep this light." } },
+      { "phase": "afternoon", "time": "13:20", "name": { "ko": "정빈 어항", "en": "Zhengbin harbour" }, "q": "正濱漁港", "move": { "ko": "버스 15분", "en": "Bus 15 min" }, "desc": { "ko": "어선이 정박한 작은 항구에 알록달록한 집들이 늘어섰습니다. 물이 잔잔한 날에는 집과 하늘이 그대로 비칩니다. 카페 한 곳에서 창밖을 보세요.", "en": "Fishing boats and a row of painted houses. On a still day the houses and sky are mirrored whole. Take a café window and look out." }, "photo": "th-harbour" },
+      { "phase": "afternoon", "time": "14:40", "name": { "ko": "허핑다오 공원", "en": "Heping Island Park" }, "q": "和平島公園", "move": { "ko": "버스 10분", "en": "Bus 10 min" }, "desc": { "ko": "입장 NT$120. 파도가 1,000만 년 깎은 기암 사이로 목재 보행로가 이어집니다. 해수 수영장은 여름에만 열고, 바람이 강한 날은 입구에서 통제합니다.", "en": "NT$120. A timber walkway runs between rocks the sea has cut for ten million years. The seawater pool opens in summer only; on windy days the gate closes." }, "photo": "th-harbour2" },
+      { "phase": "afternoon", "time": "16:00", "name": { "ko": "차오징 공원", "en": "Chaojing Park" }, "q": "潮境公園", "move": { "ko": "버스 8분", "en": "Bus 8 min" }, "desc": { "ko": "언덕에 놓인 거대한 소라 조형물과 바다. 잔디에 앉아 파도를 보기 좋습니다. 무료.", "en": "A giant shell sculpture on a hill above the water, and grass to sit on and watch the swell. Free." } },
+      { "phase": "evening", "time": "17:10", "name": { "ko": "왕유구 일몰", "en": "Sunset at Wangyou Valley" }, "q": "望幽谷", "move": { "ko": "도보 15분", "en": "Walk 15 min" }, "desc": { "ko": "잔디 골짜기를 따라 내려가면 지룽 항구와 섬이 한 화면에 들어옵니다. 해는 17시 20분 무렵. 계단이 있으니 신발을 확인하세요.", "en": "Down the grassy valley and the harbour and its island line up together. Sunset around 17:20; there are steps, so check your shoes." }},
+      { "phase": "evening", "time": "18:40", "name": { "ko": "미아오커우 야시장", "en": "Miaokou Night Market" }, "q": "基隆廟口夜市", "move": { "ko": "버스 25분", "en": "Bus 25 min" }, "desc": { "ko": "2차, 이번엔 저녁으로. 營養三明治(튀김 샌드위치), 螃蟹羹(게 수프), 綿綿冰. 골목이 좁아 줄이 길어도 금방 빠집니다.", "en": "Round two, properly: a fried sandwich (營養三明治), crab soup, and shaved ice. The lanes are narrow, but the queues move." }},
+      { "phase": "return", "time": "20:20", "name": { "ko": "지룽역 → 타이베이", "en": "Keelung back to Taipei" }, "q": "基隆車站", "move": { "ko": "도보 5분", "en": "Walk 5 min" }, "desc": { "ko": "타이베이행 구간차는 20~30분 간격으로 23시 전후까지 있습니다. 기차에서 항구 불빛이 한 번 더 보입니다.", "en": "Locals to Taipei every twenty to thirty minutes until about eleven — the harbour lights show once more from the train." } }
+    ]
+  },
+  "food": [
+    { "slot": { "ko": "점심", "en": "Lunch" }, "emoji": "🍲", "dish": { "ko": "딩볜쒀 · 어묵 튀김", "en": "Rice-ribbon soup · fish cake" }, "note": { "ko": "미아오커우 입구 노점.", "en": "Stalls at the Miaokou entrance." } },
+    { "slot": { "ko": "간식", "en": "Snack" }, "emoji": "🍧", "dish": { "ko": "파오파오빙", "en": "Paopaobing slush" }, "note": { "ko": "얼음을 대패로 밀어 만든 디저트.", "en": "Shaved ice beaten to a slush." } },
+    { "slot": { "ko": "저녁", "en": "Dinner" }, "emoji": "🥪", "dish": { "ko": "튀김 샌드위치 · 게 수프", "en": "Fried sandwich · crab soup" }, "note": { "ko": "지룽의 명물 두 가지.", "en": "Keelung's two signatures." } },
+    { "slot": { "ko": "야식", "en": "Late" }, "emoji": "🦀", "dish": { "ko": "해산물 · 조개 수프", "en": "Seafood · clam soup" }, "note": { "ko": "항구 도시답게 해산물이 쌉니다.", "en": "A port town, so the seafood is cheap." } }
+  ],
+  "conds": [
+    { "k": { "ko": "반나절", "en": "Half a day" }, "v": { "ko": "11시 출발이면 충분합니다.", "en": "Leaving at eleven is enough." } },
+    { "k": { "ko": "비 오는 날", "en": "Rainy day" }, "v": { "ko": "지룽은 비가 잦습니다 — 우비가 우산보다 낫습니다.", "en": "Keelung is wet; a rain jacket beats an umbrella." } },
+    { "k": { "ko": "예산", "en": "Budget" }, "v": { "ko": "기차·버스·입장료·식사 1인 NT$800 안팎.", "en": "About NT$800 for trains, buses, entry and food." } }
+  ],
+  "photos": [
+    { "file": "th-harbour", "cap": { "ko": "정빈 어항의 컬러 하우스", "en": "The painted houses of Zhengbin" } },
+    { "file": "th-harbour2", "cap": { "ko": "허핑다오 해안", "en": "The Heping Island shore" } },
+    { "file": "th-harbour3", "cap": { "ko": "왕유구에서 본 지룽", "en": "Keelung from Wangyou Valley" } },
+    { "file": "th-harbour4", "cap": { "ko": "지룽 항구", "en": "Keelung harbour" } }
+  ],
+  "tip": { "ko": "지룽은 1년에 200일 넘게 비가 옵니다. 방수 신발과 얇은 우비를 챙기고, 허핑다오 해수욕장은 바람이 세면 닫히니 입구 안내를 확인하세요.", "en": "It rains more than 200 days a year in Keelung. Bring waterproof shoes and a light rain jacket; Heping Island's seawater pool closes when the wind picks up." }
+}

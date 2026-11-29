@@ -1,0 +1,32 @@
+{
+  "name": "당장 가볼까? · 대만 하루 코스",
+  "short_name": "당장 가볼까?",
+  "description": "역에 내려서부터 하루 — 대만 다섯 곳과 일곱 가지 테마를 당일치기 코스로. 도착역에서 시작해 저녁 야시장까지, 그리고 그 동네에서 먹는 것까지.",
+  "id": "/ymi9595/taiwan-travel/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF7F0",
+  "theme_color": "#FFF7F0",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": [
+    "travel",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
