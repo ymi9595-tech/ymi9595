@@ -209,10 +209,11 @@
     var k = map ? map.uuid : 'flat';
     if (LEAFSET[k]) return LEAFSET[k];
     var r = rough == null ? 0.62 : rough;
+    var base = { map: map, roughness: r + 0.10, side: T.DoubleSide, envMapIntensity: 0.20, bumpMap: map, bumpScale: 0.010 };
     LEAFSET[k] = [
-      new T.MeshStandardMaterial({ map: map, color: '#ffffff', roughness: r, side: T.DoubleSide, envMapIntensity: 0.30 }),
-      new T.MeshStandardMaterial({ map: map, color: '#dbe6cf', roughness: r + 0.04, side: T.DoubleSide, envMapIntensity: 0.28 }),
-      new T.MeshStandardMaterial({ map: map, color: '#f2f6e6', roughness: r - 0.03, side: T.DoubleSide, envMapIntensity: 0.32 })
+      new T.MeshStandardMaterial(Object.assign({ color: '#ffffff' }, base)),
+      new T.MeshStandardMaterial(Object.assign({ color: '#dce7d0' }, base)),
+      new T.MeshStandardMaterial(Object.assign({ color: '#f4f8ea' }, base))
     ];
     return LEAFSET[k];
   }
@@ -997,7 +998,6 @@
      inner leaves are younger, smaller and stand up. */
   function rosette(o) {
     var g = new T.Group(), R = rng(o.seed || 11);
-    var n = o.n || 14;
     var map = o.map;
     var leaves = [];
     var seed = o.noSeed ? null : seedObject(o.seedColor);
@@ -1013,33 +1013,63 @@
       g.add(stalk);
     }
 
-    for (var i = 0; i < n; i++) {
-      var f = n > 1 ? i / (n - 1) : 0;
-      var az = (o.az0 || 0) + i * GOLD + (R() - 0.5) * 0.22;
-      var fee = Math.pow(1 - f, o.lenPow == null ? 0.75 : o.lenPow);
-      var len = lerp(o.lenMin || 0.45, o.len || 0.9, fee) * (1 + (R() - 0.5) * (o.lenJit || 0.12));
-      var dist = (o.dist0 || 0.012) + (o.dist || 0.05) * Math.pow(1 - f, 0.6) + f * 0.010;
-      var y = (o.y0 || 0) + (o.stalk || 0) * (1 - 0.35 * (1 - f)) + f * (o.yStep || 0.024);
-      var tiltOut = o.tiltOut == null ? 1.10 : o.tiltOut;
-      var tiltIn = o.tiltIn == null ? 0.34 : o.tiltIn;
-      var tilt = lerp(tiltIn, tiltOut, Math.pow(1 - f, o.tiltPow == null ? 1.15 : o.tiltPow)) + (R() - 0.5) * 0.12;
-      var pet = (o.petiole || 0.16) * (0.30 + 0.80 * (1 - f)) * (o.petJit ? (1 + (R() - 0.5) * o.petJit) : 1);
+    /* A plan of leaves: either explicit rings (lettuce: skirt, mid, heart)
+       or one golden-angle spiral whose outer leaves open and inner rise. */
+    var plan = [], i;
+    if (o.rings) {
+      o.rings.forEach(function (rg) {
+        var n = rg.n || 6;
+        for (var k = 0; k < n; k++) {
+          plan.push({
+            az: (rg.az0 == null ? 0 : rg.az0) + k / n * TAU + (R() - 0.5) * (rg.jit == null ? 0.22 : rg.jit),
+            len: (rg.len || 0.5) * (1 + (R() - 0.5) * (rg.lenJit == null ? 0.10 : rg.lenJit)),
+            tilt: (rg.tilt == null ? 1.05 : rg.tilt) + (R() - 0.5) * (rg.tiltJit == null ? 0.10 : rg.tiltJit),
+            y: (o.y0 || 0) + (rg.y || 0) + R() * 0.008,
+            dist: rg.dist == null ? 0.03 : rg.dist,
+            pet: rg.petiole == null ? (o.petiole || 0.14) : rg.petiole,
+            cup: rg.cup == null ? (o.cup == null ? 0.36 : o.cup) : rg.cup,
+            arch: rg.arch == null ? (o.arch == null ? 0.34 : o.arch) : rg.arch,
+            tilt0: rg.tilt0
+          });
+        }
+      });
+    } else {
+      var n = o.n || 14;
+      for (i = 0; i < n; i++) {
+        var f = n > 1 ? i / (n - 1) : 0;
+        var fee = Math.pow(1 - f, o.lenPow == null ? 0.75 : o.lenPow);
+        plan.push({
+          az: (o.az0 || 0) + i * GOLD + (R() - 0.5) * 0.22,
+          len: lerp(o.lenMin || 0.45, o.len || 0.9, fee) * (1 + (R() - 0.5) * (o.lenJit || 0.12)),
+          tilt: lerp(o.tiltIn == null ? 0.34 : o.tiltIn, o.tiltOut == null ? 1.10 : o.tiltOut,
+            Math.pow(1 - f, o.tiltPow == null ? 1.15 : o.tiltPow)) + (R() - 0.5) * 0.12,
+          y: (o.y0 || 0) + (o.stalk || 0) * (1 - 0.35 * (1 - f)) + f * (o.yStep || 0.024),
+          dist: (o.dist0 || 0.012) + (o.dist || 0.05) * Math.pow(1 - f, 0.6) + f * 0.010,
+          pet: (o.petiole || 0.16) * (0.30 + 0.80 * (1 - f)),
+          cup: o.cup, arch: o.arch, tilt0: null
+        });
+      }
+    }
+
+    plan.forEach(function (L, idx) {
+      var share = plan.length > 1 ? idx / (plan.length - 1) : 0;
       leaves.push(addLeaf(g, {
-        az: az, tilt: tilt, tilt0: tilt * 0.32, dist: dist, y: y,
-        len: len, asp: (o.asp == null ? 1 : o.asp) * (1 + (R() - 0.5) * 0.10),
-        shape: o.shape || 'ovate', cup: o.cup == null ? 0.40 : o.cup, fold: o.fold == null ? 0.16 : o.fold,
-        droop: o.droop == null ? 0.10 : o.droop, und: o.und == null ? 0.10 : o.und, undF: o.undF || 2.2,
-        arch: o.arch == null ? 0.42 : o.arch,
+        az: L.az, tilt: L.tilt, tilt0: L.tilt0 == null ? L.tilt * 0.32 : L.tilt0,
+        dist: L.dist, y: L.y,
+        len: L.len, asp: (o.asp == null ? 1 : o.asp) * (1 + (R() - 0.5) * 0.10),
+        shape: o.shape || 'ovate', cup: L.cup == null ? 0.40 : L.cup, fold: o.fold == null ? 0.10 : o.fold,
+        droop: o.droop == null ? 0.10 : o.droop, und: o.und == null ? 0.12 : o.und, undF: o.undF || 2.4,
+        arch: L.arch == null ? 0.34 : L.arch,
         twist: (o.twist || 0) + (R() - 0.5) * (o.twistJit || 0.16),
         wave: o.wave == null ? 0.10 : o.wave, waveF: o.waveF || 3, rib: o.rib == null ? 0.05 : o.rib,
-        ribTube: o.ribTube !== false && len > 0.24, ribColor: o.ribColor,
+        ribTube: o.ribTube !== false && L.len > 0.22, ribColor: o.ribColor,
         roll: (R() - 0.5) * (o.rollJit == null ? 0.26 : o.rollJit),
-        petiole: pet, pw: o.pw || 0.014, pcolor: o.pcolor || o.color,
-        map: map, rough: o.rough, tint: i % 3, sxA: 0.92 + R() * 0.16,
-        a: (o.a0 == null ? 0.10 : o.a0) + (1 - f) * 0.12 + R() * 0.05,
-        b: (o.b0 == null ? 0.62 : o.b0) + f * 0.26 + R() * 0.04
+        petiole: L.pet, pw: o.pw || 0.014, pcolor: o.pcolor || o.color,
+        map: map, rough: o.rough, tint: idx % 3, sxA: 0.92 + R() * 0.16,
+        a: (o.a0 == null ? 0.10 : o.a0) + share * 0.34 + R() * 0.04,
+        b: (o.b0 == null ? 0.62 : o.b0) + share * 0.30 + R() * 0.03
       }));
-    }
+    });
 
     var heart = null;
     if (o.heart) heart = cuppedHeart(g, o.heart, map);
@@ -2038,7 +2068,7 @@
 
   /* common palettes */
   var P = {
-    lightGreen: { base: '#d7e6ac', mid: '#83bd58', tip: '#4d8a38', rib: 'rgba(233,244,205,0.85)', ribW: 0.030, ribFade: 0.55, vein: 'rgba(236,248,214,0.34)', veinN: 10 },
+    lightGreen: { base: '#e6f0c6', mid: '#9ed067', tip: '#5f9c42', rib: 'rgba(233,244,205,0.85)', ribW: 0.030, ribFade: 0.55, vein: 'rgba(236,248,214,0.34)', veinN: 10 },
     midGreen: { base: '#c3d894', mid: '#6fa845', tip: '#3f7233', rib: 'rgba(228,242,196,0.75)', ribW: 0.026, ribFade: 0.45, vein: 'rgba(226,242,200,0.30)', veinN: 9 },
     darkGreen: { base: '#a8c47c', mid: '#4f8339', tip: '#2c5626', rib: 'rgba(210,232,180,0.72)', ribW: 0.024, ribFade: 0.40, vein: 'rgba(200,226,170,0.26)', veinN: 9 },
     blueGreen: { base: '#b7cfae', mid: '#5d8f6f', tip: '#3a6350', rib: 'rgba(226,240,226,0.60)', ribW: 0.022, ribFade: 0.40, vein: 'rgba(220,238,220,0.24)', veinN: 8 },
@@ -2061,11 +2091,16 @@
   /* ---------------------------------------------------------- 1. 상추 */
   crop('lettuce', P.lightGreen, function (map) {
     return rosette({
-      seed: 31, n: 20, map: map, len: 0.54, lenMin: 0.20, lenPow: 0.85, asp: 1.12,
-      shape: 'spoon', cup: 0.36, fold: 0.08, droop: 0.16, und: 0.20, undF: 2.8, arch: 0.30,
-      wave: 0.20, waveF: 3, twist: 0.08, rib: 0.04, petiole: 0.14, pw: 0.016, pcolor: '#cfe2a8',
-      tiltOut: 1.12, tiltIn: 0.22, tiltPow: 1.0, dist: 0.05, dist0: 0.01, yStep: 0.026,
-      a0: 0.10, b0: 0.62, rough: 0.72, y0: 0.03
+      seed: 31, map: map, shape: 'spoon', asp: 1.02, cup: 0.24, fold: 0.06, droop: 0.16,
+      und: 0.22, undF: 3.0, arch: 0.22, wave: 0.26, waveF: 3.5, twist: 0.10, rib: 0.035,
+      pw: 0.016, pcolor: '#d7e6b0', rough: 0.78, y0: 0.03,
+      a0: 0.10, b0: 0.60,
+      rings: [
+        { n: 9, len: 0.52, tilt: 1.34, tiltJit: 0.10, dist: 0.055, petiole: 0.16, cup: 0.20, arch: 0.18 },
+        { n: 8, len: 0.44, tilt: 1.02, tiltJit: 0.10, dist: 0.040, petiole: 0.13, y: 0.02, cup: 0.30, arch: 0.24 },
+        { n: 7, len: 0.34, tilt: 0.66, tiltJit: 0.12, dist: 0.028, petiole: 0.10, y: 0.045, cup: 0.42, arch: 0.28 },
+        { n: 5, len: 0.22, tilt: 0.30, tiltJit: 0.10, dist: 0.020, petiole: 0.06, y: 0.06, cup: 0.50, arch: 0.26 }
+      ]
     });
   });
 
@@ -2964,7 +2999,7 @@
     }
 
     function placedPosition(c) {
-      return new T.Vector3(0, 0, c.root ? planter.zCut : planter.surface);
+      return new T.Vector3(0, 0.035, c.root ? planter.zCut : planter.surface);
     }
 
     function setCropNow(i) {
