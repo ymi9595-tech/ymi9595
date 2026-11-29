@@ -164,7 +164,7 @@
   var labelsBox = $('#m3dLabels'), chipsBox = $('#m3dChips'), cardEl = $('#m3dCard');
 
   var state = {
-    night: 0, nightTarget: 0, auto: !narrow(), hover: null, sel: null, engaged: false,
+    night: 0, nightTarget: 0, auto: true, hover: null, sel: null, engaged: false,
     cam: { theta: 0.02, phi: 0.84, radius: 34, tx: 0.4, ty: 1.0, tz: 0.4 },
     anim: null, used: false, intro: true, t: 0, lastFrame: 0
   };
@@ -2015,6 +2015,11 @@
     SECTION.dataset.m3dLang = lang;
     applyText();
     bindUI();
+    if (narrow()) {
+      state.auto = false;
+      var ob = $('[data-m3d-orbit]');
+      if (ob) { ob.setAttribute('aria-pressed', 'false'); ob.classList.remove('is-on'); }
+    }
 
     /* 사이트의 언어 버튼을 따라갑니다 (html lang 속성 변화 감시) */
     if (window.MutationObserver) {

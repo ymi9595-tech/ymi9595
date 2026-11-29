@@ -625,8 +625,12 @@ s = s.replace("world.main.mat.color.setRGB(1 - 0.44 * n, 1 - 0.42 * n, 1 - 0.26 
               "world.main.mat.color.setRGB(1 - 0.38 * n, 1 - 0.36 * n, 1 - 0.22 * n);")
 
 # mobile: no drift at first, and a little air around the island
-s = s.replace("night: 0, nightTarget: 0, auto: true, hover: null, sel: null, engaged: false,",
-              "night: 0, nightTarget: 0, auto: !narrow(), hover: null, sel: null, engaged: false,")
+s = s.replace("    bindUI();", """    bindUI();
+    if (narrow()) {
+      state.auto = false;
+      var ob = $('[data-m3d-orbit]');
+      if (ob) { ob.setAttribute('aria-pressed', 'false'); ob.classList.remove('is-on'); }
+    }""")
 s = s.replace("(narrow() ? 0.88 : 1.02)", "(narrow() ? 1.02 : 1.02)")
 s = s.replace("radius: homeRadius() * (narrow() ? 1.04 : 1.0),", "radius: homeRadius() * (narrow() ? 1.02 : 1.0),")
 open(DST, "w", encoding="utf-8").write(s)
