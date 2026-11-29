@@ -339,7 +339,7 @@
     const t = T();
     const P = (typeof PRACTICAL !== 'undefined' && PRACTICAL[key]) || null;
     const stops = course ? (key.indexOf('theme:') === 0
-      ? course.steps.filter((st) => st.phase !== 'start' && st.phase !== 'end').length
+      ? course.steps.filter((st) => ['start', 'end', 'return'].indexOf(st.phase) < 0).length
       : course.steps.length) : 0;
     const moveLine = data.transport[state.lang] + ' · ' + data.duration[state.lang] + (stops ? ' · ' + t.pracStops(stops) : '');
     const row = (em, label, body) => body

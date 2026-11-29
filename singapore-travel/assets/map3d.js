@@ -1276,7 +1276,7 @@
             transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0
           }));
           var ls = L[li][4] || 1;
-          lm.scale.set(ls * 0.55, ls * 0.55, 1);
+          lm.scale.set(ls * 0.45, ls * 0.45, 1);
           lm.position.set(L[li][0], L[li][1], L[li][2]);
           lm.userData.ph = Math.random() * 6.28;
           mg.add(lm);
@@ -1428,7 +1428,7 @@
     lg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
     lg.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
     world.cityMat = new THREE.PointsMaterial({
-      size: 0.20, sizeAttenuation: true, vertexColors: true, transparent: true, opacity: 0,
+      size: 0.13, sizeAttenuation: true, vertexColors: true, transparent: true, opacity: 0,
       map: softTex('rgba(255,255,255,1)', 'rgba(255,255,255,0)'), depthWrite: false, blending: THREE.AdditiveBlending
     });
     world.cityLights = new THREE.Points(lg, world.cityMat);
@@ -1818,7 +1818,7 @@
     var n = state.night;
     if (world.seaMat) { world.seaMat.uniforms.uNight.value = n; world.seaMat.uniforms.uTime.value = state.t; }
     if (world.starMat) world.starMat.opacity = n * 0.95;
-    if (world.cityMat) world.cityMat.opacity = n * 0.95;
+    if (world.cityMat) world.cityMat.opacity = n * 0.60;
     if (world.seaGlow) world.seaGlow.material.opacity = 0.2 * (1 - n) + 0.1 * n;
     if (world.islandShadow) world.islandShadow.material.opacity = 0.42 * (1 - n) + 0.28 * n;
     world.hemi.intensity = 0.46 - 0.17 * n;
@@ -1829,7 +1829,7 @@
     world.fill.intensity = 0.12 + 0.10 * n;
     world.amb.intensity = 0.03 + 0.04 * n;
     if (world.main) {
-      world.main.mat.color.setRGB(1 - 0.44 * n, 1 - 0.42 * n, 1 - 0.26 * n);
+      world.main.mat.color.setRGB(1 - 0.38 * n, 1 - 0.36 * n, 1 - 0.22 * n);
       world.main.mat.emissive.setHex(0x1B2450);
       world.main.mat.emissiveIntensity = 0.0 + 0.55 * n;
     }
@@ -1853,9 +1853,10 @@
       var pulse = 1 + Math.sin(state.t * 2.2 + p.x) * 0.06;
       var isSel = state.sel === id;
       p.ring.scale.setScalar((isSel ? 1.35 : 1) * pulse);
-      p.beam.material.opacity = (isSel ? 0.42 : 0.2) + n * 0.2;
-      p.halo.scale.setScalar((isSel ? 1.35 : 0.85) * (1 + Math.sin(state.t * 1.7 + p.z) * 0.06));
-      p.halo.material.opacity = 0.3 + n * 0.35;
+      p.beam.material.opacity = (isSel ? 0.34 : 0.12) + n * 0.10;
+      p.halo.scale.setScalar((isSel ? 1.15 : 0.65) * (1 + Math.sin(state.t * 1.7 + p.z) * 0.06));
+      p.halo.material.opacity = 0.26 + n * 0.10;
+      p.ring.material.opacity = 0.95 - 0.28 * n;
       p.head.position.y = PIN_H + 0.1 + Math.sin(state.t * 1.4 + p.x * 0.7) * 0.04;
     }
 
@@ -1863,13 +1864,13 @@
     if (world.lamps) {
       for (var lq = 0; lq < world.lamps.length; lq++) {
         var lp = world.lamps[lq];
-        lp.material.opacity = n * (0.22 + 0.18 * (0.5 + 0.5 * Math.sin(state.t * 1.7 + lp.userData.ph)));
+        lp.material.opacity = n * (0.12 + 0.16 * (0.5 + 0.5 * Math.sin(state.t * 1.7 + lp.userData.ph)));
       }
     }
     if (world.modelMats) {
       for (var mq = 0; mq < world.modelMats.length; mq++) {
         world.modelMats[mq].emissive.setHex(0x1E2244);
-        world.modelMats[mq].emissiveIntensity = 0.30 * n;
+        world.modelMats[mq].emissiveIntensity = 0.22 * n;
       }
     }
 

@@ -607,5 +607,21 @@ s = s.replace("put(b, G.ico(0.16 * s, 1), hex || 0x86B478, x, yy + 0.40 * s, z, 
               "put(b, G.ico(0.21 * s, 1), hex || 0x86B478, x, yy + 0.27 * s, z, 0, 0, 0, [1, 0.78, 1]);")
 s = s.replace("put(b, G.ico(0.10 * s, 1), 0x9ECB84, x + 0.05 * s, yy + 0.50 * s, z + 0.04 * s, 0, 0, 0, [1, 0.8, 1]);",
               "put(b, G.ico(0.13 * s, 1), 0x9ECB84, x + 0.05 * s, yy + 0.36 * s, z + 0.04 * s, 0, 0, 0, [1, 0.8, 1]);")
+
+# night: calmer city lights and pins
+s = s.replace("size: 0.20, sizeAttenuation: true, vertexColors: true, transparent: true, opacity: 0,",
+              "size: 0.13, sizeAttenuation: true, vertexColors: true, transparent: true, opacity: 0,")
+s = s.replace("if (world.cityMat) world.cityMat.opacity = n * 0.95;", "if (world.cityMat) world.cityMat.opacity = n * 0.60;")
+s = s.replace("p.beam.material.opacity = (isSel ? 0.42 : 0.2) + n * 0.2;",
+              "p.beam.material.opacity = (isSel ? 0.34 : 0.12) + n * 0.10;")
+s = s.replace("p.halo.scale.setScalar((isSel ? 1.35 : 0.85) * (1 + Math.sin(state.t * 1.7 + p.z) * 0.06));",
+              "p.halo.scale.setScalar((isSel ? 1.15 : 0.65) * (1 + Math.sin(state.t * 1.7 + p.z) * 0.06));")
+s = s.replace("p.halo.material.opacity = 0.3 + n * 0.35;", "p.halo.material.opacity = 0.26 + n * 0.10;\n      p.ring.material.opacity = 0.95 - 0.28 * n;")
+s = s.replace("lp.material.opacity = n * (0.22 + 0.18 * (0.5 + 0.5 * Math.sin(state.t * 1.7 + lp.userData.ph)));",
+              "lp.material.opacity = n * (0.12 + 0.16 * (0.5 + 0.5 * Math.sin(state.t * 1.7 + lp.userData.ph)));")
+s = s.replace("lm.scale.set(ls * 0.55, ls * 0.55, 1);", "lm.scale.set(ls * 0.45, ls * 0.45, 1);")
+s = s.replace("world.modelMats[mq].emissiveIntensity = 0.30 * n;", "world.modelMats[mq].emissiveIntensity = 0.22 * n;")
+s = s.replace("world.main.mat.color.setRGB(1 - 0.44 * n, 1 - 0.42 * n, 1 - 0.26 * n);",
+              "world.main.mat.color.setRGB(1 - 0.38 * n, 1 - 0.36 * n, 1 - 0.22 * n);")
 open(DST, "w", encoding="utf-8").write(s)
 print("wrote", DST, len(s) // 1024, "KB")
