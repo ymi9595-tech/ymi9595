@@ -1,7 +1,7 @@
 /* ==========================================================================
    단비랩 · K-가이드 — 사이트 공통 연결 띠 (DanbiLab · K-Guide)
    --------------------------------------------------------------------------
-   ai-guide / korea-travel / japan-travel / singapore-travel / taiwan-travel / playground 의 하단에 같은 모양의
+   ai-guide / korea-travel / japan-travel / singapore-travel / taiwan-travel / vietnam-travel / playground 의 하단에 같은 모양의
    연결 띠를 그립니다. 각 페이지에 아래 한 줄을 두고,
 
      <div id="danbi-guide-bar" data-base="../" data-lang="ko"></div>
@@ -48,6 +48,11 @@
       key: 'taiwan-travel', folder: 'taiwan-travel/', emoji: '🇹🇼',
       ko: '대만 하루 코스', en: 'Day-trip Taiwan',
       koSub: '5개 곳 · 7가지 테마', enSub: '5 places · 7 themes'
+    },
+    {
+      key: 'vietnam-travel', folder: 'vietnam-travel/', emoji: '🇻🇳',
+      ko: '베트남 하루 코스', en: 'Day-trip Vietnam',
+      koSub: '5개 도시 · 7가지 테마', enSub: '5 cities · 7 themes'
     },
     {
       key: 'playground', folder: 'playground/', emoji: '🎡',
