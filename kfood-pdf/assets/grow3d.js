@@ -710,7 +710,7 @@
     var W = root ? 1.36 : PLANTER.W, D = root ? 0.90 : PLANTER.D, H = PLANTER.H, TW = PLANTER.TW;
     var yBot = -H;
     var wood = woodTexture();
-    var woodM = new T.MeshStandardMaterial({ map: wood, color: '#d3a878', roughness: 0.62, metalness: 0.0, envMapIntensity: 0.25 });
+    var woodM = new T.MeshStandardMaterial({ map: wood, color: '#c29a70', roughness: 0.60, metalness: 0.0, envMapIntensity: 0.25 });
     var woodTop = new T.MeshStandardMaterial({ map: wood, color: '#f4e2c6', roughness: 0.64, envMapIntensity: 0.25 });
     var woodDark = smat('#6d4a2a', { rough: 0.85 });
     var mats = [woodM, woodTop];
@@ -1097,7 +1097,7 @@
         len: L.len, asp: (o.asp == null ? 1 : o.asp) * (1 + (R() - 0.5) * 0.10),
         shape: o.shape || 'ovate', cup: L.cup == null ? 0.40 : L.cup, fold: o.fold == null ? 0.10 : o.fold,
         droop: o.droop == null ? 0.10 : o.droop, und: o.und == null ? 0.12 : o.und, undF: o.undF || 2.4,
-        arch: L.arch == null ? 0.34 : L.arch,
+        arch: L.arch == null ? 0.22 : L.arch,
         twist: (o.twist || 0) + (R() - 0.5) * (o.twistJit || 0.16),
         wave: o.wave == null ? 0.10 : o.wave, waveF: o.waveF || 3, rib: o.rib == null ? 0.05 : o.rib,
         ribTube: o.ribTube !== false && L.len > 0.22, ribColor: o.ribColor,
@@ -2132,16 +2132,16 @@
   crop('lettuce', P.lightGreen, function (map) {
     return rosette({
       seed: 31, map: map, shape: 'spoon', asp: 1.04, cup: 0.30, fold: 0.08, droop: 0.14,
-      und: 0.20, undF: 3.2, arch: 0.30, wave: 0.20, waveF: 3.2, twist: 0.10, rib: 0.03,
+      und: 0.18, undF: 3.2, arch: 0.16, wave: 0.20, waveF: 3.2, twist: 0.10, rib: 0.03,
       pw: 0.012, pcolor: '#a8c47c', rough: 0.72, y0: 0.03,
       a0: 0.10, b0: 0.60,
       /* the tight young heart: small, closed, same green as the leaf */
       heart: { r: 0.055, h: 0.10, y: 0.02, n: 6, len: 0.13, color: '#a8c47c', a: 0.62, b: 0.97, seed: 315 },
       rings: [
-        { n: 9, len: 0.52, tilt: 1.30, tiltJit: 0.10, dist: 0.045, petiole: 0.07, cup: 0.24, arch: 0.26 },
-        { n: 8, len: 0.46, tilt: 1.00, tiltJit: 0.10, dist: 0.034, petiole: 0.06, y: 0.016, cup: 0.32, arch: 0.30 },
-        { n: 8, len: 0.40, tilt: 0.62, tiltJit: 0.12, dist: 0.024, petiole: 0.05, y: 0.038, cup: 0.40, arch: 0.32 },
-        { n: 7, len: 0.30, tilt: 0.28, tiltJit: 0.10, dist: 0.016, petiole: 0.04, y: 0.058, cup: 0.46, arch: 0.28 },
+        { n: 9, len: 0.52, tilt: 1.24, tiltJit: 0.10, dist: 0.045, petiole: 0.07, cup: 0.26, arch: 0.10 },
+        { n: 8, len: 0.46, tilt: 0.98, tiltJit: 0.10, dist: 0.034, petiole: 0.06, y: 0.016, cup: 0.32, arch: 0.16 },
+        { n: 8, len: 0.40, tilt: 0.62, tiltJit: 0.12, dist: 0.024, petiole: 0.05, y: 0.038, cup: 0.40, arch: 0.20 },
+        { n: 7, len: 0.30, tilt: 0.28, tiltJit: 0.10, dist: 0.016, petiole: 0.04, y: 0.058, cup: 0.46, arch: 0.20 },
         { n: 7, len: 0.22, tilt: 0.16, tiltJit: 0.06, dist: 0.012, petiole: 0.02, y: 0.070, cup: 0.52, arch: 0.24 }
       ]
     });
@@ -3043,7 +3043,7 @@
     }
 
     function placedPosition(c) {
-      return new T.Vector3(0, 0.055, c.root ? planter.zCut : planter.surface);
+      return new T.Vector3(0, 0.075, c.root ? planter.zCut : planter.surface);
     }
 
     function setCropNow(i) {
