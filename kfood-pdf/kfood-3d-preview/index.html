@@ -10,6 +10,12 @@
          font:12px/1.5 monospace; padding:8px; border-radius:8px; display:none; white-space:pre-wrap; max-height:40vh; overflow:auto; }
 </style>
 <link rel="stylesheet" href="../assets/grow3d.css">
+<style>
+  /* a bigger stage on the preview page so screenshots show the detail */
+  .g3-wrap { max-width: 1040px; }
+  .g3-main { grid-template-columns: 1fr !important; }
+  .g3-view { height: 620px !important; }
+</style>
 </head>
 <body>
 <div class="g3-wrap" id="grow3d-root" data-lang="ko" data-pdf-base="../"></div>
@@ -26,7 +32,7 @@
   window.addEventListener('unhandledrejection', function (e) { showErr('promise: ' + e.reason); });
 </script>
 <script src="../assets/vendor/three.min.js"></script>
-<script src="../assets/grow3d.js?v=1795917788"></script>
+<script src="../assets/grow3d.js?v=1795917882"></script>
 <script>
   setTimeout(function () {
     if (!window.__g3ready) showErr('not ready: engine did not start');

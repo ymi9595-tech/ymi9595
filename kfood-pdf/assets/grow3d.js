@@ -413,7 +413,7 @@
         pts.push(new T.Vector3(0, s * o.len, zsp * o.len + 0.004));
       }
       ribMesh = new T.Mesh(tubeGeo(pts, Math.max(0.004, o.len * 0.011), Math.max(0.0012, o.len * 0.003), 5),
-        smat(o.ribColor || '#cfdcae', { rough: 0.72 }));
+        smat(o.ribColor || '#bcd196', { rough: 0.85 }));
       bHold.add(ribMesh);
     }
 
@@ -2108,7 +2108,7 @@
 
   /* common palettes */
   var P = {
-    lightGreen: { base: '#cfe2a4', mid: '#8cc45a', tip: '#4f8a39', rib: 'rgba(233,244,205,0.85)', ribW: 0.030, ribFade: 0.55, vein: 'rgba(236,248,214,0.34)', veinN: 10 },
+    lightGreen: { base: '#cfe2a4', mid: '#8cc45a', tip: '#4f8a39', rib: 'rgba(212,232,168,0.80)', ribW: 0.030, ribFade: 0.50, vein: 'rgba(236,248,214,0.34)', veinN: 10 },
     midGreen: { base: '#c3d894', mid: '#6fa845', tip: '#3f7233', rib: 'rgba(228,242,196,0.75)', ribW: 0.026, ribFade: 0.45, vein: 'rgba(226,242,200,0.30)', veinN: 9 },
     darkGreen: { base: '#a8c47c', mid: '#4f8339', tip: '#2c5626', rib: 'rgba(210,232,180,0.72)', ribW: 0.024, ribFade: 0.40, vein: 'rgba(200,226,170,0.26)', veinN: 9 },
     blueGreen: { base: '#b7cfae', mid: '#5d8f6f', tip: '#3a6350', rib: 'rgba(226,240,226,0.60)', ribW: 0.022, ribFade: 0.40, vein: 'rgba(220,238,220,0.24)', veinN: 8 },
