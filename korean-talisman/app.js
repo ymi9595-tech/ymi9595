@@ -546,8 +546,8 @@
         c.stroke();
         c.restore();
       }
-      one(0.72, false);
-      one(0.72, true);
+      one(0.86, false);
+      one(0.86, true);
       c.save();
       c.translate(0, -0.02 * r);
       c.scale(0.52, 0.52);
@@ -1062,9 +1062,9 @@
     if (st.tone === 'gift') {
       var name = (st.to || '').trim();      c.textAlign = 'center';
       c.textBaseline = 'alphabetic';
-      c.globalAlpha = 1;
+      c.globalAlpha = 0.9;
       setFont(c, '700', 12, '"Plus Jakarta Sans",sans-serif');
-      c.fillStyle = foilGrad;
+      c.fillStyle = soft;
       c.save();
       c.letterSpacing = '0px';
       lsText(c, t('forLabel'), W / 2, topY, 5.4);
