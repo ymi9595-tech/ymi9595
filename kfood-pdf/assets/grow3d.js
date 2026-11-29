@@ -2992,6 +2992,7 @@
 
     var stage = new T.Group();
     scene.add(stage);
+    window.__g3dbg = { scene: scene, stage: stage, cam: cam, renderer: renderer, T: T };
 
     /* a wide, very soft shadow pool under everything */
     var pool = new T.Mesh(new T.PlaneGeometry(8.0, 6.0),
