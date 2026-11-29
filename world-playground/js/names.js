@@ -101,7 +101,7 @@
 
   /* names English spells too oddly to guess */
   var DICT = {
-    michael: [['m', 'ai', ''], ['k', 'e', 'l']],
+    michael: [['m', 'ai', ''], ['k', 'eu', 'l']],
     emily: [['', 'e', ''], ['m', 'i', ''], ['l', 'i', '']],
     james: [['j', 'ei', 'm'], ['s', '', '']],
     olivia: [['', 'o', ''], ['l', 'i', ''], ['v', 'i', ''], ['', 'a', '']],
@@ -112,7 +112,7 @@
     david: [['d', 'ei', ''], ['v', 'i', 'd']],
     sarah: [['s', 'e', ''], ['r', 'a', '']],
     jessica: [['j', 'e', ''], ['s', 'i', ''], ['k', 'a', '']],
-    daniel: [['d', 'e', ''], ['n', 'i', ''], ['', 'e', 'l']],
+    daniel: [['d', 'e', ''], ['n', 'i', ''], ['', 'eo', 'l']],
     sophie: [['s', 'o', ''], ['f', 'i', '']],
     chloe: [['k', 'l', 'o'], ['', 'i', '']],
     zoe: [['z', 'o', '']],
@@ -203,8 +203,8 @@
       var vo = s.vo || 'u';
       var on = s.on ? (KANA[s.on] || KANA[''])
         : (/^y/.test(vo) ? KANA.y : (/^w/.test(vo) ? KANA.w : KANA['']));
-      var diph = { ai: 'アイ', ei: 'エイ', oi: 'オイ', au: 'アウ', ou: 'オウ', io: 'イオ', ia: 'イア', iu: 'イウ' }[vo];
-      if (diph) { out += on[0] + diph; }
+      var diph = { ai: ['a', 'イ'], ei: ['e', 'イ'], oi: ['o', 'イ'], au: ['a', 'ウ'], ou: ['o', 'ウ'], io: ['i', 'オ'], ia: ['i', 'ア'], iu: ['i', 'ウ'] }[vo];
+      if (diph) { out += on[KANA_V[diph[0]] != null ? KANA_V[diph[0]] : 0] + diph[1]; }
       else {
         var idx = KANA_V[vo] != null ? KANA_V[vo] : 2;
         out += on[idx];
