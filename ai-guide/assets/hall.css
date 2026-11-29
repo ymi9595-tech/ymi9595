@@ -83,7 +83,8 @@
   border-radius: var(--r-lg);
   border: 1px solid #F2DFD2;
   background:
-    radial-gradient(120% 92% at 50% 0%, #FFFCF6 0%, #FDF1E6 46%, #F3EAFA 100%);
+    radial-gradient(78% 62% at 50% 22%, #FFFBF4 0%, rgba(255, 251, 244, 0) 62%),
+    linear-gradient(168deg, #F7E3CF 0%, #F0D6C1 52%, #DEC1B4 100%);
   box-shadow: var(--shadow-2);
   touch-action: pan-y;
 }

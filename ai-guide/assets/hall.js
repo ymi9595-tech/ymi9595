@@ -1109,7 +1109,7 @@
       for (var i = 0; i < 26; i++) {
         c.beginPath();
         c.ellipse(Math.random() * w, h * (0.35 + Math.random() * 0.7), 14 + Math.random() * 30, 9 + Math.random() * 18, Math.random() * 3, 0, Math.PI * 2);
-        c.fillStyle = 'rgba(174,196,138,' + (0.05 + Math.random() * 0.12) + ')';
+        c.fillStyle = 'rgba(150,178,116,' + (0.10 + Math.random() * 0.20) + ')';
         c.fill();
       }
       c.fillStyle = 'rgba(255,255,255,0.7)';
@@ -1171,7 +1171,7 @@
       var fr = new THREE.Mesh(archRing(w + 0.12, straight, w, straight), mat(0xF4E3CE, { roughness: 0.7 }));
       fr.position.set(0, sill, zz);
       g.add(fr);
-      var glassMat = basic(0xFFFFFF, { map: skyTex, toneMapped: false });
+      var glassMat = basic(0xFFFFFF, { map: skyTex, toneMapped: true });
       var gl = new THREE.Mesh(PL(w, straight), glassMat);
       gl.position.set(0, sill + straight / 2, zz - 0.006);
       g.add(gl);
@@ -1181,7 +1181,7 @@
       bx(g, 0.02, straight + r * 0.94, 0.012, MAT.woodL, 0, sill + (straight + r * 0.94) / 2, zz + 0.045);
       bx(g, w, 0.02, 0.012, MAT.woodL, 0, sill + straight * 0.55, zz + 0.045);
       bx(g, w + 0.26, 0.05, 0.14, MAT.woodL, 0, sill - 0.03, zz + 0.05);
-      var gl2 = glowSprite(glowTex, w * 2.1, (straight + r) * 1.6, 0.5, 0xFFF0CE);
+      var gl2 = glowSprite(glowTex, w * 1.9, (straight + r) * 1.45, 0.3, 0xFFEDC6);
       gl2.position.set(0, sill + straight * 0.55, zz + 0.1);
       g.add(gl2);
       if (withCurtain) {
