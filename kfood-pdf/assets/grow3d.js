@@ -385,7 +385,7 @@
     if (pet > 0.001) {
       var pp = spine({ len: pet, lean: tilt * 0.98, bend: 0.10, steps: 5 });
       var petMat = o.map
-        ? new T.MeshStandardMaterial({ map: o.map, color: o.pcolor || '#dfe8c6', roughness: 0.78 })
+        ? new T.MeshStandardMaterial({ map: o.map, color: o.pcolor || '#c2d69a', roughness: 0.85 })
         : smat(o.pcolor || o.color || '#5d8f45', { rough: 0.9 });
       petMesh = new T.Mesh(tubeGeo(pp, (o.pw || 0.012) * 1.05, (o.pw || 0.012) * 0.80, 6), petMat);
       holder.add(petMesh);
@@ -840,12 +840,14 @@
       g.add(mo);
     }
 
-    /* contact shade under the plant */
-    var contact = new T.Mesh(new T.PlaneGeometry(1.35, 1.0),
-      new T.MeshBasicMaterial({ map: radialTex('rgba(38,24,12,0.50)', 'rgba(38,24,12,0)'), transparent: true, depthWrite: false }));
-    contact.rotation.x = -PI / 2;
-    contact.position.set(0, 0.013, root ? zSection + 0.04 : 0);
-    g.add(contact);
+    /* contact shade under the plant (kept off the cutaway window) */
+    if (!root) {
+      var contact = new T.Mesh(new T.PlaneGeometry(1.0, 0.8),
+        new T.MeshBasicMaterial({ map: radialTex('rgba(38,24,12,0.45)', 'rgba(38,24,12,0)'), transparent: true, depthWrite: false }));
+      contact.rotation.x = -PI / 2;
+      contact.position.set(0, 0.013, 0);
+      g.add(contact);
+    }
 
     /* --- water for minari --- */
     if (water) {
@@ -2597,9 +2599,9 @@
       seed: 88, rootKind: 'taper', root: { r: 0.078, len: 0.30, color: '#e07b2a', shoulder: '#c9a05a', curve: 0.008, seed: 880 },
       rootA: 0.50, rootB: 1,
       top: featherRosette({
-        seed: 881, n: 17, map: map, len: 0.46, lenMin: 0.22, pairs: 4, leafA: 0.085, sub: 3,
-        leafShape: 'pinna', leafAsp: 1.0, angle: 0.95, petiole: 0.10, tiltOut: 1.10, tiltIn: 0.16,
-        stemColor: '#7fa653', arch: 0.16, a0: 0.14, b0: 0.62
+        seed: 881, n: 17, map: map, len: 0.44, lenMin: 0.20, pairs: 4, leafA: 0.105, sub: 2,
+        leafShape: 'lance', leafAsp: 0.50, angle: 0.75, petiole: 0.08, tiltOut: 1.05, tiltIn: 0.14,
+        stemColor: '#7fa653', arch: 0.14, a0: 0.14, b0: 0.62
       })
     });
   });
