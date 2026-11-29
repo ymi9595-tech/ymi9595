@@ -384,8 +384,10 @@
     var pet = o.petiole || 0, petMesh = null;
     if (pet > 0.001) {
       var pp = spine({ len: pet, lean: tilt * 0.98, bend: 0.10, steps: 5 });
-      petMesh = new T.Mesh(tubeGeo(pp, (o.pw || 0.012) * 1.25, (o.pw || 0.012) * 0.95, 6),
-        smat(o.pcolor || o.color || '#5d8f45', { rough: 0.9 }));
+      var petMat = o.map
+        ? new T.MeshStandardMaterial({ map: o.map, color: o.pcolor || '#dfe8c6', roughness: 0.78 })
+        : smat(o.pcolor || o.color || '#5d8f45', { rough: 0.9 });
+      petMesh = new T.Mesh(tubeGeo(pp, (o.pw || 0.012) * 1.05, (o.pw || 0.012) * 0.80, 6), petMat);
       holder.add(petMesh);
     }
     var bHold = new T.Group();
@@ -1168,7 +1170,7 @@
         asp: o.asp ? (o.asp + f * 0.05) : (0.85 + f * 0.10), shape: o.shape || 'spoon',
         cup: 0.85, fold: 0.42, droop: 0.02, und: 0.03, arch: 0.10, twist: 0.10,
         wave: 0.05, waveF: 2, rib: 0.12, ribTube: false,
-        petiole: 0.03, pw: 0.010, pcolor: o.pcolor || '#eef3cf',
+        petiole: 0.02, pw: 0.008, pcolor: o.pcolor || '#e4eec2',
         matColor: o.color || '#eaf2c2', map: map, rough: 0.72, tint: 2,
         a: (o.a == null ? 0.58 : o.a) + f * 0.22, b: (o.b == null ? 0.94 : o.b) - f * 0.04
       });
@@ -2152,7 +2154,7 @@
     return rosette({
       seed: 37, n: 9, map: map, len: 0.78, lenMin: 0.50, lenPow: 0.55, asp: 1.05,
       shape: 'spoon', cup: 0.40, fold: 0.14, droop: 0.06, und: 0.10, arch: 0.30,
-      wave: 0.10, waveF: 2, rib: 0.06, petiole: 0.22, pw: 0.038, pcolor: '#e8efcf', twist: 0.06,
+      wave: 0.10, waveF: 2, rib: 0.06, petiole: 0.18, pw: 0.030, pcolor: '#e6efc8', twist: 0.06,
       tiltOut: 0.88, tiltIn: 0.26, dist: 0.05, yStep: 0.026, rough: 0.62,
       a0: 0.12, b0: 0.56,
       heart: { r: 0.24, h: 0.40, y: 0.02, n: 10, len: 0.52, color: '#cbdc92', a: 0.50, b: 0.98, seed: 71 }
