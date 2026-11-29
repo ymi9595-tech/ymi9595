@@ -200,16 +200,19 @@
       var cup0 = sph(size * 0.6, '#5c7d52', 1, 0.7, 1, 10, 8);
       cup0.position.y = size * 0.12; g.add(cup0);
     } else if (kind === 'bell') {
-      var bell = new T.Mesh(geo('bell|' + size, function () {
-        var c = new T.CylinderGeometry(size * 0.18, size * 0.95, size * 1.5, 9, 1, true);
-        c.translate(0, size * 0.75, 0); return c;
-      }), M(color, { side: T.DoubleSide }));
-      bell.rotation.z = PI;
-      g.add(bell);
-      var lip = new T.Mesh(geo('belllip|' + size, function () {
-        var c = new T.TorusGeometry(size * 0.95, size * 0.10, 5, 10); c.rotateX(PI / 2); return c;
-      }), M(color, { side: T.DoubleSide }));
-      lip.position.y = -size * 0.02; g.add(lip);
+      /* a nodding bell: round crown, five tips, pale mouth */
+      var crown = sph(size * 1.15, color, 0.9, 1.25, 0.9, 10, 8);
+      crown.position.y = -size * 0.7; g.add(crown);
+      for (i = 0; i < 5; i++) {
+        var pa = i / 5 * TAU;
+        var tip = sph(size * 0.42, color, 1, 1.7, 1, 6, 5);
+        tip.position.set(Math.cos(pa) * size * 0.72, -size * 1.45, Math.sin(pa) * size * 0.72);
+        g.add(tip);
+      }
+      var mouth = sph(size * 0.5, '#fdf6e4', 1, 0.45, 1, 8, 6);
+      mouth.position.y = -size * 1.75; g.add(mouth);
+      var calyx = sph(size * 0.42, '#6f9a52', 1, 0.7, 1, 8, 6);
+      calyx.position.y = size * 0.18; g.add(calyx);
     } else if (kind === 'star') {
       for (i = 0; i < 5; i++) {
         a = i / 5 * TAU;
@@ -439,6 +442,7 @@
       var fg = flowerHead(f.kind || 'star', f.color || '#ffffff', f.center || '#e8c33a', f.size || 0.08);
       fg.position.set(f.x || 0, f.y == null ? 0.6 : f.y, f.z || 0);
       if (f.rot) fg.rotation.x = f.rot;
+      g.add(fg);
       if (f.stemLen) {
         var st = cyl(0.009, 0.011, f.stemLen, f.stemColor || '#5f8f45', 5);
         st.position.set(f.x || 0, (f.y == null ? 0.6 : f.y) - f.stemLen, f.z || 0);
@@ -1257,7 +1261,7 @@
         { n: 7, len: 0.62, asp: 0.50, tilt: 0.35, kind: 'deep', lobes: 6, color: '#5c7d52', curl: 0.28, cup: 0.24, a0: 0.20, dur: 0.30 },
         { n: 6, len: 0.54, asp: 0.46, tilt: 0.70, kind: 'deep', lobes: 6, color: '#64865a', curl: 0.30, cup: 0.22, a0: 0.40, dur: 0.30, y: 0.10 },
         { n: 4, len: 0.46, asp: 0.42, tilt: 1.00, kind: 'deep', lobes: 5, color: '#6d8f62', curl: 0.32, cup: 0.20, a0: 0.58, dur: 0.30, y: 0.20 }
-      ], flowers: [ { kind: 'thistle', color: '#9a7ac0', center: '#6b4a86', y: 0.92, size: 0.075, a: 0.80, b: 1.00, stemLen: 0.14 } ] }) },
+      ], flowers: [ { kind: 'thistle', color: '#9a7ac0', center: '#6b4a86', y: 0.84, size: 0.070, a: 0.80, b: 1.00, stemLen: 0.18 } ] }) },
 
     { id: 'gosari', ko: '고사리', en: 'Gosari (Bracken)', e: '🌀', cat: 'namul',
       L: ['뿌리줄기', '꼬리순', '풀리기', '잎 전개', '수확'], LE: ['Rhizome', 'Fiddlehead', 'Unfurling', 'Frond', 'Harvest'],
@@ -1278,9 +1282,9 @@
         { n: 4, len: 0.30, asp: 0.38, tilt: 1.00, kind: 'ovate', color: '#579447', curl: 0.30, cup: 0.20, a0: 0.40, dur: 0.30, y: 0.20 },
         { n: 3, len: 0.26, asp: 0.36, tilt: 1.20, kind: 'ovate', color: '#609c4e', curl: 0.32, cup: 0.18, a0: 0.58, dur: 0.30, y: 0.36 }
       ], flowers: [
-        { kind: 'bell', color: '#8f7ac8', y: 1.02, size: 0.075, a: 0.74, b: 0.96, stemLen: 0.10 },
-        { kind: 'bell', color: '#a08ad4', x: 0.16, y: 0.94, z: 0.08, size: 0.065, a: 0.80, b: 1.00, stemLen: 0.10 },
-        { kind: 'bell', color: '#8f7ac8', x: -0.14, y: 0.98, z: -0.10, size: 0.060, a: 0.78, b: 0.98, stemLen: 0.10 }
+        { kind: 'star', color: '#8f7ac8', y: 1.30, size: 0.11, a: 0.74, b: 0.96, stemLen: 0.26 },
+        { kind: 'star', color: '#a08ad4', x: 0.14, y: 1.18, z: 0.06, size: 0.095, a: 0.80, b: 1.00, stemLen: 0.24 },
+        { kind: 'star', color: '#8f7ac8', x: -0.13, y: 1.24, z: -0.08, size: 0.090, a: 0.78, b: 0.98, stemLen: 0.26 }
       ] } }) },
 
     { id: 'dunggulle', ko: '둥굴레', en: 'Dunggulle (Solomons Seal)', e: '🔔', cat: 'namul',
@@ -1294,9 +1298,9 @@
         { n: 5, len: 0.44, asp: 0.28, tilt: 0.85, kind: 'ovate', color: '#669c58', curl: 0.32, cup: 0.18, a0: 0.40, dur: 0.30, y: 0.14 },
         { n: 3, len: 0.38, asp: 0.26, tilt: 1.10, kind: 'ovate', color: '#70a462', curl: 0.34, cup: 0.16, a0: 0.60, dur: 0.30, y: 0.26 }
       ], flowers: [
-        { kind: 'bell', color: '#fbf8ee', y: 0.50, size: 0.045, a: 0.76, b: 0.96, stemLen: 0.12 },
-        { kind: 'bell', color: '#fbf8ee', x: 0.14, y: 0.44, z: 0.08, size: 0.042, a: 0.80, b: 0.98, stemLen: 0.12 },
-        { kind: 'bell', color: '#fbf8ee', x: -0.12, y: 0.46, z: -0.10, size: 0.040, a: 0.78, b: 0.97, stemLen: 0.10 }
+        { kind: 'star', color: '#fbf8ee', y: 0.86, size: 0.065, a: 0.76, b: 0.96, stemLen: 0.24 },
+        { kind: 'star', color: '#fbf8ee', x: 0.12, y: 0.78, z: 0.06, size: 0.055, a: 0.80, b: 0.98, stemLen: 0.22 },
+        { kind: 'star', color: '#fbf8ee', x: -0.10, y: 0.82, z: -0.08, size: 0.050, a: 0.78, b: 0.97, stemLen: 0.24 }
       ] } }) },
 
     { id: 'tomato', ko: '방울토마토', en: 'Cherry Tomato', e: '🍅', cat: 'fruit',
