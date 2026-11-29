@@ -1267,7 +1267,7 @@
       SE: 'Central Korea: pick mid Apr–early May · half shade at the wood edge, perennial',
       b: buildGosari },
 
-    { id: 'doraji', ko: '도라지', en: 'Doraji (Balloon Flower)', e: '🔔', cat: 'root',
+    { id: 'doraji', ko: '도라지', en: 'Doraji (Balloon Flower)', e: '🔔', cat: 'namul',
       L: ['씨앗', '새싹', '잎 펴짐', '종꽃', '수확'], LE: ['Seed', 'Shoots', 'Leaves', 'Bell flower', 'Harvest'],
       D: ['도라지는 씨를 뿌리거나 뿌리를 나눠 심습니다.', '새싹이 올라오고 잎이 마주 납니다.', '줄기가 길게 뻗으며 잎이 커집니다.', '보라 종 모양 꽃이 위를 향해 핍니다.', '2~3년 뿌리를 캐 껍질을 벗겨 나물·정과로. 뿌리가 약재입니다.'],
       DE: ['Grow doraji from seed, or divide the root.', 'Shoots rise and the leaves come up opposite each other.', 'The stem runs long and the leaves enlarge.', 'Purple bell flowers open facing upward.', 'Lift two or three year roots and peel them — the root is the medicine.'],
@@ -1283,7 +1283,7 @@
         { kind: 'bell', color: '#8f7ac8', x: -0.14, y: 0.98, z: -0.10, size: 0.060, a: 0.78, b: 0.98, stemLen: 0.10 }
       ] } }) },
 
-    { id: 'dunggulle', ko: '둥굴레', en: 'Dunggulle (Solomons Seal)', e: '🔔', cat: 'root',
+    { id: 'dunggulle', ko: '둥굴레', en: 'Dunggulle (Solomons Seal)', e: '🔔', cat: 'namul',
       L: ['뿌리줄기', '새순', '잎', '종꽃', '수확'], LE: ['Rhizome', 'Shoot', 'Leaves', 'Bell flowers', 'Harvest'],
       D: ['둥굴레는 뿌리줄기로 번식합니다. 반음지가 좋아요.', '뿌리에서 새순이 올라옵니다.', '줄기가 활처럼 휘며 잎이 나란히 달립니다.', '작은 흰 종 모양 꽃이 잎겨드랑이에 달립니다.', '뿌리줄기를 캐 쪄서 먹습니다. 은은한 단맛이 있어요.'],
       DE: ['Dunggulle spreads by rhizome and likes half shade.', 'Shoots rise from the root.', 'The stem arches over and leaves line up along it.', 'Small white bell flowers hang under the leaves.', 'Lift the rhizome and steam it — it is gently sweet.'],
