@@ -20,11 +20,11 @@
      ====================================================================== */
   /* off: 조형물을 핀에서 얼마나 비껴 둘지(지도 단위), lbl: 라벨을 어느 쪽에 붙일지(px) */
   var PLACES = [
-    { id: 'marina',    lat: 1.2834, lon: 103.8607, model: 'marina',   off: [-1.35,  0.72], rot:  0.22, lbl: [ 30, -12] },
-    { id: 'sentosa',   lat: 1.2492, lon: 103.8300, model: 'sentosa',  off: [ 0.00,  0.02], rot: -0.25, ms: 0.60, lbl: [-30,  10] },
-    { id: 'chinatown', lat: 1.2815, lon: 103.8443, model: 'chinatown', off: [-0.95,  0.80], rot:  0.42, lbl: [-32,  -6] },
-    { id: 'kampong',   lat: 1.3050, lon: 103.8540, model: 'kampong',  off: [ 1.15,  0.62], rot: -0.36, lbl: [ 30,  10] },
-    { id: 'orchard',   lat: 1.3040, lon: 103.8320, model: 'orchard',  off: [-1.05,  1.00], rot:  0.28, lbl: [-30,   8] },
+    { id: 'marina',    lat: 1.2834, lon: 103.8607, model: 'marina',   off: [-1.55,  0.85], rot:  0.22, lbl: [ 30, -12] },
+    { id: 'sentosa',   lat: 1.2492, lon: 103.8300, model: 'sentosa',  off: [ 0.02, -0.34], rot: -0.25, ms: 0.55, lbl: [-30,  10] },
+    { id: 'chinatown', lat: 1.2815, lon: 103.8443, model: 'chinatown', off: [-1.10,  1.05], rot:  0.42, lbl: [-32,  -6] },
+    { id: 'kampong',   lat: 1.3050, lon: 103.8540, model: 'kampong',  off: [ 1.45,  0.55], rot: -0.36, lbl: [ 30,  10] },
+    { id: 'orchard',   lat: 1.3040, lon: 103.8320, model: 'orchard',  off: [-1.55,  1.35], rot:  0.28, lbl: [-30,   8] },
     { id: 'changi',    lat: 1.3560, lon: 103.9880, model: 'jewel',    off: [-0.75,  0.30], rot: -0.30, lbl: [ 26, -10] }
   ];
 
@@ -960,7 +960,7 @@
     var main = ringPts({ pts: SG_GEO.main });
     if (main.length) {
       var dist = distanceFn(main);
-      var t = buildTerrain(main, dist, [103.596, 104.044, 1.216, 1.474], narrow() ? 168 : 250, narrow() ? 104 : 156,
+      var t = buildTerrain(main, dist, [103.596, 104.044, 1.216, 1.474], narrow() ? 200 : 320, narrow() ? 124 : 196,
         function (x, z) { return ridgeHeight(x, z); });
       world.main = t;
       world.contour = null;   /* 낮은 섬이라 등고선은 두지 않습니다 */
@@ -981,7 +981,7 @@
     }
 
     /* 우빈 섬 · 테콩 섬 · 남쪽 작은 섬들 */
-    var others = [SG_GEO.ubin, SG_GEO.tekong].concat(SG_GEO.islets || []);
+    var others = [SG_GEO.ubin, SG_GEO.tekong];
     for (var i = 0; i < others.length; i++) {
       var p = ringPts({ pts: others[i] });
       if (p.length < 3) continue;
@@ -1244,7 +1244,7 @@
         var mgY = groundAt(x + p.off[0], z + p.off[1]) - y;
         mg.position.set(p.off[0], Math.max(mgY, -0.22), p.off[1]);
         mg.castShadow = false; mg.receiveShadow = true;   /* 모형 그림자는 그림자 지도에서 자국을 남겨 끕니다 */
-        mg.scale.setScalar((narrow() ? 1.02 : 1.16) * (p.ms || 1));
+        mg.scale.setScalar((narrow() ? 0.74 : 0.90) * (p.ms || 1));
         mg.rotation.y = p.rot !== undefined ? p.rot : -0.25;
         (world.modelMats || (world.modelMats = [])).push(mg.material);
         grp.add(mg);
