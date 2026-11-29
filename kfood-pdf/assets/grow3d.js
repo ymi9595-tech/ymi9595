@@ -215,9 +215,9 @@
     var r = rough == null ? 0.62 : rough;
     var base = { map: map, roughness: 1.0, side: T.DoubleSide, envMapIntensity: 0.05 };
     LEAFSET[k] = [
-      new T.MeshStandardMaterial(Object.assign({ color: '#ffffff' }, base)),
-      new T.MeshStandardMaterial(Object.assign({ color: '#dce7d0' }, base)),
-      new T.MeshStandardMaterial(Object.assign({ color: '#f4f8ea' }, base))
+      new T.MeshStandardMaterial(Object.assign({ color: '#f3f6ea' }, base)),
+      new T.MeshStandardMaterial(Object.assign({ color: '#d8e2c8' }, base)),
+      new T.MeshStandardMaterial(Object.assign({ color: '#e9efdc' }, base))
     ];
     return LEAFSET[k];
   }
@@ -3037,12 +3037,12 @@
       var hFit = (hh * 0.5) / Math.tan(fov / 2);
       var wFit = (ww * 0.5) / Math.tan(fov / 2) / Math.max(cam.aspect, 0.62);
       orbit.distT = clamp(Math.max(hFit, wFit) * 1.04, 1.8, 8.6);
-      orbit.tyT = clamp((top + bottom) * 0.5 + 0.05, -0.10, 1.15);
+      orbit.tyT = clamp((top + bottom) * 0.5 + 0.02, -0.10, 1.15);
       orbit.tx = 0;
       if (!keepAngle) {
         orbit.base.az = (crop && crop.root) ? 0.10 : 0.42;
         orbit.azT = orbit.base.az;
-        orbit.polT = (crop && crop.root) ? 0.15 : 0.30;
+        orbit.polT = (crop && crop.root) ? 0.17 : 0.42;
       }
     }
 
@@ -3268,7 +3268,7 @@
       },
       sun: function () { seedSparkles(); smat.opacity = 0.95; },
       reset: function () {
-        orbit.azT = orbit.base.az; orbit.polT = (crop && crop.root) ? 0.15 : 0.30;
+        orbit.azT = orbit.base.az; orbit.polT = (crop && crop.root) ? 0.17 : 0.42;
         if (crop) fitCamera(CROPS[state.crop], true);
       }
     };
