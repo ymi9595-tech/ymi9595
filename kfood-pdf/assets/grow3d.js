@@ -740,7 +740,7 @@
     plank(W, H, TW, 0, yMid, -D / 2 + TW / 2);
 
     /* --- front wall (solid, or a window for the cutaway) --- */
-    var winW = 0.80, winTop = -0.046, winBot = -0.315;
+    var winW = 0.80, winTop = -0.008, winBot = -0.315;
     if (!root) {
       plank(W, H, TW, 0, yMid, D / 2 - TW / 2);
     } else {
@@ -802,8 +802,8 @@
     g.add(soil);
     /* the thin surface layer that overhangs the cutaway recess */
     if (root) {
-      var lid = new T.Mesh(new T.BoxGeometry(soilW, 0.075, (D / 2 - TW) - zSection), soilM);
-      lid.position.set(0, -0.038, (zSection + (D / 2 - TW)) / 2);
+      var lid = new T.Mesh(new T.BoxGeometry(soilW, 0.042, (D / 2 - TW) - zSection), soilM);
+      lid.position.set(0, -0.022, (zSection + (D / 2 - TW)) / 2);
       g.add(lid);
       /* the section face: the soil slice seen through the window */
       var sec = new T.Mesh(new T.PlaneGeometry(winW + 0.30, (winTop - winBot) + 0.30),
