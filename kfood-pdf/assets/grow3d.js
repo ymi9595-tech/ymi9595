@@ -3274,5 +3274,25 @@
     }
     if (engine) engine.setT(state.t);
     window.__g3ready = true;
+
+    /* #all=1 — walk every crop once (build + grow), for a smoke test */
+    if (h.all) {
+      var k = 0;
+      var step = function () {
+        if (k >= CROPS.length) { window.__allDone = k; return; }
+        try {
+          setCrop(k, true);
+          state.t = (k % 2) ? 1 : 0.3;
+          render();
+          if (engine) engine.setT(state.t);
+        } catch (e) {
+          window.__errs = window.__errs || [];
+          window.__errs.push(CROPS[k].id + ': ' + (e && e.message));
+        }
+        k++;
+        setTimeout(step, 280);
+      };
+      setTimeout(step, 400);
+    }
   }
 })();
