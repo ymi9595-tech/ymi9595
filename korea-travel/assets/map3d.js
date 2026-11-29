@@ -550,6 +550,8 @@
     world.buildMs = Math.round(performance.now() - __t0);
     ready = true;
     stage.classList.add('is-ready');
+    /* 안내 문구는 잠깐만 — 제주 위를 가리지 않도록 스스로 사라집니다 */
+    setTimeout(function () { if (!state.used) stage.classList.add('is-used'); }, 9000);
     if (/[?&]m3ddebug=1/.test(location.search)) {
       window.__M3D = { THREE: THREE, scene: scene, camera: camera, renderer: renderer, world: world, state: state, groundAt: groundAt };
     }
