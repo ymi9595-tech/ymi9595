@@ -64,7 +64,7 @@ img,svg{display:block;max-width:100%}
 }
 .brand-mark svg{width:23px;height:23px}
 .brand-text{display:flex;flex-direction:column;min-width:0}
-.brand-text b{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.02em;line-height:1.15}
+.brand-text b{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:-.02em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand-text small{font-size:10.5px;color:var(--ink-2);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
 .danbi-back{
@@ -104,6 +104,10 @@ img,svg{display:block;max-width:100%}
 }
 .top-btn--install .top-btn-ico{opacity:1}
 .top-btn--install:hover{color:#fff;background:linear-gradient(145deg,#FFB79C,#F26B47);border-color:transparent;box-shadow:0 12px 22px -14px rgba(240,100,60,.95)}
+@media (max-width:400px){
+  .brand-text{display:none}
+}
+
 /* ------------------------------------------------------------------ hero */
 main{max-width:1240px;margin:0 auto;padding:0 clamp(14px,3vw,34px)}
 .hero{padding:clamp(30px,5.4vw,60px) 0 clamp(20px,3vw,30px);text-align:center;max-width:760px;margin:0 auto}

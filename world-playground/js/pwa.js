@@ -25,13 +25,15 @@
       now: '이 기기',
       s_android_t: '안드로이드 · 크롬',
       s_android_d: '오른쪽 위 ⋮ 메뉴 → 홈 화면에 추가 (또는 앱 설치)',
+      s_desktop_t: 'PC · 크롬 · 엣지',
+      s_desktop_d: '주소창 오른쪽의 설치 아이콘 → 설치 (또는 브라우저 메뉴 → 앱 설치)',
       s_samsung_t: '안드로이드 · 삼성 인터넷',
       s_samsung_d: '아래 ≡ 메뉴 → 현재 페이지 추가 → 홈 화면',
       s_ios_t: '아이폰 · 사파리',
       s_ios_d: '아래 공유 버튼 → 홈 화면에 추가',
       s_inapp_t: '카카오톡·인스타그램 안에서 열렸다면',
       s_inapp_d: '오른쪽 위 ⋯ → 다른 브라우저로 열기 → 위 방법대로 추가',
-      note: '아이콘과 이름은 오른쪽 위 그림과 같습니다. 지우고 싶을 때는 아이콘을 길게 눌러 삭제하세요.',
+      note: '아이콘과 이름은 위 그림과 같습니다. 지우고 싶을 때는 아이콘을 길게 눌러 삭제하세요.',
       done: '홈 화면에 추가했어요',
       added: '홈 화면에 넣었어요! 다음부터 아이콘으로 바로 열려요',
       already: '지금 앱처럼 열려 있어요',
@@ -54,6 +56,8 @@
       now: 'This device',
       s_android_t: 'Android · Chrome',
       s_android_d: 'Top-right ⋮ menu → Add to Home screen (or Install app)',
+      s_desktop_t: 'Desktop · Chrome · Edge',
+      s_desktop_d: 'Install icon at the right of the address bar → Install (or browser menu → Install app)',
       s_samsung_t: 'Android · Samsung Internet',
       s_samsung_d: '≡ menu at the bottom → Add page to → Home screen',
       s_ios_t: 'iPhone · Safari',
@@ -141,6 +145,7 @@
     if (os === 'ios') order = ['ios', 'android', 'samsung', 'inapp'];
     else if (os === 'samsung') order = ['samsung', 'android', 'ios', 'inapp'];
     else if (os === 'inapp') order = ['inapp', 'android', 'ios', 'samsung'];
+    else if (os === 'desktop') order = ['desktop', 'android', 'ios', 'inapp'];
     return order.map(function (key) {
       return '<li class="app-step' + (key === os ? ' is-you' : '') + '">' +
         '<span class="app-step-k">' + (key === os ? '<em>' + x.now + '</em>' : '') +
