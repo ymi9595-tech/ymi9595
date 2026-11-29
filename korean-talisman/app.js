@@ -609,48 +609,44 @@
       c.stroke();
     },
 
-    /* 학 — crane in flight */
+    /* 학 — a crane in flight */
     crane: function (c, r) {
       /* body */
       c.beginPath();
-      c.moveTo(-0.52 * r, 0.24 * r);
-      c.bezierCurveTo(-0.30 * r, -0.02 * r, 0.10 * r, -0.10 * r, 0.34 * r, 0.06 * r);
-      c.bezierCurveTo(0.20 * r, 0.26 * r, -0.20 * r, 0.34 * r, -0.52 * r, 0.24 * r);
-      c.closePath(); c.stroke();
-      /* neck + head */
-      c.beginPath();
-      c.moveTo(0.30 * r, 0.04 * r);
-      c.bezierCurveTo(0.52 * r, -0.10 * r, 0.48 * r, -0.44 * r, 0.62 * r, -0.60 * r);
+      c.moveTo(0.22 * r, 0.02 * r);
+      c.bezierCurveTo(0.04 * r, -0.12 * r, -0.22 * r, -0.12 * r, -0.36 * r, -0.02 * r);
+      c.bezierCurveTo(-0.24 * r, 0.14 * r, 0.02 * r, 0.16 * r, 0.22 * r, 0.02 * r);
       c.stroke();
+
+      /* neck and head */
       c.beginPath();
-      c.moveTo(0.62 * r, -0.60 * r);
-      c.lineTo(0.86 * r, -0.70 * r);
-      c.lineTo(0.72 * r, -0.52 * r);
+      c.moveTo(0.20 * r, -0.02 * r);
+      c.bezierCurveTo(0.40 * r, -0.10 * r, 0.46 * r, -0.32 * r, 0.40 * r, -0.50 * r);
+      c.stroke();
+      c.beginPath(); c.arc(0.40 * r, -0.52 * r, 0.055 * r, 0, 6.2832); c.stroke();
+      c.beginPath();
+      c.moveTo(0.44 * r, -0.55 * r);
+      c.lineTo(0.65 * r, -0.61 * r);
+      c.lineTo(0.44 * r, -0.47 * r);
       c.closePath(); c.stroke();
-      /* crown */
-      c.beginPath(); c.arc(0.66 * r, -0.62 * r, 0.035 * r, 0, 6.2832); c.stroke();
+      c.beginPath();
+      c.moveTo(0.36 * r, -0.57 * r);
+      c.lineTo(0.33 * r, -0.65 * r);
+      c.stroke();
+
       /* wings */
+      leaf(c, -0.02 * r, -0.04 * r, -0.46 * r, -0.54 * r, 0.15 * r); c.stroke();
+      leaf(c, -0.02 * r, 0.06 * r, -0.38 * r, 0.44 * r, 0.13 * r); c.stroke();
       c.beginPath();
-      c.moveTo(-0.06 * r, 0.02 * r);
-      c.bezierCurveTo(-0.30 * r, -0.36 * r, -0.68 * r, -0.44 * r, -0.86 * r, -0.30 * r);
-      c.bezierCurveTo(-0.62 * r, -0.14 * r, -0.34 * r, -0.02 * r, -0.06 * r, 0.02 * r);
-      c.closePath(); c.stroke();
-      c.beginPath();
-      c.moveTo(-0.06 * r, 0.10 * r);
-      c.bezierCurveTo(-0.34 * r, 0.34 * r, -0.66 * r, 0.30 * r, -0.82 * r, 0.14 * r);
+      c.moveTo(-0.14 * r, -0.18 * r); c.lineTo(-0.32 * r, -0.38 * r);
+      c.moveTo(-0.09 * r, -0.06 * r); c.lineTo(-0.26 * r, -0.24 * r);
       c.stroke();
-      /* tail + legs */
+
+      /* tail and legs */
+      leaf(c, -0.36 * r, -0.02 * r, -0.64 * r, 0.06 * r, 0.07 * r); c.stroke();
       c.beginPath();
-      c.moveTo(-0.50 * r, 0.22 * r);
-      c.lineTo(-0.74 * r, 0.42 * r);
-      c.moveTo(-0.44 * r, 0.30 * r);
-      c.lineTo(-0.60 * r, 0.56 * r);
-      c.stroke();
-      /* cloud */
-      c.beginPath();
-      c.moveTo(0.30 * r, 0.56 * r);
-      c.bezierCurveTo(0.34 * r, 0.42 * r, 0.56 * r, 0.40 * r, 0.58 * r, 0.52 * r);
-      c.bezierCurveTo(0.70 * r, 0.44 * r, 0.82 * r, 0.56 * r, 0.76 * r, 0.62 * r);
+      c.moveTo(-0.22 * r, 0.12 * r); c.lineTo(-0.44 * r, 0.26 * r);
+      c.moveTo(-0.18 * r, 0.14 * r); c.lineTo(-0.38 * r, 0.32 * r);
       c.stroke();
     },
 
