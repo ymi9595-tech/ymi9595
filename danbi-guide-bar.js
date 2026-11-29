@@ -1,7 +1,7 @@
 /* ==========================================================================
-   단비랩 · K-가이드 — 세 사이트 공통 연결 띠 (DanbiLab · K-Guide)
+   단비랩 · K-가이드 — 다섯 사이트 공통 연결 띠 (DanbiLab · K-Guide)
    --------------------------------------------------------------------------
-   ai-guide / korea-travel / playground 세 사이트의 하단에 같은 모양의
+   ai-guide / korea-travel / japan-travel / singapore-travel / playground 의 하단에 같은 모양의
    연결 띠를 그립니다. 각 페이지에 아래 한 줄을 두고,
 
      <div id="danbi-guide-bar" data-base="../" data-lang="ko"></div>
@@ -11,7 +11,7 @@
    (놀이터는 영어가 기본이고 한글 부제를 함께 보여 줍니다.)
 
    · 무료·무가입·무광고 철학 한 줄
-   · 세 사이트를 바로 오가는 링크 세 개 (지금 보고 있는 곳 표시)
+   · 다섯 사이트를 바로 오가는 링크 (지금 보고 있는 곳 표시)
    · KR/EN 연동: 링크를 누를 때 두 사이트의 언어 저장값을 같이 맞춰,
      영어로 보던 사람이 넘어가도 영어로 열립니다.
    · 이용 안내 한 줄 + '이용 안내 · Legal & Privacy' 단추 → 일곱 가지 전문
@@ -35,6 +35,16 @@
       koSub: '한국 하루 코스 22가지', enSub: '22 one-day courses'
     },
     {
+      key: 'japan-travel', folder: 'japan-travel/', emoji: '🗾',
+      ko: '일본 하루 코스', en: 'Day-trip Japan',
+      koSub: '5개 도시 · 8가지 테마', enSub: '5 cities · 8 themes'
+    },
+    {
+      key: 'singapore-travel', folder: 'singapore-travel/', emoji: '🇸🇬',
+      ko: '싱가포르 하루 코스', en: 'Day-trip Singapore',
+      koSub: '6개 동네 · 6가지 테마', enSub: '6 quarters · 6 themes'
+    },
+    {
       key: 'playground', folder: 'playground/', emoji: '🎡',
       ko: '단비 놀이터', en: 'Playground',
       koSub: '한국 문화 17코너', enSub: '17 Korean corners'
@@ -44,24 +54,24 @@
   var COPY = {
     ko: {
       kicker: '단비랩 · K-가이드',
-      lead: '세 사이트를 한 줄로 이어 두었습니다. 보고 싶은 곳을 누르면 바로 넘어갑니다.',
-      philosophy: '무료 · 회원가입 없음 · 광고 없음 — 단비랩이 만든 세 개의 무료 사이트',
+      lead: '다섯 사이트를 한 줄로 이어 두었습니다. 보고 싶은 곳을 누르면 바로 넘어갑니다.',
+      philosophy: '무료 · 회원가입 없음 · 광고 없음 — 단비랩이 만든 다섯 개의 무료 사이트',
       here: '지금 보는 곳',
       langNote: 'Korean',
       legalLine: '무료 · 무가입 · 익명 방문 집계만 사용 · 독립 정보 사이트 · 제휴 링크 포함(클룩·아마존)',
       legalNone: '무료 · 무가입 · 익명 방문 집계만 사용 · 독립 정보 사이트 · 제휴 없음',
-      updated: '최근 업데이트 2026.11.28',
+      updated: '최근 업데이트 2026.11.29',
       legalBtn: '이용 안내 · Legal & Privacy'
     },
     en: {
       kicker: 'DanbiLab · K-Guide',
-      lead: 'Three free sites, one line apart — press the one you want and you are there.',
+      lead: 'Five free sites, one line apart — press the one you want and you are there.',
       philosophy: 'Free · no sign-up · no ads — three free sites made by DanbiLab',
       here: 'You are here',
       langNote: 'English',
       legalLine: 'Free · no sign-up · anonymous visit counts only · an independent guide · affiliate links included (Klook, Amazon)',
       legalNone: 'Free · no sign-up · anonymous visit counts only · an independent guide · no affiliation',
-      updated: 'Updated Nov 28, 2026',
+      updated: 'Updated Nov 29, 2026',
       legalBtn: 'Legal & Privacy · 이용 안내'
     }
   };
@@ -155,7 +165,7 @@ color:#3B3540;box-shadow:0 14px 34px -30px rgba(90,63,48,.55)}
 .dlg-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 2px}
 .dlg-kicker{margin:0;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C4653F}
 .dlg-lead{margin:0;font-size:12px;color:#7A7180;line-height:1.6}
-.dlg-links{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0;padding:0}
+.dlg-links{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:8px;margin:12px 0 0;padding:0}
 .dlg-links a{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.86);border:1px solid #F1E4D9;
 border-radius:14px;padding:10px 12px;text-decoration:none;color:#3B3540;transition:transform .14s,box-shadow .14s,background .14s;min-width:0}
 .dlg-links a:hover{transform:translateY(-2px);box-shadow:0 12px 24px -20px rgba(90,63,48,.75);background:#fff}
@@ -257,7 +267,7 @@ body.dlg-lock{overflow:hidden}
     return '';
   }
 
-  /* 세 사이트의 언어 저장값을 함께 맞춥니다. (같은 주소라 저장소를 같이 씁니다) */
+  /* 여러 사이트의 언어 저장값을 함께 맞춥니다. (같은 주소라 저장소를 같이 씁니다) */
   function syncLang(lang) {
     try {
       localStorage.setItem('dgl-lang', lang);
