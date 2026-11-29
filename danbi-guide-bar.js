@@ -48,7 +48,8 @@
       philosophy: '무료 · 회원가입 없음 · 광고 없음 — 단비랩이 만든 세 개의 무료 사이트',
       here: '지금 보는 곳',
       langNote: 'Korean',
-      legalLine: '무료 · 무가입 · 익명 방문 집계만 사용 · 독립 정보 사이트 · 제휴 없음',
+      legalLine: '무료 · 무가입 · 익명 방문 집계만 사용 · 독립 정보 사이트 · 제휴 링크 포함(클룩·아마존)',
+      legalNone: '무료 · 무가입 · 익명 방문 집계만 사용 · 독립 정보 사이트 · 제휴 없음',
       updated: '최근 업데이트 2026.11.28',
       legalBtn: '이용 안내 · Legal & Privacy'
     },
@@ -58,7 +59,8 @@
       philosophy: 'Free · no sign-up · no ads — three free sites made by DanbiLab',
       here: 'You are here',
       langNote: 'English',
-      legalLine: 'Free · no sign-up · anonymous visit counts only · an independent guide · no affiliation',
+      legalLine: 'Free · no sign-up · anonymous visit counts only · an independent guide · affiliate links included (Klook, Amazon)',
+      legalNone: 'Free · no sign-up · anonymous visit counts only · an independent guide · no affiliation',
       updated: 'Updated Nov 28, 2026',
       legalBtn: 'Legal & Privacy · 이용 안내'
     }
@@ -73,7 +75,7 @@
       items: [
         {
           h: '독립 정보 사이트입니다',
-          p: '이 사이트는 단비랩(DanbiLab)이 직접 만들어 운영하는 독립 정보·학습 사이트이며, 소개하는 외부 서비스나 기업의 공식 사이트가 아닙니다. 어떤 서비스와도 공식 제휴·후원·보증 관계가 없고, 제휴 링크나 유료 링크가 있을 때는 그 링크에 따로 표시합니다.'
+          p: '이 사이트는 단비랩(DanbiLab)이 직접 만들어 운영하는 독립 정보·학습 사이트이며, 소개하는 외부 서비스나 기업의 공식 사이트가 아닙니다. 어떤 서비스와도 공식 제휴·후원·보증 관계가 없고, 제휴 링크나 유료 링크가 있을 때는 그 링크에 따로 표시합니다. 클룩(Klook) 파트너 프로그램과 아마존 어소시에이트(Amazon Associates) 프로그램에 참여하고 있으며, 아마존 어소시에이트 활동의 일환으로 적격 구매에 대해 일정액의 수수료를 제공받습니다. 링크를 통해 사셔도 결제 금액은 달라지지 않습니다.'
         },
         {
           h: '서비스 이름과 상표는 각 권리자에게 있습니다',
@@ -110,7 +112,7 @@
       items: [
         {
           h: 'An independent guide',
-          p: 'This site is an independent guide made and run by DanbiLab. It is not the official site of any service or company it describes, and it has no partnership with, sponsorship from or endorsement by them. Where a link is an affiliate or paid link, it is marked as such.'
+          p: 'This site is an independent guide made and run by DanbiLab. It is not the official site of any service or company it describes, and it has no partnership with, sponsorship from or endorsement by them. Where a link is an affiliate or paid link, it is marked as such. This site takes part in the Klook partner programme and the Amazon Associates programme: as an Amazon Associate I earn from qualifying purchases, and using these links never changes what you pay.'
         },
         {
           h: 'Names and trademarks belong to their owners',
@@ -411,6 +413,8 @@ body.dlg-lock{overflow:hidden}
     /* 놀이터처럼 영어가 기본이면서 한글 부제를 함께 보여 주는 페이지 */
     var subLang = el.getAttribute('data-sub') === 'ko' ? 'ko' : l;
 
+    /* 제휴 링크가 없는 사이트(예: ai-guide)는 data-affiliate="none" 으로 예전 문구를 그대로 씁니다. */
+    var legalLine = (el.getAttribute('data-affiliate') === 'none' && t.legalNone) ? t.legalNone : t.legalLine;
     var links = SITES.map(function (s) {
       var cur = s.key === here;
       return '<li><a href="' + base + s.folder + '" data-dlg-lang="' + l + '"' +
@@ -427,7 +431,7 @@ body.dlg-lock{overflow:hidden}
       + '<p class="dlg-lead">' + esc(t.lead) + '</p></div>'
       + '<ul class="dlg-links">' + links + '</ul>'
       + '<p class="dlg-foot">' + esc(t.philosophy) + '</p>'
-      + '<div class="dlg-legal"><p>' + esc(t.legalLine)
+      + '<div class="dlg-legal"><p>' + esc(legalLine)
       + ' · <span class="dlg-upd">' + esc(t.updated) + '</span></p>'
       + '<button type="button" class="dlg-legal-btn" data-dlg-legal aria-haspopup="dialog" aria-controls="dlg-legal-modal">'
       + esc(t.legalBtn) + '</button></div>'
