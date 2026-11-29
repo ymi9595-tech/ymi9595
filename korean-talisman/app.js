@@ -308,7 +308,7 @@
       dateFmt: function (d) { return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
     },
     zh: {
-      brandKo: '丹비 놀이터', brandEn: '韩国传统护身符',
+      brandKo: '단비 놀이터', brandEn: '韩国传统护身符',
       kicker: '韩纸 · 金箔 · 朱印',
       h1: '为你珍重的人<br>做一个韩国<em>护身符</em>。',
       lede: '부적（符籍）是一张写着心愿、用朱红印章封住的小纸片。几百年来，韩国人把它放进钱包、包里或门边。选一个愿望，写上名字，保存或打印出来。',
@@ -317,7 +317,7 @@
       stageNote: '一张 A4 可排 6 张，带裁切线和折线；双面打印就是正面和背面。',
       s1: '选一个愿望', s1sub: '每一种都有自己的文字、纹样和纸色。',
       s2: '纸与箔', s2sub: '旧时韩纸的颜色，以及压在上面的金属箔。',
-      s3: '写上和他们的名字', s3sub: '输入的同时就会画在符上。',
+      s3: '写上名字和心愿', s3sub: '输入的同时就会画在符上。',
       paper: '纸色', foil: '箔色',
       fName: '致', fSeal: '落款', fWish: '心愿', fDate: '日期', fGift: '样式',
       toneGift: '礼物卡', tonePocket: '随身符',
@@ -326,7 +326,7 @@
       nBody1: '<b>折三次放进钱包</b> — 把符折成三折，塞在手机壳后面或钱包里，直到愿望实现为止。',
       nBody2: '<b>在小日子送出</b> — 新工作、第一次考试、远行、生日。纸上手写的名字，就是整份礼物。',
       noteKo: '符，是把心愿写在纸上、用红印封住的一个小小请求。',
-      footBack: '← 回到丹비 游乐场', footNote: '丹비 K-文化游乐场的免费角落。不会上传任何内容——符只在你的浏览器里绘制。',
+      footBack: '← 回到 단비 놀이터', footNote: '丹비 K-文化游乐场的免费角落。不会上传任何内容——符只在你的浏览器里绘制。',
       forLabel: '致', toYou: '你',
       toastPng: '已保存', toastWall: '壁纸已保存', toastPrint: '正在打开打印页面…',
       cutNote: '沿虚线裁切 · 在下三分之一处折叠',
@@ -905,7 +905,6 @@
       c.restore();
     }
     curl(W / 2, 33, 26, false);
-    curl(W / 2, H - 33, 26, true);
 
     /* small diamonds at the quarter points of the rules */
     c.globalAlpha = 0.75;
