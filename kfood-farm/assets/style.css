@@ -276,9 +276,9 @@ body.menu-open .mobile-nav{opacity:1;visibility:visible;transform:none}
 
 /* facts strip */
 .facts{background:var(--cream);border-bottom:1px solid var(--line)}
-.facts-in{display:grid;grid-template-columns:repeat(3,1fr)}
-.fact{padding:34px 40px 34px 0}
-.fact + .fact{border-left:1px solid var(--line);padding-left:40px}
+.facts-in{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:34px 30px 34px 0}
+.fact + .fact{border-left:1px solid var(--line);padding-left:30px}
 .fact-k{
   font-family:var(--serif);font-size:20px;color:var(--cherry);
   letter-spacing:.01em;line-height:1.3;
@@ -356,6 +356,32 @@ body.menu-open{overflow:hidden}
 .scale-list li:first-child{border-top:1px solid var(--line)}
 .scale-list span{font-size:14px;color:var(--body)}
 .scale-list strong{font-family:var(--serif);font-size:16px;font-weight:500;color:var(--forest)}
+
+/* ---------- 365일 체험 ---------- */
+.y365{
+  margin-top:clamp(48px,6vw,84px);padding-top:clamp(36px,4vw,54px);
+  border-top:1px solid var(--line-strong);
+}
+.y365-head{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);
+  align-items:end;margin-bottom:clamp(26px,3.2vw,40px);
+}
+.y365-head .h2{margin:0}
+.y365-head .section-lead{margin:0}
+.y365-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--line);border:1px solid var(--line);
+}
+.y365-grid li{background:var(--cream);padding:24px 22px 26px}
+.y365-grid .y365-m{font-family:var(--serif);font-size:17px;color:var(--forest);line-height:1.4}
+.y365-grid .y365-m span{
+  display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;
+  color:var(--ochre);margin-top:5px;
+}
+.y365-grid h3{font-family:var(--serif);font-size:15.5px;line-height:1.55;color:var(--forest);margin:14px 0 8px}
+.y365-grid .y365-d{font-size:13px;line-height:1.85;color:var(--body)}
+.y365-note{margin-top:16px;font-size:12.5px;line-height:1.8;color:var(--muted)}
+.y365-note a{color:var(--cherry);border-bottom:1px solid rgba(166,58,58,.35);padding-bottom:1px}
 
 /* ---------- self harvest ---------- */
 .self{background:var(--linen-2)}
@@ -739,6 +765,17 @@ body.menu-open{overflow:hidden}
 .news-more{
   margin-top:auto;padding-top:18px;font-size:12.5px;color:var(--cherry);
 }
+.news-card--book .news-book-links{
+  display:flex;flex-direction:column;gap:7px;
+  margin-top:auto;padding-top:16px;
+}
+.news-book-links a{
+  font-size:12.5px;line-height:1.6;color:var(--cherry);
+  border-bottom:1px solid rgba(166,58,58,.28);padding-bottom:2px;
+  align-self:flex-start;
+  transition:border-color .25s var(--ease);
+}
+.news-book-links a:hover{border-bottom-color:var(--cherry)}
 
 /* ---------- location ---------- */
 .location{background:var(--linen-2);border-top:1px solid var(--line)}
@@ -865,6 +902,11 @@ body.menu-open{overflow:hidden}
   .gnb a{font-size:13.5px}
   .cal{grid-template-columns:repeat(4,1fr)}
   .shop-channels ul{grid-template-columns:repeat(2,1fr);gap:20px 24px}
+  .facts-in{grid-template-columns:1fr 1fr}
+  .fact,.fact + .fact{padding:26px 26px 26px 0;border-left:0}
+  .fact:nth-child(even){border-left:1px solid var(--line);padding-left:26px}
+  .fact:nth-child(n+3){border-top:1px solid var(--line)}
+  .y365-grid{grid-template-columns:1fr 1fr}
 }
 
 @media (max-width:980px){
@@ -878,8 +920,9 @@ body.menu-open{overflow:hidden}
   .topbar-right{gap:14px}
   .hero-in{padding:120px 0 76px}
   .facts-in{grid-template-columns:1fr}
-  .fact{padding:22px 0}
-  .fact + .fact{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .fact,.fact + .fact{padding:22px 0;border-left:0}
+  .fact:nth-child(even){border-left:0;padding-left:0}
+  .fact + .fact{border-top:1px solid var(--line);padding-left:0}
   .about-in,.scale,.self-grid,.trans-in,.shop-in,.guide-grid,.reserve-in,.loc-grid,.footer-top{
     grid-template-columns:1fr;
   }
@@ -893,6 +936,7 @@ body.menu-open{overflow:hidden}
   .loc-map{position:static}
   .program-grid{grid-template-columns:1fr}
   .section-head{grid-template-columns:1fr;gap:18px;align-items:start;margin-bottom:44px}
+  .y365-head{grid-template-columns:1fr;gap:18px;align-items:start}
   .news-grid{grid-template-columns:1fr}
   .scale-list{margin-top:8px}
   .footer-cols{grid-template-columns:repeat(2,1fr);gap:26px}
@@ -933,6 +977,8 @@ body.menu-open{overflow:hidden}
   .group-banner h3{font-size:20px}
   .group-banner .btn{width:100%}
   .calendar .cal{grid-template-columns:repeat(2,1fr)}
+  .y365-grid{grid-template-columns:1fr}
+  .y365-grid li{padding:20px 20px 22px}
   .cal li{min-height:0;padding:16px 14px 18px}
   .cal-m{font-size:16.5px}
   .cal-crop{font-size:11.5px;margin-top:8px}

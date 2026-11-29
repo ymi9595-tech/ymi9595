@@ -32,6 +32,8 @@ kfood-farm/
 | 체험비·요금표 | `index.html`의 `<table class="price">` 와 각 프로그램 카드의 `.pcard-meta` |
 | 운영시간·휴무 | `<section id="guide">` 안의 `<table class="hours">` |
 | 계절 캘린더 | `<ol class="cal">` — 12개 `<li data-month="n">` |
+| 365일 체험 소개 | `<section id="about">` 아래 `.y365` 블록(봄·여름·가을·겨울 4칸) |
+| 단비랩 책 카드 | `#news` 안 `.news-card--book` — 스마트스토어 상품 링크 2개 |
 | 취소 규정 | `.refund-list` |
 | FAQ | `.accordion` (질문은 `.acc-q`, 답은 `.acc-a`) |
 | 지도 | `images/map-dogi.jpg` (정적 지도) + 카카오·네이버 지도 링크 |
