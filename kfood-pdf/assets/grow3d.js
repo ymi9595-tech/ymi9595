@@ -2135,13 +2135,14 @@
       und: 0.20, undF: 3.2, arch: 0.30, wave: 0.20, waveF: 3.2, twist: 0.10, rib: 0.03,
       pw: 0.012, pcolor: '#a8c47c', rough: 0.72, y0: 0.03,
       a0: 0.10, b0: 0.60,
-      heart: { r: 0.105, h: 0.15, y: 0.03, n: 8, len: 0.20, color: '#c8dd96', a: 0.55, b: 0.97, seed: 315 },
+      /* the tight young heart: small, closed, same green as the leaf */
+      heart: { r: 0.055, h: 0.10, y: 0.02, n: 6, len: 0.13, color: '#a8c47c', a: 0.62, b: 0.97, seed: 315 },
       rings: [
         { n: 9, len: 0.52, tilt: 1.30, tiltJit: 0.10, dist: 0.045, petiole: 0.07, cup: 0.24, arch: 0.26 },
         { n: 8, len: 0.46, tilt: 1.00, tiltJit: 0.10, dist: 0.034, petiole: 0.06, y: 0.016, cup: 0.32, arch: 0.30 },
         { n: 8, len: 0.40, tilt: 0.62, tiltJit: 0.12, dist: 0.024, petiole: 0.05, y: 0.038, cup: 0.40, arch: 0.32 },
         { n: 7, len: 0.30, tilt: 0.28, tiltJit: 0.10, dist: 0.016, petiole: 0.04, y: 0.058, cup: 0.46, arch: 0.28 },
-        { n: 5, len: 0.18, tilt: 0.14, tiltJit: 0.06, dist: 0.010, petiole: 0.02, y: 0.072, cup: 0.42, arch: 0.22 }
+        { n: 7, len: 0.22, tilt: 0.16, tiltJit: 0.06, dist: 0.012, petiole: 0.02, y: 0.070, cup: 0.52, arch: 0.24 }
       ]
     });
   });
@@ -2154,7 +2155,7 @@
       wave: 0.10, waveF: 2, rib: 0.06, petiole: 0.22, pw: 0.038, pcolor: '#e8efcf', twist: 0.06,
       tiltOut: 0.88, tiltIn: 0.26, dist: 0.05, yStep: 0.026, rough: 0.62,
       a0: 0.12, b0: 0.56,
-      heart: { r: 0.26, h: 0.44, y: 0.03, n: 11, len: 0.56, color: '#dbe6a2', a: 0.50, b: 0.98, seed: 71 }
+      heart: { r: 0.24, h: 0.40, y: 0.02, n: 10, len: 0.52, color: '#cbdc92', a: 0.50, b: 0.98, seed: 71 }
     });
   }, 0.78);
 
