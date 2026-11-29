@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>무료 요약 카드 | 단비랩 · K푸드농장레시피</title>
+<title>농사달력 · 농산물 손질·보관 무료 카드 | 단비랩 · K푸드농장레시피</title>
+<meta name="description" content="중부지방(안성) 기준 1~12월 농사달력 — 과수·특용수 11종, 노지 나물 15종, 주요 밭작물 13종의 파종·정식·수확 시기와 비료·농약·주의사항. 농산물 손질·보관 무료 요약 카드와 3D 작물 성장 체험관, 농업 사이트·AI 활용 가이드까지.">
+<meta name="theme-color" content="#1b4d3e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="농사달력">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
   :root { --green:#14532d; --mid:#2f7a4f; --light:#f1f7f2; --line:#cfe3d4; }
   * { box-sizing: border-box; }
@@ -21,20 +29,59 @@
   .cta { margin-top:26px; background:var(--green); color:#fff; border-radius:12px; padding:18px; text-align:center; }
   .cta a { color:#d6f0dc; }
   footer { margin-top:26px; font-size:12px; color:#8a9a91; text-align:center; }
+  .sec-title { font-size:18px; font-weight:800; color:var(--green); margin:34px 0 4px; letter-spacing:-.01em; }
+  .sec-lead { font-size:13px; color:#6b7f74; margin:0 0 14px; }
 </style>
 <link rel="stylesheet" href="assets/grow3d.css">
+<link rel="stylesheet" href="assets/farmcal.css?v=1">
 </head>
 <body>
 <div class="wrap">
   <div class="kicker">단비랩 · K푸드농장레시피</div>
-  <h1>농산물 손질·보관 무료 요약 카드</h1>
-  <p class="lead">영상에서 소개한 손질·보관법을 한 장으로 정리했습니다. 휴대폰에 저장해 두고 장 볼 때 꺼내 보세요. 인쇄해서 냉장고에 붙여도 좋습니다.</p>
+  <h1>농사달력 · 농산물 손질·보관 무료 카드</h1>
+  <p class="lead">영상에서 소개한 손질·보관법을 한 장으로 정리했습니다. 휴대폰에 저장해 두고 장 볼 때 꺼내 보세요. 인쇄해서 냉장고에 붙여도 좋습니다. 이제 <b>1~12월 농사달력</b>과 <b>농업 사이트·AI 활용</b>까지 한 페이지에 담았습니다.</p>
 </div>
 
-<!-- 🌱 3D crop growth garden (22 + 18 Korean crops) -->
-<div class="g3-wrap" id="grow3d-root" data-lang="ko" data-pdf-base=""></div>
+<!-- ============ 탭: 🌱 3D 텃밭 · 📅 농사달력 · 🌾 농업사이트·AI ============ -->
+<div class="dh-wrap">
+  <div class="dh-tabrow">
+    <div class="dh-tabs" role="tablist" aria-label="페이지 보기 선택">
+      <button class="dh-tab" type="button" role="tab" data-tab="grow" aria-selected="true">🌱 3D 텃밭</button>
+      <button class="dh-tab" type="button" role="tab" data-tab="cal" aria-selected="false">📅 농사달력</button>
+      <button class="dh-tab" type="button" role="tab" data-tab="sites" aria-selected="false">🌾 농업사이트·AI</button>
+    </div>
+    <button class="pwa-btn" type="button" id="pwaBtn">📲 바탕화면 아이콘</button>
+  </div>
+
+  <!-- 1) 3D 작물 성장 체험관 (22 + 18 Korean crops) -->
+  <div class="dh-panel" id="panel-grow" role="tabpanel">
+    <div class="g3-wrap" id="grow3d-root" data-lang="ko" data-pdf-base=""></div>
+  </div>
+
+  <!-- 2) 농사달력 -->
+  <div class="dh-panel" id="panel-cal" role="tabpanel" hidden>
+    <div id="fk-cal">
+      <div class="fk-card">
+        <p class="fk-lead">농사달력을 불러오는 중입니다. 화면이 그대로라면 새로 고침해 주세요.</p>
+        <noscript><p class="fk-lead">농사달력은 자바스크립트로 표시됩니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3) 농업 사이트 · AI -->
+  <div class="dh-panel" id="panel-sites" role="tabpanel" hidden>
+    <div id="fk-sites">
+      <div class="fk-card">
+        <p class="fk-lead">농업 사이트·AI 가이드를 불러오는 중입니다. 화면이 그대로라면 새로 고침해 주세요.</p>
+        <noscript><p class="fk-lead">이 목록은 자바스크립트로 표시됩니다. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="wrap">
+  <h2 class="sec-title">무료 요약 카드 내려받기</h2>
+  <p class="sec-lead">손질·보관법을 한 장으로 정리한 PDF입니다. 저장해서 장 볼 때 꺼내 보세요.</p>
   <ul>
     <li><div class="t">대파 손질·보관</div><div class="d">흰 부분과 잎을 나눠 보관하면 2주와 3개월로 갈립니다</div>
       <a href="kfood_pdf_daepa.pdf">PDF 내려받기</a><a href="https://youtu.be/LW8YNba3av0">영상 보기</a></li>
@@ -68,9 +115,16 @@
 
   <footer>단비랩 · K푸드농장레시피 · 무료 배포용</footer>
 </div>
+
+<!-- 바탕화면 아이콘 안내 팝업 -->
+<div class="pwa-modal" id="pwaModal" hidden></div>
+
 <!-- shared bottom bar: Playground / Next app / Share / Invite -->
 <script src="assets/vendor/three.min.js"></script>
 <script src="assets/grow3d.js?v=9" defer></script>
+<script src="assets/farmcal-data.js?v=1" defer></script>
+<script src="assets/farmcal.js?v=1" defer></script>
+<script src="assets/pwa-ko.js?v=1" defer></script>
 <script src="/ymi9595/playground/danbi-nav.js"></script>
 <script src="../amazon-picks.js?v=2" defer></script>
 </body>
