@@ -371,13 +371,13 @@
      ════════════════════════════════════════════════════════════ */
   var SHORTS_T = {
     ko: {
-      hook: { friendly: '"{t}" — 저도 처음엔 헤맸어요. 15초만 주세요.', info: '{t}, 30초 안에 핵심만 정리합니다.', humor: '{t}? 저는 이걸로 한 번 크게 데였습니다.' },
+      hook: { friendly: '"{t}" — 저도 처음엔 헤맸어요. {n}초만 주세요.', info: '{t}, {n}초 안에 핵심만 정리합니다.', humor: '{t}? 저는 이걸로 한 번 크게 데였습니다.' },
       problem: '대부분 첫 단계에서 멈춥니다. 이유는 순서를 모르기 때문이에요.',
       point1: '{t}의 핵심은 ① 무엇부터 할지 정하는 것입니다. 오늘은 이것만 기억하세요.',
       point2: '② 한 번에 다 하지 말고, 하루 20분씩 나눠서 하세요.',
       point3: '이렇게 순서만 바꾼 분들은 2주 안에 첫 결과를 냈습니다.',
       cta: { friendly: '저장해 두고 오늘 하나만 해보세요. 다음 편에서 이어집니다.', info: '정리한 표는 고정 댓글에 있습니다. 저장해 두세요.', humor: '안 하면 손해, 해도 별일 없습니다. 일단 저장은 하세요.' },
-      sub: { hook: '{t} 15초 정리', problem: '첫 단계에서 멈추는 이유', point1: '① 순서를 정하세요', point2: '② 하루 20분', point3: '2주면 첫 결과', cta: '저장 · 팔로우' },
+      sub: { hook: '{t} {n}초 정리', problem: '첫 단계에서 멈추는 이유', point1: '① 순서를 정하세요', point2: '② 하루 20분', point3: '2주면 첫 결과', cta: '저장 · 팔로우' },
       vis: { hook: '결과물을 먼저 보여 주는 클로즈업', problem: '손으로 가리키는 자막 + 고개 끄덕임', point1: '화면 전환, 큰 숫자 자막', point2: '타임랩스 + 손글씨 메모', point3: '전후 비교 두 장', cta: '구독·저장 버튼 애니메이션' },
       colTime: '시간', colShot: '화면', colNarr: '내레이션', colSub: '자막',
       lenName: { s15: '15초', s30: '30초', s60: '60초' },
@@ -386,13 +386,13 @@
       script: '장면별 대본', promptT: '더빙·자막 프롬프트'
     },
     en: {
-      hook: { friendly: '"{t}" — I struggled with this at first too. Give me 15 seconds.', info: '{t}: the essentials in 30 seconds.', humor: '{t}? I got burned by this once. Badly.' },
+      hook: { friendly: '"{t}" — I struggled with this at first too. Give me {n} seconds.', info: '{t}: the essentials in {n} seconds.', humor: '{t}? I got burned by this once. Badly.' },
       problem: 'Most people stop at step one, because nobody told them the order.',
       point1: 'The key to {t} is deciding what comes first. Remember just this today.',
       point2: 'Second: do not do it all at once. Twenty minutes a day is enough.',
       point3: 'People who changed only the order got their first result in two weeks.',
       cta: { friendly: 'Save this and do one thing today. Part two is next.', info: 'The table is pinned in the comments. Save it.', humor: 'Skip it and lose nothing. Do it and lose nothing. Save it anyway.' },
-      sub: { hook: '{t} in 15s', problem: 'Why people stop', point1: '1. Set the order', point2: '2. 20 min a day', point3: 'First result in 2 weeks', cta: 'Save · Follow' },
+      sub: { hook: '{t} in {n}s', problem: 'Why people stop', point1: '1. Set the order', point2: '2. 20 min a day', point3: 'First result in 2 weeks', cta: 'Save · Follow' },
       vis: { hook: 'Close-up of the finished result first', problem: 'Hand pointing at captions, a nod', point1: 'Cut, big number on screen', point2: 'Time-lapse with handwritten notes', point3: 'Before and after, side by side', cta: 'Subscribe and save button animation' },
       colTime: 'Time', colShot: 'Shot', colNarr: 'Voice-over', colSub: 'Caption',
       lenName: { s15: '15 sec', s30: '30 sec', s60: '60 sec' },
@@ -401,13 +401,13 @@
       script: 'Scene-by-scene script', promptT: 'Voice-over and caption prompt'
     },
     jp: {
-      hook: { friendly: '「{t}」— 私も最初は迷いました。15秒だけください。', info: '{t}、30秒で要点だけ整理します。', humor: '{t}？私はこれで一度ひどい目に遭いました。' },
+      hook: { friendly: '「{t}」— 私も最初は迷いました。{n}秒だけください。', info: '{t}、{n}秒で要点だけ整理します。', humor: '{t}？私はこれで一度ひどい目に遭いました。' },
       problem: 'ほとんどは最初の一歩で止まります。順番を知らないからです。',
       point1: '{t}の核心は①何からやるかを決めること。今日はこれだけ覚えてください。',
       point2: '②一度に全部やらず、1日20分ずつ分けてください。',
       point3: '順番だけ変えた方は2週間で最初の結果を出しました。',
       cta: { friendly: '保存して今日ひとつだけやってみてください。次回に続きます。', info: 'まとめた表は固定コメントにあります。保存してください。', humor: 'やらなくても損はしません。とりあえず保存だけ。' },
-      sub: { hook: '{t} 15秒まとめ', problem: '最初で止まる理由', point1: '①順番を決める', point2: '②1日20分', point3: '2週間で最初の結果', cta: '保存・フォロー' },
+      sub: { hook: '{t} {n}秒まとめ', problem: '最初で止まる理由', point1: '①順番を決める', point2: '②1日20分', point3: '2週間で最初の結果', cta: '保存・フォロー' },
       vis: { hook: '完成物を先に見せるクローズアップ', problem: '手で指す字幕＋うなずき', point1: '画面転換、大きな数字', point2: 'タイムラプス＋手書きメモ', point3: 'ビフォーアフター2枚', cta: '登録・保存ボタンのアニメーション' },
       colTime: '時間', colShot: '画面', colNarr: 'ナレーション', colSub: '字幕',
       lenName: { s15: '15秒', s30: '30秒', s60: '60秒' },
@@ -416,13 +416,13 @@
       script: 'シーン別台本', promptT: '吹き込み・字幕プロンプト'
     },
     cn: {
-      hook: { friendly: '“{t}”——我一开始也走了弯路。给我 15 秒。', info: '{t}，30 秒讲清重点。', humor: '{t}？我在这上面栽过一次。' },
+      hook: { friendly: '“{t}”——我一开始也走了弯路。给我 {n} 秒。', info: '{t}，{n} 秒讲清重点。', humor: '{t}？我在这上面栽过一次。' },
       problem: '大多数人停在第一步，因为不知道顺序。',
       point1: '{t}的关键是①先决定从哪开始。今天只记这一条。',
       point2: '②不要一次做完，每天 20 分钟分开做。',
       point3: '只调整顺序的人，两周就有了第一个结果。',
       cta: { friendly: '收藏起来，今天做一件就好。下一期继续。', info: '整理好的表在置顶评论，记得收藏。', humor: '不做也不亏，做了也没事。先收藏吧。' },
-      sub: { hook: '{t} 15 秒', problem: '为什么停在第一步', point1: '①先定顺序', point2: '②每天 20 分钟', point3: '两周出第一个结果', cta: '收藏 · 关注' },
+      sub: { hook: '{t} {n} 秒', problem: '为什么停在第一步', point1: '①先定顺序', point2: '②每天 20 分钟', point3: '两周出第一个结果', cta: '收藏 · 关注' },
       vis: { hook: '先展示成果的特写', problem: '手指字幕＋点头', point1: '转场，大数字字幕', point2: '延时＋手写便签', point3: '前后对比两张', cta: '关注、收藏按钮动画' },
       colTime: '时间', colShot: '画面', colNarr: '旁白', colSub: '字幕',
       lenName: { s15: '15 秒', s30: '30 秒', s60: '60 秒' },
@@ -508,7 +508,9 @@
       var rows = beats.map(function (b) {
         var key = b[1];
         var narr = key === 'hook' || key === 'cta' ? S[key][tone] : S[key];
-        return [b[0] + (lang === 'ko' || lang === 'jp' || lang === 'cn' ? '초' : 's'), S.vis[key], fill(narr, { t: t }), fill(S.sub[key], { t: t })];
+        var secs = len === 's15' ? 15 : (len === 's30' ? 30 : 60);
+        var map = { t: t, n: secs };
+        return [b[0] + (lang === 'ko' || lang === 'jp' || lang === 'cn' ? '초' : 's'), S.vis[key], fill(narr, map), fill(S.sub[key], map)];
       });
       var prompt = fill(SHORTS_PROMPT[lang] || SHORTS_PROMPT.en, { t: t, len: S.lenName[len], tone: S.toneName[tone] });
       return {
