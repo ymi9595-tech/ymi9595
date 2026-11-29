@@ -710,8 +710,8 @@
     var W = root ? 1.36 : PLANTER.W, D = root ? 0.90 : PLANTER.D, H = PLANTER.H, TW = PLANTER.TW;
     var yBot = -H;
     var wood = woodTexture();
-    var woodM = new T.MeshStandardMaterial({ map: wood, color: '#c29a70', roughness: 0.60, metalness: 0.0, envMapIntensity: 0.25 });
-    var woodTop = new T.MeshStandardMaterial({ map: wood, color: '#f4e2c6', roughness: 0.64, envMapIntensity: 0.25 });
+    var woodM = new T.MeshStandardMaterial({ map: wood, color: '#b58a5c', roughness: 0.58, metalness: 0.0, envMapIntensity: 0.22 });
+    var woodTop = new T.MeshStandardMaterial({ map: wood, color: '#e8cda6', roughness: 0.62, envMapIntensity: 0.22 });
     var woodDark = smat('#6d4a2a', { rough: 0.85 });
     var mats = [woodM, woodTop];
 
@@ -825,8 +825,8 @@
       cr.rotation.set(R() * 3, R() * 3, R() * 3);
       crumbs.add(cr);
     }
-    for (i = 0; i < 6; i++) {
-      var pb = new T.Mesh(ellip(0.022 + R() * 0.018, 1, 0.55, 0.9, 7, 5), smat(pick('#a29a8a', '#867d6e', R()), { rough: 0.95, flat: true }));
+    for (i = 0; i < 5; i++) {
+      var pb = new T.Mesh(ellip(0.016 + R() * 0.012, 1, 0.5, 0.9, 7, 5), smat(pick('#8b8274', '#6f675b', R()), { rough: 0.95, flat: true }));
       pb.position.set((R() - 0.5) * (soilW - 0.2), 0.012, (R() - 0.5) * (soilD - 0.2));
       crumbs.add(pb);
     }
@@ -2103,7 +2103,7 @@
   var SPECS = [];
 
   function crop(id, tex, make, sc) {
-    SPECS.push({ id: id, tex: tex, make: make, sc: sc || 0.84 });
+    SPECS.push({ id: id, tex: tex, make: make, sc: sc || 0.94 });
   }
 
   /* common palettes */
@@ -3015,7 +3015,7 @@
       var top = Math.max(0.60, box.max.y);
       var bottom = -PLANTER.H;
       var hh = top - bottom;
-      var ww = Math.max(size.x, 1.45) * 0.92;
+      var ww = Math.max(size.x, 1.30) * 0.86;
       var hFit = (hh * 0.5) / Math.tan(fov / 2);
       var wFit = (ww * 0.5) / Math.tan(fov / 2) / Math.max(cam.aspect, 0.62);
       orbit.distT = clamp(Math.max(hFit, wFit) * 1.04, 1.8, 8.6);
