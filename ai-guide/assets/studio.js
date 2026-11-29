@@ -1628,9 +1628,9 @@
       '<p class="st-phint">' + esc(t.promptHint) + '</p>' +
       '<pre class="st-pre">' + esc(res.prompt || '') + '</pre>' +
       '<div class="st-opens"><span class="st-ol">' + esc(t.openAI) + '</span>' +
-      '<button class="st-open" type="button" data-st-open="chatgpt">ChatGPT</button>' +
-      '<button class="st-open" type="button" data-st-open="claude">Claude</button>' +
-      '<button class="st-open" type="button" data-st-open="gemini">Gemini</button>' +
+      '<a class="st-open" href="https://chatgpt.com/" target="_blank" rel="noopener" data-st-open="chatgpt">ChatGPT ↗</a>' +
+      '<a class="st-open" href="https://claude.ai/new" target="_blank" rel="noopener" data-st-open="claude">Claude ↗</a>' +
+      '<a class="st-open" href="https://gemini.google.com/app" target="_blank" rel="noopener" data-st-open="gemini">Gemini ↗</a>' +
       '<span class="st-openhint">' + esc(t.openHint) + '</span></div>' +
       '</article>';
     return head + blocks + links + promptBox;
@@ -1849,12 +1849,10 @@
       if (copyStore[k]) copyText(copyStore[k]);
       return;
     }
+    /* AI 열기 단추는 진짜 링크라 새 탭이 브라우저에 막히지 않습니다. 누르면 프롬프트만 복사해 둡니다. */
     var op = e.target.closest('[data-st-open]');
     if (op) {
-      var who = op.getAttribute('data-st-open');
-      var url = who === 'claude' ? 'https://claude.ai/new' : (who === 'gemini' ? 'https://gemini.google.com/app' : 'https://chatgpt.com/');
       if (copyStore.prompt) copyText(copyStore.prompt);
-      window.open(url, '_blank', 'noopener');
       return;
     }
     var smp = e.target.closest('[data-st-sample]');
