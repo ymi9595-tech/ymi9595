@@ -296,15 +296,16 @@
       var fw = fh * img.naturalWidth / img.naturalHeight;
       var figTop = feet - fh * (1 - 40 / 1500);
 
-      /* contact shadow */
+      /* contact shadow — a soft pool, no wider than the feet are apart */
       ctx.save();
-      var g = ctx.createRadialGradient(W / 2, feet - 10, 4, W / 2, feet - 10, Math.max(90, fw * 0.52));
-      g.addColorStop(0, 'rgba(48,32,46,.30)');
-      g.addColorStop(.55, 'rgba(48,32,46,.12)');
-      g.addColorStop(1, 'rgba(48,32,46,0)');
+      var srx = Math.max(64, fw * 0.27), sry = Math.max(13, fw * 0.034);
+      var g = ctx.createRadialGradient(W / 2, feet - 6, 2, W / 2, feet - 6, srx);
+      g.addColorStop(0, 'rgba(52,34,44,.22)');
+      g.addColorStop(.5, 'rgba(52,34,44,.10)');
+      g.addColorStop(1, 'rgba(52,34,44,0)');
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.ellipse(W / 2, feet - 10, Math.max(80, fw * 0.46), 24, 0, 0, Math.PI * 2);
+      ctx.ellipse(W / 2, feet - 6, srx, sry, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
 
@@ -369,7 +370,7 @@
       btn.disabled = true;
       try {
         var r = await makeCard();
-        await WP.download(r.canvas, 'world-dress-' + WP.slug(r.name.en) + '-' + WP.slug(WP.tx(r.pal.name)) + '.png');
+        await WP.download(r.canvas, 'world-dress-' + r.name.code + '-' + WP.slug(r.pal.name.en) + '.png');
         WP.toast(WP.lang === 'ko' ? '카드를 저장했어요' : 'Card saved');
         WP.track('wp_dress_save', { country: state.country, palette: state.pal });
       } catch (e) {
