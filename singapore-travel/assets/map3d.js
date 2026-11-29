@@ -184,6 +184,18 @@
     for (var i = 0; i < CITIES.length; i++) if (CITIES[i].id === id) return CITIES[i];
     return null;
   }
+  var SHORT = {
+    marina:    { ko: '마리나', en: 'Marina Bay', ja: 'マリーナベイ', zh: '滨海湾' },
+    sentosa:   { ko: '센토사', en: 'Sentosa', ja: 'セントーサ', zh: '圣淘沙' },
+    chinatown: { ko: '차이나타운', en: 'Chinatown', ja: 'チャイナタウン', zh: '牛车水' },
+    kampong:   { ko: '리틀 인디아', en: 'Little India', ja: 'リトルインディア', zh: '小印度' },
+    orchard:   { ko: '오차드', en: 'Orchard', ja: 'オーチャード', zh: '乌节' },
+    changi:    { ko: '창이', en: 'Changi', ja: 'チャンギ', zh: '樟宜' }
+  };
+  function shortName(c) {
+    var r = SHORT[c.id];
+    return r ? (r[lang] || r.ko) : c.name[lang];
+  }
   function placeOf(id) {
     for (var i = 0; i < PLACES.length; i++) if (PLACES[i].id === id) return PLACES[i];
     return null;
@@ -234,7 +246,7 @@
       var p = PLACES[i], c = cityData(p.id);
       if (!c) continue;
       html += '<button type="button" class="m3d-chip" data-city="' + p.id + '" style="--tc:' + c.tint +
-        '" aria-pressed="' + (state.sel === p.id) + '"><span class="d" aria-hidden="true"></span>' + esc(c.name[lang]) + '</button>';
+        '" aria-pressed="' + (state.sel === p.id) + '"><span class="d" aria-hidden="true"></span>' + esc(shortName(c)) + '</button>';
     }
     chipsBox.innerHTML = html;
   }
@@ -246,7 +258,7 @@
       if (!c) continue;
       html += '<button type="button" class="m3d-lab" data-city="' + p.id + '" style="--tc:' + c.tint +
         '" aria-current="' + (state.sel === p.id) + '" aria-label="' + esc(TX().labelAria(c.name[lang])) + '">' +
-        '<span class="dot" aria-hidden="true"></span>' + esc(c.name[lang]) + '</button>';
+        '<span class="dot" aria-hidden="true"></span>' + esc(shortName(c)) + '</button>';
     }
     labelsBox.innerHTML = html;
     labelEls = {};
@@ -1048,10 +1060,11 @@
 
   /* 조형물 — 도시마다 하나씩. put(b, 기하, 색, x,y,z, rx,ry,rz, 크기)
      L 에는 밤에 켜질 불빛 자리([x,y,z,색,크기])를 담아 둡니다. */
-  function tree(b, x, z, s, hex) {
-    put(b, G.cyl(0.022 * s, 0.032 * s, 0.24 * s, 5), 0x8A6A4C, x, 0.15 * s, z);
-    put(b, G.ico(0.16 * s, 1), hex || 0x86B478, x, 0.40 * s, z, 0, 0, 0, [1, 0.85, 1]);
-    put(b, G.ico(0.10 * s, 1), 0x9ECB84, x + 0.05 * s, 0.50 * s, z + 0.04 * s, 0, 0, 0, [1, 0.8, 1]);
+  function tree(b, x, z, s, hex, y) {
+    var yy = y || 0;
+    put(b, G.cyl(0.022 * s, 0.032 * s, 0.24 * s, 5), 0x8A6A4C, x, yy + 0.15 * s, z);
+    put(b, G.ico(0.16 * s, 1), hex || 0x86B478, x, yy + 0.40 * s, z, 0, 0, 0, [1, 0.85, 1]);
+    put(b, G.ico(0.10 * s, 1), 0x9ECB84, x + 0.05 * s, yy + 0.50 * s, z + 0.04 * s, 0, 0, 0, [1, 0.8, 1]);
   }
 
   var MODELS = {
@@ -1095,7 +1108,7 @@
     /* 센토사 — 케이블카와 야자수, 해변 */
     sentosa: function (b, L) {
       /* 언덕 */
-      put(b, G.cone(0.62, 0.30, 10), 0xB9D19A, -0.25, 0.19, -0.10);
+      put(b, G.cone(0.58, 0.26, 10), 0xB9D19A, -0.30, 0.17, -0.12);
       /* 케이블카 두 다리 */
       put(b, G.cyl(0.028, 0.040, 0.72, 6), 0xE9E4D8, -0.70, 0.40, 0.10);
       put(b, G.cyl(0.028, 0.040, 0.72, 6), 0xE9E4D8, 0.72, 0.40, 0.10);
@@ -1198,12 +1211,13 @@
 
     /* 주얼 창이 — 유리 돔과 폭포, 관제탑 */
     jewel: function (b, L) {
-      /* 유리 돔 */
-      put(b, G.sph(0.46, 18, 12), 0xBFD9E8, 0, 0.10, 0.02, 0, 0, 0, [1.30, 0.72, 1.05]);
-      put(b, G.tor(0.47, 0.018, 5, 26), 0xE8F2F8, 0, 0.10, 0.02, Math.PI / 2, 0, 0, [1.28, 1.0, 1]);
-      /* 폭포 */
-      put(b, G.cyl(0.05, 0.055, 0.46, 10), 0xDDF4FF, 0, 0.34, 0.02);
-      put(b, G.cyl(0.13, 0.13, 0.02, 12), 0x9ED6E8, 0, 0.09, 0.02);
+      /* 유리 돔 — 가운데가 뚫린 도넛 모양 */
+      put(b, G.tor(0.34, 0.16, 10, 30), 0xC6DFEC, 0, 0.30, 0.02, Math.PI / 2, 0, 0, [1.18, 1.0, 0.88]);
+      put(b, G.tor(0.34, 0.155, 10, 30), 0xD8ECF4, 0, 0.30, 0.02, Math.PI / 2, 0, 0, [1.10, 1.0, 0.82]);
+      /* 안쪽 숲과 폭포 */
+      put(b, G.cyl(0.10, 0.10, 0.06, 12), 0x8FBE78, 0, 0.10, 0.02);
+      put(b, G.cyl(0.035, 0.040, 0.50, 10), 0xE8FAFF, 0, 0.34, 0.02);
+      put(b, G.cyl(0.11, 0.11, 0.015, 14), 0xA9DCEB, 0, 0.075, 0.02);
       /* 숲 */
       for (var i = 0; i < 6; i++) {
         var a = i * 1.05, r = 0.30;
@@ -1322,6 +1336,27 @@
     mm.position.set(mx, groundAt(mx, mz), mz);
     world.props.add(mm);
     (world.modelMats || (world.modelMats = [])).push(mm.material);
+
+    /* 섬 곳곳의 작은 숲 — 낮은 폴리 나무를 한 덩어리로 */
+    var fb = new Builder(), sd = 17;
+    function rnd() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }
+    for (var ti = 0; ti < 320; ti++) {
+      var lon = 103.616 + rnd() * 0.40, lat = 1.236 + rnd() * 0.202;
+      var tx2 = toX(lon), tz2 = toZ(lat), gy2 = groundAt(tx2, tz2);
+      if (gy2 < 0.185) continue;
+      var near = false;
+      for (var pj = 0; pj < PLACES.length; pj++) {
+        var pdx = tx2 - toX(PLACES[pj].lon), pdz = tz2 - toZ(PLACES[pj].lat);
+        if (pdx * pdx + pdz * pdz < 0.95) { near = true; break; }
+      }
+      if (near) continue;
+      tree(fb, tx2, tz2, 1.0 + rnd() * 0.5, [0x7FB56E, 0x8EC27A, 0x9ACB84][ti % 3], gy2);
+    }
+    var fm = new THREE.Mesh(fb.geo(), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, metalness: 0, flatShading: true }));
+    fm.receiveShadow = true;
+    world.props.add(fm);
+    (world.modelMats || (world.modelMats = [])).push(fm.material);
+
   }
 
   /* 땅 높이 — 격자에서 바로 읽습니다 */
