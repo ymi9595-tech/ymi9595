@@ -636,13 +636,13 @@
       new T.Vector3(0, 0, 0), new T.Vector3(0.008, 0.11, 0.0), new T.Vector3(0.012, 0.21, -0.004)
     ], 0.013, 0.010, 5), smat('#c9a97a', { rough: 0.8 }));
     g.add(stake);
-    var card = new T.Mesh(new T.PlaneGeometry(0.30, 0.132),
-      new T.MeshStandardMaterial({ map: plateTexture(text), color: '#efe6cf', roughness: 0.95, side: T.DoubleSide }));
-    card.position.set(0.012, 0.215, 0.006);
+    var card = new T.Mesh(new T.PlaneGeometry(0.26, 0.114),
+      new T.MeshStandardMaterial({ map: plateTexture(text), color: '#e6dbc0', roughness: 0.95, side: T.DoubleSide }));
+    card.position.set(0.010, 0.200, 0.006);
     card.rotation.set(-0.08, 0.26, -0.02);
     g.add(card);
     var back = new T.Mesh(new T.BoxGeometry(0.33, 0.145, 0.012), smat('#e6dcc2', { rough: 0.92 }));
-    back.position.set(0.012, 0.215, -0.004);
+    back.position.set(0.010, 0.200, -0.004);
     back.rotation.set(-0.08, 0.26, -0.02);
     g.add(back);
     g.position.set(x0 == null ? -0.52 : x0, 0.012, z0 == null ? 0.34 : z0);
@@ -2599,9 +2599,9 @@
       seed: 88, rootKind: 'taper', root: { r: 0.078, len: 0.30, color: '#e07b2a', shoulder: '#c9a05a', curve: 0.008, seed: 880 },
       rootA: 0.50, rootB: 1,
       top: featherRosette({
-        seed: 881, n: 17, map: map, len: 0.44, lenMin: 0.20, pairs: 4, leafA: 0.105, sub: 2,
-        leafShape: 'lance', leafAsp: 0.50, angle: 0.75, petiole: 0.08, tiltOut: 1.05, tiltIn: 0.14,
-        stemColor: '#7fa653', arch: 0.14, a0: 0.14, b0: 0.62
+        seed: 881, n: 17, map: map, len: 0.42, lenMin: 0.20, pairs: 5, leafA: 0.075, sub: 3,
+        leafShape: 'pinna', leafAsp: 1.30, angle: 1.15, petiole: 0.07, tiltOut: 1.02, tiltIn: 0.14,
+        stemColor: '#7fa653', arch: 0.12, a0: 0.14, b0: 0.62
       })
     });
   });
