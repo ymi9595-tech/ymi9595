@@ -553,53 +553,48 @@
 
     /* 잉어 — carp above the water */
     carp: function (c, r) {
+      /* body */
       c.beginPath();
-      c.moveTo(0.06 * r, -0.70 * r);
-      c.bezierCurveTo(-0.34 * r, -0.52 * r, -0.42 * r, 0.24 * r, -0.02 * r, 0.50 * r);
-      c.bezierCurveTo(0.34 * r, 0.30 * r, 0.40 * r, -0.44 * r, 0.06 * r, -0.70 * r);
+      c.moveTo(0.02 * r, -0.62 * r);
+      c.bezierCurveTo(-0.30 * r, -0.44 * r, -0.34 * r, 0.10 * r, -0.02 * r, 0.32 * r);
+      c.bezierCurveTo(0.32 * r, 0.12 * r, 0.34 * r, -0.42 * r, 0.02 * r, -0.62 * r);
       c.closePath(); c.stroke();
 
-      /* tail */
-      c.beginPath();
-      c.moveTo(-0.02 * r, 0.50 * r);
-      c.bezierCurveTo(-0.20 * r, 0.62 * r, -0.42 * r, 0.66 * r, -0.50 * r, 0.80 * r);
-      c.moveTo(-0.02 * r, 0.50 * r);
-      c.bezierCurveTo(0.10 * r, 0.66 * r, 0.28 * r, 0.70 * r, 0.32 * r, 0.82 * r);
-      c.stroke();
+      /* tail, two lobes */
+      leaf(c, -0.02 * r, 0.30 * r, -0.42 * r, 0.60 * r, 0.12 * r); c.stroke();
+      leaf(c, -0.02 * r, 0.30 * r, 0.28 * r, 0.64 * r, 0.11 * r); c.stroke();
 
-      /* side fin */
+      /* fins */
+      leaf(c, -0.14 * r, 0.00 * r, -0.44 * r, 0.20 * r, 0.09 * r); c.stroke();
       c.beginPath();
-      c.moveTo(-0.30 * r, -0.10 * r);
-      c.quadraticCurveTo(-0.56 * r, 0.06 * r, -0.50 * r, 0.30 * r);
+      c.moveTo(0.06 * r, -0.34 * r);
+      c.quadraticCurveTo(0.21 * r, -0.25 * r, 0.15 * r, -0.06 * r);
       c.stroke();
 
       /* eye + gill */
-      c.beginPath(); c.arc(0.06 * r, -0.50 * r, 0.045 * r, 0, 6.2832); c.stroke();
+      c.beginPath(); c.arc(0.11 * r, -0.44 * r, 0.040 * r, 0, 6.2832); c.stroke();
       c.beginPath();
-      c.moveTo(-0.10 * r, -0.44 * r);
-      c.quadraticCurveTo(0.10 * r, -0.34 * r, -0.02 * r, -0.16 * r);
+      c.moveTo(-0.02 * r, -0.40 * r);
+      c.quadraticCurveTo(0.11 * r, -0.30 * r, 0.01 * r, -0.17 * r);
       c.stroke();
 
       /* scales */
-      for (var row = 0; row < 3; row++) {
+      for (var row = 0; row < 2; row++) {
         for (var k = 0; k < 2; k++) {
-          var yy = -0.28 * r + row * 0.20 * r;
-          var xx = (k - 0.5) * 0.22 * r + (row % 2 ? 0.05 * r : 0);
+          var yy = -0.14 * r + row * 0.16 * r;
+          var xx = (k - 0.5) * 0.18 * r + (row % 2 ? 0.04 * r : 0);
           c.beginPath();
-          c.arc(xx, yy, 0.10 * r, 0.25 * Math.PI, 0.75 * Math.PI);
+          c.arc(xx, yy, 0.082 * r, 0.12 * Math.PI, 0.88 * Math.PI);
           c.stroke();
         }
       }
 
-      /* water */
-      for (var w = 0; w < 2; w++) {
-        var wy = 0.76 * r + w * 0.13 * r;
-        c.beginPath();
-        c.moveTo(-0.70 * r + w * 0.08 * r, wy);
-        c.bezierCurveTo(-0.44 * r, wy - 0.10 * r, -0.20 * r, wy + 0.10 * r, 0.04 * r, wy);
-        c.bezierCurveTo(0.26 * r, wy - 0.08 * r, 0.48 * r, wy + 0.08 * r, 0.68 * r - w * 0.08 * r, wy);
-        c.stroke();
-      }
+      /* one wave under it */
+      c.beginPath();
+      c.moveTo(-0.64 * r, 0.80 * r);
+      c.bezierCurveTo(-0.42 * r, 0.72 * r, -0.16 * r, 0.88 * r, 0.08 * r, 0.80 * r);
+      c.bezierCurveTo(0.30 * r, 0.73 * r, 0.50 * r, 0.86 * r, 0.64 * r, 0.80 * r);
+      c.stroke();
     },
 
     /* 학 — crane in flight */
@@ -1126,7 +1121,8 @@
     }
 
     /* ---- motif medallion ---- */
-    var my = 552, mr = 90;
+    var twoUp = type.chars.length > 1;
+    var my = twoUp ? 568 : 552, mr = twoUp ? 76 : 90;
     c.save();
     c.translate(W / 2, my);
     c.strokeStyle = foilGrad;
