@@ -104,7 +104,7 @@
     }).join('');
 
     var html = '<div class="fc-legend">' + legend +
-      '<span><i style="background:transparent;box-shadow:inset 0 0 0 1.5px rgba(20,83,45,.35)"></i>' + NOW + '월</span></div>';
+      '<span><i style="background:rgba(47,122,79,.18)"></i>' + NOW + '월</span></div>';
 
     if (key === 'namul') {
       html += '<p class="fk-lead">A구역은 넓게 자라 잡초를 눌러 주는 다년생, B구역은 봄철 향긋한 산나물, C구역은 햇볕이 많은 곳의 잎채소, D구역은 밭 구석에서 길러 먹는 별미 채소입니다. <b>표시된 시기는 파종·정식과 수확 적기</b>입니다.</p>';
