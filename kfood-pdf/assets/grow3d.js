@@ -115,6 +115,10 @@
       x.strokeStyle = vc; x.lineWidth = 1.6;
       x.beginPath(); x.moveTo(cx, H); x.lineTo(cx, H * 0.05); x.stroke();
     }
+    /* the base of a leaf sits in the plant's own shade */
+    var bs = x.createLinearGradient(0, H, 0, H * 0.72);
+    bs.addColorStop(0, 'rgba(26,44,16,0.34)'); bs.addColorStop(1, 'rgba(26,44,16,0)');
+    x.fillStyle = bs; x.fillRect(0, H * 0.72, W, H * 0.28);
     /* darker rim: thicker tissue at the margin */
     var rim = x.createLinearGradient(0, 0, W, 0);
     rim.addColorStop(0, 'rgba(26,52,24,0.18)'); rim.addColorStop(0.07, 'rgba(26,52,24,0)');
@@ -209,7 +213,7 @@
     var k = map ? map.uuid : 'flat';
     if (LEAFSET[k]) return LEAFSET[k];
     var r = rough == null ? 0.62 : rough;
-    var base = { map: map, roughness: r + 0.16, side: T.DoubleSide, envMapIntensity: 0.12, bumpMap: map, bumpScale: 0.0045 };
+    var base = { map: map, roughness: 1.0, side: T.DoubleSide, envMapIntensity: 0.05 };
     LEAFSET[k] = [
       new T.MeshStandardMaterial(Object.assign({ color: '#ffffff' }, base)),
       new T.MeshStandardMaterial(Object.assign({ color: '#dce7d0' }, base)),
@@ -698,16 +702,16 @@
     return TEX.section;
   }
 
-  var PLANTER = { W: 1.66, D: 1.14, H: 0.46, TW: 0.06 };
+  var PLANTER = { W: 1.52, D: 1.08, H: 0.42, TW: 0.055 };
 
   function buildPlanter(opts) {
     var g = new T.Group();
     var root = !!opts.root, water = !!opts.water;
-    var W = root ? 1.54 : PLANTER.W, D = root ? 0.98 : PLANTER.D, H = PLANTER.H, TW = PLANTER.TW;
+    var W = root ? 1.44 : PLANTER.W, D = root ? 0.94 : PLANTER.D, H = PLANTER.H, TW = PLANTER.TW;
     var yBot = -H;
     var wood = woodTexture();
-    var woodM = new T.MeshStandardMaterial({ map: wood, color: '#ffffff', roughness: 0.72, metalness: 0.0 });
-    var woodTop = new T.MeshStandardMaterial({ map: wood, color: '#f6e3c8', roughness: 0.7 });
+    var woodM = new T.MeshStandardMaterial({ map: wood, color: '#e2bd93', roughness: 0.66, metalness: 0.0, envMapIntensity: 0.25 });
+    var woodTop = new T.MeshStandardMaterial({ map: wood, color: '#f4e2c6', roughness: 0.64, envMapIntensity: 0.25 });
     var woodDark = smat('#6d4a2a', { rough: 0.85 });
     var mats = [woodM, woodTop];
 
@@ -2932,7 +2936,7 @@
     else if (T.sRGBEncoding !== undefined) renderer.outputEncoding = T.sRGBEncoding;
     if (T.ACESFilmicToneMapping !== undefined) {
       renderer.toneMapping = T.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 0.78;
+      renderer.toneMappingExposure = 0.82;
     }
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -3008,10 +3012,10 @@
       var top = Math.max(0.60, box.max.y);
       var bottom = -PLANTER.H;
       var hh = top - bottom;
-      var ww = Math.max(size.x, 1.7);
+      var ww = Math.max(size.x, 1.45) * 0.92;
       var hFit = (hh * 0.5) / Math.tan(fov / 2);
       var wFit = (ww * 0.5) / Math.tan(fov / 2) / Math.max(cam.aspect, 0.62);
-      orbit.distT = clamp(Math.max(hFit, wFit) * 1.10, 1.9, 8.6);
+      orbit.distT = clamp(Math.max(hFit, wFit) * 1.04, 1.8, 8.6);
       orbit.tyT = clamp((top + bottom) * 0.5 + 0.05, -0.10, 1.15);
       orbit.tx = 0;
       if (!keepAngle) {
@@ -3036,7 +3040,7 @@
     }
 
     function placedPosition(c) {
-      return new T.Vector3(0, 0.035, c.root ? planter.zCut : planter.surface);
+      return new T.Vector3(0, 0.055, c.root ? planter.zCut : planter.surface);
     }
 
     function setCropNow(i) {
