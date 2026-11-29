@@ -288,8 +288,8 @@
 width:100%;max-width:1080px;margin:34px auto 6px;padding:0 2px;font-family:inherit;color:var(--amz-ink);
 text-align:left;line-height:1.6;box-sizing:border-box}
 .amz *,.amz *::before,.amz *::after{box-sizing:border-box}
-.amz[data-theme="green"]{--amz-a:#2F7A4F;--amz-ink:#22302a;--amz-mute:#6b7f74;--amz-line:#DCE8DB;
---amz-bg:linear-gradient(160deg,#F3F8EF 0%,#F7FBEE 56%,#FFFCF2 100%)}
+.amz[data-theme="green"]{--amz-a:#2F7A4F;--amz-ink:#22302a;--amz-mute:#6b7f74;--amz-line:#CFE0C9;
+--amz-bg:linear-gradient(160deg,#EDF6E8 0%,#F6FAEE 56%,#FFFCF1 100%)}
 .amz-in{background:var(--amz-bg);border:1px solid var(--amz-line);border-radius:20px;
 padding:17px clamp(13px,2.4vw,22px) 15px;box-shadow:0 14px 34px -30px rgba(90,63,48,.5)}
 .amz-kicker{margin:0 0 3px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amz-a)}
@@ -345,8 +345,9 @@ font-size:10.9px;line-height:1.7;color:var(--amz-mute)}
 
     var l = lang ? norm(lang) : currentLang(el);
     var t = TX[l] || TX.en;
-    var theme = el.getAttribute('data-theme');
-    if (theme) el.setAttribute('data-theme', theme);
+    /* 블록 자체의 클래스와 기본 테마 */
+    el.classList.add('amz');
+    if (!el.getAttribute('data-theme')) el.setAttribute('data-theme', 'warm');
 
     var title = pick(set.title, l);
     el.setAttribute('role', 'region');
