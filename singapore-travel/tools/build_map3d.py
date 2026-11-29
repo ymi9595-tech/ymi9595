@@ -492,6 +492,11 @@ s = s.replace("""    if (world.jeju) {
 """, "")
 
 s = s.replace("    HOME.radius = need;", "    HOME.radius = homeRadius();")
+s = s.replace("""        fallback = true;
+        try { console.error('[map3d]', err); } catch (e) {}""", """        fallback = true;
+        window.__m3dError = (err && err.stack) || String(err);
+        try { console.error('[map3d]', err); } catch (e) {}""")
+s = s.replace("    }).catch(function () {\n      fallback = true;", "    }).catch(function (e) {\n      window.__m3dError = (e && e.stack) || String(e);\n      fallback = true;")
 s = s.replace("var snapR = 0.62 * cellW;", "var snapR = 0.18 * cellW;")
 s = s.replace("var mainOut = offsetRing(main, 0.06);", "var mainOut = offsetRing(main, 0.16);")
 s = s.replace("buildSkirt(mainOut, 0.070, -1.15);", "buildSkirt(mainOut, 0.105, -1.15);")
