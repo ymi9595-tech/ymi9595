@@ -455,38 +455,44 @@
   var MOTIF = {
     /* 복주머니 — the lucky drawstring pouch */
     pouch: function (c, r) {
+      /* body: a narrow neck opening into a round pouch */
       c.beginPath();
-      c.moveTo(0, -0.40 * r);
-      c.bezierCurveTo(-0.60 * r, -0.40 * r, -0.88 * r, 0.06 * r, -0.70 * r, 0.44 * r);
-      c.bezierCurveTo(-0.56 * r, 0.80 * r, 0.56 * r, 0.80 * r, 0.70 * r, 0.44 * r);
-      c.bezierCurveTo(0.88 * r, 0.06 * r, 0.60 * r, -0.40 * r, 0, -0.40 * r);
+      c.moveTo(-0.26 * r, -0.42 * r);
+      c.bezierCurveTo(-0.34 * r, -0.06 * r, -0.74 * r, 0.06 * r, -0.68 * r, 0.40 * r);
+      c.bezierCurveTo(-0.62 * r, 0.74 * r, 0.62 * r, 0.74 * r, 0.68 * r, 0.40 * r);
+      c.bezierCurveTo(0.74 * r, 0.06 * r, 0.34 * r, -0.06 * r, 0.26 * r, -0.42 * r);
       c.closePath(); c.stroke();
 
+      /* the tie band across the neck */
       c.beginPath();
-      c.moveTo(-0.33 * r, -0.34 * r);
-      c.quadraticCurveTo(-0.28 * r, -0.50 * r, 0, -0.50 * r);
-      c.quadraticCurveTo(0.28 * r, -0.50 * r, 0.33 * r, -0.34 * r);
+      c.moveTo(-0.27 * r, -0.36 * r);
+      c.quadraticCurveTo(0, -0.28 * r, 0.27 * r, -0.36 * r);
       c.stroke();
 
-      /* drawstring with two curls */
+      /* drawstrings pulled up into two little loops */
       c.beginPath();
-      c.moveTo(-0.33 * r, -0.34 * r);
-      c.bezierCurveTo(-0.52 * r, -0.52 * r, -0.60 * r, -0.66 * r, -0.44 * r, -0.78 * r);
-      c.moveTo(0.33 * r, -0.34 * r);
-      c.bezierCurveTo(0.52 * r, -0.52 * r, 0.60 * r, -0.66 * r, 0.44 * r, -0.78 * r);
+      c.moveTo(-0.24 * r, -0.40 * r);
+      c.bezierCurveTo(-0.42 * r, -0.56 * r, -0.50 * r, -0.68 * r, -0.34 * r, -0.74 * r);
+      c.moveTo(0.24 * r, -0.40 * r);
+      c.bezierCurveTo(0.42 * r, -0.56 * r, 0.50 * r, -0.68 * r, 0.34 * r, -0.74 * r);
       c.stroke();
 
-      c.beginPath(); c.arc(-0.44 * r, -0.80 * r, 0.045 * r, 0, 6.2832); c.stroke();
-      c.beginPath(); c.arc(0.44 * r, -0.80 * r, 0.045 * r, 0, 6.2832); c.stroke();
-
-      /* a small flower of dots on the body */
-      c.beginPath(); c.arc(0, 0.10 * r, 0.055 * r, 0, 6.2832); c.stroke();
-      for (var i = 0; i < 6; i++) {
-        var a = i * Math.PI / 3;
+      /* a small flower stitched on the front */
+      var cy = 0.22 * r, pr = 0.115 * r;
+      for (var i = 0; i < 5; i++) {
+        var a = i * Math.PI * 2 / 5 - Math.PI / 2;
         c.beginPath();
-        c.arc(Math.cos(a) * 0.20 * r, 0.10 * r + Math.sin(a) * 0.20 * r, 0.035 * r, 0, 6.2832);
+        c.ellipse(Math.cos(a) * pr * 1.05, cy + Math.sin(a) * pr * 1.05,
+                  pr * 0.62, pr * 0.5, a, 0, 6.2832);
         c.stroke();
       }
+      c.beginPath(); c.arc(0, cy, pr * 0.3, 0, 6.2832); c.stroke();
+
+      /* a stitch line along the bottom */
+      c.beginPath();
+      c.moveTo(-0.40 * r, 0.58 * r);
+      c.quadraticCurveTo(0, 0.66 * r, 0.40 * r, 0.58 * r);
+      c.stroke();
     },
 
     /* 엽전 — coins on a red cord */
