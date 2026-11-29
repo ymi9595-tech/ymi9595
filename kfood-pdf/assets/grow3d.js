@@ -193,7 +193,8 @@
     if (MATS[key]) return MATS[key];
     var p = {
       color: color, roughness: o.rough == null ? 0.86 : o.rough, metalness: o.metal || 0,
-      side: o.side || T.FrontSide, flatShading: !!o.flat
+      side: o.side || T.FrontSide, flatShading: !!o.flat,
+      envMapIntensity: o.env == null ? 0.40 : o.env
     };
     if (o.map) p.map = o.map;
     if (o.emiss) { p.emissive = new T.Color(o.emiss); p.emissiveIntensity = o.emissI == null ? 0.35 : o.emissI; }
@@ -209,9 +210,9 @@
     if (LEAFSET[k]) return LEAFSET[k];
     var r = rough == null ? 0.62 : rough;
     LEAFSET[k] = [
-      new T.MeshStandardMaterial({ map: map, color: '#ffffff', roughness: r, side: T.DoubleSide }),
-      new T.MeshStandardMaterial({ map: map, color: '#dbe6cf', roughness: r + 0.04, side: T.DoubleSide }),
-      new T.MeshStandardMaterial({ map: map, color: '#f2f6e6', roughness: r - 0.03, side: T.DoubleSide })
+      new T.MeshStandardMaterial({ map: map, color: '#ffffff', roughness: r, side: T.DoubleSide, envMapIntensity: 0.30 }),
+      new T.MeshStandardMaterial({ map: map, color: '#dbe6cf', roughness: r + 0.04, side: T.DoubleSide, envMapIntensity: 0.28 }),
+      new T.MeshStandardMaterial({ map: map, color: '#f2f6e6', roughness: r - 0.03, side: T.DoubleSide, envMapIntensity: 0.32 })
     ];
     return LEAFSET[k];
   }
@@ -415,7 +416,7 @@
       pv: pv, holder: holder, bHold: bHold, blade: blade, petMesh: petMesh, rib: ribMesh,
       pet: pet, tilt: tilt, tilt0: tilt0, len: o.len,
       a: o.a == null ? 0 : o.a, b: o.b == null ? 1 : o.b,
-      sag: o.sag == null ? 0 : o.sag
+      sag: o.sag == null ? 0 : o.sag, sxA: o.sxA == null ? 1 : o.sxA
     };
     e.set = function (k) {
       var on = k > 0.004;
@@ -428,7 +429,7 @@
         petMesh.scale.set(ps, k, ps);
       }
       var gs = 0.30 + 0.70 * k;
-      blade.scale.set(gs, gs, gs * (0.72 + 0.28 * open));
+      blade.scale.set(gs * e.sxA, gs, gs * (0.72 + 0.28 * open));
       bHold.position.y = pet * (0.35 + 0.65 * k);
       if (ribMesh) { ribMesh.visible = true; ribMesh.scale.set(gs, gs, gs); }
     };
@@ -602,16 +603,16 @@
       new T.Vector3(0, 0, 0), new T.Vector3(0.008, 0.11, 0.0), new T.Vector3(0.012, 0.21, -0.004)
     ], 0.013, 0.010, 5), smat('#c9a97a', { rough: 0.8 }));
     g.add(stake);
-    var card = new T.Mesh(new T.PlaneGeometry(0.40, 0.175),
+    var card = new T.Mesh(new T.PlaneGeometry(0.33, 0.145),
       new T.MeshStandardMaterial({ map: plateTexture(text), roughness: 0.9, side: T.DoubleSide }));
-    card.position.set(0.012, 0.225, 0.006);
+    card.position.set(0.012, 0.215, 0.006);
     card.rotation.set(-0.08, 0.26, -0.02);
     g.add(card);
-    var back = new T.Mesh(new T.BoxGeometry(0.40, 0.175, 0.012), smat('#e6dcc2', { rough: 0.92 }));
-    back.position.set(0.012, 0.225, -0.004);
+    var back = new T.Mesh(new T.BoxGeometry(0.33, 0.145, 0.012), smat('#e6dcc2', { rough: 0.92 }));
+    back.position.set(0.012, 0.215, -0.004);
     back.rotation.set(-0.08, 0.26, -0.02);
     g.add(back);
-    g.position.set(x0 == null ? -0.62 : x0, 0.015, z0 == null ? 0.40 : z0);
+    g.position.set(x0 == null ? -0.52 : x0, 0.012, z0 == null ? 0.34 : z0);
     parent.add(g);
     return g;
   }
@@ -666,12 +667,12 @@
     return TEX.section;
   }
 
-  var PLANTER = { W: 1.86, D: 1.34, H: 0.58, TW: 0.07 };
+  var PLANTER = { W: 1.46, D: 1.06, H: 0.44, TW: 0.06 };
 
   function buildPlanter(opts) {
     var g = new T.Group();
     var root = !!opts.root, water = !!opts.water;
-    var W = root ? 1.80 : PLANTER.W, D = root ? 1.10 : PLANTER.D, H = PLANTER.H, TW = PLANTER.TW;
+    var W = root ? 1.42 : PLANTER.W, D = root ? 0.94 : PLANTER.D, H = PLANTER.H, TW = PLANTER.TW;
     var yBot = -H;
     var wood = woodTexture();
     var woodM = new T.MeshStandardMaterial({ map: wood, color: '#ffffff', roughness: 0.72, metalness: 0.0 });
@@ -693,7 +694,7 @@
     plank(W, H, TW, 0, yMid, -D / 2 + TW / 2);
 
     /* --- front wall (solid, or a window for the cutaway) --- */
-    var winW = 1.04, winTop = -0.055, winBot = -0.46;
+    var winW = 0.80, winTop = -0.048, winBot = -0.355;
     if (!root) {
       plank(W, H, TW, 0, yMid, D / 2 - TW / 2);
     } else {
@@ -745,7 +746,7 @@
     mats.push(soilM, soilM2);
     var soilH = H - 0.06;
     var soilX = -D / 2 + TW;
-    var zSection = root ? 0.40 : 0;
+    var zSection = root ? 0.30 : 0;
     var soilBack = -D / 2 + TW;
     var soilFrontZ = root ? zSection : (D / 2 - TW);
     var soilD = soilFrontZ - soilBack;
@@ -1034,7 +1035,7 @@
         ribTube: o.ribTube !== false && len > 0.24, ribColor: o.ribColor,
         roll: (R() - 0.5) * (o.rollJit == null ? 0.26 : o.rollJit),
         petiole: pet, pw: o.pw || 0.014, pcolor: o.pcolor || o.color,
-        map: map, rough: o.rough, tint: i % 3,
+        map: map, rough: o.rough, tint: i % 3, sxA: 0.92 + R() * 0.16,
         a: (o.a0 == null ? 0.10 : o.a0) + (1 - f) * 0.12 + R() * 0.05,
         b: (o.b0 == null ? 0.62 : o.b0) + f * 0.26 + R() * 0.04
       }));
@@ -2110,7 +2111,7 @@
   /* ------------------------------------------------------- 6. 열무 */
   crop('yeolmu', P.midGreen, function (map) {
     return rootCrop({
-      seed: 46, rootKind: 'round', root: { r: 0.115, sy: 1.05, color: '#f6f1e2', shoulder: '#c9dc9a', seed: 460 },
+      seed: 46, rootKind: 'round', root: { r: 0.090, sy: 1.05, color: '#f6f1e2', shoulder: '#c9dc9a', seed: 460 },
       rootA: 0.55, rootB: 1,
       top: rosette({
         seed: 461, n: 11, map: map, len: 0.60, lenMin: 0.28, asp: 1.10, shape: 'lobed',
@@ -2324,7 +2325,7 @@
   /* -------------------------------------------------------- 25. 달래 */
   crop('dallae', P.allium, function (map) {
     return rootCrop({
-      seed: 64, rootKind: 'round', root: { r: 0.075, sy: 1.0, color: '#f7f2e2', shoulder: '#cdd99a', seed: 640 },
+      seed: 64, rootKind: 'round', root: { r: 0.058, sy: 1.0, color: '#f7f2e2', shoulder: '#cdd99a', seed: 640 },
       rootA: 0.35, rootB: 0.9,
       top: allium({
         seed: 641, n: 5, map: map, len: 0.34, width: 0.014, fold: 0.25, lean: 0.16, leanJit: 0.35,
@@ -2368,7 +2369,7 @@
   /* ------------------------------------------------------- 30. 도라지 */
   crop('doraji', { base: '#c6d99c', mid: '#5c9448', tip: '#356230', rib: 'rgba(224,240,196,0.56)', ribW: 0.022, ribFade: 0.38, vein: 'rgba(218,238,190,0.24)', veinN: 8 }, function (map) {
     return rootCrop({
-      seed: 67, rootKind: 'long', root: { r: 0.058, len: 0.36, color: '#e9ddc0', shoulder: '#cbbf92', seed: 670 },
+      seed: 67, rootKind: 'long', root: { r: 0.044, len: 0.26, color: '#e9ddc0', shoulder: '#cbbf92', seed: 670 },
       rootA: 0.52, rootB: 1,
       top: rosette({
         seed: 671, n: 9, map: map, len: 0.28, lenMin: 0.18, asp: 1.10, shape: 'ovate',
@@ -2386,7 +2387,7 @@
   /* ------------------------------------------------------ 31. 둥굴레 */
   crop('dunggulle', P.midGreen, function (map) {
     return rootCrop({
-      seed: 68, rootKind: 'rhizome', root: { r: 0.070, color: '#e3d3ae', seed: 680 },
+      seed: 68, rootKind: 'rhizome', root: { r: 0.055, color: '#e3d3ae', seed: 680 },
       rootA: 0.45, rootB: 1,
       top: rosette({
         seed: 681, n: 10, map: map, len: 0.34, lenMin: 0.20, asp: 0.80, shape: 'ovate',
@@ -2488,7 +2489,7 @@
   /* ------------------------------------------------------ 37. 알타리무 */
   crop('altari', P.midGreen, function (map) {
     return rootCrop({
-      seed: 86, rootKind: 'round', root: { r: 0.185, sy: 1.02, color: '#f6f2e4', shoulder: '#b7d08c', seed: 860 },
+      seed: 86, rootKind: 'round', root: { r: 0.135, sy: 1.02, color: '#f6f2e4', shoulder: '#b7d08c', seed: 860 },
       rootA: 0.55, rootB: 1,
       top: rosette({
         seed: 861, n: 11, map: map, len: 0.58, lenMin: 0.28, asp: 1.10, shape: 'ovate',
@@ -2501,7 +2502,7 @@
   /* --------------------------------------------------------- 38. 양파 */
   crop('onion', P.allium, function (map) {
     return rootCrop({
-      seed: 87, rootKind: 'bulb', root: { r: 0.24, h: 0.40, color: '#c99a5c', skin: '#d8b07a', seed: 870 },
+      seed: 87, rootKind: 'bulb', root: { r: 0.175, h: 0.30, color: '#c99a5c', skin: '#d8b07a', seed: 870 },
       rootA: 0.52, rootB: 1,
       top: allium({
         seed: 871, n: 7, map: map, len: 0.92, width: 0.032, fold: 1.15, lean: 0.04, leanJit: 0.10,
@@ -2513,7 +2514,7 @@
   /* --------------------------------------------------------- 39. 당근 */
   crop('carrot', P.feather, function (map) {
     return rootCrop({
-      seed: 88, rootKind: 'taper', root: { r: 0.098, len: 0.42, color: '#e07b2a', shoulder: '#c9a05a', curve: 0.008, seed: 880 },
+      seed: 88, rootKind: 'taper', root: { r: 0.078, len: 0.30, color: '#e07b2a', shoulder: '#c9a05a', curve: 0.008, seed: 880 },
       rootA: 0.50, rootB: 1,
       top: featherRosette({
         seed: 881, n: 16, map: map, len: 0.44, lenMin: 0.22, pairs: 4, leafA: 0.062,
@@ -2526,7 +2527,7 @@
   /* --------------------------------------------------------- 40. 감자 */
   crop('potato', P.tomato, function (map) {
     return rootCrop({
-      seed: 89, rootKind: 'tuber', root: { n: 5, r: 0.082, moundR: 0.44, seed: 890 },
+      seed: 89, rootKind: 'tuber', root: { n: 5, r: 0.060, seed: 890 },
       rootA: 0.66, rootB: 1,
       top: vinefruit({
         seed: 891, map: map, h: 0.58, r0: 0.026, r1: 0.013, stemColor: '#5f8a42',
@@ -2867,11 +2868,31 @@
     var scene = new T.Scene();
     var cam = new T.PerspectiveCamera(34, 1, 0.1, 60);
 
+    /* a soft studio environment so leaves and fruit pick up sky light */
+    try {
+      var ec = cv2(256, 128), ex = ec.getContext('2d');
+      var eg = ex.createLinearGradient(0, 0, 0, 128);
+      eg.addColorStop(0, '#d6e9ff'); eg.addColorStop(0.40, '#fdfaef');
+      eg.addColorStop(0.55, '#e8dabd'); eg.addColorStop(1, '#5b4830');
+      ex.fillStyle = eg; ex.fillRect(0, 0, 256, 128);
+      var sun = ex.createRadialGradient(64, 26, 2, 64, 26, 46);
+      sun.addColorStop(0, 'rgba(255,252,238,1)'); sun.addColorStop(1, 'rgba(255,252,238,0)');
+      ex.fillStyle = sun; ex.fillRect(0, 0, 256, 128);
+      var et = new T.CanvasTexture(ec);
+      et.mapping = T.EquirectangularReflectionMapping;
+      var pm = new T.PMREMGenerator(renderer);
+      scene.environment = pm.fromEquirectangular(et).texture;
+      pm.dispose(); et.dispose();
+    } catch (e) { /* environment is a bonus, never a blocker */ }
+
     /* three-point studio light, soft and a little warm */
     var hemi = new T.HemisphereLight(0xdfeefb, 0x6b5535, 0.58);
     scene.add(hemi);
-    var amb = new T.AmbientLight(0xffffff, 0.16);
+    var amb = new T.AmbientLight(0xffffff, 0.10);
     scene.add(amb);
+    var bounce = new T.DirectionalLight(0xcfd9ab, 0.24);
+    bounce.position.set(0.6, -2.0, 2.2);
+    scene.add(bounce);
     var keyL = new T.DirectionalLight(0xfff2d8, 1.48);
     keyL.position.set(-3.1, 5.0, 3.2);
     keyL.castShadow = true;
