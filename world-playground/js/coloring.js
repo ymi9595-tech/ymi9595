@@ -150,6 +150,9 @@
     window.addEventListener('pointerup', function () { painting = false; });
     window.addEventListener('pointercancel', function () { painting = false; });
 
+    WP.q('#colorShare').addEventListener('click', function () {
+      WP.share('I coloured ' + WP.tx(CITIES[state.city].name) + ' — World City Coloring, World Playground');
+    });
     WP.q('#colorUndo').addEventListener('click', function () {
       var last = history.pop();
       if (!last) { WP.toast(WP.lang === 'ko' ? '되돌릴 것이 없어요' : 'Nothing to undo'); return; }

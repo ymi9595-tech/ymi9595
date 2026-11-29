@@ -164,6 +164,9 @@
     paintDishes();
     paint();
 
+    WP.q('#kitchenShare').addEventListener('click', function () {
+      WP.share('I built a bowl of ' + WP.tx(dish().name) + ' — World Kitchen, World Playground');
+    });
     WP.q('#kitchenReset').addEventListener('click', function () {
       state.added = [];
       paint();
