@@ -828,7 +828,7 @@
       });
       M.push(m); return m;
     });
-    function leafMat(k) { return leafMats[Math.abs(k) % leafMats.length]; }
+    function leafMat(k) { return leafMats[Math.abs(Math.round(k)) % leafMats.length]; }
     var LEAF_G = geo(new THREE.PlaneGeometry(0.22, 0.34));
     LEAF_G.translate(0, 0.17, 0);
     var UP = new THREE.Vector3(0, 1, 0);
