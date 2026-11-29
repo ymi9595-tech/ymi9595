@@ -108,14 +108,22 @@ src = src.replace("var HOME = { theta: -0.56, phi: 0.88, radius: 96, tx: 0.5, ty
                   "var HOME = { theta: -0.24, phi: 0.86, radius: 68, tx: 1.2, ty: 1.4, tz: 1.2 };")
 src = src.replace("seeds = [[-60, 20, -30, 13], [46, 22, -50, 14], [62, 19, 34, 12], [-48, 23, 52, 13]]",
                   "seeds = [[-44, 16, -24, 10], [36, 18, -38, 11], [46, 15, 26, 9], [-36, 18, 40, 10]]")
-src = src.replace("var PIN_H = 2.05; /* 핀 기둥 높이 */", "var PIN_H = 1.55; /* 핀 기둥 높이 */")
+src = src.replace("var PIN_H = 2.05; /* 핀 기둥 높이 */", "var PIN_H = 1.8; /* 핀 기둥 높이 */")
 src = src.replace("mg.scale.setScalar((narrow() ? 2.30 : 2.62) * (p.ms || 1));",
-                  "mg.scale.setScalar((narrow() ? 1.62 : 1.88) * (p.ms || 1));")
+                  "mg.scale.setScalar((narrow() ? 1.95 : 2.25) * (p.ms || 1));")
 src = src.replace("var rad = narrow() ? 38 : 34;", "var rad = narrow() ? 26 : 23;")
 src = src.replace("var tx = x, ty = groundAt(x, z) + 2.1, tz = z;",
                   "var tx = x, ty = groundAt(x, z) + 1.6, tz = z;")
 
 # 홈 구도 — 섬의 세로 길이에 맞춰
+src = src.replace("  function homeTarget() {", '''  function homeRadius() {
+    var fr = camera.fov * Math.PI / 360;
+    var hw = 13.2, hd = 21.6;
+    return Math.max(hw / (Math.tan(fr) * camera.aspect), hd / Math.tan(fr)) * (narrow() ? 1.02 : 1.0);
+  }
+
+  function homeTarget() {''', 1)
+
 src = src.replace('''  function homeRadius() {
     var fr = camera.fov * Math.PI / 360;
     var hw = 12.6, hd = 8.4;''', '''  function homeRadius() {
@@ -127,6 +135,23 @@ src = src.replace("radius: homeRadius() * (narrow() ? 1.02 : 1.0),", "radius: ho
 # ---------------------------------------------------------------- 납작한 지도(폴백)
 src = src.replace("var W = 440, H = 470, pad = 10;", "var W = 380, H = 520, pad = 10;")
 src = src.replace("var COSX = 0.786;", "var COSX = 0.916;")
+
+
+# ---------------------------------------------------------------- 오류를 남깁니다
+src = src.replace('''      } catch (err) {
+        fallback = true;
+        try { console.error('[map3d]', err); } catch (e) {}
+        renderFallback();''', '''      } catch (err) {
+        fallback = true;
+        window.__m3dError = (err && err.stack) || String(err);
+        try { console.error('[map3d]', err); } catch (e) {}
+        renderFallback();''')
+src = src.replace('''    }).catch(function () {
+      fallback = true;
+      renderFallback();''', '''    }).catch(function (e) {
+      window.__m3dError = (e && e.stack) || String(e);
+      fallback = true;
+      renderFallback();''')
 
 # ---------------------------------------------------------------- 모바일: 처음엔 멈춰 있기
 src = src.replace("    bindUI();", """    bindUI();

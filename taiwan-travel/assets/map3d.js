@@ -413,7 +413,7 @@
   var STEPS = [0xD8D5A0, 0xC7CC8C, 0xB4C27C, 0xA1B46E, 0x8DA362, 0x7B9258, 0x6C814E, 0xA39B8F, 0xC6C0B6];
 
   var world = {};   /* 만들어 둔 것들 */
-  var PIN_H = 1.55; /* 핀 기둥 높이 */
+  var PIN_H = 1.8; /* 핀 기둥 높이 */
 
   /* ------------------------------------------------------------ 구도 맞춤
      해안선 점들을 화면 투영해 보고, 여백 안에 다 들어오는 가장 가까운
@@ -1266,7 +1266,7 @@
         var mgY = groundAt(x + p.off[0], z + p.off[1]) - y;
         mg.position.set(p.off[0], Math.max(mgY, -0.22), p.off[1]);
         mg.castShadow = false; mg.receiveShadow = true;   /* 모형 그림자는 그림자 지도에서 자국을 남겨 끕니다 */
-        mg.scale.setScalar((narrow() ? 1.62 : 1.88) * (p.ms || 1));
+        mg.scale.setScalar((narrow() ? 1.95 : 2.25) * (p.ms || 1));
         mg.rotation.y = p.rot !== undefined ? p.rot : -0.25;
         (world.modelMats || (world.modelMats = [])).push(mg.material);
         grp.add(mg);

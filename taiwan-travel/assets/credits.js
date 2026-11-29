@@ -223,10 +223,10 @@ const PHOTO_CREDITS = {
   "page": "https://commons.wikimedia.org/wiki/File:Jiufen_at_night_lantern_glow.jpg"
  },
  "th-nightmarket": {
-  "title": "File:Taiwan Night Market.JPG",
-  "author": "Odbake",
-  "license": "CC BY-SA 3.0",
-  "page": "https://commons.wikimedia.org/wiki/File:Taiwan_Night_Market.JPG"
+  "title": "File:202606 the night view of Danan Rd. section on Shilin Night Market.jpg",
+  "author": "Junyu-K",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:202606_the_night_view_of_Danan_Rd._section_on_Shilin_Night_Market.jpg"
  },
  "th-tea": {
   "title": "File:Buildings along Dihua Street 07.23 (2).jpg",
