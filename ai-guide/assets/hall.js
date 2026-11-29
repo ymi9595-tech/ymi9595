@@ -1304,6 +1304,8 @@
     var colMat = mat(0xFFFFFF, { map: marbleTex, roughness: 0.78 });
     var bulbMat = mat(0xFFE6B4, { emissive: 0xFFB863, emissiveIntensity: 0.9, roughness: 0.45 });
     var cords = [];
+    var colShared = M.slice();
+    var cols = [];
     ANGLES.forEach(function (th, i) {
       var a = th + BAY / 2;
       var g = new THREE.Group();
@@ -1326,6 +1328,16 @@
             new THREE.Vector3(Math.cos(aa) * 0.8, 0.85, Math.sin(aa) * 0.8), 0.62, k);
         }
       }
+      var cmats = [];
+      g.traverse(function (o) {
+        if (!o.isMesh || !o.material) return;
+        var m = o.material;
+        if (colShared.indexOf(m) !== -1) { m = m.clone(); M.push(m); o.material = m; }
+        if (m.userData.baseOp == null) m.userData.baseOp = m.opacity == null ? 1 : m.opacity;
+        m.transparent = true;
+        if (cmats.indexOf(m) === -1) cmats.push(m);
+      });
+      cols.push({ a: a, g: g, mats: cmats, fade: 1 });
     });
 
     var ringBeam = new THREE.Mesh(TO(ROOM - 0.24, 0.045, 8, 96), MAT.woodD);
@@ -2331,6 +2343,23 @@
         }
       }
 
+      /* 카메라 바로 앞 기둥은 비켜 줍니다 */
+      for (var ci = 0; ci < cols.length; ci++) {
+        var co = cols[ci];
+        var cang = Math.abs(shortest(view.az, co.a));
+        var cwant = cang < 0.17 ? 0 : (cang < 0.36 ? (cang - 0.17) / 0.19 : 1);
+        co.fade += (cwant - co.fade) * Math.min(1, dt * 9);
+        if (co.fade < 0.03) {
+          if (co.g.visible) co.g.visible = false;
+        } else {
+          if (!co.g.visible) co.g.visible = true;
+          for (var cj = 0; cj < co.mats.length; cj++) {
+            var cm = co.mats[cj];
+            cm.opacity = co.fade * (cm.userData.baseOp == null ? 1 : cm.userData.baseOp);
+          }
+        }
+      }
+
       /* 비서 */
       botBody.position.y = Math.sin(tsec * 1.7) * 0.018;
       body.scale.set(1 - Math.sin(tsec * 1.7) * 0.006, 0.98 + Math.sin(tsec * 1.7) * 0.012, 0.93);
@@ -2447,7 +2476,6 @@
     function onVis() { if (document.hidden) stop(); else start(); }
     document.addEventListener('visibilitychange', onVis, sig);
 
-    window.__hp = props; window.__bay = bayGroups; window.__cam = { view: view, tv: tv, camera: camera, scene: scene, renderer: renderer, lights: { sun: sun, hemi: scene.children[0] } };
     update(0.016);
     renderer.render(scene, camera);
     setTimeout(function () { hideHint(); }, 4600);
