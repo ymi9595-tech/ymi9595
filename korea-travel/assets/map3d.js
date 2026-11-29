@@ -431,26 +431,32 @@
   }
   function collectFitPoints() {
     var out = [];
-    function addRing(ring, step, y) {
+    var mnx = 1e9, mxx = -1e9, mnz = 1e9, mxz = -1e9;
+    function addRing(ring, step, y, weigh) {
       for (var k = 0; k < ring.pts.length; k += step) {
         var x = toX(ring.pts[k][0]), z = toZ(ring.pts[k][1]);
         var yy = y !== undefined ? y : groundAt(x, z) + 0.9;
         out.push(new THREE.Vector3(x, yy, z));
+        if (weigh) {
+          if (x < mnx) mnx = x; if (x > mxx) mxx = x;
+          if (z < mnz) mnz = z; if (z > mxz) mxz = z;
+        }
       }
     }
     var geo = {}, i;
     for (i = 0; i < KOREA_GEO.length; i++) geo[KOREA_GEO[i].id] = KOREA_GEO[i];
-    if (geo.main) addRing(geo.main, 5);
-    if (geo.jeju) addRing(geo.jeju, 2, 0.9);
-    if (geo.ulleung) addRing(geo.ulleung, 2, 0.9);
+    if (geo.main) addRing(geo.main, 5, undefined, true);
+    if (geo.jeju) addRing(geo.jeju, 2, 0.9, true);
+    if (geo.ulleung) addRing(geo.ulleung, 2, 0.9, false);
+    world.fitCenter = { x: (mnx + mxx) / 2, z: (mnz + mxz) / 2 };
     return out;
   }
-  function fitsAt(r, box) {
+  function fitsAt(r, theta, box) {
     var sp = Math.sin(HOME.phi), cp = Math.cos(HOME.phi);
     camera.position.set(
-      HOME.tx + r * sp * Math.sin(HOME.theta),
+      HOME.tx + r * sp * Math.sin(theta),
       HOME.ty + r * cp,
-      HOME.tz + r * sp * Math.cos(HOME.theta)
+      HOME.tz + r * sp * Math.cos(theta)
     );
     camera.lookAt(HOME.tx, HOME.ty, HOME.tz);
     camera.updateMatrixWorld();
@@ -466,17 +472,22 @@
     fitTmp = new THREE.Vector3();
     world.fitPts = collectFitPoints();
     if (!world.fitPts.length) return;
-    var cx = 0, cz = 0;
-    for (var i = 0; i < world.fitPts.length; i++) { cx += world.fitPts[i].x; cz += world.fitPts[i].z; }
-    HOME.tx = cx / world.fitPts.length;
-    HOME.tz = cz / world.fitPts.length;
+    HOME.tx = world.fitCenter.x;
+    HOME.tz = world.fitCenter.z;
     HOME.ty = 1.35;
-    var box = fitBox(), lo = 12, hi = 260;
-    for (var k = 0; k < 28; k++) {
-      var mid = (lo + hi) / 2;
-      if (fitsAt(mid, box)) hi = mid; else lo = mid;
+    /* 자동 회전으로 조금 돌아간 각도에서도 잘리지 않도록, 이웃한 다섯 각도에서
+       필요한 거리 중 가장 먼 것을 고릅니다 */
+    var box = fitBox(), need = 0;
+    for (var ti = -2; ti <= 2; ti++) {
+      var th = HOME.theta + ti * 0.40;
+      var lo = 12, hi = 280;
+      for (var k = 0; k < 24; k++) {
+        var mid = (lo + hi) / 2;
+        if (fitsAt(mid, th, box)) hi = mid; else lo = mid;
+      }
+      if (hi > need) need = hi;
     }
-    HOME.radius = hi;
+    HOME.radius = need;
     if (!state.anim) {
       state.cam.theta = HOME.theta; state.cam.phi = HOME.phi;
       state.cam.radius = HOME.radius; state.cam.tx = HOME.tx; state.cam.ty = HOME.ty; state.cam.tz = HOME.tz;
@@ -1921,7 +1932,7 @@
 
     state.t += dt;
     stepAnim(now);
-    if (state.auto && !state.anim) state.cam.theta += dt * 0.075;
+    if (state.auto && !state.anim) state.cam.theta += dt * 0.052;
     applyCamera();
 
     /* 낮/밤 전환 */
