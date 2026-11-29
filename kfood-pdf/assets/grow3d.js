@@ -2938,11 +2938,16 @@
       return null;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    /* proper sRGB → linear workflow: colours stay saturated and shadows readable */
+    if (T.ColorManagement) {
+      if ('legacyMode' in T.ColorManagement) T.ColorManagement.legacyMode = false;
+      else if ('enabled' in T.ColorManagement) T.ColorManagement.enabled = true;
+    }
     if ('outputColorSpace' in renderer && T.SRGBColorSpace) renderer.outputColorSpace = T.SRGBColorSpace;
     else if (T.sRGBEncoding !== undefined) renderer.outputEncoding = T.sRGBEncoding;
     if (T.ACESFilmicToneMapping !== undefined) {
       renderer.toneMapping = T.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 0.86;
+      renderer.toneMappingExposure = 1.05;
     }
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -2968,14 +2973,14 @@
     } catch (e) { /* environment is a bonus, never a blocker */ }
 
     /* three-point studio light, soft and a little warm */
-    var hemi = new T.HemisphereLight(0xdfeefb, 0x6b5535, 0.78);
+    var hemi = new T.HemisphereLight(0xdfeefb, 0x6b5535, 1.05);
     scene.add(hemi);
-    var amb = new T.AmbientLight(0xffffff, 0.06);
+    var amb = new T.AmbientLight(0xffffff, 0.10);
     scene.add(amb);
-    var bounce = new T.DirectionalLight(0xcfd9ab, 0.24);
+    var bounce = new T.DirectionalLight(0xcfd9ab, 0.35);
     bounce.position.set(0.6, -2.0, 2.2);
     scene.add(bounce);
-    var keyL = new T.DirectionalLight(0xfff2d8, 1.05);
+    var keyL = new T.DirectionalLight(0xfff2d8, 2.10);
     keyL.position.set(-3.1, 5.0, 3.2);
     keyL.castShadow = true;
     keyL.shadow.mapSize.width = 1024; keyL.shadow.mapSize.height = 1024;
@@ -2985,10 +2990,10 @@
     keyL.shadow.normalBias = 0.022;
     keyL.shadow.radius = 2.2;
     scene.add(keyL);
-    var fillL = new T.DirectionalLight(0xcfe2ff, 0.45);
+    var fillL = new T.DirectionalLight(0xcfe2ff, 0.75);
     fillL.position.set(3.4, 2.2, -2.4);
     scene.add(fillL);
-    var rimL = new T.DirectionalLight(0xfff6e2, 0.35);
+    var rimL = new T.DirectionalLight(0xfff6e2, 0.55);
     rimL.position.set(0.6, 2.4, -4.0);
     scene.add(rimL);
     var sunLight = new T.PointLight(0xffe3a2, 0, 9);
@@ -3185,8 +3190,8 @@
 
       state.wet = Math.max(0, state.wet - dt * 0.16);
       state.sun = Math.max(0, state.sun - dt * 0.28);
-      keyL.intensity = 1.05 + 0.40 * state.sun;
-      hemi.intensity = 0.78 + 0.16 * state.sun;
+      keyL.intensity = 2.10 + 0.60 * state.sun;
+      hemi.intensity = 1.05 + 0.20 * state.sun;
       sunLight.intensity = 2.4 * state.sun;
       if (planter) {
         var dark = 1 - 0.26 * state.wet;
