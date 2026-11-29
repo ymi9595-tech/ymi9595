@@ -74,7 +74,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=34">
+<link rel="stylesheet" href="assets/style.css?v=35">
 <link rel="stylesheet" href="assets/map3d.css?v=13">
 </head>
 <body>
@@ -84,6 +84,14 @@
   <span class="cloud cl2"></span>
   <span class="cloud cl3"></span>
 </div>
+
+<nav class="countrybar" aria-label="나라 선택 · Choose a country">
+  <div class="cb-in">
+    <a class="cb-item" href="../korea-travel/" data-cb="kr"><span class="cb-flag" aria-hidden="true">🇰🇷</span><span class="cb-name" data-t="countryKR">한국</span></a>
+    <a class="cb-item is-on" href="./" data-cb="jp" aria-current="page"><span class="cb-flag" aria-hidden="true">🇯🇵</span><span class="cb-name" data-t="countryJP">일본</span></a>
+    <a class="cb-item" href="../singapore-travel/" data-cb="sg"><span class="cb-flag" aria-hidden="true">🇸🇬</span><span class="cb-name" data-t="countrySG">싱가포르</span></a>
+  </div>
+</nav>
 
 <button class="scrim" id="scrim" type="button" aria-label="메뉴 닫기" tabindex="-1" hidden></button>
 
@@ -112,7 +120,7 @@
     </button>
   </div>
 
-  <a class="side-country" href="../korea-travel/" data-country-link="korea-travel"></a>
+  <a class="side-country" href="../korea-travel/"><span aria-hidden="true">🇰🇷</span><span data-t="countryKR">한국</span><span class="ar" aria-hidden="true">→</span></a>
 
   <div class="side-body">
     <p class="side-hint" id="sideHint" data-t="sideHint">가고 싶은 곳을 누르면 하루 코스가 바로 열립니다.</p>
@@ -133,8 +141,6 @@
 </aside>
 
 <div class="wrap">
-  <div id="danbi-country-tabs" data-base="../" data-current="japan-travel"></div>
-
   <header class="top">
     <div class="top-in">
     <button class="navbtn" id="navBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="side">
@@ -322,18 +328,17 @@
 
 <div class="pwa-modal" id="pwaModal" role="dialog" aria-modal="true" aria-labelledby="pwaTitle" hidden></div>
 
-<script src="assets/data.js?v=5"></script>
+<script src="assets/data.js?v=6"></script>
 <script src="assets/themes.js?v=5"></script>
 <script src="assets/credits.js?v=5"></script>
 <script src="assets/practical.js?v=5"></script>
-<script src="assets/ui-ja-zh.js?v=5"></script>
+<script src="assets/ui-ja-zh.js?v=6"></script>
 <script src="assets/legal.js?v=5"></script>
 <script src="assets/klook.js?v=5"></script>
 <script src="assets/app.js?v=5"></script>
 <script src="assets/map3d-geo.js?v=5"></script>
 <script src="assets/map3d.js?v=5"></script>
 <script src="assets/pwa.js?v=5" defer></script>
-<script src="../country-tabs.js?v=1" defer></script>
 <script src="../danbi-guide-bar.js?v=3" defer></script>
 <script src="../amazon-picks.js?v=3" defer></script>
 </body>

@@ -477,9 +477,7 @@
       }
       if (hi > need) need = hi;
     }
-    var fr = camera.fov * Math.PI / 360;
-    var hw = 12.6, hd = 8.4;
-    HOME.radius = Math.max(hw / (Math.tan(fr) * camera.aspect), hd / Math.tan(fr)) * (narrow() ? 0.88 : 1.02);
+    HOME.radius = homeRadius();
     if (!state.anim) {
       state.cam.theta = HOME.theta; state.cam.phi = HOME.phi;
       state.cam.radius = HOME.radius; state.cam.tx = HOME.tx; state.cam.ty = HOME.ty; state.cam.tz = HOME.tz;
@@ -965,7 +963,7 @@
       var t = buildTerrain(main, dist, [103.596, 104.044, 1.216, 1.474], narrow() ? 168 : 250, narrow() ? 104 : 156,
         function (x, z) { return ridgeHeight(x, z); });
       world.main = t;
-      world.contour = buildContours(t, [0.14, 0.20, 0.28, 0.38, 0.50]);
+      world.contour = null;   /* 낮은 섬이라 등고선은 두지 않습니다 */
       var mainOut = offsetRing(main, 0.06);
       buildSkirt(mainOut, 0.070, -1.15);
       coastLine(mainOut, 0.115, 0xFFFBEE, 0.9);
@@ -1054,14 +1052,14 @@
     /* 마리나 베이 — 샌즈 세 기둥과 배 모양 전망대, 슈퍼트리, 플라이어 */
     marina: function (b, L) {
       /* 세 기둥 */
-      put(b, G.box(0.20, 0.92, 0.15), 0xE6E0EF, -0.40, 0.53, -0.03, 0, 0, -0.045);
-      put(b, G.box(0.20, 0.92, 0.15), 0xEFE9F6, 0.00, 0.53, -0.03);
-      put(b, G.box(0.20, 0.92, 0.15), 0xE6E0EF, 0.40, 0.53, -0.03, 0, 0, 0.045);
+      put(b, G.box(0.20, 0.92, 0.15), 0xD8CFE8, -0.40, 0.53, -0.03, 0, 0, -0.045);
+      put(b, G.box(0.20, 0.92, 0.15), 0xE2DAF0, 0.00, 0.53, -0.03);
+      put(b, G.box(0.20, 0.92, 0.15), 0xD8CFE8, 0.40, 0.53, -0.03, 0, 0, 0.045);
       /* 기둥 사이 유리 */
       put(b, G.box(0.16, 0.70, 0.02), 0x9FB8D8, -0.20, 0.44, 0.05);
       put(b, G.box(0.16, 0.70, 0.02), 0x9FB8D8, 0.20, 0.44, 0.05);
       /* 배 모양 스카이파크 */
-      put(b, G.box(1.18, 0.075, 0.26), 0xF7F4FA, 0, 1.005, -0.03);
+      put(b, G.box(1.24, 0.10, 0.30), 0xFFFFFF, 0, 1.02, -0.03);
       put(b, G.box(1.18, 0.028, 0.10), 0xBFE6DD, 0, 1.055, 0.035);
       put(b, G.box(0.94, 0.03, 0.30), 0xFFFFFF, 0, 1.062, -0.05);
       /* 로비 */
@@ -1432,10 +1430,16 @@
     };
   }
 
+  function homeRadius() {
+    var fr = camera.fov * Math.PI / 360;
+    var hw = 12.6, hd = 8.4;
+    return Math.max(hw / (Math.tan(fr) * camera.aspect), hd / Math.tan(fr)) * (narrow() ? 0.88 : 1.02);
+  }
+
   function homeTarget() {
     return {
       theta: HOME.theta, phi: HOME.phi,
-      radius: HOME.radius * (narrow() ? 1.04 : 1.0),
+      radius: homeRadius() * (narrow() ? 1.04 : 1.0),
       tx: HOME.tx, ty: HOME.ty, tz: HOME.tz
     };
   }
