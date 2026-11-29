@@ -1102,9 +1102,9 @@
 
     var skyTex = texture(256, 256, function (c, w, h) {
       var g = c.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#FFFDF4');
-      g.addColorStop(0.55, '#FFF0D6');
-      g.addColorStop(1, '#F4DCBA');
+      g.addColorStop(0, '#FFF3D6');
+      g.addColorStop(0.55, '#FBE4BE');
+      g.addColorStop(1, '#EFCFA2');
       c.fillStyle = g; c.fillRect(0, 0, w, h);
       for (var i = 0; i < 26; i++) {
         c.beginPath();
