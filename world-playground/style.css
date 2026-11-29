@@ -348,6 +348,8 @@ label.ctrl-title{margin-bottom:8px}
   transition:all .2s;
 }
 .q-opt:hover{border-color:rgba(255,126,95,.45);background:#FFFAF6;transform:translateX(2px)}
+.q-opt[disabled]{cursor:default;transform:none;opacity:1}
+.q-opt[disabled]:hover{transform:none}
 .q-opt .q-key{
   width:22px;height:22px;flex:none;border-radius:7px;display:grid;place-items:center;font-size:10.5px;font-weight:800;
   background:rgba(94,64,96,.07);color:var(--ink-2);
@@ -380,7 +382,7 @@ label.ctrl-title{margin-bottom:8px}
 /* --------------------------------------------------------------- memory */
 .mem-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:11.6px;color:var(--ink-2)}
 .mem-head b{color:var(--ink);font-size:13px}
-.mem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.mem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;max-width:620px}
 .mem-card{
   appearance:none;cursor:pointer;border:0;padding:0;aspect-ratio:1/1.12;border-radius:14px;position:relative;
   perspective:600px;background:transparent;
@@ -403,7 +405,7 @@ label.ctrl-title{margin-bottom:8px}
 }
 .mem-front small{font-size:8.4px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:800}
 .mem-front b{font-size:10.6px;line-height:1.2;letter-spacing:-.01em}
-.mem-front .mem-glyph{font-size:19px;line-height:1}
+.mem-front .mem-glyph{font-size:15px;line-height:1;letter-spacing:.08em;color:#B0879B;font-weight:800}
 .mem-card.is-done .mem-front{background:linear-gradient(150deg,#F2FBF7,#E2F6EF);border-color:rgba(46,196,182,.5)}
 .mem-card.is-done{pointer-events:none}
 .mem-card.is-done .mem-inner{transform:rotateY(180deg)}

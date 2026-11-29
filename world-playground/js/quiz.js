@@ -287,7 +287,7 @@
         '<span class="mem-inner"><span class="mem-face mem-back">?</span>' +
         '<span class="mem-face mem-front">' +
         '<small>' + (c.side === 'c' ? (WP.lang === 'ko' ? '나라' : 'country') : (WP.lang === 'ko' ? '랜드마크' : 'landmark')) + '</small>' +
-        '<span class="mem-glyph">' + (c.side === 'c' ? '🏳' : '✦') + '</span>' +
+        '<span class="mem-glyph">' + (c.side === 'c' ? WP.esc(c.code.replace('GB-SCT', 'SCT')) : '✦') + '</span>' +
         '<b>' + WP.esc(c.text) + '</b></span></span></button>';
     }).join('');
 
