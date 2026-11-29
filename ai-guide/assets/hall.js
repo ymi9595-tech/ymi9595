@@ -482,7 +482,7 @@
     if ('outputEncoding' in renderer && THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
     if (THREE.ACESFilmicToneMapping) {
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 0.95;
+      renderer.toneMappingExposure = 1.0;
     }
     if (renderer.shadowMap) {
       renderer.shadowMap.enabled = true;
@@ -645,9 +645,9 @@
     }, 2.4, 2.4);
 
     var wallTex = texture(512, 512, function (c, w, h) {
-      c.fillStyle = '#F1DDC7'; c.fillRect(0, 0, w, h);
+      c.fillStyle = '#EBD2B6'; c.fillRect(0, 0, w, h);
       for (var x = 0; x < w; x += 36) {
-        c.fillStyle = 'rgba(219,181,146,0.32)';
+        c.fillStyle = 'rgba(206,164,126,0.40)';
         c.fillRect(x + 22, 0, 14, h);
       }
       for (var y = 18; y < h; y += 36) {
@@ -721,7 +721,7 @@
     var tv = { az: HOME.az, pol: HOME.pol, dist: HOME.dist };
 
     scene.add(new THREE.HemisphereLight(0xFFF3E4, 0xD2AE8A, 0.34));
-    var sun = new THREE.DirectionalLight(0xFFDDA6, 1.55);
+    var sun = new THREE.DirectionalLight(0xFFD9A0, 1.12);
     sun.position.set(4.4, 5.6, 3.6);
     try {
       sun.castShadow = true;
@@ -1117,9 +1117,9 @@
     });
 
     var marbleTex = texture(64, 256, function (c, w, h) {
-      c.fillStyle = '#F7EBDC'; c.fillRect(0, 0, w, h);
+      c.fillStyle = '#F0DFC6'; c.fillRect(0, 0, w, h);
       for (var x = 0; x < w; x += 8) {
-        c.fillStyle = x % 16 ? 'rgba(226,203,178,0.30)' : 'rgba(255,252,244,0.45)';
+        c.fillStyle = x % 16 ? 'rgba(210,183,151,0.34)' : 'rgba(255,250,238,0.42)';
         c.fillRect(x, 0, 4, h);
       }
     }, 4, 1);
@@ -1164,6 +1164,7 @@
       }
     }
 
+    var curtainMat = mat(0xE9A88F, { roughness: 0.94 });
     function makeWindow(g, w, straight, sill, withCurtain) {
       var r = w / 2;
       var zz = 0.02;
@@ -1190,7 +1191,7 @@
           cg.position.set(s * (w / 2 + 0.17), sill + 0.62, zz + 0.12);
           cg.rotation.z = s * 0.02;
           for (var i = 0; i < 3; i++) {
-            bx(cg, 0.072, 1.24 - i * 0.04, 0.05, MAT.blush, s * (i * 0.062), 0, 0);
+            bx(cg, 0.072, 1.24 - i * 0.04, 0.05, curtainMat, s * (i * 0.062), 0, 0);
           }
           g.add(cg);
         });
