@@ -2103,7 +2103,7 @@
   var SPECS = [];
 
   function crop(id, tex, make, sc) {
-    SPECS.push({ id: id, tex: tex, make: make, sc: sc || 0.90 });
+    SPECS.push({ id: id, tex: tex, make: make, sc: sc || 0.84 });
   }
 
   /* common palettes */
@@ -2138,11 +2138,11 @@
       /* the tight young heart: small, closed, same green as the leaf */
       heart: { r: 0.055, h: 0.10, y: 0.02, n: 6, len: 0.13, color: '#a8c47c', a: 0.62, b: 0.97, seed: 315 },
       rings: [
-        { n: 9, len: 0.52, tilt: 1.24, tiltJit: 0.10, dist: 0.045, petiole: 0.07, cup: 0.26, arch: 0.10 },
-        { n: 8, len: 0.46, tilt: 0.98, tiltJit: 0.10, dist: 0.034, petiole: 0.06, y: 0.016, cup: 0.32, arch: 0.16 },
-        { n: 8, len: 0.40, tilt: 0.62, tiltJit: 0.12, dist: 0.024, petiole: 0.05, y: 0.038, cup: 0.40, arch: 0.20 },
-        { n: 7, len: 0.30, tilt: 0.28, tiltJit: 0.10, dist: 0.016, petiole: 0.04, y: 0.058, cup: 0.46, arch: 0.20 },
-        { n: 7, len: 0.22, tilt: 0.16, tiltJit: 0.06, dist: 0.012, petiole: 0.02, y: 0.070, cup: 0.52, arch: 0.24 }
+        { n: 10, len: 0.40, tilt: 1.22, tiltJit: 0.12, dist: 0.040, petiole: 0.06, cup: 0.30, arch: 0.08 },
+        { n: 10, len: 0.35, tilt: 0.96, tiltJit: 0.12, dist: 0.030, petiole: 0.05, y: 0.014, cup: 0.36, arch: 0.12 },
+        { n: 9, len: 0.30, tilt: 0.62, tiltJit: 0.14, dist: 0.022, petiole: 0.04, y: 0.032, cup: 0.44, arch: 0.16 },
+        { n: 8, len: 0.24, tilt: 0.30, tiltJit: 0.10, dist: 0.014, petiole: 0.03, y: 0.050, cup: 0.50, arch: 0.18 },
+        { n: 7, len: 0.17, tilt: 0.16, tiltJit: 0.06, dist: 0.010, petiole: 0.02, y: 0.062, cup: 0.54, arch: 0.20 }
       ]
     });
   });
