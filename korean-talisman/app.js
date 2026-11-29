@@ -1293,11 +1293,11 @@
     c.save();
     c.translate(W / 2, 300);
     c.strokeStyle = foilGrad;
-    c.globalAlpha = 0.5;
-    c.lineWidth = 1.2;
+    c.globalAlpha = 0.7;
+    c.lineWidth = 1.3;
     c.beginPath(); c.arc(0, 0, 82, 0, 6.2832); c.stroke();
-    c.globalAlpha = 0.72;
-    c.lineWidth = 1.9;
+    c.globalAlpha = 0.92;
+    c.lineWidth = 2.1;
     c.save();
     c.beginPath(); c.arc(0, 0, 78, 0, 6.2832); c.clip();
     (MOTIF[type.motif] || MOTIF.pouch)(c, 72);

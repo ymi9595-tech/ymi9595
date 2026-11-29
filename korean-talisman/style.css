@@ -302,9 +302,10 @@ textarea{resize:vertical;min-height:64px;line-height:1.6}
   @page{size:A4;margin:10mm}
   body{background:#fff !important}
   body::before{display:none}
-  .shell,.foot,#danbi-guide-bar,.toast{display:none !important}
+  .shell,.foot,#danbi-guide-bar,.toast,.dbn-bar,.dbn-toast,.dbn-sheet,.dbn-welcome{display:none !important}
   #printArea{display:block !important}
-  .sheet{page-break-after:always;width:190mm}
+  .sheet{page-break-after:always;width:190mm;height:277mm;
+    display:flex;flex-direction:column;justify-content:center}
   .sheet:last-child{page-break-after:auto}
   .sheet-cap{
     height:6mm;font-size:7pt;letter-spacing:.02em;color:#555;
