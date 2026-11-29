@@ -12,7 +12,7 @@ const THEMES = [
 {
   id: 'onsen', emoji: '♨️', tint: '#9BD3C4',
   name: { ko: '온천 · 료칸 힐링', ja: '温泉・旅館でひと休み', zh: '温泉与旅馆疗愈', en: 'Hot springs & ryokan' },
-  sub: { ko: '하루를 내려놓는 물과 온도', ja: '一日を降りる水と気温', zh: '一天的水和温度', en: 'A day given to water and warmth' },
+  sub: { ko: '하루를 내려놓는 물과 온도', ja: '一日をゆだねる湯と温度', zh: '把一天交给水和温度', en: 'A day given to water and warmth' },
   tag: { ko: '노천탕 · 료칸 · 계곡', ja: '露天風呂・旅館・渓谷', zh: '露天温泉·旅馆·溪谷', en: 'Open-air baths, ryokan, a gorge' },
   intro: {
     ko: '신주쿠에서 85분이면 하코네입니다. 로망스카를 타고 올라가 낮에는 호수와 화산 계곡을 보고, 오후에는 노천탕에 들어가고, 저녁은 료칸에서 나온 요리를 먹습니다. 짐은 역 보관함에 맡기고 수건과 세면도구만 챙기세요.', ja: '新宿から85分なら箱根です。ロマンスカに乗り、日中は湖と火山渓谷を見て、午後には露天風呂に入り、夕方は旅館からの料理を食べます。荷物は駅の保管箱に預け、タオルとバスアメニティだけを手に入れてください。', zh: '箱根距新宿85分钟车程。白天坐浪漫特快上去看看湖泊和火山谷，下午泡露天浴池，晚上吃旅馆的食物。将行李寄存在车站储物柜中，只需携带毛巾和洗漱用品即可。',
@@ -45,9 +45,9 @@ const THEMES = [
       { phase: 'evening', time: '17:30', name: { ko: '료칸 저녁', ja: '旅館の夜', zh: '旅馆晚餐', en: 'Ryokan dinner' }, q: '하코네유모토 료칸', move: { ko: '도보', ja: '歩く', zh: '步行', en: 'On foot' },
         desc: { ko: '당일 이용이 가능한 료칸에서 가이세키를 먹습니다. 예약할 때 당일 식사 가능 여부를 꼭 확인하세요.', ja: '当日利用可能な旅館で懐石を食べます。予約時に当日の食事可否を必ずご確認ください。', zh: '我们在可以当日使用的旅馆吃怀石料理。预订时，请务必查看当日餐食的供应情况。', en: 'A kaiseki dinner at a ryokan that takes day guests — confirm that when you book.', photo: 'th-onsen-p2' } },
       { phase: 'return', time: '19:40', name: { ko: '하코네유모토역', ja: '箱根湯本駅', zh: '箱根汤本站', en: 'Hakone-Yumoto Station' }, q: '하코네유모토역', move: { ko: '도보 약 10분', ja: '徒歩約10分', zh: '步行约10分钟', en: 'Walk, about 10 min' },
-        desc: { ko: '신주쿠행 로망스카의 막차는 20시 전후입니다. 표는 아침에 돌아오는 시간으로 미리 사 두세요.', ja: '新宿行きロマンスカの終車は20時前後です。テーブルは朝に戻る時間で事前に購入してください。', zh: '开往新宿的末班车浪漫特快列车运行时间为20:00左右。提前购买早上返回时间的车票。', en: 'The last Romancecar to Shinjuku leaves around eight — buy the return with a time in the morning.' } },
+        desc: { ko: '신주쿠행 로망스카의 막차는 20시 전후입니다. 표는 아침에 돌아오는 시간으로 미리 사 두세요.', ja: '新宿行きロマンスカーの終電は20時前後です。切符は朝のうちに復路の時間で買っておいてください。', zh: '回新宿的浪漫特快末班车在20点左右。回程票请在早上就按时间买好。', en: 'The last Romancecar to Shinjuku leaves around eight — buy the return with a time in the morning.' } },
       { phase: 'return', time: '21:10', name: { ko: '신주쿠역', ja: '新宿駅', zh: '新宿站', en: 'Shinjuku Station' }, q: '신주쿠역', move: { ko: '전철 약 85분', ja: '電車約85分', zh: '火车约。 85分钟', en: 'Train, about 85 min' },
-        desc: { ko: '도착하면 바로 지하철로 갈아탈 수 있습니다. 온천 뒤라 발이 가볍습니다.', ja: '到着時にすぐに地下鉄に乗り換えることができます。温泉裏の足が軽いです。', zh: '当您到达后，您可以立即转乘地铁。泡完温泉后，我的脚感觉很轻。', en: 'The subway is right there when you arrive, and after a bath your feet are light.' } }
+        desc: { ko: '도착하면 바로 지하철로 갈아탈 수 있습니다. 온천 뒤라 발이 가볍습니다.', ja: '着けばすぐ地下鉄に乗り換えられます。温泉のあとは足が軽いです。', zh: '到站就能直接换地铁。泡过温泉，脚步都轻了。', en: 'The subway is right there when you arrive, and after a bath your feet are light.' } }
     ]
   },
   conds: [
@@ -59,7 +59,7 @@ const THEMES = [
     { name: { ko: '하코네 유모토', ja: '箱根湯本', zh: '箱根汤本', en: 'Hakone Yumoto' }, region: 'kanto', q: '하코네유모토', note: { ko: '가장 가까운 온천 마을. 당일치기 손님을 받는 곳이 많습니다.', ja: '最寄りの温泉街。日帰り客を受ける場所が多いです。', zh: '最近的温泉小镇。有很多地方接受一日游的客人。', en: 'The closest onsen town, with plenty of day-use baths.' } },
     { name: { ko: '오와쿠다니', ja: '大涌谷', zh: '大涌谷', en: 'Owakudani' }, region: 'kanto', q: '오와쿠다니', note: { ko: '화산 연기와 검은 달걀. 로프웨이로 올라갑니다.', ja: '火山の煙と黒い卵。ロープウェイに登ります。', zh: '火山烟雾和黑蛋。乘索道上去。', en: 'Volcanic steam and black eggs, reached by ropeway.' } },
     { name: { ko: '아시노코 호수', ja: '芦ノ湖', zh: '芦之湖', en: 'Lake Ashi' }, region: 'kanto', q: '아시노코', note: { ko: '물 위의 도리이와 유람선. 맑은 날 후지산.', ja: '水上の鳥居とクルーズ船。晴れた日の富士山。', zh: '鸟居门和水面上的游船。晴天的富士山。', en: 'A torii in the water, sightseeing boats and, on clear days, Fuji.' } },
-    { name: { ko: '센고쿠하라', ja: '仙石原', zh: '仙石原', en: 'Sengokuhara' }, region: 'kanto', q: '센고쿠하라', note: { ko: '가을 억새밭이 은빛으로 물드는 고원.', ja: '秋のススメ畑が銀色に染まる高原。', zh: '秋天，紫芒田变成银色的高原。', en: 'A plateau of silver pampas grass in autumn.' } },
+    { name: { ko: '센고쿠하라', ja: '仙石原', zh: '仙石原', en: 'Sengokuhara' }, region: 'kanto', q: '센고쿠하라', note: { ko: '가을 억새밭이 은빛으로 물드는 고원.', ja: '秋にはススキ野原が銀色に染まる高原。', zh: '秋天芒草把高原染成银色的地方。', en: 'A plateau of silver pampas grass in autumn.' } },
     { name: { ko: '아타미', ja: '熱海', zh: '热海', en: 'Atami' }, region: 'kanto', q: '아타미 온천', note: { ko: '도쿄에서 신칸센 40분, 바다를 보는 온천.', ja: '東京から新幹線40分、海を見る温泉。', zh: '从东京乘坐新干线40分钟，可欣赏海景的温泉。', en: 'Forty minutes from Tokyo by Shinkansen, with baths over the sea.' } },
     { name: { ko: '이즈 온천', ja: '伊豆温泉', zh: '伊豆温泉', en: 'Izu hot springs' }, region: 'kanto', q: '이즈 온천', note: { ko: '바다와 산을 함께 끼고 도는 온천 마을들.', ja: '海と山を一緒に挟んで回る温泉街。', zh: '依山傍海的温泉村。', en: 'Onsen towns between the mountains and the sea.' } },
     { name: { ko: '기노사키 온천', ja: '城崎温泉', zh: '城崎温泉', en: 'Kinosaki Onsen' }, region: 'kansai', q: '기노사키 온천', note: { ko: '유카타를 입고 다리 일곱 개를 건너며 일곱 탕을 도는 마을.', ja: '浴衣を着て橋七本を渡り、七湯を回る町。', zh: '可以穿浴衣、跨七座桥、绕七个浴场的村庄。', en: 'Seven baths across seven canals, walked in a yukata.' } },
