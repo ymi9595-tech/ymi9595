@@ -666,8 +666,8 @@
       var cx = w / 2, cy = h / 2;
       c.clearRect(0, 0, w, h);
       c.beginPath(); c.arc(cx, cy, 500, 0, Math.PI * 2);
-      c.fillStyle = '#F6DCC4'; c.fill();
-      c.lineWidth = 26; c.strokeStyle = '#E9A583'; c.stroke();
+      c.fillStyle = '#F3D2B4'; c.fill();
+      c.lineWidth = 26; c.strokeStyle = '#DE8F6B'; c.stroke();
       c.beginPath(); c.arc(cx, cy, 430, 0, Math.PI * 2);
       c.lineWidth = 10; c.strokeStyle = 'rgba(214,127,95,0.55)'; c.stroke();
       c.beginPath(); c.arc(cx, cy, 372, 0, Math.PI * 2);
@@ -716,7 +716,7 @@
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(44, 1, 0.1, 80);
     var target = new THREE.Vector3(0, 0.78, 0);
-    var HOME = { az: 0.06, pol: 1.27, dist: 8.9 };
+    var HOME = { az: 0.06, pol: 1.27, dist: 8.35 };
     var view = { az: HOME.az, pol: HOME.pol, dist: HOME.dist };
     var tv = { az: HOME.az, pol: HOME.pol, dist: HOME.dist };
 
@@ -1919,7 +1919,7 @@
       var bm = new THREE.SpriteMaterial({ map: badgeTex(i + 1), transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
       M.push(bm);
       var badge = new THREE.Sprite(bm);
-      badge.scale.set(0.3, 0.3, 1);
+      badge.scale.set(0.33, 0.33, 1);
       badge.position.set(g.position.x, def.y, g.position.z);
       badge.renderOrder = 9;
       scene.add(badge);
@@ -1953,9 +1953,9 @@
     belly.position.set(0, 0.46, 0.235);
     botBody.add(belly);
 
-    var scarf = new THREE.Mesh(TO(0.437, 0.05, 10, 34), mat(0xF0997B, { roughness: 0.88 }));
+    var scarf = new THREE.Mesh(TO(0.432, 0.043, 10, 34), mat(0xF0997B, { roughness: 0.88 }));
     scarf.rotation.x = Math.PI / 2;
-    scarf.position.set(0, 0.40, 0.005);
+    scarf.position.set(0, 0.44, 0.005);
     botBody.add(scarf);
     var knot = new THREE.Mesh(B(0.1, 0.12, 0.06), mat(0xF0997B, { roughness: 0.88 }));
     knot.position.set(0.06, 0.33, 0.4);
@@ -2415,7 +2415,7 @@
           p.halo.material.opacity += ((p.sel ? 0.34 : (p.hover ? 0.2 : 0)) - p.halo.material.opacity) * Math.min(1, dt * 6);
           p.ring.scale.setScalar(0.86);
         }
-        var bs = lit ? 0.37 : 0.3;
+        var bs = lit ? 0.4 : 0.33;
         p.badge.scale.x += (bs - p.badge.scale.x) * Math.min(1, dt * 9);
         p.badge.scale.y = p.badge.scale.x;
         p.badge.position.y = p.baseY + Math.sin(tsec * 1.3 + i) * 0.018;
