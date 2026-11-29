@@ -772,8 +772,8 @@
     /* soil surface: a low mound and crumbs */
     var R = rng(root ? 401 : 307), i;
     /* a shallow crest of loose soil at the planting point */
-    var crest = new T.Mesh(ellip(root ? 0.30 : 0.34, 1.0, 0.10, 0.8, 20, 10), soilM2);
-    crest.position.set(0, -0.012, root ? zSection + 0.03 : 0);
+    var crest = new T.Mesh(ellip(root ? 0.30 : 0.34, 1.0, 0.12, 0.8, 20, 10), soilM);
+    crest.position.set(0, -0.028, root ? zSection + 0.03 : 0);
     g.add(crest);
     var crumbs = new T.Group();
     var cN = 40;
@@ -840,7 +840,7 @@
       W: W, D: D, H: H,
       surface: root ? zSection + 0.035 : 0,
       zCut: root ? zSection + 0.035 : 0,
-      plateAt: [-W / 2 + 0.26, -D / 2 + 0.20],
+      plateAt: [W / 2 - 0.30, -D / 2 + 0.18],
       soilTop: 0
     };
   }
@@ -2061,11 +2061,11 @@
   /* ---------------------------------------------------------- 1. 상추 */
   crop('lettuce', P.lightGreen, function (map) {
     return rosette({
-      seed: 31, n: 20, map: map, len: 0.60, lenMin: 0.22, lenPow: 0.85, asp: 1.10,
-      shape: 'spoon', cup: 0.34, fold: 0.08, droop: 0.26, und: 0.18, undF: 2.6, arch: 0.52,
-      wave: 0.18, waveF: 3, twist: 0.08, rib: 0.04, petiole: 0.13, pw: 0.016, pcolor: '#cfe2a8',
-      tiltOut: 1.26, tiltIn: 0.24, tiltPow: 1.0, dist: 0.05, dist0: 0.01, yStep: 0.024,
-      a0: 0.10, b0: 0.62, rough: 0.70
+      seed: 31, n: 20, map: map, len: 0.54, lenMin: 0.20, lenPow: 0.85, asp: 1.12,
+      shape: 'spoon', cup: 0.36, fold: 0.08, droop: 0.16, und: 0.20, undF: 2.8, arch: 0.30,
+      wave: 0.20, waveF: 3, twist: 0.08, rib: 0.04, petiole: 0.14, pw: 0.016, pcolor: '#cfe2a8',
+      tiltOut: 1.12, tiltIn: 0.22, tiltPow: 1.0, dist: 0.05, dist0: 0.01, yStep: 0.026,
+      a0: 0.10, b0: 0.62, rough: 0.72, y0: 0.03
     });
   });
 
@@ -3187,6 +3187,19 @@
     engine = createEngine();
     setTab('all');
     setCrop(0, true);
+    /* #crop=carrot&t=1 — a direct link to one crop and one growth point */
+    var h = {};
+    (location.hash || '').replace(/^#/, '').split('&').forEach(function (kv) {
+      var p2 = kv.split('=');
+      if (p2[0]) h[decodeURIComponent(p2[0])] = decodeURIComponent(p2[1] || '');
+    });
+    if (h.crop) {
+      for (var i = 0; i < CROPS.length; i++) if (CROPS[i].id === h.crop) { setCrop(i, true); break; }
+    }
+    if (h.t != null && h.t !== '') {
+      state.t = clamp(parseFloat(h.t), 0, 1);
+      render();
+    }
     if (engine) engine.setT(state.t);
     window.__g3ready = true;
   }
