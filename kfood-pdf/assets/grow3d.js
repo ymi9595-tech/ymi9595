@@ -34,7 +34,6 @@
     if (k >= 0) c.lerp(new T.Color(0xffffff), k); else c.lerp(new T.Color(0x000000), -k);
     return '#' + c.getHexString();
   }
-  function hsl(h, s, l) { return '#' + new T.Color().setHSL(h, s, l).getHexString(); }
 
   /* --------------------------------------------------------- textures */
   var TEX = {};
@@ -49,30 +48,30 @@
     return t;
   }
 
-  /* A leaf map: base→tip gradient, mottling, a rib down the middle and
-     lateral veins that branch off it. s runs base(0)→tip(1) bottom→top. */
+  /* A leaf map: base→tip gradient, soft mottling, a midrib and lateral
+     veins. s runs base(0)→tip(1); the image is drawn base at the bottom. */
   function leafTexture(key, o) {
     if (TEX[key]) return TEX[key];
-    var W = o.w || 160, H = o.h || 320;
+    var W = o.w || 176, H = o.h || 352;
     var c = cv2(W, H), x = c.getContext('2d');
     var R = rng(o.seed || 7);
     var g = x.createLinearGradient(0, H, 0, 0);
-    g.addColorStop(0, o.base); g.addColorStop(0.42, o.mid || o.base); g.addColorStop(1, o.tip || o.mid || o.base);
+    g.addColorStop(0, o.base); g.addColorStop(0.35, o.mid || o.base); g.addColorStop(1, o.tip || o.mid || o.base);
     x.fillStyle = g; x.fillRect(0, 0, W, H);
 
-    /* soft blotches: the uneven green of a real leaf */
+    /* soft blotches — uneven green, not camouflage */
     var i, a, rr, px, py;
-    for (i = 0; i < 46; i++) {
-      px = R() * W; py = R() * H; rr = 6 + R() * 26;
-      a = 0.020 + R() * 0.045;
-      x.fillStyle = (R() > 0.45 ? 'rgba(255,255,235,' : 'rgba(20,48,18,') + a.toFixed(3) + ')';
+    for (i = 0; i < 34; i++) {
+      px = R() * W; py = R() * H; rr = 8 + R() * 34;
+      a = 0.010 + R() * 0.024;
+      x.fillStyle = (R() > 0.5 ? 'rgba(255,255,225,' : 'rgba(22,52,20,') + a.toFixed(3) + ')';
       x.beginPath(); x.ellipse(px, py, rr, rr * (0.5 + R() * 0.9), R() * PI, 0, TAU); x.fill();
     }
-    /* faint sheen band just off the midrib */
-    var sh = x.createLinearGradient(W * 0.3, 0, W * 0.7, 0);
-    sh.addColorStop(0, 'rgba(255,255,240,0)');
-    sh.addColorStop(0.5, 'rgba(255,255,235,' + (o.sheen == null ? 0.07 : o.sheen) + ')');
-    sh.addColorStop(1, 'rgba(255,255,240,0)');
+    /* sheen along the midrib */
+    var sh = x.createLinearGradient(W * 0.22, 0, W * 0.78, 0);
+    sh.addColorStop(0, 'rgba(255,255,238,0)');
+    sh.addColorStop(0.5, 'rgba(255,255,232,' + (o.sheen == null ? 0.08 : o.sheen) + ')');
+    sh.addColorStop(1, 'rgba(255,255,238,0)');
     x.fillStyle = sh; x.fillRect(0, 0, W, H);
 
     /* lateral veins */
@@ -80,20 +79,19 @@
     var cx = W / 2, vc = o.vein || 'rgba(232,244,214,0.30)';
     x.lineCap = 'round';
     for (i = 0; i < n; i++) {
-      var s0 = 0.06 + (i / n) * 0.86;
+      var s0 = 0.05 + (i / n) * 0.90;
       var y0 = H * (1 - s0);
-      var len = W * (0.30 + 0.16 * Math.sin(PI * s0));
-      var lift = H * (0.10 + 0.12 * (1 - s0));
+      var len = W * (0.30 + 0.18 * Math.sin(PI * s0));
+      var lift = H * (0.09 + 0.13 * (1 - s0));
       [1, -1].forEach(function (sgn) {
         x.beginPath();
         x.moveTo(cx, y0);
-        x.quadraticCurveTo(cx + sgn * len * 0.55, y0 - lift * 0.30, cx + sgn * len, y0 - lift);
-        x.strokeStyle = vc; x.lineWidth = (o.veinW || 1.15) * (1 - 0.45 * s0); x.stroke();
-        /* one fork per vein, thinner */
+        x.quadraticCurveTo(cx + sgn * len * 0.55, y0 - lift * 0.28, cx + sgn * len, y0 - lift);
+        x.strokeStyle = vc; x.lineWidth = (o.veinW || 1.1) * (1 - 0.45 * s0); x.stroke();
         x.beginPath();
-        x.moveTo(cx + sgn * len * 0.45, y0 - lift * 0.30);
-        x.quadraticCurveTo(cx + sgn * len * 0.7, y0 - lift * 0.75, cx + sgn * len * 0.9, y0 - lift * 1.05);
-        x.lineWidth = 0.7; x.stroke();
+        x.moveTo(cx + sgn * len * 0.45, y0 - lift * 0.28);
+        x.quadraticCurveTo(cx + sgn * len * 0.72, y0 - lift * 0.72, cx + sgn * len * 0.92, y0 - lift * 1.02);
+        x.lineWidth = 0.6; x.stroke();
       });
     }
     /* midrib — white in cabbage, red in chard, pale in lettuce */
@@ -101,56 +99,62 @@
       var ribW = o.ribW == null ? 0.055 : o.ribW;
       var fade = o.ribFade == null ? 0.62 : o.ribFade;
       var rg = x.createLinearGradient(0, H, 0, H * (1 - fade));
-      rg.addColorStop(0, o.rib); rg.addColorStop(0.72, o.rib); rg.addColorStop(1, 'rgba(255,255,255,0)');
+      rg.addColorStop(0, o.rib); rg.addColorStop(0.75, o.rib); rg.addColorStop(1, 'rgba(255,255,255,0)');
       x.fillStyle = rg;
       x.beginPath();
-      x.moveTo(cx - W * ribW * 1.5, H);
-      x.quadraticCurveTo(cx - W * ribW * 0.9, H * (1 - fade * 0.55), cx - W * 0.004, H * (1 - fade));
+      x.moveTo(cx - W * ribW * 1.6, H);
+      x.quadraticCurveTo(cx - W * ribW * 0.95, H * (1 - fade * 0.55), cx - W * 0.004, H * (1 - fade));
       x.lineTo(cx + W * 0.004, H * (1 - fade));
-      x.quadraticCurveTo(cx + W * ribW * 0.9, H * (1 - fade * 0.55), cx + W * ribW * 1.5, H);
+      x.quadraticCurveTo(cx + W * ribW * 0.95, H * (1 - fade * 0.55), cx + W * ribW * 1.6, H);
       x.closePath(); x.fill();
-      /* midrib shadow line and highlight */
-      x.strokeStyle = 'rgba(120,140,90,0.20)'; x.lineWidth = 1.2;
-      x.beginPath(); x.moveTo(cx - W * ribW * 1.45, H * 0.99); x.quadraticCurveTo(cx - W * ribW, H * (1 - fade * 0.55), cx - 1, H * (1 - fade)); x.stroke();
-      x.strokeStyle = 'rgba(255,255,255,0.30)';
+      x.strokeStyle = 'rgba(120,140,90,0.20)'; x.lineWidth = 1.3;
+      x.beginPath(); x.moveTo(cx - W * ribW * 1.5, H * 0.99); x.quadraticCurveTo(cx - W * ribW, H * (1 - fade * 0.55), cx - 1, H * (1 - fade)); x.stroke();
+      x.strokeStyle = 'rgba(255,255,255,0.32)';
       x.beginPath(); x.moveTo(cx + 1, H * 0.99); x.quadraticCurveTo(cx + W * ribW * 0.8, H * (1 - fade * 0.55), cx + 1, H * (1 - fade)); x.stroke();
     } else {
-      x.strokeStyle = vc; x.lineWidth = 1.5;
-      x.beginPath(); x.moveTo(cx, H); x.lineTo(cx, H * 0.06); x.stroke();
+      x.strokeStyle = vc; x.lineWidth = 1.6;
+      x.beginPath(); x.moveTo(cx, H); x.lineTo(cx, H * 0.05); x.stroke();
     }
-    /* darker rim so the margin reads as thicker tissue */
+    /* darker rim: thicker tissue at the margin */
     var rim = x.createLinearGradient(0, 0, W, 0);
-    rim.addColorStop(0, 'rgba(26,52,24,0.16)'); rim.addColorStop(0.06, 'rgba(26,52,24,0)');
-    rim.addColorStop(0.94, 'rgba(26,52,24,0)'); rim.addColorStop(1, 'rgba(26,52,24,0.16)');
+    rim.addColorStop(0, 'rgba(26,52,24,0.18)'); rim.addColorStop(0.07, 'rgba(26,52,24,0)');
+    rim.addColorStop(0.93, 'rgba(26,52,24,0)'); rim.addColorStop(1, 'rgba(26,52,24,0.18)');
     x.fillStyle = rim; x.fillRect(0, 0, W, H);
     TEX[key] = tex(c);
     return TEX[key];
   }
 
-  /* wood grain for the planter */
+  /* wood: honey boards with grain and seams */
   function woodTexture() {
     if (TEX.wood) return TEX.wood;
     var W = 512, H = 512, c = cv2(W, H), x = c.getContext('2d'), R = rng(31);
-    x.fillStyle = '#b3885a'; x.fillRect(0, 0, W, H);
-    var i, y, k;
-    for (y = 0; y < H; y += 2) {
-      var v = 0.5 + 0.5 * Math.sin(y * 0.09) * Math.sin(y * 0.013 + 1.2);
-      x.fillStyle = 'rgba(' + (120 + v * 40 | 0) + ',' + (88 + v * 30 | 0) + ',' + (56 + v * 20 | 0) + ',0.20)';
-      x.fillRect(0, y, W, 1.4);
+    var i, k;
+    var g = x.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#c69a68'); g.addColorStop(0.5, '#bb8d5c'); g.addColorStop(1, '#c99e6d');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    /* boards running horizontally */
+    for (var b = 0; b < 4; b++) {
+      var y0 = b * H / 4;
+      x.fillStyle = b % 2 ? 'rgba(255,236,200,0.05)' : 'rgba(90,58,30,0.05)';
+      x.fillRect(0, y0, W, H / 4);
+      x.fillStyle = 'rgba(92,60,32,0.30)';
+      x.fillRect(0, y0, W, 2.5);
+      x.fillStyle = 'rgba(255,238,206,0.16)';
+      x.fillRect(0, y0 + 3, W, 1.2);
     }
-    for (i = 0; i < 46; i++) {
-      var gx = R() * W, gy = R() * H, len = 60 + R() * 260;
+    for (i = 0; i < 150; i++) {
+      var gx = R() * W, gy = R() * H, len = 90 + R() * 300;
       x.beginPath();
       x.moveTo(gx, gy);
-      x.bezierCurveTo(gx + 12, gy + len * 0.3, gx - 10, gy + len * 0.7, gx + 4, gy + len);
-      x.strokeStyle = 'rgba(' + (86 + R() * 30 | 0) + ',' + (60 + R() * 20 | 0) + ',' + (36 + R() * 16 | 0) + ',' + (0.10 + R() * 0.18).toFixed(2) + ')';
-      x.lineWidth = 0.7 + R() * 1.8; x.stroke();
+      x.bezierCurveTo(gx + 10, gy + len * 0.3, gx - 9, gy + len * 0.7, gx + 3, gy + len);
+      x.strokeStyle = 'rgba(' + (112 + R() * 30 | 0) + ',' + (74 + R() * 22 | 0) + ',' + (44 + R() * 18 | 0) + ',' + (0.05 + R() * 0.13).toFixed(2) + ')';
+      x.lineWidth = 0.6 + R() * 1.6; x.stroke();
     }
-    for (i = 0; i < 5; i++) { /* knots */
+    for (i = 0; i < 4; i++) {
       var kx = R() * W, ky = R() * H;
-      for (k = 0; k < 7; k++) {
-        x.beginPath(); x.ellipse(kx, ky, 3 + k * 2.2, 2 + k * 1.5, 0.3, 0, TAU);
-        x.strokeStyle = 'rgba(92,64,38,0.16)'; x.lineWidth = 0.9; x.stroke();
+      for (k = 0; k < 6; k++) {
+        x.beginPath(); x.ellipse(kx, ky, 3 + k * 2.4, 2 + k * 1.6, 0.2, 0, TAU);
+        x.strokeStyle = 'rgba(96,64,36,0.14)'; x.lineWidth = 0.9; x.stroke();
       }
     }
     TEX.wood = tex(c, [1, 1]);
@@ -162,18 +166,18 @@
     var key = dark ? 'soil2' : 'soil';
     if (TEX[key]) return TEX[key];
     var W = 256, H = 256, c = cv2(W, H), x = c.getContext('2d'), R = rng(dark ? 77 : 43);
-    x.fillStyle = dark ? '#3b2718' : '#5b3f29'; x.fillRect(0, 0, W, H);
+    x.fillStyle = dark ? '#3d2917' : '#553a25'; x.fillRect(0, 0, W, H);
     var i;
-    for (i = 0; i < 900; i++) {
-      var px = R() * W, py = R() * H, rr = 0.6 + R() * 3.4;
+    for (i = 0; i < 820; i++) {
+      var px = R() * W, py = R() * H, rr = 0.6 + R() * 3.2;
       var t = R();
-      x.fillStyle = t > 0.62 ? 'rgba(126,94,62,' + (0.25 + R() * 0.45).toFixed(2) + ')'
-        : (t > 0.3 ? 'rgba(34,22,12,' + (0.3 + R() * 0.4).toFixed(2) + ')' : 'rgba(92,68,46,0.5)');
+      x.fillStyle = t > 0.62 ? 'rgba(132,100,66,' + (0.22 + R() * 0.40).toFixed(2) + ')'
+        : (t > 0.3 ? 'rgba(30,19,10,' + (0.28 + R() * 0.36).toFixed(2) + ')' : 'rgba(92,68,46,0.5)');
       x.beginPath(); x.arc(px, py, rr, 0, TAU); x.fill();
     }
-    for (i = 0; i < 26; i++) { /* small stones */
+    for (i = 0; i < 24; i++) {
       var sx = R() * W, sy = R() * H, sr = 1.6 + R() * 4;
-      x.fillStyle = 'rgba(' + (150 + R() * 40 | 0) + ',' + (140 + R() * 35 | 0) + ',' + (120 + R() * 30 | 0) + ',0.55)';
+      x.fillStyle = 'rgba(' + (152 + R() * 40 | 0) + ',' + (142 + R() * 35 | 0) + ',' + (122 + R() * 30 | 0) + ',0.5)';
       x.beginPath(); x.ellipse(sx, sy, sr, sr * 0.75, R() * PI, 0, TAU); x.fill();
     }
     TEX[key] = tex(c, [1, 1]);
@@ -185,7 +189,7 @@
   function smat(color, o) {
     o = o || {};
     var key = color + '|' + (o.rough || '') + '|' + (o.map ? o.map.uuid : '') + '|' + (o.side || '') + '|' +
-      (o.metal || '') + '|' + (o.flat ? 1 : 0) + '|' + (o.emiss || '');
+      (o.metal || '') + '|' + (o.flat ? 1 : 0) + '|' + (o.emiss || '') + '|' + (o.opacity || '');
     if (MATS[key]) return MATS[key];
     var p = {
       color: color, roughness: o.rough == null ? 0.86 : o.rough, metalness: o.metal || 0,
@@ -196,6 +200,20 @@
     if (o.transparent) { p.transparent = true; p.opacity = o.opacity == null ? 1 : o.opacity; }
     MATS[key] = new T.MeshStandardMaterial(p);
     return MATS[key];
+  }
+
+  /* three leaf tints per species: shade variation across a plant */
+  var LEAFSET = {};
+  function leafSet(map, rough) {
+    var k = map ? map.uuid : 'flat';
+    if (LEAFSET[k]) return LEAFSET[k];
+    var r = rough == null ? 0.62 : rough;
+    LEAFSET[k] = [
+      new T.MeshStandardMaterial({ map: map, color: '#ffffff', roughness: r, side: T.DoubleSide }),
+      new T.MeshStandardMaterial({ map: map, color: '#dbe6cf', roughness: r + 0.04, side: T.DoubleSide }),
+      new T.MeshStandardMaterial({ map: map, color: '#f2f6e6', roughness: r - 0.03, side: T.DoubleSide })
+    ];
+    return LEAFSET[k];
   }
   function leafMat(color, map, rough) { return smat(color, { map: map, rough: rough == null ? 0.66 : rough, side: T.DoubleSide }); }
 
@@ -213,8 +231,7 @@
   }
   function sph(r, mat, sx, sy, sz, ws, hs) { return new T.Mesh(ellip(r, sx, sy, sz, ws, hs), mat); }
 
-  /* Tube along a polyline, with tapered radius and proper frames.
-     uv v runs along the tube, u around it. */
+  /* Tube along a polyline, tapered, with parallel-transported frames. */
   function tubeGeo(pts, r0, r1, radial, taperPow) {
     radial = radial || 6;
     var N = pts.length - 1, i, j;
@@ -229,7 +246,6 @@
         var ref = Math.abs(tan.y) > 0.94 ? new T.Vector3(1, 0, 0) : up;
         nrm.crossVectors(ref, tan).normalize();
       } else {
-        /* parallel transport */
         nrm.copy(prevN).sub(tan.clone().multiplyScalar(prevN.dot(tan))).normalize();
       }
       prevN = nrm.clone();
@@ -257,9 +273,7 @@
     return g;
   }
 
-  /* Build a polyline spine by walking an angle that bends from base to tip.
-     o.az: heading (radians, 0 = +Z), rad: how far it leans, len, steps,
-     bend: extra lean accumulated at the tip, curl: 0..1 s-curve */
+  /* polyline that leans out by `lean` and bends further by `bend` at the tip */
   function spine(o) {
     var n = o.steps || 12, pts = [], p = new T.Vector3(o.x || 0, o.y || 0, o.z || 0);
     var lean = o.lean == null ? 0 : o.lean;
@@ -272,7 +286,6 @@
       var ang = lean + bend * k * k;
       var step = (o.len || 1) / n;
       var d = new T.Vector3(horiz.x * Math.sin(ang), Math.cos(ang), horiz.z * Math.sin(ang));
-      if (o.side) d.add(new T.Vector3(Math.cos(dir), 0, -Math.sin(dir)).multiplyScalar(o.side * Math.sin(PI * k)));
       p.add(d.multiplyScalar(step));
     }
     return pts;
@@ -280,45 +293,57 @@
 
   /* ------------------------------------------------------ leaf blade */
   var SHAPES = {
-    /* relative half-width as a function of s (0 base → 1 tip) */
-    spoon: function (s) { return 0.50 * Math.pow(Math.sin(PI * Math.pow(s, 0.52)), 0.42) * (1 - 0.10 * s); },
-    round: function (s) { return 0.54 * Math.pow(Math.sin(PI * Math.pow(s, 0.46)), 0.40) * (1 - 0.06 * s); },
-    ovate: function (s) { return 0.42 * Math.pow(Math.sin(PI * Math.pow(s, 0.50)), 0.52); },
+    spoon: function (s) { return 0.52 * Math.pow(Math.sin(PI * Math.pow(s, 0.50)), 0.40) * (1 - 0.08 * s); },
+    round: function (s) { return 0.56 * Math.pow(Math.sin(PI * Math.pow(s, 0.45)), 0.38) * (1 - 0.05 * s); },
+    ovate: function (s) { return 0.42 * Math.pow(Math.sin(PI * Math.pow(s, 0.52)), 0.50); },
     lance: function (s) { return 0.26 * Math.pow(Math.sin(PI * Math.pow(s, 0.85)), 0.62); },
-    cordate: function (s) { return 0.56 * Math.pow(Math.sin(PI * Math.pow(s, 0.40)), 0.34) * (1 - 0.20 * s); },
+    cordate: function (s) { return 0.58 * Math.pow(Math.sin(PI * Math.pow(s, 0.38)), 0.32) * (1 - 0.22 * s); },
     strap: function (s) { return 0.10 * Math.pow(Math.sin(PI * Math.pow(s, 1.25)), 0.55) * (1 - 0.2 * s); },
-    blade: function (s) { return 0.085 * Math.pow(Math.sin(PI * Math.pow(s, 1.15)), 0.5); },
-    needle: function (s) { return 0.045 * Math.pow(Math.sin(PI * Math.pow(s, 1.0)), 0.5); },
-    heart: function (s) { return 0.60 * Math.pow(Math.sin(PI * Math.pow(s, 0.36)), 0.32) * (1 - 0.30 * s); },
-    pinna: function (s) { return 0.20 * Math.pow(Math.sin(PI * Math.pow(s, 0.55)), 0.55); }
+    pinna: function (s) { return 0.22 * Math.pow(Math.sin(PI * Math.pow(s, 0.55)), 0.52); },
+    heart: function (s) { return 0.62 * Math.pow(Math.sin(PI * Math.pow(s, 0.34)), 0.30) * (1 - 0.30 * s); }
   };
 
-  /* Leaf geometry. s along the blade, v across it. */
+  /* s along the blade, v across it. Curvature comes from four terms:
+     cup (spoon), fold (keel), droop (margin sagging at the tip) and
+     und (the wave that runs down the edge). */
   function leafGeo(o) {
-    var nu = o.nu || 18, nv = o.nv || 14;
+    var nu = o.nu || 20, nv = o.nv || 16;
     var shape = typeof o.shape === 'function' ? o.shape : SHAPES[o.shape || 'ovate'];
-    var key = 'LF|' + [o.shape, o.len, o.asp, o.cup, o.arch, o.twist, o.wave, o.waveF, o.rib, o.edge, o.edgeF, nu, nv].join('|');
+    var key = 'LF2|' + [o.shapeName || (typeof o.shape === 'string' ? o.shape : 'fn'), o.sum, o.asp, o.cup, o.fold, o.droop, o.und,
+      o.wave, o.waveF, o.rib, o.arch, o.twist, o.sCurve, nu, nv].join('|');
     return gcache(key, function () {
       var pos = [], uvs = [], idx = [], i, j;
+      var sArr = [], hwArr = [], zspArr = [];
       for (i = 0; i <= nu; i++) {
         var s = i / nu;
+        sArr.push(s);
         var hw = shape(s) * (o.asp || 1);
-        if (o.wave) hw *= 1 + o.wave * Math.sin(TAU * (o.waveF || 3) * s + (o.phase || 0.6)) * sstep(0.04, 0.30, s);
-        hw = Math.max(hw, 0.004);
-        var y = s;
+        if (o.wave) {
+          var env = sstep(0.03, 0.30, s) * (1 - sstep(0.86, 1, s) * 0.6);
+          hw *= 1 + o.wave * Math.sin(TAU * (o.waveF || 3) * s + (o.phase || 0.6)) * env;
+        }
+        hw = Math.max(hw, 0.0035);
+        hwArr.push(hw);
         var zsp = -(o.arch || 0) * Math.pow(s, 1.55);
         if (o.sCurve) zsp += o.sCurve * Math.sin(PI * s) * 0.5;
-        var tw = (o.twist || 0) * s;
+        zspArr.push(zsp);
+      }
+      for (i = 0; i <= nu; i++) {
+        var s2 = sArr[i], hw2 = hwArr[i], zsp2 = zspArr[i];
+        var tw = (o.twist || 0) * s2;
+        var ct = Math.cos(tw), st = Math.sin(tw);
         for (j = 0; j <= nv; j++) {
           var v = j / nv * 2 - 1;
-          var x = hw * v;
-          var z = -(o.cup || 0) * hw * v * v * 1.4;
-          if (o.rib) z += o.rib * (1 - Math.min(1, Math.abs(v) * 3.2)) * (1 - s * 0.35);
-          if (o.edge) z += o.edge * Math.pow(Math.abs(v), 3) * Math.sin(TAU * (o.edgeF || 3.2) * s + 1.1);
-          var ct = Math.cos(tw), st = Math.sin(tw);
+          var av = Math.abs(v);
+          var x = hw2 * v;
+          var z = -(o.cup || 0) * hw2 * Math.pow(v * v, 0.85) * 1.30;
+          z -= (o.fold || 0) * hw2 * Math.pow(av, 1.30) * 1.05;
+          z += (o.droop || 0) * hw2 * Math.pow(av, 3.4) * s2;
+          z += (o.und || 0) * hw2 * av * av * Math.sin(TAU * (o.undF || 2.2) * s2 + 2.0 * v);
+          if (o.rib) z += o.rib * hw2 * 1.6 * (1 - Math.min(1, av * 3.0)) * (1 - s2 * 0.25);
           var xx = x * ct - z * st, zz = x * st + z * ct;
-          pos.push(xx * o.len, y * o.len, (zz + zsp) * o.len);
-          uvs.push((v + 1) / 2, s);
+          pos.push(xx * o.len, s2 * o.len, (zz + zsp2) * o.len);
+          uvs.push((v + 1) / 2, s2);
         }
       }
       for (i = 0; i < nu; i++) {
@@ -337,8 +362,6 @@
   }
 
   /* ------------------------------------------------------ leaf object */
-  /* A leaf = pivot (azimuth) → petiole tube → blade, with growth setter.
-     Growth grows the blade and unfurls it from upright to open. */
   function addLeaf(parent, o) {
     var az = o.az || 0;
     var tilt = o.tilt == null ? 0.7 : o.tilt;
@@ -354,8 +377,9 @@
 
     var pet = o.petiole || 0, petMesh = null;
     if (pet > 0.001) {
-      var pp = spine({ len: pet, lean: tilt * 0.95, bend: 0.12, x: 0, y: 0, z: 0, steps: 5 });
-      petMesh = new T.Mesh(tubeGeo(pp, (o.pw || 0.012), (o.pw || 0.012) * 0.86, 5), smat(o.pcolor || o.color || '#5d8f45', { rough: 0.8 }));
+      var pp = spine({ len: pet, lean: tilt * 0.98, bend: 0.10, steps: 5 });
+      petMesh = new T.Mesh(tubeGeo(pp, (o.pw || 0.012), (o.pw || 0.012) * 0.82, 5),
+        smat(o.pcolor || o.color || '#5d8f45', { rough: 0.78 }));
       holder.add(petMesh);
     }
     var bHold = new T.Group();
@@ -363,33 +387,50 @@
     bHold.rotation.x = tilt;
     holder.add(bHold);
 
-    var blade = new T.Mesh(leafGeo({
-      shape: o.shape, len: o.len, asp: o.asp, cup: o.cup, arch: o.arch, twist: o.twist,
-      wave: o.wave, waveF: o.waveF, rib: o.rib, edge: o.edge, edgeF: o.edgeF, sCurve: o.sCurve,
-      nu: o.nu, nv: o.nv
-    }), leafMat(o.matColor || '#ffffff', o.map, o.rough));
+    var geo = leafGeo({
+      shape: o.shape, asp: o.asp, len: o.len, cup: o.cup, fold: o.fold, droop: o.droop,
+      und: o.und, undF: o.undF, wave: o.wave, waveF: o.waveF, rib: o.rib, arch: o.arch,
+      twist: o.twist, sCurve: o.sCurve, nu: o.nu, nv: o.nv
+    });
+    var mats = o.map ? leafSet(o.map, o.rough) : null;
+    var mat = mats ? mats[o.tint == null ? 0 : (o.tint % 3)] : leafMat(o.matColor || '#ffffff', null, o.rough);
+    var blade = new T.Mesh(geo, mat);
     bHold.add(blade);
 
+    /* a real midrib down the blade */
+    var ribMesh = null;
+    if (o.ribTube && o.len > 0.16) {
+      var pts = [], steps = 6;
+      for (var q = 0; q <= steps; q++) {
+        var s = q / steps;
+        var zsp = -(o.arch || 0) * Math.pow(s, 1.55) + (o.sCurve ? o.sCurve * Math.sin(PI * s) * 0.5 : 0);
+        pts.push(new T.Vector3(0, s * o.len, zsp * o.len + 0.004));
+      }
+      ribMesh = new T.Mesh(tubeGeo(pts, Math.max(0.005, o.len * 0.020), Math.max(0.0015, o.len * 0.005), 5),
+        smat(o.ribColor || '#d9e6bc', { rough: 0.6 }));
+      bHold.add(ribMesh);
+    }
+
     var e = {
-      pv: pv, holder: holder, bHold: bHold, blade: blade, petMesh: petMesh,
+      pv: pv, holder: holder, bHold: bHold, blade: blade, petMesh: petMesh, rib: ribMesh,
       pet: pet, tilt: tilt, tilt0: tilt0, len: o.len,
       a: o.a == null ? 0 : o.a, b: o.b == null ? 1 : o.b,
-      spin: o.spin || 0, sag: o.sag || 0
+      sag: o.sag == null ? 0 : o.sag
     };
     e.set = function (k) {
       var on = k > 0.004;
       pv.visible = on;
       if (!on) return;
-      var open = sstep(0.12, 1, k);           /* unfurl from upright to open */
-      holder.rotation.x = lerp(tilt0, tilt, open) - (e.sag * (1 - open));
+      var open = sstep(0.10, 1, k);
+      holder.rotation.x = lerp(tilt0, tilt, open) - e.sag * (1 - open);
       if (petMesh) {
-        var ps = 0.30 + 0.70 * k;
+        var ps = 0.35 + 0.65 * k;
         petMesh.scale.set(ps, k, ps);
       }
-      var gs = 0.32 + 0.68 * k;
-      blade.scale.set(gs, gs, gs * (0.7 + 0.3 * open));
-      blade.rotation.x = (1 - open) * 0.10;
-      bHold.position.y = pet * (0.30 + 0.70 * k);
+      var gs = 0.30 + 0.70 * k;
+      blade.scale.set(gs, gs, gs * (0.72 + 0.28 * open));
+      bHold.position.y = pet * (0.35 + 0.65 * k);
+      if (ribMesh) { ribMesh.visible = true; ribMesh.scale.set(gs, gs, gs); }
     };
     return e;
   }
@@ -413,11 +454,12 @@
       var k = i / n;
       pts.push(new T.Vector3(0, pet * k + len * k * 0.96, o.arch ? -o.arch * len * k * k : 0));
     }
-    var rachis = new T.Mesh(tubeGeo(pts, o.pw || 0.008, (o.pw || 0.008) * 0.4, 4), smat(o.stemColor || '#6f9a4a', { rough: 0.8 }));
+    var rachis = new T.Mesh(tubeGeo(pts, o.pw || 0.008, (o.pw || 0.008) * 0.35, 4),
+      smat(o.stemColor || '#6f9a4a', { rough: 0.8 }));
     holder.add(rachis);
 
     var pairs = o.pairs || 3, leafA = o.leafA == null ? 0.16 : o.leafA, kids = [];
-    var mat = leafMat('#ffffff', o.map, o.rough);
+    var mat = o.map ? leafSet(o.map, o.rough)[0] : leafMat('#ffffff', null, o.rough);
     for (var p = 0; p < pairs; p++) {
       var t = (p + 1) / (pairs + 0.9);
       var y = pet + len * 0.96 * t;
@@ -430,20 +472,19 @@
         lg.rotation.x = -(o.lift || 0.25);
         holder.add(lg);
         var m = new T.Mesh(leafGeo({
-          shape: o.leafShape || 'pinna', len: leafA * sc, asp: o.leafAsp || 1, cup: 0.22,
-          arch: 0.34, twist: 0, wave: 0.10, waveF: 2, rib: 0.02, nu: 12, nv: 8
+          shape: o.leafShape || 'pinna', len: leafA * sc, asp: o.leafAsp || 1, cup: 0.26, fold: 0.12,
+          droop: 0.05, und: 0.06, arch: 0.30, twist: 0.06, wave: 0.06, waveF: 2, rib: 0.02, nu: 12, nv: 8
         }), mat);
         lg.add(m);
         kids.push({ g: lg, m: m, sc: sc });
       });
     }
-    /* terminal leaflet */
     var tg = new T.Group();
     tg.position.set(0, pet + len, o.arch ? -o.arch * len : 0);
     holder.add(tg);
     var tm = new T.Mesh(leafGeo({
-      shape: o.leafShape || 'pinna', len: leafA * 1.05, asp: o.leafAsp || 1, cup: 0.22,
-      arch: 0.30, wave: 0.10, waveF: 2, rib: 0.02, nu: 12, nv: 8
+      shape: o.leafShape || 'pinna', len: leafA * 1.05, asp: o.leafAsp || 1, cup: 0.26, fold: 0.12,
+      droop: 0.05, und: 0.06, arch: 0.28, wave: 0.06, waveF: 2, rib: 0.02, nu: 12, nv: 8
     }), mat);
     tg.add(tm);
     kids.push({ g: tg, m: tm, sc: 1 });
@@ -454,21 +495,18 @@
       pv.visible = on;
       if (!on) return;
       var open = sstep(0.1, 1, k);
-      holder.rotation.x = lerp(tilt * 0.35, tilt, open);
-      rachis.scale.y = 0.25 + 0.75 * k;
-      rachis.scale.x = rachis.scale.z = 0.5 + 0.5 * k;
+      holder.rotation.x = lerp(tilt * 0.32, tilt, open);
+      rachis.scale.set(0.5 + 0.5 * k, 0.25 + 0.75 * k, 0.5 + 0.5 * k);
       for (var q = 0; q < kids.length; q++) {
         var c = kids[q];
-        var ks = (0.2 + 0.8 * k);
-        c.m.scale.setScalar(ks);
-        c.g.visible = k > 0.18;
+        c.m.scale.setScalar(0.2 + 0.8 * k);
+        c.g.visible = k > 0.16;
       }
     };
     return e;
   }
 
   /* ------------------------------------------------------------- map */
-  /* One leaf map per species, shared by all its leaves. */
   var SPE = {};
   function speciesLeaf(id, o) {
     var key = 'L' + id + LANG;
@@ -476,13 +514,12 @@
     return SPE[key];
   }
 
-  /* Grass / allium strap: folded blade that rises then arches over. */
+  /* Grass / allium strap: a folded blade that rises then arches over. */
   function strapGeo(o) {
-    var nu = o.nu || 16, nv = o.nv || 6;
+    var nu = o.nu || 18, nv = o.nv || 6;
     var len = o.len || 1, w = o.width || 0.05, fold = o.fold == null ? 0.5 : o.fold;
     var lean = o.lean || 0.1, bend = o.bend || 1.2, steps = nu;
     var pos = [], uvs = [], idx = [], i, j;
-    /* integrate the spine */
     var pts = [], p = new T.Vector3(0, 0, 0);
     var dirV = new T.Vector3(Math.sin(o.az || 0), 0, Math.cos(o.az || 0));
     for (i = 0; i <= steps; i++) {
@@ -496,18 +533,16 @@
     for (i = 0; i <= nu; i++) {
       var s = i / nu;
       var P = pts[i];
-      /* local sideways and up-normal for the spine */
       var t = pts[Math.min(nu, i + 1)].clone().sub(pts[Math.max(0, i - 1)]).normalize();
       var side = new T.Vector3(t.z, 0, -t.x).normalize();
       if (side.length() < 0.001) side.set(1, 0, 0);
       var upv = new T.Vector3().crossVectors(side, t).normalize();
       if (upv.y < 0) upv.negate();
-      var wid = w * (0.55 + 0.45 * Math.pow(Math.sin(PI * Math.min(1, s * 0.98 + 0.02)), o.taperPow || 0.35)) * (1 - 0.55 * Math.pow(s, 3));
+      var wid = w * (0.5 + 0.5 * Math.pow(Math.sin(PI * Math.min(1, s * 0.96 + 0.04)), o.taperPow || 0.32)) * (1 - 0.5 * Math.pow(s, 3));
       for (j = 0; j <= nv; j++) {
         var v = j / nv * 2 - 1;
         var off = side.clone().multiplyScalar(wid * v);
-        var liftAmt = fold * wid * Math.abs(v) * Math.abs(v);
-        off.add(upv.clone().multiplyScalar(liftAmt));
+        off.add(upv.clone().multiplyScalar(fold * wid * Math.abs(v) * Math.abs(v)));
         pos.push(P.x + off.x, P.y + off.y, P.z + off.z);
         uvs.push((v + 1) / 2, s);
       }
@@ -530,33 +565,30 @@
   function plateTexture(text) {
     var key = LANG + text;
     if (PLATE_CACHE[key]) return PLATE_CACHE[key];
-    var W = 400, H = 176, c = cv2(W, H), x = c.getContext('2d');
-    /* kraft card with a fine fibre speckle */
+    var W = 384, H = 168, c = cv2(W, H), x = c.getContext('2d');
     var g = x.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#fdf8ea'); g.addColorStop(1, '#f2ead6');
+    g.addColorStop(0, '#fdfaf0'); g.addColorStop(1, '#f1e8d2');
     x.fillStyle = g;
+    var r = 14;
     x.beginPath();
-    var r = 16;
     x.moveTo(r, 0); x.lineTo(W - r, 0); x.quadraticCurveTo(W, 0, W, r);
     x.lineTo(W, H - r); x.quadraticCurveTo(W, H, W - r, H); x.lineTo(r, H);
     x.quadraticCurveTo(0, H, 0, H - r); x.lineTo(0, r); x.quadraticCurveTo(0, 0, r, 0);
     x.closePath(); x.fill();
-    x.strokeStyle = 'rgba(20,83,45,0.85)'; x.lineWidth = 6; x.stroke();
-    x.strokeStyle = 'rgba(20,83,45,0.28)'; x.lineWidth = 1.5;
-    x.strokeRect(11, 11, W - 22, H - 22);
+    x.strokeStyle = 'rgba(20,83,45,0.9)'; x.lineWidth = 5; x.stroke();
     var R = rng(12);
-    for (var i = 0; i < 220; i++) {
-      x.fillStyle = 'rgba(120,96,60,' + (0.02 + R() * 0.05).toFixed(3) + ')';
+    for (var i = 0; i < 200; i++) {
+      x.fillStyle = 'rgba(120,96,60,' + (0.02 + R() * 0.04).toFixed(3) + ')';
       x.fillRect(R() * W, R() * H, 1 + R() * 2, 1 + R() * 1.5);
     }
     x.fillStyle = '#14532d'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    var fs = 80;
+    var fs = 74;
     x.font = '800 ' + fs + 'px -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
-    while (x.measureText(text).width > W - 56 && fs > 26) {
+    while (x.measureText(text).width > W - 50 && fs > 24) {
       fs -= 3;
       x.font = '800 ' + fs + 'px -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
     }
-    x.fillText(text, W / 2, H / 2 + 4);
+    x.fillText(text, W / 2, H / 2 + 3);
     var t = new T.CanvasTexture(c);
     if (T.sRGBEncoding !== undefined) t.encoding = T.sRGBEncoding;
     t.anisotropy = 4;
@@ -564,23 +596,22 @@
     return t;
   }
 
-  function addPlate(parent, text) {
+  function addPlate(parent, text, x0, z0) {
     var g = new T.Group();
-    var woodM = smat('#c9a97a', { rough: 0.8 });
     var stake = new T.Mesh(tubeGeo([
-      new T.Vector3(0, 0, 0), new T.Vector3(0.02, 0.20, 0.0), new T.Vector3(0.03, 0.40, 0.0)
-    ], 0.020, 0.016, 5), woodM);
+      new T.Vector3(0, 0, 0), new T.Vector3(0.008, 0.11, 0.0), new T.Vector3(0.012, 0.21, -0.004)
+    ], 0.013, 0.010, 5), smat('#c9a97a', { rough: 0.8 }));
     g.add(stake);
-    var card = new T.Mesh(new T.PlaneGeometry(0.60, 0.264),
-      new T.MeshStandardMaterial({ map: plateTexture(text), roughness: 0.88, side: T.DoubleSide }));
-    card.position.set(0.03, 0.40, 0.012);
-    card.rotation.set(-0.10, 0.22, -0.03);
+    var card = new T.Mesh(new T.PlaneGeometry(0.40, 0.175),
+      new T.MeshStandardMaterial({ map: plateTexture(text), roughness: 0.9, side: T.DoubleSide }));
+    card.position.set(0.012, 0.225, 0.006);
+    card.rotation.set(-0.08, 0.26, -0.02);
     g.add(card);
-    var back = new T.Mesh(new T.BoxGeometry(0.60, 0.264, 0.016), smat('#e8dfc6', { rough: 0.9 }));
-    back.position.set(0.03, 0.40, 0.0);
-    back.rotation.set(-0.10, 0.22, -0.03);
+    var back = new T.Mesh(new T.BoxGeometry(0.40, 0.175, 0.012), smat('#e6dcc2', { rough: 0.92 }));
+    back.position.set(0.012, 0.225, -0.004);
+    back.rotation.set(-0.08, 0.26, -0.02);
     g.add(back);
-    g.position.set(-0.74, 0, 0.44);
+    g.position.set(x0 == null ? -0.62 : x0, 0.015, z0 == null ? 0.40 : z0);
     parent.add(g);
     return g;
   }
@@ -595,18 +626,58 @@
     return t;
   }
 
-  var PLANTER = { W: 2.00, D: 1.46, H: 0.78, TW: 0.075, soilTop: 0 };
+  /* a soil cross-section: strata, stones, the odd root hair */
+  function sectionTexture() {
+    if (TEX.section) return TEX.section;
+    var W = 384, H = 200, c = cv2(W, H), x = c.getContext('2d'), R = rng(515);
+    var g = x.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#5a3f28'); g.addColorStop(0.45, '#4c3320'); g.addColorStop(1, '#3a2617');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    /* soft horizontal strata */
+    var i;
+    for (i = 0; i < 16; i++) {
+      var y0 = R() * H;
+      x.beginPath();
+      x.moveTo(0, y0);
+      x.bezierCurveTo(W * 0.3, y0 + (R() - 0.5) * 16, W * 0.7, y0 + (R() - 0.5) * 16, W, y0 + (R() - 0.5) * 10);
+      x.strokeStyle = 'rgba(' + (R() > 0.5 ? '98,72,46' : '30,20,12') + ',' + (0.12 + R() * 0.18).toFixed(2) + ')';
+      x.lineWidth = 2 + R() * 7; x.stroke();
+    }
+    for (i = 0; i < 700; i++) {
+      x.fillStyle = 'rgba(' + (R() > 0.5 ? '120,90,60' : '26,17,10') + ',' + (0.15 + R() * 0.4).toFixed(2) + ')';
+      var rr = 0.6 + R() * 2.6;
+      x.beginPath(); x.arc(R() * W, R() * H, rr, 0, TAU); x.fill();
+    }
+    for (i = 0; i < 16; i++) {
+      var px = R() * W, py = R() * H, sr = 2 + R() * 5;
+      x.fillStyle = 'rgba(' + (140 + R() * 50 | 0) + ',' + (128 + R() * 40 | 0) + ',' + (108 + R() * 30 | 0) + ',0.5)';
+      x.beginPath(); x.ellipse(px, py, sr, sr * 0.7, R() * PI, 0, TAU); x.fill();
+    }
+    /* fibrous roots */
+    for (i = 0; i < 22; i++) {
+      var sx = R() * W, sy = R() * H, len = 10 + R() * 40, a0 = R() * TAU;
+      x.beginPath(); x.moveTo(sx, sy);
+      x.quadraticCurveTo(sx + Math.cos(a0) * len * 0.5, sy + Math.sin(a0) * len * 0.5,
+        sx + Math.cos(a0) * len, sy + Math.sin(a0) * len);
+      x.strokeStyle = 'rgba(214,196,160,' + (0.12 + R() * 0.22).toFixed(2) + ')';
+      x.lineWidth = 0.8 + R() * 1.2; x.stroke();
+    }
+    TEX.section = tex(c, [1, 1]);
+    return TEX.section;
+  }
+
+  var PLANTER = { W: 1.86, D: 1.34, H: 0.58, TW: 0.07 };
 
   function buildPlanter(opts) {
     var g = new T.Group();
     var root = !!opts.root, water = !!opts.water;
-    var W = root ? 1.94 : PLANTER.W, D = root ? 1.20 : PLANTER.D, H = PLANTER.H, TW = PLANTER.TW;
-    var yTop = 0, yBot = -H;
+    var W = root ? 1.80 : PLANTER.W, D = root ? 1.10 : PLANTER.D, H = PLANTER.H, TW = PLANTER.TW;
+    var yBot = -H;
     var wood = woodTexture();
-    var woodM = new T.MeshStandardMaterial({ map: wood, color: '#ffffff', roughness: 0.78, metalness: 0.0 });
-    var woodDark = smat('#8a6338', { rough: 0.85 });
-    var woodLight = smat('#c9a878', { rough: 0.8 });
-    var mats = [woodM];
+    var woodM = new T.MeshStandardMaterial({ map: wood, color: '#ffffff', roughness: 0.72, metalness: 0.0 });
+    var woodTop = new T.MeshStandardMaterial({ map: wood, color: '#f6e3c8', roughness: 0.7 });
+    var woodDark = smat('#6d4a2a', { rough: 0.85 });
+    var mats = [woodM, woodTop];
 
     function plank(w, h, d, px, py, pz, mat) {
       var m = new T.Mesh(new T.BoxGeometry(w, h, d), mat || woodM);
@@ -614,133 +685,161 @@
       g.add(m);
       return m;
     }
-    /* --- box walls: outer shell with a bevel frame --- */
-    var yMidW = (yTop + yBot) / 2;
-    plank(TW, H, D, -W / 2 + TW / 2, yMidW, 0);
-    plank(TW, H, D, W / 2 - TW / 2, yMidW, 0);
-    plank(W, H, TW, 0, yMidW, -D / 2 + TW / 2);
-    if (!root) plank(W, H, TW, 0, yMidW, D / 2 - TW / 2);
-    /* cutaway: no front wall, so the soil section reads straight through */
-    /* floor */
-    plank(W - TW * 1.2, 0.055, D - TW * 1.2, 0, yBot + 0.03, 0, woodDark);
+    var yMid = (0 + yBot) / 2;
 
-    /* corner posts + top rim molding */
-    var posts = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
-    posts.forEach(function (p) {
-      var px = p[0] * (W / 2 - TW * 0.55), pz = p[1] * (D / 2 - TW * 0.55);
-      var m = new T.Mesh(new T.BoxGeometry(TW * 1.22, H + 0.055, TW * 1.22), woodLight);
-      m.position.set(px, yMidW + 0.012, pz);
-      g.add(m);
-    });
-    /* rim: four strips slightly proud of the walls */
+    /* --- four walls --- */
+    plank(TW, H, D, -W / 2 + TW / 2, yMid, 0);
+    plank(TW, H, D, W / 2 - TW / 2, yMid, 0);
+    plank(W, H, TW, 0, yMid, -D / 2 + TW / 2);
+
+    /* --- front wall (solid, or a window for the cutaway) --- */
+    var winW = 1.04, winTop = -0.055, winBot = -0.46;
+    if (!root) {
+      plank(W, H, TW, 0, yMid, D / 2 - TW / 2);
+    } else {
+      var zf = D / 2 - TW / 2;
+      plank(W, (0 - winTop), TW, 0, winTop / 2, zf);                       /* above the window */
+      plank(W, (winBot - yBot), TW, 0, (winBot + yBot) / 2, zf);           /* below */
+      plank((W - winW) / 2, (winTop - winBot), TW, -(winW + (W - winW) / 2) / 2, (winTop + winBot) / 2, zf);
+      plank((W - winW) / 2, (winTop - winBot), TW, (winW + (W - winW) / 2) / 2, (winTop + winBot) / 2, zf);
+      /* frame around the opening */
+      var fw = 0.028, fd = TW + 0.012;
+      plank(winW + 0.10, fw, fd, 0, winTop + fw / 2, zf, woodTop);
+      plank(winW + 0.10, fw, fd, 0, winBot - fw / 2, zf, woodTop);
+      plank(fw, (winTop - winBot) + 0.06, fd, -winW / 2 - fw / 2, (winTop + winBot) / 2, zf, woodTop);
+      plank(fw, (winTop - winBot) + 0.06, fd, winW / 2 + fw / 2, (winTop + winBot) / 2, zf, woodTop);
+    }
+
+    /* --- rim molding and base --- */
     function rim(w, d, px, pz) {
-      var m = new T.Mesh(new T.BoxGeometry(w, 0.075, d), woodLight);
-      m.position.set(px, yTop + 0.028, pz);
+      var m = new T.Mesh(new T.BoxGeometry(w, 0.062, d), woodTop);
+      m.position.set(px, 0.012, pz);
       g.add(m);
       return m;
     }
-    rim(W + 0.04, 0.10, 0, -D / 2 + TW / 2);
-    rim(W + 0.04, 0.10, 0, D / 2 - TW / 2);
-    rim(0.10, D + 0.04, -W / 2 + TW / 2, 0);
-    rim(0.10, D + 0.04, W / 2 - TW / 2, 0);
-    /* inner shadow lip */
-    var lipM = smat('#4a3220', { rough: 0.95 });
+    rim(W + 0.07, 0.085, 0, -D / 2 + TW / 2);
+    rim(W + 0.07, 0.085, 0, D / 2 - TW / 2);
+    rim(0.085, D + 0.07, -W / 2 + TW / 2, 0);
+    rim(0.085, D + 0.07, W / 2 - TW / 2, 0);
+    /* light bevel line under the rim */
+    var bev = new T.Mesh(new T.BoxGeometry(W - 0.02, 0.018, D - 0.02), smat('#b07f4e', { rough: 0.72 }));
+    bev.position.set(0, -0.048, 0); g.add(bev);
+    /* base plinth + feet */
+    plank(W - 0.05, 0.055, D - 0.05, 0, yBot + 0.028, 0, woodDark);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (p) {
+      var f = new T.Mesh(new T.BoxGeometry(0.10, 0.035, 0.10), woodDark);
+      f.position.set(p[0] * (W / 2 - 0.10), yBot - 0.012, p[1] * (D / 2 - 0.10));
+      g.add(f);
+    });
+    /* corner posts */
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (p) {
+      var m = new T.Mesh(new T.BoxGeometry(TW * 1.16, H + 0.05, TW * 1.16), woodTop);
+      m.position.set(p[0] * (W / 2 - TW * 0.52), yMid + 0.012, p[1] * (D / 2 - TW * 0.52));
+      g.add(m);
+    });
 
     /* --- soil --- */
-    var soilFront = root ? (D / 2 - 0.30) : (D / 2 - TW);
-    var soilW = W - TW * 2.3, soilD = soilFront - (-D / 2 + TW) ;
-    var soilH = H - 0.10;
     var soilTex = soilTexture(false), soilTexD = soilTexture(true);
-    var soilM = new T.MeshStandardMaterial({ map: soilTex, color: '#ffffff', roughness: 0.98 });
-    var soilM2 = new T.MeshStandardMaterial({ map: soilTexD, color: '#ffffff', roughness: 0.99 });
+    var soilM = new T.MeshStandardMaterial({ map: soilTex, color: '#ffffff', roughness: 0.99 });
+    var soilM2 = new T.MeshStandardMaterial({ map: soilTexD, color: '#ffffff', roughness: 1.0 });
     mats.push(soilM, soilM2);
+    var soilH = H - 0.06;
+    var soilX = -D / 2 + TW;
+    var zSection = root ? 0.40 : 0;
+    var soilBack = -D / 2 + TW;
+    var soilFrontZ = root ? zSection : (D / 2 - TW);
+    var soilD = soilFrontZ - soilBack;
+    var soilW = W - TW * 2.06;
     var soil = new T.Mesh(new T.BoxGeometry(soilW, soilH, soilD), soilM);
-    soil.position.set(0, yTop - soilH / 2 - 0.01, -D / 2 + TW + soilD / 2);
+    soil.position.set(0, -0.012 - soilH / 2, (soilBack + soilFrontZ) / 2);
     g.add(soil);
-    /* the cut face: a darker, tighter slab just in front of the soil block */
+    /* the thin surface layer that overhangs the cutaway recess */
     if (root) {
-      var face = new T.Mesh(new T.BoxGeometry(soilW + 0.002, soilH, 0.02), soilM2);
-      face.position.set(0, yTop - soilH / 2 - 0.01, soilFront + 0.005);
-      g.add(face);
-      /* cut-edge highlight along the top of the face */
-      var edge = new T.Mesh(new T.BoxGeometry(soilW, 0.016, 0.05), smat('#7a5c3c', { rough: 0.95 }));
-      edge.position.set(0, yTop - 0.018, soilFront - 0.012);
-      g.add(edge);
+      var lid = new T.Mesh(new T.BoxGeometry(soilW, 0.075, (D / 2 - TW) - zSection), soilM);
+      lid.position.set(0, -0.038, (zSection + (D / 2 - TW)) / 2);
+      g.add(lid);
+      /* the section face: the soil slice seen through the window */
+      var sec = new T.Mesh(new T.PlaneGeometry(winW + 0.30, (winTop - winBot) + 0.30),
+        new T.MeshStandardMaterial({ map: sectionTexture(), roughness: 0.97 }));
+      sec.position.set(0, (winTop + winBot) / 2 - 0.01, zSection + 0.001);
+      g.add(sec);
+      var ledge = new T.Mesh(new T.BoxGeometry(winW + 0.06, 0.018, 0.045), smat('#6b4c31', { rough: 1 }));
+      ledge.position.set(0, winBot + 0.004, zSection + 0.01);
+      g.add(ledge);
     }
-    /* surface: slightly uneven dark crumbs over the top */
-    var R = rng(root ? 401 : 307);
-    var topY = yTop + 0.004;
-    var i;
-    for (i = 0; i < 2; i++) {
-      var patch = new T.Mesh(new T.PlaneGeometry(soilW * 0.9, soilD * 0.9),
-        new T.MeshStandardMaterial({ map: i ? soilTexD : soilTex, color: '#ffffff', roughness: 0.97, transparent: true, opacity: 0.55, depthWrite: false }));
-      patch.rotation.x = -PI / 2;
-      patch.position.set((R() - 0.5) * 0.1, topY + 0.002 + i * 0.001, -D / 2 + TW + soilD / 2);
-      g.add(patch);
-    }
+
+    /* soil surface: a low mound and crumbs */
+    var R = rng(root ? 401 : 307), i;
+    var mound = new T.Mesh(ellip(root ? 0.38 : 0.52, 1.0, 0.20, 0.74, 22, 12), soilM);
+    mound.position.set(0, -0.045, root ? zSection + 0.02 : 0);
+    g.add(mound);
     var crumbs = new T.Group();
-    var cN = root ? 22 : 34;
+    var cN = 40;
     for (i = 0; i < cN; i++) {
-      var cr = new T.Mesh(ellip(0.012 + R() * 0.018, 1, 0.60, 1, 7, 5),
-        smat(pick('#6b4c31', '#553a25', R()), { rough: 1, flat: true }));
-      cr.position.set((R() - 0.5) * (soilW - 0.1), topY + 0.004 + R() * 0.012,
-        -D / 2 + TW + 0.05 + R() * (soilD - 0.1));
+      var cr = new T.Mesh(ellip(0.010 + R() * 0.016, 1, 0.55, 1, 7, 5),
+        smat(pick('#6b4c31', '#4f3722', R()), { rough: 1, flat: true }));
+      var crx = (R() - 0.5) * (soilW - 0.12);
+      var crz = (R() - 0.5) * (soilD - 0.12);
+      cr.position.set(crx, 0.010 + R() * 0.010 - Math.pow(crx / (soilW * 0.5), 2) * 0.02 - Math.pow(crz / (soilD * 0.5), 2) * 0.015, crz);
       cr.rotation.set(R() * 3, R() * 3, R() * 3);
       crumbs.add(cr);
     }
-    for (i = 0; i < 5; i++) {
-      var pb = new T.Mesh(ellip(0.028 + R() * 0.02, 1, 0.62, 0.9, 7, 5), smat(pick('#9a9284', '#7f7668', R()), { rough: 0.95, flat: true }));
-      pb.position.set((R() - 0.5) * (soilW - 0.2), topY + 0.012, -D / 2 + TW + 0.08 + R() * (soilD - 0.16));
+    for (i = 0; i < 6; i++) {
+      var pb = new T.Mesh(ellip(0.022 + R() * 0.018, 1, 0.55, 0.9, 7, 5), smat(pick('#a29a8a', '#867d6e', R()), { rough: 0.95, flat: true }));
+      pb.position.set((R() - 0.5) * (soilW - 0.2), 0.012, (R() - 0.5) * (soilD - 0.2));
       crumbs.add(pb);
     }
     g.add(crumbs);
-    /* a little moss at the back edge */
-    for (i = 0; i < 7; i++) {
-      var mo = new T.Mesh(ellip(0.02 + R() * 0.02, 1.3, 0.42, 1.1, 7, 5), smat(pick('#5c7d3f', '#6d8f49', R()), { rough: 0.95 }));
-      mo.position.set((R() - 0.5) * (soilW - 0.15), topY + 0.008, -D / 2 + TW + 0.03 + R() * 0.1);
+    /* a few mossy tufts at the back corners */
+    for (i = 0; i < 8; i++) {
+      var mo = new T.Mesh(ellip(0.018 + R() * 0.018, 1.4, 0.36, 1.1, 7, 5), smat(pick('#59793c', '#6b8c46', R()), { rough: 0.95 }));
+      mo.position.set((R() - 0.5) * (soilW - 0.1), 0.006, -soilD * 0.5 * (0.3 + R() * 0.6));
       g.add(mo);
     }
 
-    /* soft contact shadow on the soil under the plant */
-    var contact = new T.Mesh(new T.PlaneGeometry(1.5, 1.1),
-      new T.MeshBasicMaterial({ map: radialTex('rgba(40,26,14,0.42)', 'rgba(40,26,14,0)'), transparent: true, depthWrite: false }));
+    /* contact shade under the plant */
+    var contact = new T.Mesh(new T.PlaneGeometry(1.35, 1.0),
+      new T.MeshBasicMaterial({ map: radialTex('rgba(38,24,12,0.50)', 'rgba(38,24,12,0)'), transparent: true, depthWrite: false }));
     contact.rotation.x = -PI / 2;
-    contact.position.set(0, topY + 0.006, -D / 2 + TW + soilD * 0.55);
+    contact.position.set(0, 0.013, root ? zSection + 0.04 : 0);
     g.add(contact);
 
     /* --- water for minari --- */
     if (water) {
       var wm = new T.MeshPhysicalMaterial({
-        color: 0x8ecfe0, roughness: 0.12, metalness: 0.0, transparent: true, opacity: 0.55,
-        clearcoat: 1, clearcoatRoughness: 0.1, depthWrite: false
+        color: 0x8ecfe0, roughness: 0.10, metalness: 0.0, transparent: true, opacity: 0.52,
+        clearcoat: 1, clearcoatRoughness: 0.08, depthWrite: false
       });
       mats.push(wm);
-      var wl = new T.Mesh(new T.CircleGeometry(soilW * 0.46, 40), wm);
+      var wl = new T.Mesh(new T.CircleGeometry(soilW * 0.47, 44), wm);
       wl.rotation.x = -PI / 2;
-      wl.position.set(0, topY + 0.008, -D / 2 + TW + soilD * 0.55);
-      wl.scale.set(1, 0.7, 1);
+      wl.position.set(0, 0.008, 0.02);
+      wl.scale.set(1, 0.74, 1);
       g.add(wl);
       for (i = 0; i < 3; i++) {
-        var ring = new T.Mesh(new T.RingGeometry(0.20 + i * 0.16, 0.215 + i * 0.16, 44),
-          new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.20 - i * 0.05, depthWrite: false, side: T.DoubleSide }));
+        var ring = new T.Mesh(new T.RingGeometry(0.18 + i * 0.15, 0.19 + i * 0.15, 44),
+          new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.16 - i * 0.04, depthWrite: false, side: T.DoubleSide }));
         ring.rotation.x = -PI / 2;
-        ring.position.set(0, topY + 0.012, -D / 2 + TW + soilD * 0.55);
-        ring.scale.set(1, 0.7, 1);
+        ring.position.set(0, 0.012, 0.02);
+        ring.scale.set(1, 0.74, 1);
         g.add(ring);
       }
     }
 
-    /* base shadow of the whole planter */
-    var base = new T.Mesh(new T.PlaneGeometry(W * 1.55, D * 1.9),
-      new T.MeshBasicMaterial({ map: radialTex('rgba(52,36,20,0.50)', 'rgba(52,36,20,0)'), transparent: true, depthWrite: false }));
+    /* base shadow pool */
+    var base = new T.Mesh(new T.PlaneGeometry(W * 1.7, D * 2.1),
+      new T.MeshBasicMaterial({ map: radialTex('rgba(56,38,20,0.46)', 'rgba(56,38,20,0)'), transparent: true, depthWrite: false }));
     base.rotation.x = -PI / 2;
-    base.position.set(0, yBot - 0.005, 0.04);
+    base.position.set(0, yBot - 0.03, 0.02);
     g.add(base);
 
     return {
       group: g, mats: mats, soilM: soilM, soilM2: soilM2,
-      baseSoil: new T.Color('#ffffff'), W: W, D: D, H: H,
-      surface: -D / 2 + TW + soilD * 0.55, zCut: soilFront, soilTop: topY
+      W: W, D: D, H: H,
+      surface: root ? zSection + 0.035 : 0,
+      zCut: root ? zSection + 0.035 : 0,
+      plateAt: [-W / 2 + 0.30, D / 2 - 0.26],
+      soilTop: 0
     };
   }
   /* ============================================================= PARTS */
@@ -751,7 +850,7 @@
       var a = i / n * TAU;
       var pg = new T.Group();
       pg.rotation.y = a;
-      var p = new T.Mesh(leafGeo({ shape: 'ovate', len: size * 0.92, asp: 1.5, cup: 0.30, arch: 0.10, rib: 0.01, nu: 10, nv: 8 }),
+      var p = new T.Mesh(leafGeo({ shape: 'ovate', len: size * 0.92, asp: 1.5, cup: 0.30, fold: 0.2, arch: 0.10, rib: 0.02, nu: 10, nv: 8 }),
         smat(petal, { rough: 0.55, side: T.DoubleSide }));
       p.rotation.x = -PI / 2 + 0.30;
       p.position.z = size * 0.10;
@@ -765,12 +864,12 @@
   }
 
   function flowerDaisy(size, petal, center, n) {
-    var g = new T.Group(), N = n || 13, i;
+    var g = new T.Group(), N = n || 14, i;
     for (i = 0; i < N; i++) {
       var a = i / N * TAU;
       var pg = new T.Group();
       pg.rotation.y = a;
-      var p = new T.Mesh(leafGeo({ shape: 'strap', len: size * 0.95, asp: 3.4, cup: 0.22, arch: 0.18, nu: 10, nv: 6 }),
+      var p = new T.Mesh(leafGeo({ shape: 'strap', len: size * 0.95, asp: 3.4, cup: 0.24, fold: 0.1, arch: 0.20, nu: 10, nv: 6 }),
         smat(petal, { rough: 0.62, side: T.DoubleSide }));
       p.rotation.x = -PI / 2 + 0.16;
       pg.add(p);
@@ -779,7 +878,6 @@
     var d = new T.Mesh(ellip(size * 0.34, 1, 0.5, 1, 16, 10), smat(center || '#e0b43c', { rough: 0.75 }));
     d.position.y = size * 0.05;
     g.add(d);
-    /* the puffed disc of a daisy */
     var d2 = new T.Mesh(ellip(size * 0.22, 1, 0.35, 1, 14, 8), smat(shade(center || '#e0b43c', -0.18), { rough: 0.85 }));
     d2.position.y = size * 0.12;
     g.add(d2);
@@ -787,7 +885,7 @@
   }
 
   function flowerUmbel(size, petal, n) {
-    var g = new T.Group(), N = n || 9, i;
+    var g = new T.Group(), N = n || 10, i;
     for (i = 0; i < N; i++) {
       var a = i / N * TAU + 0.3;
       var d = new T.Group();
@@ -826,12 +924,12 @@
   }
 
   function flowerCone(size, petal, center) {
-    var g = new T.Group(), N = 11, i;
+    var g = new T.Group(), N = 12, i;
     for (i = 0; i < N; i++) {
       var a = i / N * TAU;
       var pg = new T.Group();
       pg.rotation.y = a;
-      var p = new T.Mesh(leafGeo({ shape: 'strap', len: size * 1.05, asp: 2.6, cup: 0.3, arch: 0.5, nu: 10, nv: 6 }),
+      var p = new T.Mesh(leafGeo({ shape: 'strap', len: size * 1.05, asp: 2.6, cup: 0.3, fold: 0.1, arch: 0.5, nu: 10, nv: 6 }),
         smat(petal, { rough: 0.62, side: T.DoubleSide }));
       p.rotation.x = -PI / 2 - 0.30;
       pg.add(p);
@@ -871,26 +969,23 @@
     return flowerStar(size, petal, center, n);
   }
 
-  /* a small seed still visible at the very start, with a taproot */
   function seedObject(color) {
     var g = new T.Group();
-    var s = new T.Mesh(ellip(0.050, 1, 1.28, 0.85, 12, 9), smat(color || '#c9a86b', { rough: 0.9, flat: false }));
-    s.position.set(0.018, 0.030, 0.010);
+    var s = new T.Mesh(ellip(0.048, 1, 1.25, 0.85, 12, 9), smat(color || '#c9a86b', { rough: 0.85 }));
+    s.position.set(0.016, 0.028, 0.010);
     s.rotation.z = 0.42;
     g.add(s);
-    var tap = new T.Mesh(tubeGeo([new T.Vector3(0, 0, 0), new T.Vector3(0.004, -0.10, 0.002), new T.Vector3(0.012, -0.22, 0.006)],
-      0.010, 0.002, 4), smat('#efe4cb', { rough: 0.9 }));
+    var tap = new T.Mesh(tubeGeo([new T.Vector3(0, 0, 0), new T.Vector3(0.004, -0.10, 0.002), new T.Vector3(0.010, -0.20, 0.006)],
+      0.009, 0.002, 4), smat('#efe4cb', { rough: 0.9 }));
     g.add(tap);
-    var coat = new T.Mesh(ellip(0.052, 1, 1.29, 0.86, 12, 9),
-      smat(shade(color || '#c9a86b', 0.10), { rough: 0.55 }));
+    var coat = new T.Mesh(ellip(0.050, 1, 1.27, 0.86, 12, 9), smat(shade(color || '#c9a86b', 0.14), { rough: 0.5 }));
     g.add(coat);
     return {
       g: g, set: function (t) {
         var k = gr(t, 0, 0.10);
-        g.visible = s.visible = t < 0.20;
+        g.visible = t < 0.18;
         g.scale.setScalar(0.7 + 0.3 * k);
-        tap.scale.y = Math.max(0.001, gr(t, 0.01, 0.20));
-        coat.visible = s.visible;
+        tap.scale.y = Math.max(0.001, gr(t, 0.01, 0.18));
       }
     };
   }
@@ -902,59 +997,58 @@
     var g = new T.Group(), R = rng(o.seed || 11);
     var n = o.n || 14;
     var map = o.map;
-    var mat = leafMat('#ffffff', map, o.rough);
     var leaves = [];
     var seed = o.noSeed ? null : seedObject(o.seedColor);
     if (seed) g.add(seed.g);
 
-    /* short stalk (kale, perilla, doraji) */
     var stalk = null;
     if (o.stalk) {
-      var sp = [new T.Vector3(0, 0, 0)];
+      var sp = [new T.Vector3(0, -0.02, 0)];
       var sn = 6;
       for (var q = 1; q <= sn; q++) sp.push(new T.Vector3(0, o.stalk * q / sn, 0));
-      stalk = new T.Mesh(tubeGeo(sp, o.stalkR || 0.032, (o.stalkR || 0.032) * 0.7, 8),
+      stalk = new T.Mesh(tubeGeo(sp, o.stalkR || 0.032, (o.stalkR || 0.032) * 0.65, 8),
         smat(o.stalkColor || '#6b8f4a', { rough: 0.85 }));
       g.add(stalk);
     }
 
     for (var i = 0; i < n; i++) {
-      var f = n > 1 ? i / (n - 1) : 0;            /* 0 outer/old → 1 inner/young */
-      var az = (o.az0 || 0) + i * GOLD + (R() - 0.5) * 0.20;
+      var f = n > 1 ? i / (n - 1) : 0;
+      var az = (o.az0 || 0) + i * GOLD + (R() - 0.5) * 0.22;
       var fee = Math.pow(1 - f, o.lenPow == null ? 0.75 : o.lenPow);
-      var len = lerp(o.lenMin || 0.45, o.len || 0.9, fee) * (1 + (R() - 0.5) * (o.lenJit || 0.10));
-      var dist = (o.dist0 || 0.012) + (o.dist || 0.05) * Math.sqrt(1 - f) + f * 0.012;
-      var y = (o.y0 || 0) + (o.stalk || 0) + f * (o.yStep || 0.028);
-      var tiltOut = o.tiltOut == null ? 1.18 : o.tiltOut;
+      var len = lerp(o.lenMin || 0.45, o.len || 0.9, fee) * (1 + (R() - 0.5) * (o.lenJit || 0.12));
+      var dist = (o.dist0 || 0.012) + (o.dist || 0.05) * Math.pow(1 - f, 0.6) + f * 0.010;
+      var y = (o.y0 || 0) + (o.stalk || 0) * (1 - 0.35 * (1 - f)) + f * (o.yStep || 0.024);
+      var tiltOut = o.tiltOut == null ? 1.10 : o.tiltOut;
       var tiltIn = o.tiltIn == null ? 0.34 : o.tiltIn;
-      var tilt = lerp(tiltIn, tiltOut, Math.pow(1 - f, o.tiltPow == null ? 1.2 : o.tiltPow)) + (R() - 0.5) * 0.13;
-      var pet = (o.petiole || 0.16) * (0.35 + 0.75 * (1 - f)) * (o.petJit ? (1 + (R() - 0.5) * o.petJit) : 1);
+      var tilt = lerp(tiltIn, tiltOut, Math.pow(1 - f, o.tiltPow == null ? 1.15 : o.tiltPow)) + (R() - 0.5) * 0.12;
+      var pet = (o.petiole || 0.16) * (0.30 + 0.80 * (1 - f)) * (o.petJit ? (1 + (R() - 0.5) * o.petJit) : 1);
       leaves.push(addLeaf(g, {
-        az: az, tilt: tilt, tilt0: tilt * 0.30, dist: dist, y: y,
-        len: len, asp: o.asp == null ? 1 : o.asp * (1 + (R() - 0.5) * 0.10),
-        shape: o.shape || 'ovate', cup: o.cup == null ? 0.24 : o.cup, arch: o.arch == null ? 0.42 : o.arch,
-        twist: (o.twist || 0) + (R() - 0.5) * (o.twistJit || 0.18),
-        wave: o.wave == null ? 0.10 : o.wave, waveF: o.waveF || 3, rib: o.rib == null ? 0.03 : o.rib,
-        edge: o.edge, edgeF: o.edgeF, roll: (R() - 0.5) * (o.rollJit == null ? 0.28 : o.rollJit),
+        az: az, tilt: tilt, tilt0: tilt * 0.32, dist: dist, y: y,
+        len: len, asp: (o.asp == null ? 1 : o.asp) * (1 + (R() - 0.5) * 0.10),
+        shape: o.shape || 'ovate', cup: o.cup == null ? 0.40 : o.cup, fold: o.fold == null ? 0.16 : o.fold,
+        droop: o.droop == null ? 0.10 : o.droop, und: o.und == null ? 0.10 : o.und, undF: o.undF || 2.2,
+        arch: o.arch == null ? 0.42 : o.arch,
+        twist: (o.twist || 0) + (R() - 0.5) * (o.twistJit || 0.16),
+        wave: o.wave == null ? 0.10 : o.wave, waveF: o.waveF || 3, rib: o.rib == null ? 0.05 : o.rib,
+        ribTube: o.ribTube !== false && len > 0.24, ribColor: o.ribColor,
+        roll: (R() - 0.5) * (o.rollJit == null ? 0.26 : o.rollJit),
         petiole: pet, pw: o.pw || 0.014, pcolor: o.pcolor || o.color,
-        matColor: '#ffffff', map: map, rough: o.rough,
-        a: (o.a0 == null ? 0.10 : o.a0) + (1 - f) * 0.10 + R() * 0.06,
+        map: map, rough: o.rough, tint: i % 3,
+        a: (o.a0 == null ? 0.10 : o.a0) + (1 - f) * 0.12 + R() * 0.05,
         b: (o.b0 == null ? 0.62 : o.b0) + f * 0.26 + R() * 0.04
       }));
     }
 
-    /* wrapping heart (napa, bok choy) */
     var heart = null;
-    if (o.heart) heart = buildHeart(g, o.heart, null);
+    if (o.heart) heart = cuppedHeart(g, o.heart, map);
 
-    /* flowering stems */
     var flowers = [];
     (o.flowers || []).forEach(function (fl) {
       var az = fl.az == null ? R() * TAU : fl.az;
       var h = fl.h == null ? 0.7 : fl.h;
       var fg = new T.Group();
       var st = new T.Mesh(tubeGeo(spine({ len: h, lean: fl.lean || 0.1, bend: 0.08, az: az, steps: 6 }),
-        fl.stemR || 0.010, (fl.stemR || 0.010) * 0.8, 5), smat(fl.stemColor || '#6f9a4a', { rough: 0.85 }));
+        fl.stemR || 0.010, (fl.stemR || 0.010) * 0.75, 5), smat(fl.stemColor || '#6f9a4a', { rough: 0.85 }));
       fg.add(st);
       var head = makeFlower(fl.kind, fl.size || 0.07, fl.color || '#ffffff', fl.center, fl.petals);
       head.position.y = h;
@@ -985,69 +1079,44 @@
   }
 
   /* ============================================================= HEART */
-  /* Napa cabbage heart: nested sheets that wrap a vertical axis. */
-  function wrapShell(radius, height, a0, sweep, pale, tilt) {
-    var nu = 14, nv = 26, pos = [], uvs = [], idx = [], i, j;
-    for (i = 0; i <= nu; i++) {
-      var u = i / nu;
-      var yy = height * u;
-      /* radius bulges in the middle, closes at the top */
-      var rr = radius * (0.55 + 0.55 * Math.sin(PI * Math.min(1, u * 0.92 + 0.06))) * (1 - 0.05 * u);
-      for (j = 0; j <= nv; j++) {
-        var v = j / nv;
-        var ang = a0 + sweep * v;
-        var wob = 1 + 0.045 * Math.sin(v * 14.0 + u * 5.0);
-        var rj = rr * wob * (1 - 0.10 * Math.pow(Math.abs(v - 0.5) * 2, 2));
-        var x = Math.cos(ang) * rj;
-        var z = Math.sin(ang) * rj;
-        /* lean the sheet inward at the top */
-        var tipIn = tilt * Math.pow(u, 2.2);
-        x *= (1 - tipIn); z *= (1 - tipIn);
-        pos.push(x, yy, z);
-        uvs.push(v, u);
-      }
-    }
-    for (i = 0; i < nu; i++) {
-      for (j = 0; j < nv; j++) {
-        var a = i * (nv + 1) + j, b = a + 1, c = a + nv + 1, d = c + 1;
-        idx.push(a, c, b, b, c, d);
-      }
-    }
-    var g = new T.BufferGeometry();
-    g.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
-    g.setAttribute('uv', new T.Float32BufferAttribute(uvs, 2));
-    g.setIndex(idx);
-    g.computeVertexNormals();
-    return g;
-  }
-
-  function buildHeart(parent, o, map) {
+  /* Napa / bok choy heart: cupped leaves packed tight around a short
+     core, so the packet reads as a solid head from every side. */
+  function cuppedHeart(parent, o, map) {
     var grp = new T.Group();
-    var n = o.n || 7, R = rng(o.seed || 55);
-    var shells = [];
+    var n = o.n || 9, R = rng(o.seed || 55);
+    var leaves = [];
+    var mats = map ? leafSet(map, 0.7) : null;
     for (var i = 0; i < n; i++) {
       var f = i / Math.max(1, n - 1);
-      var rad = lerp(o.r || 0.30, (o.r || 0.30) * 0.28, f);
-      var hh = lerp((o.h || 0.62) * 0.86, o.h || 0.62, f) * (0.95 + R() * 0.10);
-      var col = shade(o.color || '#e9f0c2', -0.04 + f * 0.10);
-      var m = new T.Mesh(wrapShell(rad, hh, i * 2.2 + R() * 0.4, TAU * (0.72 + 0.12 * R()), col, 0.35 + 0.25 * f),
-        smat(col, { rough: 0.72, side: T.DoubleSide }));
-      if (map) m.material = new T.MeshStandardMaterial({ map: map, color: col, roughness: 0.72, side: T.DoubleSide });
-      m.position.y = o.y || 0.02;
-      grp.add(m);
-      shells.push({ m: m, a: 0.58 + f * 0.30, s: 1 - f * 0.06 });
+      var az = i * GOLD + 0.4;
+      var len = lerp(o.len || 0.62, (o.len || 0.62) * 0.55, f) * (0.92 + R() * 0.16);
+      var dist = lerp(o.r || 0.24, (o.r || 0.24) * 0.30, f);
+      var yy = lerp(o.y || 0.02, (o.y || 0.02) + (o.h || 0.36) * 0.55, f);
+      var tilt = lerp(0.55, 0.16, f) + (R() - 0.5) * 0.08;
+      var e = addLeaf(grp, {
+        az: az, tilt: tilt, tilt0: tilt * 0.7, dist: dist, y: yy, len: len,
+        asp: o.asp ? (o.asp + f * 0.05) : (0.85 + f * 0.10), shape: o.shape || 'spoon',
+        cup: 0.85, fold: 0.42, droop: 0.02, und: 0.03, arch: 0.10, twist: 0.10,
+        wave: 0.05, waveF: 2, rib: 0.12, ribTube: false,
+        petiole: 0.03, pw: 0.010, pcolor: o.pcolor || '#eef3cf',
+        matColor: o.color || '#eaf2c2', map: map, rough: 0.72, tint: 2,
+        a: (o.a == null ? 0.58 : o.a) + f * 0.22, b: (o.b == null ? 0.94 : o.b) - f * 0.04
+      });
+      /* pale inner colour: tint the shared material per leaf */
+      if (mats) {
+        e.blade.material = new T.MeshStandardMaterial({
+          map: map, color: o.color || '#e4eebb', roughness: 0.74, side: T.DoubleSide
+        });
+      }
+      leaves.push(e);
     }
-    /* inner core */
-    var core = new T.Mesh(ellip((o.r || 0.30) * 0.22, 1, (o.h || 0.62) * 0.42, 1, 12, 10), smat(shade(o.color || '#eef3cd', 0.10), { rough: 0.7 }));
-    core.position.y = (o.y || 0.02) + (o.h || 0.62) * 0.34;
-    grp.add(core);
-    shells.push({ m: core, a: 0.9, s: 1 });
     parent.add(grp);
     return {
       set: function (t) {
         var s = gr(t, o.a == null ? 0.58 : o.a, o.b == null ? 1 : o.b);
         grp.visible = s > 0.01;
-        grp.scale.setScalar(Math.max(s, 0.001));
+        grp.scale.set(1, Math.max(0.35, s), 1);
+        showLeaves(leaves, t);
       }
     };
   }
@@ -1059,46 +1128,51 @@
     var n = o.n || 9, leaves = [];
     var seed = o.noSeed ? null : seedObject();
     if (seed) g.add(seed.g);
+    var strapMat = o.map
+      ? new T.MeshStandardMaterial({ map: o.map, color: '#ffffff', roughness: 0.58, side: T.DoubleSide })
+      : smat(o.color || '#7fae4f', { rough: 0.6, side: T.DoubleSide });
+    var strapMat2 = o.map
+      ? new T.MeshStandardMaterial({ map: o.map, color: '#e6efd6', roughness: 0.62, side: T.DoubleSide })
+      : smat(o.color || '#7fae4f', { rough: 0.62, side: T.DoubleSide });
     var sheath = null;
     if (o.sheath !== false) {
       var sh = o.sheathH || 0.26;
       sheath = new T.Mesh(tubeGeo([
         new T.Vector3(0, -0.02, 0), new T.Vector3(0, sh * 0.5, 0), new T.Vector3(0, sh, 0)
-      ], (o.sheathR || 0.085) * 1.05, (o.sheathR || 0.085) * 0.82, 10),
-        smat(o.sheathColor || '#f2ecd6', { rough: 0.85 }));
+      ], (o.sheathR || 0.085) * 1.05, (o.sheathR || 0.085) * 0.80, 12),
+        smat(o.sheathColor || '#f2ecd6', { rough: 0.8 }));
       g.add(sheath);
-      /* the papery root plate */
-      var plate = new T.Mesh(ellip((o.sheathR || 0.085) * 1.12, 1, 0.34, 1, 14, 8), smat(shade(o.sheathColor || '#f2ecd6', -0.10), { rough: 0.9 }));
-      plate.position.y = 0.004;
+      var plate = new T.Mesh(ellip((o.sheathR || 0.085) * 1.12, 1, 0.32, 1, 14, 8), smat(shade(o.sheathColor || '#f2ecd6', -0.10), { rough: 0.9 }));
+      plate.position.y = 0.005;
       g.add(plate);
-      for (var r = 0; r < 12; r++) {
-        var a2 = r / 12 * TAU + R() * 0.3;
+      for (var r = 0; r < 14; r++) {
+        var a2 = r / 14 * TAU + R() * 0.3;
         var rt = new T.Mesh(tubeGeo([new T.Vector3(0, 0, 0), new T.Vector3(Math.cos(a2) * 0.035, -0.045, Math.sin(a2) * 0.035),
           new T.Vector3(Math.cos(a2) * 0.065, -0.075, Math.sin(a2) * 0.065)], 0.0045, 0.0012, 4),
           smat('#efe8d2', { rough: 0.9 }));
-        rt.position.y = -0.01;
+        rt.position.y = -0.012;
         g.add(rt);
       }
     }
     for (var i = 0; i < n; i++) {
+      var f = i / Math.max(1, n - 1);
       var az = (o.az0 || 0) + i / n * TAU + (R() - 0.5) * (o.azJit || 0.5);
       var pv = new T.Group();
-      var spread = (o.spread || 0.045) * (0.4 + R() * 0.9);
+      var spread = (o.spread || 0.045) * (0.3 + R() * 0.9);
       pv.position.set(Math.cos(az) * spread, o.y0 || 0.02, Math.sin(az) * spread);
       pv.rotation.y = PI / 2 - az;
       pv.rotation.z = (R() - 0.5) * (o.rollJit || 0.5);
       g.add(pv);
-      var len = (o.len || 1.0) * (0.72 + R() * 0.5) * (1 - 0.35 * (i / Math.max(1, n - 1)));
+      var len = (o.len || 1.0) * (0.68 + R() * 0.5) * (1 - 0.28 * f);
       var lean = (o.lean || 0.10) + R() * (o.leanJit || 0.16);
       var bend = (o.bend || 1.1) + R() * (o.bendJit || 0.55);
       var mesh = new T.Mesh(strapGeo({
-        len: len, width: (o.width || 0.032) * (0.8 + R() * 0.45), fold: o.fold == null ? 0.55 : o.fold,
-        lean: lean, bend: bend, az: 0, bendPow: o.bendPow || 2.3, nu: 15, nv: 5,
+        len: len, width: (o.width || 0.032) * (0.8 + R() * 0.45), fold: o.fold == null ? 0.6 : o.fold,
+        lean: lean, bend: bend, az: 0, bendPow: o.bendPow || 2.3, nu: 18, nv: 6,
         taperPow: o.taperPow || 0.30
-      }), o.map ? new T.MeshStandardMaterial({ map: o.map, color: '#ffffff', roughness: 0.64, side: T.DoubleSide })
-        : smat(o.color || '#7fae4f', { rough: 0.62, side: T.DoubleSide }));
+      }), i % 3 === 2 ? strapMat2 : strapMat);
       pv.add(mesh);
-      leaves.push({ pv: pv, m: mesh, a: (o.a0t == null ? 0.14 : o.a0t) + (i / n) * 0.30, b: (o.a0t == null ? 0.14 : o.a0t) + (i / n) * 0.30 + 0.55 });
+      leaves.push({ pv: pv, m: mesh, a: (o.a0t == null ? 0.14 : o.a0t) + f * 0.28, b: (o.a0t == null ? 0.14 : o.a0t) + f * 0.28 + 0.55 });
     }
     var flowers = [];
     (o.flowers || []).forEach(function (fl) {
@@ -1129,7 +1203,7 @@
           var e = leaves[i], s = gr(t, e.a, e.b);
           e.pv.visible = s > 0.004;
           if (s <= 0.004) continue;
-          e.m.scale.set(0.72 + 0.28 * s, s, 0.72 + 0.28 * s);
+          e.m.scale.set(0.78 + 0.22 * s, s, 1);
         }
         flowers.forEach(function (f) {
           var s = gr(t, f.a, f.b);
@@ -1142,119 +1216,113 @@
   /* tomato / chili / cucumber / eggplant: a stem with nodes, compound or
      simple leaves, forked branches, flowers and hanging fruit. */
   function vinefruit(o) {
-    var g = new T.Group(), R = rng(o.seed || 81), leaves = [], fls = [], fruits = [], ties = [];
+    var g = new T.Group(), R = rng(o.seed || 81), leaves = [], fls = [], fruits = [];
     var seed = o.noSeed ? null : seedObject();
     if (seed) g.add(seed.g);
     var H = o.h || 1.3;
 
-    /* main stem: slight S, tapered */
     var spinePts = [], sn = 10;
     for (var q = 0; q <= sn; q++) {
       var k = q / sn;
       spinePts.push(new T.Vector3(
         Math.sin(k * 2.4 + 0.4) * (o.wave || 0.035) * k,
-        H * k,
+        -0.03 + H * k,
         Math.sin(k * 1.7) * (o.wave || 0.035) * k * 0.7
       ));
     }
-    var stemM = smat(o.stemColor || '#4e7d3a', { rough: 0.8 });
+    var stemM = smat(o.stemColor || '#4e7d3a', { rough: 0.78 });
     var stem = new T.Mesh(tubeGeo(spinePts, o.r0 || 0.036, o.r1 || 0.014, 8), stemM);
     g.add(stem);
 
-    /* stake + ties */
     if (o.stake) {
       var sx = o.stakeX == null ? 0.24 : o.stakeX, sz = o.stakeZ == null ? -0.14 : o.stakeZ;
       var sh = o.stakeH || (H + 0.24);
       var cane = new T.Mesh(tubeGeo([
         new T.Vector3(sx, -0.05, sz), new T.Vector3(sx + 0.01, sh * 0.5, sz), new T.Vector3(sx + 0.02, sh, sz)
-      ], 0.020, 0.017, 7), smat('#cdb083', { rough: 0.75 }));
+      ], 0.019, 0.016, 7), smat('#cdb083', { rough: 0.72 }));
       g.add(cane);
-      var nodeY = [H * 0.32, H * 0.58, H * 0.82];
-      nodeY.forEach(function (yy, i) {
-        var ring = new T.Mesh(new T.TorusGeometry(0.038, 0.005, 5, 12), smat('#7c6a4a', { rough: 0.9 }));
+      [H * 0.30, H * 0.56, H * 0.80].forEach(function (yy) {
+        var ring = new T.Mesh(new T.TorusGeometry(0.036, 0.005, 5, 12), smat('#6f5c3c', { rough: 0.9 }));
         ring.rotation.x = PI / 2;
-        ring.position.set(lerp(0, sx, 0.55), yy, lerp(0, sz, 0.55));
+        ring.position.set(lerp(0, sx, 0.62), yy, lerp(0, sz, 0.62));
         g.add(ring);
       });
     }
 
     var nodeN = o.nodes || 7;
-    var nodeY = [];
+    var ny0 = o.nodeY0 == null ? 0.16 : o.nodeY0;
+    var ny1 = o.nodeY1 == null ? H * 0.86 : o.nodeY1;
     for (var i = 0; i < nodeN; i++) {
       var f = i / Math.max(1, nodeN - 1);
-      var yy = (o.nodeY0 == null ? 0.16 : o.nodeY0) + f * ((o.nodeY1 == null ? H * 0.86 : o.nodeY1) - (o.nodeY0 == null ? 0.16 : o.nodeY0));
-      nodeY.push(yy);
+      var yy = ny0 + f * (ny1 - ny0);
       var az = (o.az0 || 0.9) + i * GOLD;
       var lf = o.leaf || {};
       var tilt = (lf.tilt == null ? 0.82 : lf.tilt) + (R() - 0.5) * 0.16;
+      var tint = i % 3;
       if (lf.compound) {
         leaves.push(addCompound(g, {
           az: az, tilt: tilt, dist: 0.03, y: yy, len: (lf.len || 0.26) * (0.8 + R() * 0.35),
           petiole: lf.petiole == null ? 0.12 : lf.petiole, pw: lf.pw || 0.008,
           pairs: lf.pairs || 3, leafA: lf.leafA || 0.16, leafAsp: lf.leafAsp || 0.9,
           leafShape: lf.leafShape || 'lance', angle: lf.angle || 1.0, lift: lf.lift == null ? 0.25 : lf.lift,
-          arch: lf.arch == null ? 0.20 : lf.arch, map: lf.map, stemColor: o.stemColor,
+          arch: lf.arch == null ? 0.20 : lf.arch, map: lf.map, stemColor: o.stemColor, rough: lf.rough,
           a: 0.20 + f * 0.26, b: 0.66 + f * 0.20
         }));
       } else {
         leaves.push(addLeaf(g, {
           az: az, tilt: tilt, tilt0: tilt * 0.35, dist: 0.02, y: yy,
           len: (lf.len || 0.34) * (0.78 + R() * 0.4), asp: lf.asp || 1.0,
-          shape: lf.shape || 'ovate', cup: lf.cup == null ? 0.26 : lf.cup, arch: lf.arch == null ? 0.34 : lf.arch,
-          twist: (R() - 0.5) * 0.22, wave: lf.wave == null ? 0.10 : lf.wave, waveF: lf.waveF || 3,
-          rib: lf.rib == null ? 0.03 : lf.rib, roll: (R() - 0.5) * 0.3,
+          shape: lf.shape || 'ovate', cup: lf.cup == null ? 0.38 : lf.cup, fold: 0.16, droop: 0.08, und: 0.10,
+          arch: lf.arch == null ? 0.34 : lf.arch,
+          twist: (R() - 0.5) * 0.20, wave: lf.wave == null ? 0.10 : lf.wave, waveF: lf.waveF || 3,
+          rib: lf.rib == null ? 0.05 : lf.rib, ribTube: true, roll: (R() - 0.5) * 0.3,
           petiole: lf.petiole == null ? 0.14 : lf.petiole, pw: lf.pw || 0.010,
-          pcolor: o.stemColor, matColor: '#ffffff', map: lf.map, rough: lf.rough,
+          pcolor: o.stemColor, map: lf.map, rough: lf.rough, tint: tint,
           a: 0.20 + f * 0.26, b: 0.66 + f * 0.20
         }));
       }
     }
-    /* young tip leaves */
     for (var t2 = 0; t2 < 3; t2++) {
       leaves.push(addLeaf(g, {
         az: R() * TAU, tilt: 0.30 + t2 * 0.18, tilt0: 0.12, dist: 0.01, y: H * (0.88 + t2 * 0.045),
-        len: 0.16 - t2 * 0.03, asp: 0.9, shape: (o.leaf && o.leaf.shape) || 'ovate',
-        cup: 0.24, arch: 0.3, rib: 0.02, petiole: 0.06, pw: 0.008, pcolor: o.stemColor,
-        map: o.leaf && o.leaf.map, a: 0.62 + t2 * 0.05, b: 0.92
+        len: 0.15 - t2 * 0.03, asp: 0.9, shape: (o.leaf && o.leaf.shape) || 'ovate',
+        cup: 0.34, fold: 0.14, arch: 0.3, rib: 0.04, petiole: 0.06, pw: 0.008, pcolor: o.stemColor,
+        map: o.leaf && o.leaf.map, tint: t2,
+        a: 0.60 + t2 * 0.05, b: 0.92
       }));
     }
 
-    /* lateral branches (chili forks, cucumber vines) */
     (o.branches || []).forEach(function (br, bi) {
       var az = br.az == null ? bi * 2.4 + 0.7 : br.az;
       var baseY = br.y == null ? H * 0.45 : br.y;
       var pts = spine({ len: br.len || 0.34, lean: br.lean || 0.85, bend: 0.25, az: az, y: baseY, steps: 6 });
-      var bm = new T.Mesh(tubeGeo(pts, 0.018, 0.010, 6), stemM);
+      var bm = new T.Mesh(tubeGeo(pts, 0.016, 0.009, 6), stemM);
       g.add(bm);
-      var tip = pts[pts.length - 1];
       for (var li = 0; li < (br.leaves || 2); li++) {
         var la = az + (li - 0.5) * 0.9;
         leaves.push(addLeaf(g, {
           az: la, tilt: 0.85, tilt0: 0.3, dist: 0.01, y: baseY + (br.len || 0.34) * (0.5 + li * 0.28),
-          len: (o.leaf && o.leaf.len || 0.30) * (0.8 + R() * 0.3), asp: (o.leaf && o.leaf.asp) || 1,
-          shape: (o.leaf && o.leaf.shape) || 'ovate', cup: 0.26, arch: 0.36, rib: 0.03,
-          petiole: 0.12, pw: 0.009, pcolor: o.stemColor, map: o.leaf && o.leaf.map,
+          len: ((o.leaf && o.leaf.len) || 0.30) * (0.8 + R() * 0.3), asp: (o.leaf && o.leaf.asp) || 1,
+          shape: (o.leaf && o.leaf.shape) || 'ovate', cup: 0.38, fold: 0.16, droop: 0.08, arch: 0.36, rib: 0.05,
+          petiole: 0.12, pw: 0.009, pcolor: o.stemColor, map: o.leaf && o.leaf.map, tint: (bi + 1) % 3,
           a: 0.40 + bi * 0.05, b: 0.76 + bi * 0.04
         }));
       }
-      br._tip = tip;
     });
 
-    /* tendrils (cucumber) */
     (o.tendrils || []).forEach(function (td) {
       var az = td.az == null ? R() * TAU : td.az;
-      var pts = [], ang = az, rad = 0.02;
+      var pts = [], ang = az;
       var p = new T.Vector3(Math.cos(az) * 0.03, td.y || H * 0.6, Math.sin(az) * 0.03);
-      for (var s2 = 0; s2 <= 20; s2++) {
+      for (var s2 = 0; s2 <= 22; s2++) {
         pts.push(p.clone());
         ang += 0.42;
-        p = p.clone().add(new T.Vector3(Math.cos(ang) * 0.016, 0.014, Math.sin(ang) * 0.016));
+        p = p.clone().add(new T.Vector3(Math.cos(ang) * 0.015, 0.013, Math.sin(ang) * 0.015));
       }
-      var tm = new T.Mesh(tubeGeo(pts, 0.006, 0.003, 4), smat('#7ea653', { rough: 0.8 }));
+      var tm = new T.Mesh(tubeGeo(pts, 0.0055, 0.0026, 4), smat('#7ea653', { rough: 0.8 }));
       g.add(tm);
     });
 
-    /* flowers */
     (o.flowers || []).forEach(function (fl) {
       var az = fl.az == null ? R() * TAU : fl.az, yy = fl.y == null ? H * 0.6 : fl.y;
       var fg = new T.Group();
@@ -1270,7 +1338,7 @@
       fls.push({ g: fg, a: fl.a == null ? 0.72 : fl.a, b: fl.b == null ? 0.90 : fl.b, fade: fl.fade == null ? 1.1 : fl.fade });
     });
 
-    /* fruit clusters */
+    /* fruit clusters hanging from a truss */
     (o.fruit || []).forEach(function (fc) {
       var az = fc.az == null ? R() * TAU : fc.az, yy = fc.y == null ? H * 0.6 : fc.y;
       var cluster = new T.Group();
@@ -1278,15 +1346,22 @@
       var mat = new T.MeshStandardMaterial({
         color: fc.color || '#6faa3a', roughness: fc.rough == null ? 0.34 : fc.rough, metalness: 0.0
       });
-      var calyxM = smat(fc.calyx || '#4e8a3a', { rough: 0.8, side: T.DoubleSide });
+      var calyxM = smat(fc.calyx || '#4e8a3a', { rough: 0.78, side: T.DoubleSide });
       var n = fc.n || 4, members = [];
+      /* the truss stalk */
+      var aside = az + 0.35;
+      var tpts = [new T.Vector3(0, yy, 0),
+        new T.Vector3(Math.cos(aside) * 0.05, yy - 0.02, Math.sin(aside) * 0.05),
+        new T.Vector3(Math.cos(aside) * 0.10, yy - 0.05, Math.sin(aside) * 0.10),
+        new T.Vector3(Math.cos(aside) * 0.14, yy - 0.09, Math.sin(aside) * 0.14)];
+      cluster.add(new T.Mesh(tubeGeo(tpts, 0.006, 0.004, 4), smat(fc.stemColor || '#5f8f45', { rough: 0.85 })));
       for (var i2 = 0; i2 < n; i2++) {
         var fa = az + (i2 - (n - 1) / 2) * (fc.fan || 0.34);
         var reach = (fc.reach || 0.10) * (0.7 + R() * 0.5);
         var drop = (fc.drop || 0.12) * (0.75 + R() * 0.5);
-        var anchor = new T.Vector3(Math.cos(fa) * reach * 0.5, yy + 0.02, Math.sin(fa) * reach * 0.5);
+        var anchor = new T.Vector3(Math.cos(fa) * reach * 0.45, yy - 0.04, Math.sin(fa) * reach * 0.45);
         var end = new T.Vector3(Math.cos(fa) * reach, yy - drop, Math.sin(fa) * reach);
-        var ped = new T.Mesh(tubeGeo([anchor, anchor.clone().lerp(end, 0.5).add(new T.Vector3(0, 0.02, 0)), end], 0.0045, 0.0035, 4),
+        var ped = new T.Mesh(tubeGeo([anchor, anchor.clone().lerp(end, 0.5).add(new T.Vector3(0, 0.015, 0)), end], 0.0042, 0.0032, 4),
           smat(fc.stemColor || '#5f8f45', { rough: 0.85 }));
         cluster.add(ped);
         var fm = new T.Group();
@@ -1294,29 +1369,28 @@
         var body;
         if (fc.kind === 'cone') {
           var L = (fc.len || 0.22) * (0.8 + R() * 0.4);
-          var cpts = [new T.Vector3(0, 0, 0), new T.Vector3(0.015, -L * 0.5, 0.01), new T.Vector3(0.03, -L, 0.02)];
-          body = new T.Mesh(tubeGeo(cpts, fc.r || 0.035, (fc.r || 0.035) * 0.10, 10, 0.8), mat);
-          body.position.y = -0.01;
+          var cpts = [new T.Vector3(0, 0, 0), new T.Vector3(0.012, -L * 0.5, 0.008), new T.Vector3(0.026, -L, 0.016)];
+          body = new T.Mesh(tubeGeo(cpts, fc.r || 0.035, (fc.r || 0.035) * 0.12, 10, 0.85), mat);
+          body.position.y = -0.005;
         } else if (fc.kind === 'capsule') {
           var Lc = (fc.len || 0.28) * (0.85 + R() * 0.3);
-          body = new T.Mesh(ellip(fc.r || 0.062, 1, 1, 1, 16, 12), mat);
+          body = new T.Mesh(ellip(fc.r || 0.062, 1, 1, 1, 18, 14), mat);
           body.scale.set(1, Lc / (fc.r || 0.062) * 0.5, 1);
           body.position.y = -Lc * 0.5;
         } else {
-          body = new T.Mesh(ellip(fc.r || 0.068, 1, fc.sy || 0.94, 1, 18, 14), mat);
-          body.position.y = -(fc.r || 0.068) * 0.8;
+          body = new T.Mesh(ellip(fc.r || 0.068, 1, fc.sy || 0.94, 1, 20, 15), mat);
+          body.position.y = -(fc.r || 0.068) * 0.82;
         }
         fm.add(body);
-        /* calyx: five little sepals */
         for (var c2 = 0; c2 < 5; c2++) {
           var ca = c2 / 5 * TAU;
-          var sepal = new T.Mesh(leafGeo({ shape: 'lance', len: (fc.r || 0.06) * 0.95, asp: 2.6, cup: 0.3, arch: 0.5, nu: 8, nv: 5 }), calyxM);
-          sepal.position.y = 0.004;
+          var sepal = new T.Mesh(leafGeo({ shape: 'lance', len: (fc.r || 0.06) * 1.0, asp: 2.4, cup: 0.3, fold: 0.2, arch: 0.55, nu: 8, nv: 5 }), calyxM);
+          sepal.position.y = 0.002;
           sepal.rotation.y = ca;
-          sepal.rotation.x = -1.15;
+          sepal.rotation.x = -1.25;
           fm.add(sepal);
         }
-        var stub = new T.Mesh(ellip((fc.r || 0.06) * 0.16, 1, 1.5, 1, 6, 5), calyxM);
+        var stub = new T.Mesh(ellip((fc.r || 0.06) * 0.16, 1, 1.6, 1, 6, 5), calyxM);
         stub.position.y = 0.012;
         fm.add(stub);
         cluster.add(fm);
@@ -1362,27 +1436,27 @@
     var bark = smat(o.bark || '#7d5d40', { rough: 0.92 });
     var trunkPts = [new T.Vector3(0, -0.03, 0), new T.Vector3(0.02, H * 0.3, 0.01),
       new T.Vector3(-0.01, H * 0.62, -0.01), new T.Vector3(0.01, H * 0.9, 0)];
-    var trunk = new T.Mesh(tubeGeo(trunkPts, o.r0 || 0.085, o.r1 || 0.030, 9), bark);
+    var trunk = new T.Mesh(tubeGeo(trunkPts, o.r0 || 0.085, o.r1 || 0.030, 10), bark);
     g.add(trunk);
     var limbs = [], tips = [];
     var nLimb = o.limbs || 4;
     for (var i = 0; i < nLimb; i++) {
-      var y0 = H * (0.36 + 0.5 * (i / Math.max(1, nLimb - 1)));
+      var y0 = H * (0.34 + 0.52 * (i / Math.max(1, nLimb - 1)));
       var az = i * 2.399 + 0.7;
       var len = (o.limbLen || 0.46) * (0.8 + R() * 0.45);
       var lean = 0.65 + R() * 0.35;
       var pts = spine({ len: len, lean: lean, bend: 0.30, az: az, y: y0, steps: 7 });
-      var bm = new T.Mesh(tubeGeo(pts, 0.026, 0.010, 6), bark);
+      var bm = new T.Mesh(tubeGeo(pts, 0.024, 0.009, 6), bark);
       bm.visible = false;
       g.add(bm);
       var tip = pts[pts.length - 1];
-      /* second-order twigs */
       var twigs = [];
       for (var s = 0; s < 2; s++) {
         var taz = az + (s ? 0.9 : -0.9) + (R() - 0.5) * 0.4;
-        var tl = 0.20 + R() * 0.16;
-        var tp = spine({ len: tl, lean: 0.55 + R() * 0.3, bend: 0.3, az: taz, x: lerp(0, tip.x, 0.7), z: lerp(0, tip.z, 0.7), y: y0 + (tip.y - y0) * 0.72, steps: 5 });
-        var tm = new T.Mesh(tubeGeo(tp, 0.011, 0.004, 5), bark);
+        var tl = 0.18 + R() * 0.16;
+        var tp = spine({ len: tl, lean: 0.55 + R() * 0.3, bend: 0.3, az: taz,
+          x: lerp(0, tip.x, 0.7), z: lerp(0, tip.z, 0.7), y: y0 + (tip.y - y0) * 0.72, steps: 5 });
+        var tm = new T.Mesh(tubeGeo(tp, 0.010, 0.004, 5), bark);
         tm.visible = false;
         g.add(tm);
         twigs.push({ m: tm, tip: tp[tp.length - 1] });
@@ -1392,36 +1466,33 @@
       tips.push(tip);
     }
 
-    /* leaf clusters along the twigs */
     var leaves = [];
     var lfSpec = o.leaf || {};
     tips.forEach(function (tp, idx) {
       var cnt = o.clusterLeaves || 4;
       for (var k = 0; k < cnt; k++) {
         var az = R() * TAU;
-        leaves.push(addLeaf(g, {
-          az: az, tilt: 0.75 + R() * 0.4, tilt0: 0.3, dist: 0.01,
-          y: tp.y + (R() - 0.5) * 0.10,
+        var e = addLeaf(g, {
+          az: az, tilt: 0.72 + R() * 0.4, tilt0: 0.3, dist: 0.01,
+          y: tp.y + (R() - 0.5) * 0.09,
           len: (lfSpec.len || 0.16) * (0.8 + R() * 0.4), asp: lfSpec.asp || 1,
-          shape: lfSpec.shape || 'ovate', cup: 0.26, arch: 0.40, rib: 0.03,
-          twist: (R() - 0.5) * 0.3, wave: 0.10, waveF: 3, petiole: 0.04, pw: 0.006,
-          pcolor: o.bark || '#7d5d40', map: lfSpec.map,
-          a: 0.42 + idx * 0.02, b: 0.74 + idx * 0.02
-        }));
-        /* place the cluster leaves around the twig tip */
-        var e = leaves[leaves.length - 1];
-        e.pv.position.set(tp.x + Math.cos(az) * 0.05, e.pv.position.y, tp.z + Math.sin(az) * 0.05);
+          shape: lfSpec.shape || 'ovate', cup: 0.36, fold: 0.16, droop: 0.08, und: 0.09, arch: 0.40, rib: 0.04,
+          twist: (R() - 0.5) * 0.3, wave: 0.10, waveF: 3, petiole: 0.04, pw: 0.005,
+          pcolor: o.bark || '#7d5d40', map: lfSpec.map, tint: k % 3,
+          a: 0.42 + idx * 0.015, b: 0.74 + idx * 0.015
+        });
+        e.pv.position.set(tp.x + Math.cos(az) * 0.045, e.pv.position.y, tp.z + Math.sin(az) * 0.045);
+        leaves.push(e);
       }
     });
 
-    /* blossoms */
     var blossoms = [];
     if (o.blossom) {
       tips.forEach(function (tp) {
         for (var b = 0; b < (o.blossomN || 2); b++) {
           var fg = new T.Group();
-          fg.position.set(tp.x + (R() - 0.5) * 0.16, tp.y + (R() - 0.5) * 0.14, tp.z + (R() - 0.5) * 0.16);
-          var head = makeFlower('star', o.blossomSize || 0.052, '#fff6f7', '#f2d98a', 5);
+          fg.position.set(tp.x + (R() - 0.5) * 0.15, tp.y + (R() - 0.5) * 0.13, tp.z + (R() - 0.5) * 0.15);
+          var head = makeFlower('star', o.blossomSize || 0.052, '#fff7f8', '#f2d98a', 5);
           head.rotation.x = -0.5 + R();
           fg.add(head);
           g.add(fg);
@@ -1430,28 +1501,27 @@
       });
     }
 
-    /* cherries in pairs on long pedicels */
     var cherries = [];
-    var cherryMat = new T.MeshStandardMaterial({ color: o.cherryColor || '#b8232f', roughness: 0.26, metalness: 0.0 });
+    var cherryMat = new T.MeshStandardMaterial({ color: o.cherryColor || '#b8232f', roughness: 0.24, metalness: 0.0 });
     var calyxM = smat('#5f8a45', { rough: 0.8 });
     if (o.cherry) {
       tips.forEach(function (tp) {
         for (var c = 0; c < (o.cherryPairs || 2); c++) {
-          var az = R() * TAU, len = 0.16 + R() * 0.10;
+          var az = R() * TAU, len = 0.15 + R() * 0.10;
           var end = new T.Vector3(tp.x + Math.cos(az) * 0.05, tp.y - len, tp.z + Math.sin(az) * 0.05);
           var ped = new T.Mesh(tubeGeo([new T.Vector3(tp.x, tp.y, tp.z),
-            new T.Vector3((tp.x + end.x) / 2, tp.y - len * 0.5, (tp.z + end.z) / 2), end], 0.004, 0.003, 4),
+            new T.Vector3((tp.x + end.x) / 2, tp.y - len * 0.5, (tp.z + end.z) / 2), end], 0.0038, 0.0028, 4),
             smat('#6b8f4a', { rough: 0.85 }));
           g.add(ped);
           var pair = new T.Group();
           pair.position.copy(end);
           g.add(pair);
           [-1, 1].forEach(function (sgn) {
-            var ch = new T.Mesh(ellip(o.cherryR || 0.042, 1, 1.02, 1, 14, 10), cherryMat);
-            ch.position.set(sgn * 0.036, -0.030, 0);
+            var ch = new T.Mesh(ellip(o.cherryR || 0.042, 1, 1.02, 1, 16, 12), cherryMat);
+            ch.position.set(sgn * 0.034, -0.028, 0);
             pair.add(ch);
-            var stem = new T.Mesh(tubeGeo([new T.Vector3(0, 0, 0), new T.Vector3(sgn * 0.02, -0.018, 0), new T.Vector3(sgn * 0.034, -0.028, 0)], 0.003, 0.0022, 4), calyxM);
-            pair.add(stem);
+            var st = new T.Mesh(tubeGeo([new T.Vector3(0, 0, 0), new T.Vector3(sgn * 0.018, -0.016, 0), new T.Vector3(sgn * 0.032, -0.026, 0)], 0.0028, 0.002, 4), calyxM);
+            pair.add(st);
           });
           cherries.push(pair);
         }
@@ -1483,16 +1553,16 @@
   }
 
   /* =============================================================== ROOTS */
-  /* A body of revolution downward from y=0, radius given by profile(s). */
+  /* body of revolution, downward from y=0 */
   function revolve(profile, len, radial, nu, o) {
     o = o || {};
-    radial = radial || 18; nu = nu || 20;
+    radial = radial || 20; nu = nu || 22;
     var pos = [], uvs = [], idx = [], i, j;
     for (i = 0; i <= nu; i++) {
       var s = i / nu;
       var r = Math.max(0.001, profile(s));
       var yy = -len * s;
-      var cx = (o.bend ? o.bendre && 0 : 0) + (o.curve ? o.curve * Math.sin(PI * s) : 0) + (o.slant ? o.slant * s : 0);
+      var cx = (o.curve ? o.curve * Math.sin(PI * s) : 0);
       var cz = (o.curveZ ? o.curveZ * Math.sin(PI * s) : 0);
       for (j = 0; j <= radial; j++) {
         var a = j / radial * TAU;
@@ -1517,121 +1587,112 @@
   function rootBody(kind, o) {
     var g = new T.Group(), R = rng(o.seed || 900);
     var col = o.color || '#f2ecdc';
-    var mat = smat(col, { rough: o.rough == null ? 0.72 : o.rough });
+    var mat = smat(col, { rough: o.rough == null ? 0.70 : o.rough });
     var parts = [];
     if (kind === 'taper') {
-      /* 당근: shoulder then a long tapering taproot with fine rings */
-      var len = o.len || 0.62, r = o.r || 0.10;
+      /* 당근: a full shoulder, then a long taproot with fine rings */
+      var len = o.len || 0.40, r = o.r || 0.10;
       var prof = function (s) {
-        var base = r * Math.pow(1 - s, 0.62) * (0.86 + 0.22 * Math.sin(PI * Math.min(1, s * 2.2)));
-        return base * (1 + 0.022 * Math.sin(s * 46)) + r * 0.02;
+        var base = r * Math.pow(1 - s, 0.58) * (0.80 + 0.30 * Math.sin(PI * Math.min(1, s * 2.0 + 0.15)));
+        return base * (1 + 0.020 * Math.sin(s * 52)) + r * 0.015;
       };
-      var body = new T.Mesh(revolve(prof, len, 20, 26, { curve: o.curve || 0.01, slant: o.slant || 0 }), mat);
+      var body = new T.Mesh(revolve(prof, len, 22, 26, { curve: o.curve || 0.008 }), mat);
       g.add(body); parts.push(body);
-      /* the green shoulder where the leaves meet */
-      var sh = new T.Mesh(ellip(r * 0.92, 1, 0.42, 1, 16, 9), smat(o.shoulder || '#b6cf7c', { rough: 0.8 }));
-      sh.position.y = 0.006;
+      var sh = new T.Mesh(ellip(r * 0.90, 1, 0.40, 1, 18, 9), smat(o.shoulder || '#b6cf7c', { rough: 0.8 }));
+      sh.position.y = 0.004;
       g.add(sh); parts.push(sh);
-      /* root hairs */
-      for (var i2 = 0; i2 < 16; i2++) {
-        var a2 = R() * TAU, ss = 0.10 + R() * 0.70;
+      for (var i2 = 0; i2 < 18; i2++) {
+        var a2 = R() * TAU, ss = 0.12 + R() * 0.70;
         var rr = prof(ss) * 0.95;
         var hair = new T.Mesh(tubeGeo([
           new T.Vector3(Math.cos(a2) * rr, -len * ss, Math.sin(a2) * rr),
-          new T.Vector3(Math.cos(a2) * (rr + 0.02), -len * ss - 0.02, Math.sin(a2) * (rr + 0.02)),
-          new T.Vector3(Math.cos(a2) * (rr + 0.032), -len * ss - 0.045, Math.sin(a2) * (rr + 0.032))
-        ], 0.0035, 0.0012, 4), smat(shade(col, -0.06), { rough: 0.9 }));
+          new T.Vector3(Math.cos(a2) * (rr + 0.016), -len * ss - 0.018, Math.sin(a2) * (rr + 0.016)),
+          new T.Vector3(Math.cos(a2) * (rr + 0.026), -len * ss - 0.040, Math.sin(a2) * (rr + 0.026))
+        ], 0.0030, 0.0010, 4), smat(shade(col, -0.05), { rough: 0.9 }));
         g.add(hair); parts.push(hair);
       }
     } else if (kind === 'round') {
       var rR = o.r || 0.20;
       var body2 = new T.Mesh(ellip(rR, 1, o.sy || 1.02, 0.98, 22, 16), mat);
-      body2.position.y = -rR * 0.92;
+      body2.position.y = -rR * 0.90;
       g.add(body2); parts.push(body2);
-      /* green shoulder / neck */
-      var neck = new T.Mesh(tubeGeo([new T.Vector3(0, 0.02, 0), new T.Vector3(0, -0.05, 0)], rR * 0.62, rR * 0.92, 14),
+      var neck = new T.Mesh(tubeGeo([new T.Vector3(0, 0.02, 0), new T.Vector3(0, -0.05, 0)], rR * 0.60, rR * 0.92, 14),
         smat(o.shoulder || '#c3d98c', { rough: 0.8 }));
       g.add(neck); parts.push(neck);
-      var tail = new T.Mesh(tubeGeo([new T.Vector3(0, -rR * 1.7, 0), new T.Vector3(0.01, -rR * 2.2, 0), new T.Vector3(0.02, -rR * 2.7, 0)], rR * 0.07, rR * 0.02, 6),
+      var tail = new T.Mesh(tubeGeo([new T.Vector3(0, -rR * 1.66, 0), new T.Vector3(0.008, -rR * 2.1, 0), new T.Vector3(0.016, -rR * 2.5, 0)], rR * 0.07, rR * 0.02, 6),
         smat(col, { rough: 0.85 }));
       g.add(tail); parts.push(tail);
       for (var h2 = 0; h2 < 10; h2++) {
         var ah = h2 / 10 * TAU;
-        var hair2 = new T.Mesh(tubeGeo([new T.Vector3(0, -rR * 2.6, 0),
-          new T.Vector3(Math.cos(ah) * rR * 0.25, -rR * 2.75, Math.sin(ah) * rR * 0.25),
-          new T.Vector3(Math.cos(ah) * rR * 0.45, -rR * 2.95, Math.sin(ah) * rR * 0.45)], 0.003, 0.001, 4), smat('#efe6cf', { rough: 0.9 }));
+        var hair2 = new T.Mesh(tubeGeo([new T.Vector3(0, -rR * 2.4, 0),
+          new T.Vector3(Math.cos(ah) * rR * 0.22, -rR * 2.55, Math.sin(ah) * rR * 0.22),
+          new T.Vector3(Math.cos(ah) * rR * 0.40, -rR * 2.72, Math.sin(ah) * rR * 0.40)], 0.0028, 0.001, 4), smat('#efe6cf', { rough: 0.9 }));
         g.add(hair2); parts.push(hair2);
       }
     } else if (kind === 'bulb') {
-      var rB = o.r || 0.26, hB = o.h || 0.46;
+      var rB = o.r || 0.24, hB = o.h || 0.38;
       var profB = function (s) {
         var v = Math.sin(PI * Math.pow(clamp(s * 1.02 + 0.02, 0, 1), 0.72));
-        return rB * (0.30 + 0.78 * Math.pow(v, 0.72)) * (1 - 0.62 * Math.pow(s, 2.6));
+        return rB * (0.26 + 0.80 * Math.pow(v, 0.70)) * (1 - 0.68 * Math.pow(s, 2.4));
       };
-      var bulb = new T.Mesh(revolve(function (s) { return profB(s); }, hB, 22, 22, {}), mat);
+      var bulb = new T.Mesh(revolve(profB, hB, 24, 22, {}), mat);
       g.add(bulb); parts.push(bulb);
-      /* papery outer skin rings */
       for (var q2 = 0; q2 < 3; q2++) {
-        var sk = new T.Mesh(revolve(function (s) { return profB(s) * 1.03; }, hB * (0.90 - q2 * 0.05), 22, 14, {}),
-          smat(o.skin || '#c99a5c', { rough: 0.9, transparent: true, opacity: 0.55 }));
-        sk.position.y = -hB * (0.0 + q2 * 0.03);
+        var sk = new T.Mesh(revolve(function (s) { return profB(s) * 1.025; }, hB * (0.92 - q2 * 0.05), 22, 12, {}),
+          smat(o.skin || '#c99a5c', { rough: 0.9, transparent: true, opacity: 0.5 }));
+        sk.position.y = -hB * (q2 * 0.03);
         g.add(sk); parts.push(sk);
       }
-      var plate2 = new T.Mesh(ellip(rB * 0.74, 1, 0.22, 1, 16, 8), smat('#d9c49a', { rough: 0.95 }));
-      plate2.position.y = -hB * 0.98;
+      var plate2 = new T.Mesh(ellip(rB * 0.72, 1, 0.20, 1, 16, 8), smat('#d9c49a', { rough: 0.95 }));
+      plate2.position.y = -hB * 0.97;
       g.add(plate2); parts.push(plate2);
       for (var h3 = 0; h3 < 14; h3++) {
         var a3 = h3 / 14 * TAU;
-        var hr = new T.Mesh(tubeGeo([new T.Vector3(0, -hB, 0), new T.Vector3(Math.cos(a3) * rB * 0.3, -hB - 0.035, Math.sin(a3) * rB * 0.3),
-          new T.Vector3(Math.cos(a3) * rB * 0.5, -hB - 0.06, Math.sin(a3) * rB * 0.5)], 0.0035, 0.001, 4), smat('#efe6cf', { rough: 0.9 }));
+        var hr = new T.Mesh(tubeGeo([new T.Vector3(0, -hB, 0), new T.Vector3(Math.cos(a3) * rB * 0.26, -hB - 0.03, Math.sin(a3) * rB * 0.26),
+          new T.Vector3(Math.cos(a3) * rB * 0.44, -hB - 0.05, Math.sin(a3) * rB * 0.44)], 0.0032, 0.001, 4), smat('#efe6cf', { rough: 0.9 }));
         g.add(hr); parts.push(hr);
       }
     } else if (kind === 'long') {
-      var rL = o.r || 0.07, lenL = o.len || 0.66;
-      var profL = function (s) { return rL * Math.pow(1 - s, 0.55) * (0.55 + 0.55 * Math.sin(PI * Math.min(1, s * 1.5 + 0.2))) + 0.002; };
-      var body3 = new T.Mesh(revolve(profL, lenL, 16, 20, { curve: 0.012, slant: 0 }), mat);
+      var rL = o.r || 0.065, lenL = o.len || 0.40;
+      var profL = function (s) { return rL * Math.pow(1 - s, 0.55) * (0.5 + 0.6 * Math.sin(PI * Math.min(1, s * 1.5 + 0.2))) + 0.002; };
+      var body3 = new T.Mesh(revolve(profL, lenL, 16, 20, { curve: 0.010 }), mat);
       g.add(body3); parts.push(body3);
-      var crown = new T.Mesh(ellip(rL * 1.15, 1, 0.55, 1, 14, 8), smat(o.shoulder || '#cbbf92', { rough: 0.85 }));
-      crown.position.y = 0.006;
+      var crown = new T.Mesh(ellip(rL * 1.15, 1, 0.50, 1, 14, 8), smat(o.shoulder || '#cbbf92', { rough: 0.85 }));
+      crown.position.y = 0.004;
       g.add(crown); parts.push(crown);
       for (var b3 = 0; b3 < 4; b3++) {
         var ab = R() * TAU, sb = 0.25 + R() * 0.4;
         var br = new T.Mesh(tubeGeo([new T.Vector3(0, -lenL * sb, 0),
-          new T.Vector3(Math.cos(ab) * 0.03, -lenL * (sb + 0.10), Math.sin(ab) * 0.03),
-          new T.Vector3(Math.cos(ab) * 0.06, -lenL * (sb + 0.20), Math.sin(ab) * 0.06)], 0.010, 0.003, 5), smat(shade(col, -0.03), { rough: 0.85 }));
+          new T.Vector3(Math.cos(ab) * 0.022, -lenL * (sb + 0.07), Math.sin(ab) * 0.022),
+          new T.Vector3(Math.cos(ab) * 0.042, -lenL * (sb + 0.14), Math.sin(ab) * 0.042)], 0.008, 0.002, 5), smat(shade(col, -0.03), { rough: 0.85 }));
         g.add(br); parts.push(br);
       }
     } else if (kind === 'rhizome') {
-      var segs = 5, rr2 = o.r || 0.075;
+      var segs = 5, rr2 = o.r || 0.070;
       for (var m = 0; m < segs; m++) {
         var seg = new T.Mesh(ellip(rr2, 1.25, 0.86, 1, 14, 9), smat(m % 2 ? shade(col, 0.04) : col, { rough: 0.85 }));
-        seg.position.set(-0.24 + m * 0.12, -0.02 + (m % 2 ? 0.012 : -0.006), 0);
+        seg.position.set(-0.22 + m * 0.11, -0.02 + (m % 2 ? 0.010 : -0.006), 0);
         g.add(seg); parts.push(seg);
-        var kn = new T.Mesh(ellip(rr2 * 0.25, 1, 1.2, 1, 8, 6), smat('#b79a6a', { rough: 0.9 }));
-        kn.position.set(-0.24 + m * 0.12, rr2 * 0.7, 0);
+        var kn = new T.Mesh(ellip(rr2 * 0.24, 1, 1.2, 1, 8, 6), smat('#b79a6a', { rough: 0.9 }));
+        kn.position.set(-0.22 + m * 0.11, rr2 * 0.66, 0);
         g.add(kn); parts.push(kn);
       }
-      var tipR = new T.Mesh(tubeGeo([new T.Vector3(0.30, -0.02, 0), new T.Vector3(0.38, -0.03, 0.01), new T.Vector3(0.44, -0.02, 0.02)], rr2 * 0.6, 0.002, 6), smat(col, { rough: 0.85 }));
+      var tipR = new T.Mesh(tubeGeo([new T.Vector3(0.26, -0.02, 0), new T.Vector3(0.33, -0.03, 0.01), new T.Vector3(0.38, -0.02, 0.02)], rr2 * 0.6, 0.002, 6), smat(col, { rough: 0.85 }));
       g.add(tipR); parts.push(tipR);
     } else if (kind === 'tuber') {
-      /* 감자: tubers on stolons under a soil mound */
-      var n = o.n || 5, rT = o.r || 0.085;
-      var mound = new T.Mesh(ellip(o.moundR || 0.46, 1.05, 0.42, 0.72, 20, 12), smat('#5b3f29', { rough: 1 }));
-      mound.position.y = -0.02;
-      g.add(mound); parts.push(mound);
+      var n = o.n || 5, rT = o.r || 0.080;
       for (var k2 = 0; k2 < n; k2++) {
-        var tx = (R() - 0.5) * 0.62, ty = -0.16 - R() * 0.16, tz = (R() - 0.5) * 0.10;
+        var tx = (R() - 0.5) * 0.52, ty = -0.15 - R() * 0.13, tz = (R() - 0.5) * 0.06;
         var tub = new T.Mesh(ellip(rT * (0.8 + R() * 0.5), 1.15, 0.82, 0.7, 16, 11), smat(k2 % 2 ? '#b98a56' : '#ab7c4a', { rough: 0.85 }));
         tub.position.set(tx, ty, tz);
         tub.rotation.set(R() * 0.4, R() * 2, R() * 0.3);
         g.add(tub); parts.push(tub);
-        /* eyes */
         for (var e2 = 0; e2 < 3; e2++) {
           var eye = new T.Mesh(ellip(rT * 0.10, 1, 0.5, 1, 6, 4), smat('#7d5a34', { rough: 0.95 }));
-          eye.position.set(tx + (R() - 0.5) * rT * 1.2, ty + rT * 0.5, tz + rT * 0.45);
+          eye.position.set(tx + (R() - 0.5) * rT * 1.2, ty + rT * 0.45, tz + rT * 0.42);
           g.add(eye); parts.push(eye);
-        };
-        var stolon = new T.Mesh(tubeGeo([new T.Vector3(0, 0.0, 0), new T.Vector3(tx * 0.5, ty * 0.55, tz * 0.5), new T.Vector3(tx, ty + 0.03, tz)], 0.008, 0.006, 4),
+        }
+        var stolon = new T.Mesh(tubeGeo([new T.Vector3(0, 0.0, 0), new T.Vector3(tx * 0.5, ty * 0.55, tz * 0.5), new T.Vector3(tx, ty + 0.03, tz)], 0.007, 0.005, 4),
           smat('#cfc08a', { rough: 0.9 }));
         g.add(stolon); parts.push(stolon);
       }
@@ -1652,7 +1713,6 @@
     var root = rootBody(o.rootKind, o.root || {});
     outer.add(root.group);
     outer.add(top.group);
-    /* the taproot's very top and the leaf bases meet at y=0, x=0 */
     return {
       group: outer, root: root,
       update: function (t) {
@@ -1999,23 +2059,23 @@
   /* ---------------------------------------------------------- 1. 상추 */
   crop('lettuce', P.lightGreen, function (map) {
     return rosette({
-      seed: 31, n: 17, map: map, len: 0.70, lenMin: 0.28, lenPow: 0.85, asp: 1.05,
-      shape: 'spoon', cup: 0.34, arch: 0.62, wave: 0.20, waveF: 3, waveFJit: 1,
-      twist: 0.10, rib: 0.03, petiole: 0.15, pw: 0.016, pcolor: '#cfe2a8',
-      tiltOut: 1.30, tiltIn: 0.26, dist: 0.055, dist0: 0.01, yStep: 0.030,
-      a0: 0.10, b0: 0.62, rough: 0.62
+      seed: 31, n: 18, map: map, len: 0.60, lenMin: 0.26, lenPow: 0.80, asp: 1.10,
+      shape: 'spoon', cup: 0.55, fold: 0.20, droop: 0.05, und: 0.12, arch: 0.48,
+      wave: 0.15, waveF: 3, twist: 0.10, rib: 0.06, petiole: 0.14, pw: 0.016, pcolor: '#cfe2a8',
+      tiltOut: 1.02, tiltIn: 0.22, dist: 0.055, dist0: 0.01, yStep: 0.028,
+      a0: 0.10, b0: 0.62, rough: 0.58
     });
   });
 
   /* ---------------------------------------------------------- 2. 배추 */
   crop('baechu', P.napa, function (map) {
     return rosette({
-      seed: 37, n: 8, map: map, len: 0.86, lenMin: 0.55, lenPow: 0.6, asp: 1.00,
-      shape: 'spoon', cup: 0.26, arch: 0.55, wave: 0.12, waveF: 2, rib: 0.05,
-      petiole: 0.20, pw: 0.036, pcolor: '#eef4d8', twist: 0.06,
-      tiltOut: 1.15, tiltIn: 0.32, dist: 0.04, yStep: 0.030, rough: 0.66,
-      a0: 0.12, b0: 0.58,
-      heart: { r: 0.34, h: 0.78, y: 0.02, n: 8, color: '#eaf2c2', a: 0.52, b: 0.98, seed: 71 }
+      seed: 37, n: 9, map: map, len: 0.78, lenMin: 0.50, lenPow: 0.55, asp: 1.05,
+      shape: 'spoon', cup: 0.46, fold: 0.18, droop: 0.02, und: 0.08, arch: 0.34,
+      wave: 0.10, waveF: 2, rib: 0.10, petiole: 0.22, pw: 0.038, pcolor: '#f0f5da', twist: 0.06,
+      tiltOut: 0.88, tiltIn: 0.26, dist: 0.05, yStep: 0.026, rough: 0.62,
+      a0: 0.12, b0: 0.56,
+      heart: { r: 0.26, h: 0.44, y: 0.03, n: 11, len: 0.56, color: '#e8efb6', a: 0.50, b: 0.98, seed: 71 }
     });
   });
 
@@ -2065,7 +2125,7 @@
       seed: 47, n: 11, map: map, len: 0.46, lenMin: 0.22, asp: 1.15, shape: 'spoon',
       cup: 0.32, arch: 0.50, wave: 0.12, waveF: 3, rib: 0.04, petiole: 0.22, pw: 0.034,
       pcolor: '#f4f2e0', tiltOut: 1.22, tiltIn: 0.30, dist: 0.035, rough: 0.68,
-      heart: { r: 0.17, h: 0.42, y: 0.03, n: 5, color: '#f0f6d4', a: 0.62, b: 0.98, seed: 472 }
+      heart: { r: 0.13, h: 0.22, y: 0.03, n: 7, len: 0.30, color: '#eef5c8', a: 0.62, b: 0.98, seed: 472 }
     });
   });
 
@@ -2307,7 +2367,7 @@
   /* ------------------------------------------------------- 30. 도라지 */
   crop('doraji', { base: '#c6d99c', mid: '#5c9448', tip: '#356230', rib: 'rgba(224,240,196,0.56)', ribW: 0.022, ribFade: 0.38, vein: 'rgba(218,238,190,0.24)', veinN: 8 }, function (map) {
     return rootCrop({
-      seed: 67, rootKind: 'long', root: { r: 0.062, len: 0.62, color: '#e9ddc0', shoulder: '#cbbf92', seed: 670 },
+      seed: 67, rootKind: 'long', root: { r: 0.058, len: 0.36, color: '#e9ddc0', shoulder: '#cbbf92', seed: 670 },
       rootA: 0.52, rootB: 1,
       top: rosette({
         seed: 671, n: 9, map: map, len: 0.28, lenMin: 0.18, asp: 1.10, shape: 'ovate',
@@ -2452,11 +2512,11 @@
   /* --------------------------------------------------------- 39. 당근 */
   crop('carrot', P.feather, function (map) {
     return rootCrop({
-      seed: 88, rootKind: 'taper', root: { r: 0.095, len: 0.58, color: '#e07b2a', shoulder: '#c9a05a', curve: 0.012, seed: 880 },
+      seed: 88, rootKind: 'taper', root: { r: 0.098, len: 0.42, color: '#e07b2a', shoulder: '#c9a05a', curve: 0.008, seed: 880 },
       rootA: 0.50, rootB: 1,
       top: featherRosette({
-        seed: 881, n: 12, map: map, len: 0.36, lenMin: 0.20, pairs: 4, leafA: 0.070,
-        leafShape: 'pinna', leafAsp: 0.85, angle: 1.05, petiole: 0.10, tiltOut: 1.02, tiltIn: 0.18,
+        seed: 881, n: 16, map: map, len: 0.44, lenMin: 0.22, pairs: 4, leafA: 0.062,
+        leafShape: 'pinna', leafAsp: 0.9, angle: 1.10, petiole: 0.11, tiltOut: 1.12, tiltIn: 0.18,
         stemColor: '#6f9a4a', a0: 0.14, b0: 0.62
       })
     });
@@ -2798,7 +2858,7 @@
     else if (T.sRGBEncoding !== undefined) renderer.outputEncoding = T.sRGBEncoding;
     if (T.ACESFilmicToneMapping !== undefined) {
       renderer.toneMapping = T.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.06;
+      renderer.toneMappingExposure = 0.96;
     }
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -2807,11 +2867,11 @@
     var cam = new T.PerspectiveCamera(34, 1, 0.1, 60);
 
     /* three-point studio light, soft and a little warm */
-    var hemi = new T.HemisphereLight(0xdfeefb, 0x6b5535, 0.62);
+    var hemi = new T.HemisphereLight(0xdfeefb, 0x6b5535, 0.58);
     scene.add(hemi);
-    var amb = new T.AmbientLight(0xffffff, 0.20);
+    var amb = new T.AmbientLight(0xffffff, 0.16);
     scene.add(amb);
-    var keyL = new T.DirectionalLight(0xfff2d8, 1.95);
+    var keyL = new T.DirectionalLight(0xfff2d8, 1.62);
     keyL.position.set(-3.1, 5.0, 3.2);
     keyL.castShadow = true;
     keyL.shadow.mapSize.width = 1024; keyL.shadow.mapSize.height = 1024;
@@ -2821,10 +2881,10 @@
     keyL.shadow.normalBias = 0.022;
     keyL.shadow.radius = 2.2;
     scene.add(keyL);
-    var fillL = new T.DirectionalLight(0xcfe2ff, 0.42);
+    var fillL = new T.DirectionalLight(0xcfe2ff, 0.36);
     fillL.position.set(3.4, 2.2, -2.4);
     scene.add(fillL);
-    var rimL = new T.DirectionalLight(0xfff6e2, 0.55);
+    var rimL = new T.DirectionalLight(0xfff6e2, 0.50);
     rimL.position.set(0.6, 2.4, -4.0);
     scene.add(rimL);
     var sunLight = new T.PointLight(0xffe3a2, 0, 9);
@@ -2850,21 +2910,20 @@
       if (crop) box.expandByObject(crop.group);
       if (box.isEmpty()) return;
       var size = box.getSize(new T.Vector3());
-      var ctr = box.getCenter(new T.Vector3());
       var fov = cam.fov * PI / 180;
-      /* frame the plant, not the empty air above the pot rim */
-      var top = Math.max(0.55, box.max.y);
-      var h = top + 0.30;
-      var w = Math.max(size.x, 1.6) * 0.56;
-      var hFit = (h * 0.5) / Math.tan(fov / 2);
-      var wFit = w / Math.tan(fov / 2) / Math.max(cam.aspect, 0.62);
-      orbit.distT = clamp(Math.max(hFit, wFit) * 1.18, 2.1, 8.6);
-      orbit.tyT = clamp(h * 0.44 - 0.08, 0.02, 1.10);
+      var top = Math.max(0.60, box.max.y);
+      var bottom = -PLANTER.H;
+      var hh = top - bottom;
+      var ww = Math.max(size.x, 1.7);
+      var hFit = (hh * 0.5) / Math.tan(fov / 2);
+      var wFit = (ww * 0.5) / Math.tan(fov / 2) / Math.max(cam.aspect, 0.62);
+      orbit.distT = clamp(Math.max(hFit, wFit) * 1.10, 1.9, 8.6);
+      orbit.tyT = clamp((top + bottom) * 0.5 + 0.05, -0.10, 1.15);
       orbit.tx = 0;
       if (!keepAngle) {
-        orbit.base.az = (crop && crop.root) ? 0.13 : 0.45;
+        orbit.base.az = (crop && crop.root) ? 0.10 : 0.42;
         orbit.azT = orbit.base.az;
-        orbit.polT = 0.20;
+        orbit.polT = (crop && crop.root) ? 0.15 : 0.30;
       }
     }
 
@@ -2874,7 +2933,7 @@
       if (planter) stage.remove(planter.group);
       planter = buildPlanter({ root: !!c.root, water: !!c.water });
       planterKey = k;
-      plateGrp = addPlate(planter.group, cropName(c));
+      plateGrp = addPlate(planter.group, cropName(c), planter.plateAt[0], planter.plateAt[1]);
       planter.group.traverse(function (o) {
         if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; }
         if (o.isMesh && o.material && o.material.transparent) { o.castShadow = false; }
@@ -2883,7 +2942,7 @@
     }
 
     function placedPosition(c) {
-      return c.root ? new T.Vector3(0, 0, planter.zCut - 0.02) : new T.Vector3(0, 0, planter.surface);
+      return new T.Vector3(0, 0, c.root ? planter.zCut : planter.surface);
     }
 
     function setCropNow(i) {
@@ -3021,8 +3080,8 @@
 
       state.wet = Math.max(0, state.wet - dt * 0.16);
       state.sun = Math.max(0, state.sun - dt * 0.28);
-      keyL.intensity = 1.95 + 0.42 * state.sun;
-      hemi.intensity = 0.62 + 0.16 * state.sun;
+      keyL.intensity = 1.62 + 0.40 * state.sun;
+      hemi.intensity = 0.58 + 0.14 * state.sun;
       sunLight.intensity = 2.4 * state.sun;
       if (planter) {
         var dark = 1 - 0.26 * state.wet;
@@ -3090,8 +3149,8 @@
       },
       sun: function () { seedSparkles(); smat.opacity = 0.95; },
       reset: function () {
-        orbit.azT = orbit.base.az; orbit.polT = 0.20;
-        if (crop) fitCamera(CROPS[state.crop]);
+        orbit.azT = orbit.base.az; orbit.polT = (crop && crop.root) ? 0.15 : 0.30;
+        if (crop) fitCamera(CROPS[state.crop], true);
       }
     };
   }
