@@ -367,7 +367,7 @@ const THEMES = [
   ],
   photos: [
     { file: 'th-heritage', cap: { ko: '후시미 이나리의 도리이', ja: '伏見稲荷の鳥居', zh: '伏见稻荷的鸟居', en: 'The gates at Fushimi Inari' } },
-    { file: 'th-heritage-p2', cap: { ko: '나라 공원의 사슴', ja: '奈良公園の鹿', zh: '奈良公园的鹿', en: 'Deer in Nara Park' } }
+    { file: 'th-heritage-p2', cap: { ko: '나라 공원의 사슴전병 가게', ja: '奈良公園の鹿せんべい売り場', zh: '奈良公园的鹿饼摊', en: 'A deer-cracker stall in Nara Park' } }
   ],
   tip: { ko: '교토와 나라 사이 JR은 45~50분입니다. 급행과 보통이 섞여 있으니 탑승 전에 확인하세요.', ja: '京都と奈良間のJRは45～50分です。急行と普通が混ざっているので、搭乗前にご確認ください。', zh: '京都和奈良之间的 JR 车程为45-50分钟。有快车和普通车的混合班次，因此请在登机前检查。', en: 'The JR between Kyoto and Nara takes 45–50 minutes; rapid and local trains alternate, so check before boarding.' }
 },
