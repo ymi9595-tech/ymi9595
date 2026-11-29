@@ -379,7 +379,7 @@
     }
 
     /* fibres */
-    for (var i = 0; i < 1500; i++) {
+    for (var i = 0; i < 1150; i++) {
       var x = rnd() * W, y = rnd() * H;
       var len = 5 + rnd() * 34;
       var ang = (rnd() - 0.5) * 0.55 + (rnd() > 0.82 ? Math.PI / 2 : 0);
@@ -395,7 +395,7 @@
     }
 
     /* speckles */
-    for (var s = 0; s < 420; s++) {
+    for (var s = 0; s < 300; s++) {
       g.fillStyle = 'rgba(30,20,10,' + (0.02 + rnd() * 0.06).toFixed(3) + ')';
       var sr = 0.4 + rnd() * 1.5;
       g.beginPath(); g.arc(rnd() * W, rnd() * H, sr, 0, 6.2832); g.fill();
@@ -534,8 +534,8 @@
         c.stroke();
         c.restore();
       }
-      one(0.62, false);
-      one(0.62, true);
+      one(0.72, false);
+      one(0.72, true);
       c.save();
       c.translate(0, -0.02 * r);
       c.scale(0.52, 0.52);
@@ -1034,7 +1034,7 @@
 
     c.save();
     c.globalCompositeOperation = paper.dark ? 'screen' : 'multiply';
-    c.globalAlpha = paper.dark ? 0.5 : 0.92;
+    c.globalAlpha = paper.dark ? 0.5 : 0.8;
     c.drawImage(paperTexture(paper), 0, 0);
     c.restore();
 
@@ -1059,12 +1059,12 @@
     if (st.tone === 'gift') {
       var name = (st.to || '').trim();      c.textAlign = 'center';
       c.textBaseline = 'alphabetic';
-      c.globalAlpha = 0.85;
-      setFont(c, '600', 11.5, '"Plus Jakarta Sans",sans-serif');
+      c.globalAlpha = 1;
+      setFont(c, '700', 12, '"Plus Jakarta Sans",sans-serif');
       c.fillStyle = foilGrad;
       c.save();
       c.letterSpacing = '0px';
-      lsText(c, t('forLabel'), W / 2, topY, 4.6);
+      lsText(c, t('forLabel'), W / 2, topY, 5.4);
       c.restore();
 
       var nameText = name || t('toYou');
@@ -1126,7 +1126,7 @@
     }
 
     /* ---- motif medallion ---- */
-    var my = 560, mr = 92;
+    var my = 558, mr = 104;
     c.save();
     c.translate(W / 2, my);
     c.strokeStyle = foilGrad;
@@ -1264,7 +1264,7 @@
 
     c.save();
     c.globalCompositeOperation = paper.dark ? 'screen' : 'multiply';
-    c.globalAlpha = paper.dark ? 0.5 : 0.92;
+    c.globalAlpha = paper.dark ? 0.5 : 0.8;
     c.drawImage(paperTexture(paper), 0, 0);
     c.restore();
 
@@ -1379,7 +1379,7 @@
 
       cc.save();
       cc.globalCompositeOperation = paper.dark ? 'screen' : 'multiply';
-      cc.globalAlpha = paper.dark ? 0.5 : 0.9;
+      cc.globalAlpha = paper.dark ? 0.5 : 0.78;
       cc.drawImage(paperTexture(paper), 0, 0, w, h);
       cc.restore();
 
