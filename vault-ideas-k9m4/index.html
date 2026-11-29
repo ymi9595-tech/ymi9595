@@ -3400,6 +3400,22 @@
     });
   });
 
+  /* 모바일에서 선택한 탭이 탭 줄 안쪽에 보이도록 좌우로 밀어 줍니다. */
+  function revealTab() {
+    var bar = tabs[0].parentNode;
+    var cur = null;
+    for (var i = 0; i < tabs.length; i++) {
+      if (tabs[i].getAttribute('aria-selected') === 'true') { cur = tabs[i]; break; }
+    }
+    if (!bar || !cur || bar.scrollWidth <= bar.clientWidth + 4) return;
+    var left = cur.offsetLeft - (bar.clientWidth - cur.offsetWidth) / 2;
+    try { bar.scrollTo({ left: Math.max(0, left), behavior: 'smooth' }); }
+    catch (e) { bar.scrollLeft = Math.max(0, left); }
+  }
+  var _set = set;
+  set = function (v, f) { _set(v, f); revealTab(); };
+  window.__setView = set;
+
   var saved = 'ideas';
   try {
     var s = localStorage.getItem(KEY);
@@ -3422,9 +3438,9 @@
 
   var NAME = '나만의 아이디어 창고';
   var T = {
-    kicker: '홈 화면에 추가',
+    kicker: '바탕화면 추가',
     sub: '아이콘 하나로 바로 열립니다 · 무료',
-    lead: '바탕화면에 아이콘을 두면 주소를 찾지 않아도 한 번에 열립니다. 아래 방법 중 지금 쓰는 기기를 따라 하시면 돼요.',
+    lead: '바탕화면(홈 화면)에 아이콘을 두면 주소를 찾지 않아도 한 번에 열립니다. 아래 방법 중 지금 쓰는 기기를 따라 하시면 돼요.',
     install: '지금 추가하기',
     now: '이 기기',
     android_t: '안드로이드 · 크롬',

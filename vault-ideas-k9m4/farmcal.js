@@ -606,7 +606,7 @@
 
     if (secVisible('fruit')) {
       h += '<section class="fc-sec" id="fcFruit"><div class="fc-sec-head">' +
-        '<h3>🍑 과수·특용수 11종</h3><span class="cnt">11종</span></div>' +
+        '<h3>🍑 과수·특용수 11종</h3><span class="cnt">노지재배</span></div>' +
         '<p class="fc-sec-note">노지재배 기준입니다. 전정·꽃관리·열매솎기·봉지·수확·삽목 시기를 한눈에 보고, ' +
         '약제는 반드시 등록 약제만 사용하세요.</p><div class="fc-cards">';
       for (var i = 0; i < FRUIT.length; i++) h += fruitCard(FRUIT[i]);
@@ -629,7 +629,7 @@
 
     if (secVisible('namul')) {
       h += '<section class="fc-sec" id="fcNamul"><div class="fc-sec-head">' +
-        '<h3>🌿 노지 밭 나물 15종</h3><span class="cnt">15종</span></div>' +
+        '<h3>🌿 노지 밭 나물 15종</h3><span class="cnt">A~D구역</span></div>' +
         '<p class="fc-sec-note">인쇄물 제목은 14종으로 되어 있지만 실제 표에는 15줄(누리대 포함)이 실려 있어 ' +
         '보내주신 내용 그대로 15종을 옮겼습니다. A~D구역은 밭 배치 예시입니다.</p><div class="fc-cards">';
       for (var n = 0; n < NAMUL.length; n++) h += namulCard(NAMUL[n]);
@@ -660,7 +660,7 @@
 
     if (secVisible('field')) {
       h += '<section class="fc-sec" id="fcField"><div class="fc-sec-head">' +
-        '<h3>🥬 주요 밭작물 13종</h3><span class="cnt">13종</span></div>' +
+        '<h3>🥬 주요 밭작물 13종</h3><span class="cnt">체크 7종</span></div>' +
         '<p class="fc-sec-note">인쇄물에는 “체크한 7개 + 추가 7개(총 14종)”라고 적혀 있지만 표에는 13줄이 실려 있습니다. ' +
         '표에 체크되어 있던 7가지에는 <b>체크한 작물</b> 표시를 했습니다.</p><div class="fc-cards">';
       for (var f = 0; f < FIELD.length; f++) h += fieldCard(FIELD[f]);

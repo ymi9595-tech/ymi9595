@@ -131,7 +131,7 @@
   transition:opacity .18s,border-color .18s,box-shadow .18s;
 }
 .fc-card.on{border-color:#D9CBAE;box-shadow:0 1px 2px rgba(83,66,48,.05),0 10px 22px -14px rgba(192,106,74,.55);}
-.fc-card.off{opacity:.46;}
+.fc-card.off{opacity:.58;}
 .fc-card-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:9px;}
 .fc-card-head h4{
   margin:0;font-size:15.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3;
@@ -150,15 +150,15 @@
 /* 12개월 띠 */
 .fc-strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin-bottom:10px;}
 .fc-cell{
-  display:flex;flex-direction:column;justify-content:flex-end;gap:2px;
-  height:34px;border-radius:5px;background:#F7F0E5;padding:3px 2px;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:2.5px;
+  height:38px;border-radius:5px;background:#F7F0E5;padding:3px 2px 4px;
   position:relative;overflow:hidden;
 }
 .fc-cell .mn{
-  position:absolute;top:1px;left:0;right:0;text-align:center;
-  font-size:7.5px;line-height:1;color:#B3A695;font-variant-numeric:tabular-nums;
+  position:absolute;top:2px;left:0;right:0;text-align:center;
+  font-size:8.5px;line-height:1;color:#B3A695;font-variant-numeric:tabular-nums;
 }
-.fc-cell .b{display:block;width:100%;height:3.5px;border-radius:2px;}
+.fc-cell .b{display:block;width:100%;height:4.5px;border-radius:2px;}
 .fc-cell.hl{background:#FBE9D7;box-shadow:inset 0 0 0 1.5px var(--terra);}
 .fc-cell.hl .mn{color:var(--terra);font-weight:700;}
 
@@ -328,7 +328,7 @@ a.ag-link:hover{background:#FDF3EA;border-color:#E3C7AE;}
   .fc-sum{padding:13px 14px;border-radius:15px;}
   .fc-box{border-radius:14px;padding:13px 14px;}
   .fc-sec-head h3,.ag-sec-head h3{font-size:16.5px;}
-  .fc-cell{height:32px;}
+  .fc-cell{height:40px;}
   .fc-meta > div{grid-template-columns:54px minmax(0,1fr);}
   .ag-table{font-size:11px;}
   .ag-table th,.ag-table td{padding-right:6px;}
