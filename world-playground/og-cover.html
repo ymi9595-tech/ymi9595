@@ -25,14 +25,14 @@
   h1 em{font-style:normal;background:linear-gradient(100deg,#F4704C,#E0559B 60%,#7B6BE0);-webkit-background-clip:text;background-clip:text;color:transparent}
   p{margin:18px 0 0;font-size:21px;line-height:1.55;color:#6E6178;font-weight:500}
   .pills{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
-  .pill{font-size:15px;font-weight:700;color:#5A4A56;background:#fff;border:1px solid rgba(94,64,96,.1);
-    border-radius:999px;padding:9px 16px;box-shadow:0 10px 18px -16px rgba(120,80,110,.7)}
+  .pill{font-size:14px;font-weight:700;color:#5A4A56;background:#fff;border:1px solid rgba(94,64,96,.1);
+    border-radius:999px;padding:8px 14px;box-shadow:0 10px 18px -16px rgba(120,80,110,.7)}
   .stage{position:absolute;right:26px;bottom:-16px;width:640px;height:600px}
   .doll{position:absolute;bottom:0;filter:drop-shadow(0 26px 34px rgba(120,80,110,.22))}
   .doll span{display:block;background:#fff;border-radius:26px 26px 8px 8px;padding:10px 10px 0;box-shadow:0 20px 40px -30px rgba(120,80,110,.8)}
-  .d1{right:230px;transform:rotate(-6deg)}
-  .d2{right:110px;bottom:26px;transform:rotate(3deg);z-index:2}
-  .d3{right:-6px;transform:rotate(8deg)}
+  .d1{right:330px;transform:rotate(-6deg)}
+  .d2{right:150px;bottom:26px;transform:rotate(3deg);z-index:2}
+  .d3{right:-14px;transform:rotate(8deg)}
   .brand{position:absolute;left:70px;bottom:44px;font-size:15px;color:#A08D99;font-weight:600;letter-spacing:.02em}
   .brand b{color:#7A6874}
 </style>
@@ -44,7 +44,7 @@
     <span class="eyebrow">6 corners · 8 countries</span>
     <h1>World<br><em>Playground</em></h1>
     <p>Dress a hanbok, cook bibimbap, colour Gyeongbokgung, write your name in nine scripts — free, no sign-up.</p>
-    <div class="pills"><span class="pill">Dress-Up</span><span class="pill">Kitchen</span><span class="pill">Coloring</span><span class="pill">Name Studio</span><span class="pill">Quiz</span><span class="pill">Souvenir</span></div>
+    <div class="pills"><span class="pill">Dress-Up</span><span class="pill">Kitchen</span><span class="pill">Coloring</span><span class="pill">Names</span><span class="pill">Quiz</span><span class="pill">Souvenir</span></div>
   </div>
   <div class="stage" id="stage"></div>
   <div class="brand"><b>단비랩 Danbi Lab</b> · ymi9595-tech.github.io/ymi9595/world-playground</div>
@@ -57,7 +57,7 @@
   function fig(code, pal, scene, skin){
     var d = DRESS[code], c = d.palettes[pal], sk = A.SKINS[skin].hex;
     var hs = A.hair(d.hairStyle, HAIR[code]), parts = d.art(c, sk);
-    var out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 620" width="230" height="356">';
+    var out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 620" width="214" height="332">';
     out += A.scene(scene, c.c) + hs.back + (parts.back||'') + parts.main + parts.front + A.head(sk) + hs.front + d.headwear(c) + d.prop(c, sk);
     return out + '</svg>';
   }
@@ -66,8 +66,8 @@
     var div = document.createElement('div');
     div.className = 'doll d' + (i+1);
     div.innerHTML = '<span>' + fig(p[0], p[1], p[2], p[3]) + '</span>';
-    if (i === 1) { var s = div.querySelector('svg'); s.setAttribute('width','264'); s.setAttribute('height','410'); }
-    if (i === 2) { var s2 = div.querySelector('svg'); s2.setAttribute('width','208'); s2.setAttribute('height','322'); }
+    if (i === 1) { var s = div.querySelector('svg'); s.setAttribute('width','250'); s.setAttribute('height','388'); }
+    if (i === 2) { var s2 = div.querySelector('svg'); s2.setAttribute('width','196'); s2.setAttribute('height','304'); }
     stage.appendChild(div);
   });
   document.documentElement.setAttribute('data-ready','1');
