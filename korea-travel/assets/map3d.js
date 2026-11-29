@@ -586,7 +586,7 @@
         '  float hh = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);',
         '  float hh2 = fract(sin(dot(cell + 1.7, vec2(4.898, 7.23))) * 23421.631);',
         '  float sparkle = smoothstep(0.972, 1.0, hh) * (0.55 + 0.45 * sin(uTime * 2.1 + hh2 * 6.283));',
-        '  col += sparkle * mix(0.055, 0.115, uNight);',
+        '  col += sparkle * mix(0.035, 0.09, uNight);',
         '  float rings = 0.5 + 0.5 * sin(d * 34.0 - uTime * 0.42);',
         '  col += rings * 0.004 * mix(1.0, 1.8, uNight);',
         '  gl_FragColor = vec4(col, a * 0.97);',
