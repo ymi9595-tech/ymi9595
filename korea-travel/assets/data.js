@@ -96,7 +96,10 @@ const UI = {
     bookWas: (p) => `정가 ${p}`,
     bookInDetail: '이 코스와 함께 보면 좋은 책',
     bookExcerpt: '맛보기',
-    bookAlso: '책 더 보기'
+    bookAlso: '책 더 보기',
+    countryKR: '한국',
+    countryJP: '일본',
+    countrySG: '싱가포르'
   },
   en: {
     brand: 'Go Now?',
@@ -174,7 +177,10 @@ const UI = {
     bookWas: (p) => `list ${p}`,
     bookInDetail: 'A DanbiLab book for this course',
     bookExcerpt: 'Excerpt',
-    bookAlso: 'More books'
+    bookAlso: 'More books',
+    countryKR: 'Korea',
+    countryJP: 'Japan',
+    countrySG: 'Singapore'
   }
 };
 

@@ -117,7 +117,10 @@
       ariaLangNote: 'ことば',
       commons: 'ウィキメディア・コモンズ',
       legalBtn: 'ご利用にあたって · Legal & Privacy',
-      pwaAdd: 'ホーム画面に追加'
+      pwaAdd: 'ホーム画面に追加',
+      countryKR: '韓国',
+      countryJP: '日本',
+      countrySG: 'シンガポール'
     },
     zh: {
       brand: '现在就去？',
@@ -228,7 +231,10 @@
       ariaLangNote: '语言',
       commons: '维基共享资源',
       legalBtn: '使用须知 · Legal & Privacy',
-      pwaAdd: '添加到主屏幕'
+      pwaAdd: '添加到主屏幕',
+      countryKR: '韩国',
+      countryJP: '日本',
+      countrySG: '新加坡'
     }
   });
 })();
