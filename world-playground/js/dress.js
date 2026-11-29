@@ -1,5 +1,6 @@
 /* ==========================================================================
    WORLD PLAYGROUND — 1 · World Dress-Up
+   The atelier: one hand-drawn figure, eight wardrobes, four painted rooms.
    ========================================================================== */
 (function () {
   'use strict';
@@ -9,6 +10,16 @@
   var CODES = A.CODES;
 
   var HAIR = { kr: '#3B2A26', jp: '#2E2422', vn: '#2B2222', tw: '#2A2220', in: '#2A1F1C', uk: '#96552F', ma: '#3A2A24', mx: '#3B2A22' };
+  var FACE = {
+    kr: { iris: '#6B4A34', lip: '#C4605F' },
+    jp: { iris: '#5A3A2C', lip: '#C25C63' },
+    vn: { iris: '#5C4030', lip: '#C4605F' },
+    tw: { iris: '#5A3A2C', lip: '#C05159' },
+    in: { iris: '#4E3324', lip: '#B85B58' },
+    uk: { iris: '#4C6A55', lip: '#C46A62' },
+    ma: { iris: '#5A3A2C', lip: '#B85B58' },
+    mx: { iris: '#5C4030', lip: '#C05C60' }
+  };
 
   var SCENES = [
     { id: 'palace', name: { en: 'Palace', ko: '궁궐' }, accent: '#E8B98A' },
@@ -54,28 +65,39 @@
 
   var state = { country: 'kr', pal: 0, skin: 1, scene: 'palace', hat: true, prop: true };
 
-  function accent() {
-    return DRESS[state.country].palettes[state.pal].c;
-  }
-
   function buildSVG() {
     var d = DRESS[state.country];
     var c = d.palettes[state.pal] || d.palettes[0];
-    var skin = A.SKINS[state.skin] ? A.SKINS[state.skin].hex : A.SKINS[1].hex;
-    var hs = A.hair(d.hairStyle, HAIR[state.country] || '#3B2A26');
-    var parts = d.art(c, skin);
-    var scene = A.scene(state.scene, c.c);
+    var sk = A.SKINS[state.skin] || A.SKINS[1];
+    var hairCol = HAIR[state.country] || '#3B2A26';
+    var face = FACE[state.country] || FACE.kr;
+    var hs = A.hair(d.hairStyle, hairCol);
+    var parts = d.paint({ c: c, skin: sk.hex, pal: state.pal, skinIdx: state.skin });
+    var night = state.scene === 'night';
 
-    var out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 620" width="400" height="620">';
-    out += scene;
+    var out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 620" width="400" height="620" preserveAspectRatio="xMidYMid meet">';
+    out += '<defs>' + d.defs(c) +
+      '<radialGradient id="wp-glow" cx=".5" cy=".44" r=".5">' +
+        '<stop offset="0" stop-color="#FFFFFF" stop-opacity="' + (night ? '.26' : '.42') + '"/>' +
+        '<stop offset=".58" stop-color="#FFFFFF" stop-opacity="' + (night ? '.08' : '.12') + '"/>' +
+        '<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="wp-floor" cx=".5" cy=".5" r=".5">' +
+        '<stop offset="0" stop-color="#3A2E38" stop-opacity=".24"/>' +
+        '<stop offset=".65" stop-color="#3A2E38" stop-opacity=".09"/>' +
+        '<stop offset="1" stop-color="#3A2E38" stop-opacity="0"/></radialGradient>' +
+      '</defs>';
+
+    out += '<ellipse cx="200" cy="288" rx="148" ry="268" fill="url(#wp-glow)"/>';
+    out += '<ellipse cx="200" cy="582" rx="74" ry="11" fill="url(#wp-floor)"/>';
+    if (parts.behind) out += parts.behind;
     out += hs.back;
-    out += parts.back || '';
-    out += parts.main || '';
-    out += parts.front || '';
-    out += A.head(skin);
+    out += A.legs(sk.hex) + A.torso(sk.hex) + A.arms(sk.hex);
+    out += parts.garment;
+    out += A.head(sk.hex, { hair: hairCol, iris: face.iris, lip: face.lip });
     out += hs.front;
-    if (state.hat) out += d.headwear(c);
-    if (state.prop) out += d.prop(c, skin);
+    if (parts.front) out += parts.front;
+    if (state.hat && d.headwear) out += d.headwear(c);
+    if (state.prop && d.prop) out += d.prop(c, sk.hex);
     out += '</svg>';
     return out;
   }
@@ -84,6 +106,8 @@
   function paint() {
     var stage = WP.q('#dressStage');
     if (!stage) return;
+    var scene = SCENES.filter(function (s) { return s.id === state.scene; })[0] || SCENES[0];
+    stage.style.backgroundImage = 'url("img/dress/bg-' + scene.id + '.jpg")';
     stage.innerHTML = buildSVG();
     var d = DRESS[state.country];
     var c = d.palettes[state.pal];
@@ -97,6 +121,7 @@
     wrap.innerHTML = '';
     CODES.forEach(function (code) {
       var d = DRESS[code];
+      if (!d) return;
       var b = WP.el('button', 'chip' + (code === state.country ? ' is-on' : ''));
       b.type = 'button';
       b.innerHTML = '<span class="c-dot" style="--c:' + d.palettes[0].c + '"></span>' +
@@ -163,6 +188,15 @@
   }
 
   /* ------------------------------------------------------------------ card */
+  function loadImg(src) {
+    return new Promise(function (resolve, reject) {
+      var im = new Image();
+      im.onload = function () { resolve(im); };
+      im.onerror = function () { reject(new Error('missing ' + src)); };
+      im.src = src;
+    });
+  }
+
   async function makeCard() {
     await (document.fonts ? document.fonts.ready : Promise.resolve());
     var d = DRESS[state.country];
@@ -170,76 +204,55 @@
     var W = 1080, H = 1350;
     var cv = WP.canvas(W, H);
     var ctx = cv.getContext('2d');
-    WP.paper(ctx, W, H, { top: '#FFFDF8', bottom: '#FFF1E4' });
 
-    var accent = c.c;
+    /* painted room, full bleed */
+    var bg = null;
+    try { bg = await loadImg('img/dress/bg-' + state.scene + '.jpg'); } catch (e) { /* paper fallback */ }
+    if (bg) {
+      var r = Math.max(W / bg.width, H / bg.height);
+      var bw = bg.width * r, bh = bg.height * r;
+      ctx.drawImage(bg, (W - bw) / 2, (H - bh) / 2, bw, bh);
+    } else {
+      WP.paper(ctx, W, H, { top: '#FFFDF8', bottom: '#FFF1E4' });
+    }
 
-    /* corner sticker dots */
-    ctx.save();
-    ctx.globalAlpha = 0.5;
-    [[92, 92], [W - 92, 92], [92, H - 92], [W - 92, H - 92]].forEach(function (p, i) {
-      ctx.fillStyle = i % 2 ? c.b : c.a;
-      ctx.beginPath(); ctx.arc(p[0], p[1], 7, 0, Math.PI * 2); ctx.fill();
-    });
-    ctx.restore();
+    /* paper veils so the type stays readable */
+    var top = ctx.createLinearGradient(0, 0, 0, 420);
+    top.addColorStop(0, 'rgba(255,252,246,.94)');
+    top.addColorStop(.55, 'rgba(255,252,246,.72)');
+    top.addColorStop(1, 'rgba(255,252,246,0)');
+    ctx.fillStyle = top; ctx.fillRect(0, 0, W, 420);
+    var bot = ctx.createLinearGradient(0, H - 300, 0, H);
+    bot.addColorStop(0, 'rgba(255,252,246,0)');
+    bot.addColorStop(.55, 'rgba(255,252,246,.72)');
+    bot.addColorStop(1, 'rgba(255,252,246,.95)');
+    ctx.fillStyle = bot; ctx.fillRect(0, H - 300, W, 300);
 
-    /* header */
-    WP.text(ctx, 'W O R L D   P L A Y G R O U N D', W / 2, 96, { size: 15, weight: 800, align: 'center', color: '#B0836F', letter: 1.2 });
-    WP.text(ctx, '단비 세계 놀이터', W / 2, 126, { size: 13, weight: 600, align: 'center', color: '#BFA697', family: '"Gowun Batang",serif' });
-
-    var title = WP.tx(d.name) + ' · ' + WP.tx(d.garment);
-    WP.text(ctx, title, W / 2, 212, { size: 58, weight: 800, align: 'center', color: '#3E3346' });
-
-    var palLine = WP.tx(c.name);
-    WP.text(ctx, palLine, W / 2, 254, { size: 20, weight: 500, align: 'center', color: '#8E7A8B' });
-
-    /* art panel */
-    var ax = 250, ay = 292, aw = 580, ah = 899;
-    ctx.save();
-    WP.roundRect(ctx, ax, ay, aw, ah, 34);
-    ctx.clip();
+    /* the doll */
     try {
       var img = await WP.svgToImage(buildSVG());
-      ctx.drawImage(img, ax, ay, aw, ah);
-    } catch (e) { /* keep blank paper */ }
-    ctx.restore();
-    ctx.save();
-    WP.roundRect(ctx, ax, ay, aw, ah, 34);
-    ctx.strokeStyle = 'rgba(150,110,120,.28)';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.restore();
+      var ah = 962, aw = ah * 400 / 620;
+      ctx.drawImage(img, (W - aw) / 2, 248, aw, ah);
+    } catch (e) { /* keep the room */ }
 
-    /* stamp */
-    ctx.save();
-    ctx.translate(W - 150, 210);
-    ctx.rotate(-0.16);
-    ctx.strokeStyle = hexA(accent, 0.85);
-    ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.arc(0, 0, 66, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath(); ctx.arc(0, 0, 56, 0, Math.PI * 2); ctx.stroke();
-    WP.text(ctx, d.flag, 0, -6, { size: 30, weight: 800, align: 'center', color: hexA(accent, 1) });
-    WP.text(ctx, String(new Date().getFullYear()), 0, 30, { size: 16, weight: 700, align: 'center', color: hexA(accent, 0.9) });
-    ctx.restore();
+    /* header */
+    WP.text(ctx, 'W O R L D   P L A Y G R O U N D', W / 2, 92, { size: 15, weight: 800, align: 'center', color: '#A98D7E', letter: 1.4 });
+    WP.text(ctx, '단비 세계 놀이터', W / 2, 124, { size: 14, weight: 600, align: 'center', color: '#BCA695', family: '"Gowun Batang",serif' });
+
+    WP.text(ctx, WP.tx(d.name) + ' · ' + WP.tx(d.garment), W / 2, 208, { size: 60, weight: 800, align: 'center', color: '#3B3040' });
+    WP.text(ctx, WP.tx(c.name), W / 2, 250, { size: 21, weight: 500, align: 'center', color: '#8B7688' });
 
     /* footer note */
     var note = WP.tx(NOTES[state.country]);
-    var lines = WP.wrap(ctx, note, 780, 21, 500);
+    var lines = WP.wrap(ctx, note, 800, 22, 500);
     lines.slice(0, 2).forEach(function (line, i) {
-      WP.text(ctx, line, W / 2, 1236 + i * 30, { size: 21, weight: 500, align: 'center', color: '#6E6178' });
+      WP.text(ctx, line, W / 2, 1218 + i * 32, { size: 22, weight: 500, align: 'center', color: '#6B5E75' });
     });
 
-    WP.text(ctx, 'DANBI LAB  ·  ymi9595-tech.github.io/ymi9595/world-playground', W / 2, H - 62,
-      { size: 13, weight: 600, align: 'center', color: '#B5A2AD', letter: 0.6 });
+    WP.text(ctx, 'DANBI LAB  ·  ymi9595-tech.github.io/ymi9595/world-playground', W / 2, H - 54,
+      { size: 13, weight: 600, align: 'center', color: '#A693A0', letter: 0.6 });
 
     return { canvas: cv, name: d };
-  }
-
-  function hexA(hex, a) {
-    var h = hex.replace('#', '');
-    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
-    var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
-    return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
   }
 
   /* ------------------------------------------------------------------ init */

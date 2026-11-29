@@ -154,8 +154,13 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(14px,3vw,34px)}
   min-height:340px;
 }
 .stage-frame svg{display:block;width:100%;height:auto}
-#dressStage{aspect-ratio:4/5.4;max-height:74vh;background:linear-gradient(160deg,#FFF6EC,#FFE9DC)}
-#dressStage svg{max-height:74vh;width:auto}
+#dressStage{aspect-ratio:400/620;max-height:74vh;background:#FBF3E9 center/cover no-repeat;padding:0;isolation:isolate}
+#dressStage svg{width:100%;height:100%;max-height:none;display:block;filter:drop-shadow(0 10px 14px rgba(90,64,66,.13))}
+#dressStage::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:url("img/dress/paper.png") center/420px repeat;
+  mix-blend-mode:multiply;opacity:.55;
+}
 .stage-frame--food{background:radial-gradient(120% 90% at 50% 0%,#FFF6EC,#FFEEDF);aspect-ratio:1/1}
 .stage-frame--color{background:#fff}
 .stage-frame--color svg{max-height:74vh}
