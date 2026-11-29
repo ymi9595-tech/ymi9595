@@ -81,9 +81,9 @@
 
   /* ---------------------------------------------------------------- palette */
   var PAPERS = [
-    { id: 'ivory',   base: '#F6EEDA', light: '#FCF7EA', deep: '#E9DABB', ink: '#2C2420', soft: 'rgba(44,36,32,.66)', dark: false, foilK: 1.0,
+    { id: 'ivory',   base: '#F6EEDA', light: '#FCF7EA', deep: '#E9DABB', ink: '#2C2420', soft: 'rgba(44,36,32,.66)', dark: false, foilK: 0.84,
       name: { en: 'Ivory hanji', ko: '미색 한지', ja: '生成り', zh: '米白' } },
-    { id: 'white',   base: '#FBF8F0', light: '#FFFEFB', deep: '#EEE7D8', ink: '#262220', soft: 'rgba(38,34,32,.62)', dark: false, foilK: 1.0,
+    { id: 'white',   base: '#FBF8F0', light: '#FFFEFB', deep: '#EEE7D8', ink: '#262220', soft: 'rgba(38,34,32,.62)', dark: false, foilK: 0.88,
       name: { en: 'White paper', ko: '백지', ja: '白', zh: '白纸' } },
     { id: 'ochre',   base: '#F0DFB4', light: '#F9EED2', deep: '#DDC48C', ink: '#382B18', soft: 'rgba(56,43,24,.66)', dark: false, foilK: 0.68,
       name: { en: 'Golden hanji', ko: '황지', ja: '黄土', zh: '黄纸' } },
@@ -835,7 +835,7 @@
 
     /* outer double rule */
     /* a soft warm shadow under every gold line, so foil reads on pale paper */
-    c.shadowColor = 'rgba(86,56,18,.34)';
+    c.shadowColor = 'rgba(84,54,16,.44)';
     c.shadowBlur = 1.6;
     c.shadowOffsetY = 0.7;
     c.strokeStyle = grad;
@@ -1111,7 +1111,7 @@
     c.translate(W / 2, my);
     c.strokeStyle = foilGrad;
     c.lineCap = 'round';
-    c.shadowColor = 'rgba(86,56,18,.32)';
+    c.shadowColor = 'rgba(84,54,16,.42)';
     c.shadowBlur = 1.6;
     c.shadowOffsetY = 0.7;
 
