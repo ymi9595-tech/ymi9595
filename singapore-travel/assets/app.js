@@ -338,7 +338,9 @@
   function practicalHTML(key, data, course) {
     const t = T();
     const P = (typeof PRACTICAL !== 'undefined' && PRACTICAL[key]) || null;
-    const stops = course ? course.steps.length : 0;
+    const stops = course ? (key.indexOf('theme:') === 0
+      ? course.steps.filter((st) => st.phase !== 'start' && st.phase !== 'end').length
+      : course.steps.length) : 0;
     const moveLine = data.transport[state.lang] + ' · ' + data.duration[state.lang] + (stops ? ' · ' + t.pracStops(stops) : '');
     const row = (em, label, body) => body
       ? `<div class="prac-row"><span class="prac-ico" aria-hidden="true">${em}</span><span class="prac-k">${esc(label)}</span><p class="prac-v">${esc(body)}</p></div>`
