@@ -163,6 +163,8 @@ const UI = {
     bookAlso: '책 더 보기',
     countryKR: '한국',
     countryJP: '일본',
+    heroThemeBtn: '테마 전체 보기',
+    legalBtn: '이용 안내 · Legal & Privacy',
     countrySG: '싱가포르',
     ariaCountry: '나라 선택'
   },
@@ -274,6 +276,8 @@ const UI = {
     bookAlso: 'More books',
     countryKR: 'Korea',
     countryJP: 'Japan',
+    heroThemeBtn: 'All themes',
+    legalBtn: 'Legal & Privacy',
     countrySG: 'Singapore',
     ariaCountry: 'Choose a country'
   }

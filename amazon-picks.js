@@ -441,7 +441,7 @@ padding:17px clamp(13px,2.4vw,22px) 15px;box-shadow:0 14px 34px -30px rgba(90,63
 .amz-kicker{margin:0 0 3px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--amz-a)}
 .amz-title{margin:0;font-size:17px;font-weight:900;letter-spacing:-.02em;line-height:1.35;color:var(--amz-ink)}
 .amz-lead{margin:5px 0 0;font-size:12.4px;line-height:1.7;color:var(--amz-mute);max-width:74ch}
-.amz-grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));
+.amz-grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
 gap:8px;margin:13px 0 0;padding:0}
 .amz-card{display:flex;flex-direction:column;margin:0;padding:12px 13px 11px;background:var(--amz-card);
 border:1px solid var(--amz-line);border-radius:14px;min-width:0}
