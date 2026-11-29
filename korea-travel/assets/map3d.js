@@ -22,13 +22,13 @@
   /* off: 조형물을 핀에서 얼마나 비껴 둘지(지도 단위), lbl: 라벨을 어느 쪽에 붙일지(px) */
   var PLACES = [
     { id: 'seoul',     lat: 37.5665, lon: 126.9780, model: 'tower',        off: [  1.9, -0.3], rot: -0.30, lbl: [-34, -14] },
-    { id: 'busan',     lat: 35.1796, lon: 129.0756, model: 'bridge',       off: [  2.0,  0.8], rot:  0.34, lbl: [ 34,   8] },
+    { id: 'busan',     lat: 35.1796, lon: 129.0756, model: 'bridge',       off: [ -1.7, -0.6], rot:  0.34, lbl: [ 34,   8] },
     { id: 'jeju',      lat: 33.4996, lon: 126.5312, model: 'hallasan',     off: [  1.5,  0.2], rot:  0.10, ms: 0.62, lbl: [  2,  26] },
     { id: 'gyeongju',  lat: 35.8562, lon: 129.2247, model: 'cheomseongdae',off: [  1.8, -0.7], rot:  0.20, lbl: [ 32,  -8] },
-    { id: 'gangneung', lat: 37.7519, lon: 128.8761, model: 'lighthouse',   off: [  2.1,  0.3], rot: -0.18, lbl: [ 32, -12] },
+    { id: 'gangneung', lat: 37.7519, lon: 128.8761, model: 'lighthouse',   off: [  1.2, -0.7], rot: -0.18, lbl: [ 32, -12] },
     { id: 'jeonju',    lat: 35.8242, lon: 127.1480, model: 'hanok',        off: [ -1.9,  0.3], rot:  0.42, lbl: [-34,   4] },
-    { id: 'yeosu',     lat: 34.7604, lon: 127.6622, model: 'turtle',       off: [ -1.8,  1.0], rot: -0.36, lbl: [-32,  14] },
-    { id: 'sokcho',    lat: 38.2070, lon: 128.5918, model: 'seorak',       off: [  1.9,  0.3], rot:  0.12, lbl: [ 30, -14] },
+    { id: 'yeosu',     lat: 34.7604, lon: 127.6622, model: 'turtle',       off: [ -1.2, -0.9], rot: -0.36, lbl: [-32,  14] },
+    { id: 'sokcho',    lat: 38.2070, lon: 128.5918, model: 'seorak',       off: [  1.0, -0.7], rot:  0.12, lbl: [ 30, -14] },
     { id: 'damyang',   lat: 35.3214, lon: 126.9882, model: 'bamboo',       off: [ -1.7, -0.3], rot:  0.26, lbl: [-30,  12] },
     { id: 'anseong',   lat: 37.0079, lon: 127.2797, model: 'farm',         off: [ -1.8,  0.7], rot: -0.44, lbl: [ 28,  16] }
   ];
@@ -703,7 +703,7 @@
   function terrainColor(h, d, slope, n, x, z) {
     if (!tmpCol) {
       tmpCol = new THREE.Color(); cA = new THREE.Color(); cB = new THREE.Color();
-      cC = new THREE.Color(); sandCol = new THREE.Color(0xF4E8CB); rockCol = new THREE.Color(0xA6A48C);
+      cC = new THREE.Color(); sandCol = new THREE.Color(0xF4E8CB); rockCol = new THREE.Color(0xAFAE94);
     }
     var i = 0;
     while (i < BAND.length - 2 && h > BAND[i + 1][0]) i++;
@@ -717,7 +717,7 @@
     if (sandK > 0) c.lerp(sandCol, sandK * 0.82);
 
     /* 경사가 급한 곳만 살짝 돌빛 — 산줄기의 결이 드러나는 정도로 */
-    var rockK = smoothstep(1.75, 3.10, slope) * 0.26;
+    var rockK = smoothstep(1.85, 3.20, slope) * 0.16;
     if (rockK > 0) c.lerp(rockCol, rockK);
 
     /* 낮은 평야는 논밭처럼 잘게 얼룩 */
@@ -1076,9 +1076,9 @@
   var MODELS = {
     /* 남산 · N서울타워 · 경복궁 */
     tower: function (b, L) {
-      put(b, G.cyl(0.86, 0.90, 0.05, 16), 0xDCE4B4, 0, 0.025, 0);
+      put(b, G.cyl(0.70, 0.74, 0.05, 16), 0xDCE4B4, 0, 0.025, 0);
       /* 남산 둔덕 */
-      put(b, G.cone(0.80, 0.40, 12), 0xC8DCA4, 0, 0.24, -0.04);
+      put(b, G.cone(0.70, 0.38, 12), 0xC8DCA4, 0, 0.23, -0.04);
       put(b, G.cone(0.52, 0.22, 10), 0xBACF96, 0, 0.50, -0.04);
       /* 경복궁 — 기단 · 전각 · 처마 · 용마루 */
       put(b, G.box(0.74, 0.05, 0.48), 0xE9DDC4, 0, 0.43, 0.20);
@@ -1110,7 +1110,7 @@
 
     /* 광안대교 · 해운대 */
     bridge: function (b, L) {
-      put(b, G.cyl(1.02, 1.04, 0.06, 20), 0xC9E4F5, 0, 0.03, 0);
+      put(b, G.cyl(0.72, 0.76, 0.05, 20), 0xDFEAF4, 0, 0.025, 0);
       /* 다리 본체 */
       put(b, G.box(2.52, 0.06, 0.26), 0xF8F4EC, 0, 0.92, 0);
       put(b, G.box(2.52, 0.03, 0.30), 0xD9E6F2, 0, 0.88, 0);
@@ -1201,7 +1201,7 @@
 
     /* 경포대 · 커피 · 소나무 */
     lighthouse: function (b, L) {
-      put(b, G.cyl(0.94, 0.98, 0.06, 20), 0xD2E8F4, 0, 0.03, 0);
+      put(b, G.cyl(0.70, 0.74, 0.05, 20), 0xE2ECF6, 0, 0.025, 0);
       /* 등대 */
       put(b, G.cyl(0.20, 0.30, 0.22, 14), 0xF3EEE6, -0.06, 0.15, 0.02);
       put(b, G.cyl(0.13, 0.21, 1.10, 14), 0xFBF7F0, -0.06, 0.80, 0.02);
@@ -1278,7 +1278,7 @@
 
     /* 여수 거북선 · 돌산대교 */
     turtle: function (b, L) {
-      put(b, G.cyl(0.96, 0.98, 0.06, 20), 0xCBE6F4, 0, 0.03, 0);
+      put(b, G.cyl(0.72, 0.76, 0.05, 20), 0xE0ECF5, 0, 0.025, 0);
       /* 거북선 */
       put(b, G.box(1.06, 0.20, 0.40), 0x6E5B4A, 0, 0.16, 0.10);
       put(b, G.cone(0.20, 0.30, 6), 0x6E5B4A, 0.66, 0.18, 0.10, 0, 0, -Math.PI / 2);
