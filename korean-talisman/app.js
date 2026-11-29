@@ -542,8 +542,8 @@
         leaf(c, -0.02 * r, 0.03 * r, -0.30 * r, 0.26 * r, -0.10 * r); c.stroke();
         c.restore();
       }
-      one(0.06, 0.06, 0.92, 0.06);
-      one(-0.34, -0.30, 0.52, -0.34);
+      one(0.10, 0.16, 0.98, 0.05);
+      one(-0.46, -0.44, 0.44, -0.38);
     },
 
     /* 잉어 — carp above the water */
@@ -1207,7 +1207,7 @@
     }
 
     /* ---- date ---- */
-    c.globalAlpha = 0.7;
+    c.globalAlpha = 0.85;
     c.fillStyle = soft;
     c.textAlign = 'left';
     c.textBaseline = 'middle';
@@ -1520,9 +1520,6 @@
       var s = document.createElement('span');
       s.style.background = 'linear-gradient(150deg,' + p.light + ',' + p.base + ' 55%,' + p.deep + ')';
       b.appendChild(s);
-      var lab = document.createElement('i');
-      lab.textContent = p.name[state.lang] || p.name.en;
-      b.appendChild(lab);
       b.addEventListener('click', function () { state.paper = p.id; buildPapers(); paintUiText(); paint(); });
       papersEl.appendChild(b);
     });
