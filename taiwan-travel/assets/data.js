@@ -2161,10 +2161,10 @@ const CITIES = [
        "zh": "步行 8 分钟 + 渡轮 5 分钟"
       },
       "desc": {
-       "ko": "鼓山 페리에서 5분, 요금 NT$30 안팎입니다. 섬에 내려 자전거를 빌리면(시간당 NT$100 안팎) 해변 길을 한 바퀴 돌 수 있습니다. 해산물 건어물 골목과 등대, 검은 모래 해변이 있습니다.",
-       "en": "Five minutes from Gushan pier for around NT$30. Rent a bike on the island (about NT$100 an hour) and ride the coast road: a dried-seafood lane, a lighthouse and a black-sand beach.",
-       "ja": "鼓山フェリーから5分、料金NT$30前後です。島に降りて自転車を借りれば（1時間あたりNT$100前後）、ビーチの道を一周することができます。シーフードの干物の路地や灯台、黒い砂浜があります。",
-       "zh": "距离金山轮渡5分钟车程，费用约新台币30元。下岛租一辆自行车（每小时新台币100元左右），可以绕着海滩骑一圈。这里有海鲜干巷、灯塔、黑沙滩。"
+       "ko": "鼓山 페리에서 5분, 요금 NT$30(이지카드 가능)입니다. 05:00부터 새벽 2시까지, 5~15분 간격으로 다닙니다. 섬에 내려 자전거를 빌리면(시간당 NT$100 안팎) 해변 길을 한 바퀴 돌 수 있습니다. 해산물 건어물 골목과 등대, 검은 모래 해변이 있습니다.",
+       "en": "Five minutes from Gushan pier for NT$30 (EasyCard works), running 5 a.m. to 2 a.m. every 5–15 minutes. Rent a bike on the island (about NT$100 an hour) and ride the coast road: a dried-seafood lane, a lighthouse and a black-sand beach.",
+       "ja": "鼓山フェリーから5分、料金NT$30（イージーカード可）です。 05:00から午前2時まで、5～15分間隔でお越しください。島に降りて自転車を借りれば（1時間あたりNT$100前後）、ビーチの道を一周することができます。シーフードの干物の路地や灯台、黒い砂浜があります。",
+       "zh": "距潭山渡轮5分钟，票价NT$30（可使用悠游卡）。凌晨 05:00 至 2:00，每 5 至 15 分钟一班。下岛租一辆自行车（每小时新台币100元左右），可以绕着海滩骑一圈。这里有海鲜干巷、灯塔、黑沙滩。"
       },
       "photo": "kaohsiung-p3"
      },
