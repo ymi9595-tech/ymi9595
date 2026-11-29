@@ -43,7 +43,6 @@
   "description": "경기도 안성시 도기동의 약 530평 체험농장. 6월 안성 체리와 봄·여름·가을·겨울 365일의 계절 체험을 셀프로 진행하고, 재배부터 포장까지 전 과정을 영상으로 공개합니다.",
   "url": "https://ymi9595-tech.github.io/ymi9595/kfood-farm/",
   "image": "https://ymi9595-tech.github.io/ymi9595/kfood-farm/images/hero-orchard.jpg",
-  "telephone": "+82-10-6229-2428",
   "email": "ymi9595@gmail.com",
   "address": {
     "@type": "PostalAddress",
@@ -72,7 +71,7 @@
     <div class="wrap topbar-in">
       <p class="topbar-left">경기도 안성시 도기동 · 체리와 사계절 텃밭</p>
       <div class="topbar-right">
-        <a href="tel:01062292428">예약 문의 010-6229-2428</a>
+        <a href="#reserve">예약 문의</a>
         <span class="topbar-sep" aria-hidden="true"></span>
         <a href="https://blog.naver.com/k-foodfarm" target="_blank" rel="noopener">네이버 블로그</a>
         <span class="topbar-sep" aria-hidden="true"></span>
@@ -128,8 +127,8 @@
     <a href="#location"><span>08</span>오시는 길</a>
   </nav>
   <div class="mobile-nav-foot">
-    <a class="mobile-call" href="tel:01062292428">010-6229-2428</a>
-    <p>예약 문의 · 연중 상담 09:00–18:00</p>
+    <a class="mobile-call" href="#reserve">예약 문의</a>
+    <p>예약·상담 09:00–18:00 · 회신은 메일로 드립니다</p>
     <div class="mobile-nav-links">
       <a href="https://blog.naver.com/k-foodfarm" target="_blank" rel="noopener">네이버 블로그</a>
       <a href="https://www.youtube.com/results?search_query=K%ED%91%B8%EB%93%9C%20%EB%86%8D%EC%9E%A5%20%EB%A0%88%EC%8B%9C%ED%94%BC" target="_blank" rel="noopener">유튜브</a>
@@ -614,7 +613,7 @@
           <table class="hours">
             <tbody>
               <tr><th>체험 회차</th><td>1부 10:00 · 2부 13:30 · 3부 15:30<br><span class="small">프로그램에 따라 회차가 다릅니다</span></td></tr>
-              <tr><th>예약 문의</th><td>09:00 – 18:00 (전화·문자)</td></tr>
+              <tr><th>예약 문의</th><td>09:00 – 18:00 (예약 폼·이메일)</td></tr>
               <tr><th>정기 휴무</th><td>매주 월요일<br><span class="small">체리 시즌에는 월요일에도 운영합니다</span></td></tr>
               <tr><th>체험 소요</th><td>90 – 120분</td></tr>
             </tbody>
@@ -679,7 +678,7 @@
         <div class="accordion" id="faq">
           <div class="acc-item">
             <button class="acc-q" aria-expanded="false"><span>예약은 어떻게 하나요?</span><i aria-hidden="true"></i></button>
-            <div class="acc-a"><p>홈페이지의 <a href="#reserve">예약 문의</a> 폼이나 전화(010-6229-2428)로 신청하시면 됩니다. 희망 날짜와 프로그램, 인원을 알려 주시면 잔여 자리를 확인한 뒤 문자로 확정해 드립니다.</p></div>
+            <div class="acc-a"><p>홈페이지의 <a href="#reserve">예약 문의</a> 폼이나 이메일(ymi9595@gmail.com)로 신청하시면 됩니다. 희망 날짜와 프로그램, 인원을 알려 주시면 잔여 자리를 확인한 뒤 문자로 확정해 드립니다.</p></div>
           </div>
           <div class="acc-item">
             <button class="acc-q" aria-expanded="false"><span>1~2인만 가도 괜찮나요?</span><i aria-hidden="true"></i></button>
@@ -732,13 +731,9 @@
       <div class="reserve-intro">
         <p class="kicker light">RESERVATION · 예약 문의</p>
         <h2 class="h2">체험 예약과 단체 문의</h2>
-        <p class="reserve-lead">아래 내용을 남겨 주시면 잔여 자리를 확인해 문자로 확정해 드립니다. 급하신 문의는 전화가 가장 빠릅니다.</p>
+        <p class="reserve-lead">아래 내용을 남겨 주시면 잔여 자리를 확인한 뒤 메일이나 문자로 일정을 확정해 드립니다. 남겨 주신 순서대로 확인합니다.</p>
 
         <dl class="reserve-contact">
-          <div>
-            <dt>전화·문자</dt>
-            <dd><a href="tel:01062292428">010-6229-2428</a></dd>
-          </div>
           <div>
             <dt>이메일</dt>
             <dd><a href="mailto:ymi9595@gmail.com">ymi9595@gmail.com</a></dd>
@@ -833,9 +828,9 @@
           <pre id="resultBody"></pre>
           <div class="result-actions">
             <a class="btn btn-cherry" id="sendMail" href="#">메일 앱으로 보내기</a>
-            <a class="btn btn-line-dark" id="sendSms" href="#">문자로 보내기</a>
+            <button type="button" class="btn btn-line-dark" id="copyBody">내용 복사</button>
           </div>
-          <p class="small">메일 앱이 열리지 않으면 위 내용을 복사해 <a href="mailto:ymi9595@gmail.com">ymi9595@gmail.com</a>으로 보내 주시거나, 전화(<a href="tel:01062292428">010-6229-2428</a>)로 알려 주세요.</p>
+          <p class="small">메일 앱이 열리지 않으면 ‘내용 복사’를 눌러 <a href="mailto:ymi9595@gmail.com">ymi9595@gmail.com</a>으로 보내 주세요.</p>
         </div>
       </form>
     </div>
@@ -1000,8 +995,8 @@
     <div class="footer-cols">
       <div>
         <p class="footer-h">예약·문의</p>
-        <a class="footer-tel" href="tel:01062292428">010-6229-2428</a>
-        <p class="footer-small">전화·문자 상담 09:00–18:00<br>정기 휴무 매주 월요일</p>
+        <a class="footer-tel" href="mailto:ymi9595@gmail.com">ymi9595@gmail.com</a>
+        <p class="footer-small">예약·문의 09:00–18:00<br>정기 휴무 매주 월요일</p>
       </div>
       <div>
         <p class="footer-h">오시는 길</p>
@@ -1022,7 +1017,7 @@
 
   <div class="wrap footer-bottom">
     <p class="footer-legal">
-      상호 K푸드농장 · 대표 김영미 · 경기도 안성시 도기동 · 대표전화 010-6229-2428 · 이메일 ymi9595@gmail.com
+      상호 K푸드농장 · 대표 김영미 · 경기도 안성시 도기동 · 이메일 ymi9595@gmail.com
     </p>
     <div class="footer-bottom-right">
       <button type="button" class="footer-link" id="openPrivacy2">개인정보처리방침</button>
@@ -1032,7 +1027,7 @@
 </footer>
 
 <div class="mobile-bar" aria-label="빠른 문의">
-  <a href="tel:01062292428"><span>전화 문의</span><strong>010-6229-2428</strong></a>
+  <a href="#location"><span>오시는 길</span><strong>경기도 안성시 도기동</strong></a>
   <a class="mobile-bar-reserve" href="#reserve"><span>체험 예약</span><strong>예약 문의하기</strong></a>
 </div>
 
@@ -1059,7 +1054,7 @@
     <h3>5. 동의 거부</h3>
     <p>동의를 거부하실 수 있으며, 이 경우 예약 상담이 어려울 수 있습니다.</p>
     <h3>6. 문의</h3>
-    <p>개인정보 관련 문의: 010-6229-2428, ymi9595@gmail.com</p>
+    <p>개인정보 관련 문의: ymi9595@gmail.com</p>
   </div>
   <button type="button" class="btn btn-forest" id="privacyClose">확인</button>
 </dialog>

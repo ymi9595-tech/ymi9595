@@ -194,7 +194,7 @@
   var resultBox = $('#formResult');
   var resultBody = $('#resultBody');
   var mailLink = $('#sendMail');
-  var smsLink = $('#sendSms');
+  var copyBtn = $('#copyBody');
 
   function fmtDate(value) {
     if (!value) return '';
@@ -278,13 +278,39 @@
       mailLink.href = 'mailto:ymi9595@gmail.com?subject=' +
         encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     }
-    if (smsLink) {
-      smsLink.href = 'sms:01062292428?body=' + encodeURIComponent(body);
-    }
 
     if (resultBox) {
       resultBox.hidden = false;
       resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   });
+
+  /* ------------------------------------------------------ 내용 복사 버튼 */
+  function copyText(text, done) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.top = '-1000px';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); done(); } catch (err) { /* 복사 실패 시 조용히 넘어감 */ }
+    document.body.removeChild(area);
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var text = resultBody ? resultBody.textContent : '';
+      if (!text) return;
+      var done = function () {
+        copyBtn.textContent = '복사되었습니다';
+        window.setTimeout(function () { copyBtn.textContent = '내용 복사'; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { copyText(text, done); });
+      } else {
+        copyText(text, done);
+      }
+    });
+  }
 })();
