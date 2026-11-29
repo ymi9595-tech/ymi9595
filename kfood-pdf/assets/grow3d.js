@@ -823,9 +823,9 @@
 
     /* soil surface: a low mound and crumbs */
     var R = rng(root ? 401 : 307), i;
-    /* a shallow crest of loose soil at the planting point */
-    var crest = new T.Mesh(ellip(root ? 0.22 : 0.30, 1.0, 0.26, 0.8, 20, 10), soilM);
-    crest.position.set(0, -0.012, root ? zSection - 0.04 : 0);
+    /* a very shallow soil crest at the planting point */
+    var crest = new T.Mesh(ellip(root ? 0.20 : 0.24, 1.0, 0.10, 0.8, 20, 10), soilM);
+    crest.position.set(0, -0.020, root ? zSection - 0.02 : 0);
     g.add(crest);
     var crumbs = new T.Group();
     var cN = 40;
@@ -3015,7 +3015,6 @@
 
     var stage = new T.Group();
     scene.add(stage);
-    window.__g3dbg = { scene: scene, stage: stage, cam: cam, renderer: renderer, T: T };
 
     /* a wide, very soft shadow pool under everything */
     var pool = new T.Mesh(new T.PlaneGeometry(8.0, 6.0),
