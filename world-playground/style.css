@@ -266,7 +266,7 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(14px,3vw,34px)}
 .btn[disabled]{opacity:.45;pointer-events:none}
 
 /* ------------------------------------------------------------ ingredients */
-.ing-list{display:flex;flex-direction:column;gap:6px;max-height:330px;overflow:auto;padding-right:2px}
+.ing-list{display:flex;flex-direction:column;gap:6px;max-height:430px;overflow:auto;padding-right:2px}
 .ing-item{
   appearance:none;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;
   border:1px solid rgba(94,64,96,.1);background:#fff;border-radius:12px;padding:7px 10px;
@@ -281,7 +281,8 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(14px,3vw,34px)}
 .ing-ico svg{width:22px;height:22px}
 .ing-item .ing-tick{margin-left:auto;font-size:12px;color:rgba(46,196,182,0);transition:color .2s}
 .ing-item.is-on .ing-tick{color:#22A08E}
-.ing-list--scripts{max-height:none}
+.ing-list--scripts{max-height:none;gap:5px}
+.ing-list--scripts .ing-item{padding:6px 10px}
 
 /* ----------------------------------------------------------------- recipe */
 .recipe{
@@ -460,7 +461,7 @@ label.ctrl-title{margin-bottom:8px}
 @keyframes steam{0%,100%{opacity:.15;transform:translateY(4px)}50%{opacity:.7;transform:translateY(-6px)}}
 
 /* ------------------------------------------------------------ language */
-html[lang="ko"] .panel-head h2 .ko{font-size:.52em}
+html[lang="ko"] .panel-head h2 .ko{display:none}
 html[lang="ko"] .brand-text small{letter-spacing:-.01em}
 
 /* ------------------------------------------------------------ responsive */

@@ -35,7 +35,7 @@
     return out;
   }
 
-  function paint() {
+  function paint(keepList) {
     var stage = WP.q('#kitchenStage');
     if (!stage) return;
     stage.innerHTML = buildSVG();
@@ -44,7 +44,7 @@
     WP.q('#kitchenNote').textContent = complete()
       ? (WP.lang === 'ko' ? '완성! 아래 레시피 카드를 확인하세요.' : 'Done! The recipe card is below.')
       : WP.tx(d.tag) + ' · ' + WP.tx(d.time);
-    paintList();
+    if (!keepList) paintList();
     var rec = WP.q('#kitchenRecipe');
     if (complete()) {
       rec.hidden = false;
@@ -77,7 +77,8 @@
         var i = state.added.indexOf(l.id);
         if (i === -1) state.added.push(l.id);
         else state.added.splice(i, 1);
-        paint();
+        b.classList.toggle('is-on', i === -1);
+        paint(true);
       });
       wrap.appendChild(b);
     });

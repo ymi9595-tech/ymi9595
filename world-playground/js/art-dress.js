@@ -217,11 +217,12 @@
     },
     headwear: function (c) {
       return '<g>' +
-        '<path d="M158 120c0-20 18-32 42-32s42 12 42 32c0 6-6 10-12 10h-60c-6 0-12-4-12-10z" fill="' + c.c + '"/>' +
-        '<path d="M158 120c0-20 18-32 42-32s42 12 42 32z" fill="' + shade(c.c, 18) + '"/>' +
-        '<circle cx="200" cy="88" r="8" fill="' + shade(c.c, 26) + '"/>' +
-        '<path d="M162 132v18M238 132v18" stroke="' + shade(c.c, -20) + '" stroke-width="3"/>' +
-        '<circle cx="162" cy="152" r="4" fill="' + shade(c.c, -20) + '"/><circle cx="238" cy="152" r="4" fill="' + shade(c.c, -20) + '"/>' +
+        '<path d="M172 122c0-15 12-24 28-24s28 9 28 24z" fill="' + c.c + '"/>' +
+        '<path d="M172 122c0-15 12-24 28-24s28 9 28 24z" fill="' + shade(c.c, 18) + '" opacity=".55"/>' +
+        '<rect x="168" y="120" width="64" height="10" rx="5" fill="' + shade(c.c, -14) + '"/>' +
+        '<circle cx="200" cy="96" r="5.5" fill="' + shade(c.c, 26) + '"/>' +
+        '<path d="M163 128v16M237 128v16" stroke="' + shade(c.c, -20) + '" stroke-width="2.6"/>' +
+        '<circle cx="163" cy="147" r="3.6" fill="' + shade(c.c, -20) + '"/><circle cx="237" cy="147" r="3.6" fill="' + shade(c.c, -20) + '"/>' +
         '</g>';
     },
     prop: function (c, skin) {
@@ -308,10 +309,11 @@
       return { back: '', main: trousers + tunic + sleeveL + sleeveR, front: hands([[134, 336], [266, 336]], '#F7DCC8') };
     },
     headwear: function () {
-      return '<g><ellipse cx="200" cy="96" rx="74" ry="15" fill="#F4E3B8"/>' +
-        '<path d="M126 96c8-42 34-64 74-64s66 22 74 64z" fill="#F7EBCB"/>' +
-        '<path d="M140 92c8-34 30-52 60-52s52 18 60 52" fill="none" stroke="#D8C08A" stroke-width="2"/>' +
-        '<path d="M200 32v64" stroke="#D8C08A" stroke-width="1.6" opacity=".7"/>' +
+      return '<g>' +
+        '<path d="M200 44c-23 10-45 40-56 70h112c-11-30-33-60-56-70z" fill="#F7EBCB"/>' +
+        '<ellipse cx="200" cy="114" rx="57" ry="9" fill="#F1DFB4"/>' +
+        '<path d="M200 50v62M172 62l-9 50M228 62l9 50M186 54l-3 58M214 54l3 58" stroke="#D8C08A" stroke-width="1.6" opacity=".65" fill="none"/>' +
+        '<path d="M144 114h112" stroke="#D8C08A" stroke-width="2.4"/>' +
         '</g>';
     },
     prop: function (c) {
@@ -361,10 +363,13 @@
         '</g>';
     },
     prop: function (c) {
-      return '<g transform="rotate(10 262 300)">' +
-        '<path d="M262 300l-30-40 6-6 30 40z" fill="' + c.b + '"/>' +
-        '<path d="M232 254l-10-14 6-6 10 14z" fill="' + shade(c.b, -18) + '"/>' +
-        '<path d="M262 300a30 30 0 0 0 34-8l-8-8a20 20 0 0 1-22 6z" fill="#FFFDF4" stroke="' + c.c + '" stroke-width="1.6"/>' +
+      return '<g transform="translate(268 300)">' +
+        '<path d="M-6 0v10" stroke="#8B6A3E" stroke-width="2"/>' +
+        '<rect x="-9" y="10" width="18" height="5" rx="2" fill="' + c.b + '"/>' +
+        '<ellipse cx="0" cy="38" rx="19" ry="23" fill="' + shade(c.a, 10) + '" stroke="' + c.b + '" stroke-width="2"/>' +
+        '<path d="M-19 32h38M-19 42h38" stroke="' + c.b + '" stroke-width="1.8" opacity=".75"/>' +
+        '<rect x="-9" y="61" width="18" height="5" rx="2" fill="' + c.b + '"/>' +
+        '<path d="M0 66v9M-4 75h8" stroke="' + c.b + '" stroke-width="2"/>' +
         '</g>';
     }
   };
@@ -397,7 +402,10 @@
         '<path d="M262 268l-10 96" stroke="' + c.c + '" stroke-width="3" opacity=".8"/>';
       var arms = '<path d="M162 244c-14 16-20 56-18 88 1 10 12 10 16 2 2-28 6-58 14-76z" fill="' + c.a + '"/>' +
         '<path d="M238 244c14 16 20 56 18 88-1 10-12 10-16 2-2-28-6-58-14-76z" fill="' + c.a + '"/>';
-      return { back: pallu, main: legs('#F4E3C3', '#8A5A3B') + drape + blouse + midriff + arms, front: hands([[138, 334], [262, 334]], '#EFC09B') };
+      var sash = '<path d="M166 246c10 30 36 58 84 78l-10 14c-50-22-78-52-88-84z" fill="' + shade(c.b, 10) + '"/>' +
+        '<path d="M166 246c10 30 36 58 84 78" fill="none" stroke="' + c.c + '" stroke-width="3.4"/>' +
+        '<path d="M172 252c9 26 32 50 72 68" fill="none" stroke="' + c.c + '" stroke-width="1.4" opacity=".7"/>';
+      return { back: pallu, main: legs('#F4E3C3', '#8A5A3B') + drape + blouse + midriff + sash + arms, front: hands([[138, 334], [262, 334]], '#EFC09B') };
     },
     headwear: function (c) {
       return '<g>' +

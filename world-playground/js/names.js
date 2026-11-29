@@ -29,7 +29,7 @@
     eu: 'eu', y: 'i', i: 'i'
   };
 
-  var LONG = { a: 'ei', e: 'i', i: 'ai', o: 'ou', u: 'ju' };
+  var LONG = { a: 'ei', e: 'i', i: 'ai', o: 'ou', u: 'yu' };
 
   function isVowel(c) { return 'aeiou'.indexOf(c) !== -1; }
 
@@ -193,15 +193,16 @@
     w: ['ワ', 'ウィ', 'ウ', 'ウェ', 'ヲ'], v: ['ヴァ', 'ヴィ', 'ヴ', 'ヴェ', 'ヴォ'], th: ['サ', 'シ', 'ス', 'セ', 'ソ'],
      kw: ['クヮ', 'クィ', 'ク', 'クェ', 'クォ']
   };
-  var KANA_V = { a: 0, i: 1, u: 2, e: 3, o: 4 };
+  var KANA_V = { a: 0, i: 1, u: 2, e: 3, o: 4, ya: 0, yu: 2, yo: 4, ye: 3, yeo: 4, yi: 1, yae: 3, wa: 0, we: 3, wi: 1, wo: 4, wu: 2 };
   var KANA_CODA = { n: 'ン', m: 'ム', ng: 'ング', l: 'ル', k: 'ク', t: 'ト', p: 'プ', s: 'ス', b: 'ブ', d: 'ド', g: 'グ', f: 'フ', v: 'ヴ', r: 'ル', z: 'ズ', ks: 'クス' };
 
   function katakana(syl) {
     var out = '', pending = '';
     syl.forEach(function (s) {
       if (s.gap) { out += ' '; return; }
-      var on = KANA[s.on] || KANA[''];
       var vo = s.vo || 'u';
+      var on = s.on ? (KANA[s.on] || KANA[''])
+        : (/^y/.test(vo) ? KANA.y : (/^w/.test(vo) ? KANA.w : KANA['']));
       var diph = { ai: 'アイ', ei: 'エイ', oi: 'オイ', au: 'アウ', ou: 'オウ', io: 'イオ', ia: 'イア', iu: 'イウ' }[vo];
       if (diph) { out += on[0] + diph; }
       else {
@@ -235,10 +236,12 @@
     ra: '拉', re: '雷', ri: '里', ro: '罗', ru: '鲁',
     ya: '亚', ye: '耶', yi: '伊', yo: '约', yu: '尤',
     wa: '瓦', wei: '维', wo: '沃', wu: '武',
-    na_: '纳', va: '瓦', ve: '维', vi: '维', vo: '沃'
+    na_: '纳', va: '瓦', ve: '维', vi: '维', vo: '沃',
+    ya: '亚', yo: '约', you: '尤', ye: '耶', wa: '瓦', wei: '维', wo: '沃', wu: '武'
   };
   var CH_ON = { b: 'b', p: 'p', m: 'm', f: 'f', v: 'w', d: 'd', t: 't', n: 'n', l: 'l', g: 'g', k: 'k', h: 'h', j: 'z', ch: 'q', s: 's', sh: 'x', z: 'z', r: 'l', y: 'y', w: 'w', th: 's', '': '', kw: 'k' };
-  var CH_VO = { a: 'a', e: 'e', i: 'i', o: 'o', u: 'u', ai: 'ai', ei: 'ei', au: 'ao', ou: 'ou', oi: 'ei', io: 'o', ia: 'ia', iu: 'iu' };
+  var CH_VO = { a: 'a', e: 'e', i: 'i', o: 'o', u: 'u', ai: 'ai', ei: 'ei', au: 'ao', ou: 'ou', oi: 'ei', io: 'o', ia: 'ia', iu: 'iu',
+    ya: 'ya', yeo: 'yo', yo: 'yo', yu: 'you', ye: 'ye', wa: 'wa', we: 'wei', wi: 'wei', wo: 'wo', wu: 'wu' };
   var CH_CO = { n: 'n', m: 'm', ng: 'ng', l: 'r', k: 'k', t: 't', p: 'p', s: 's', b: 'b', d: 'd', g: 'k', r: 'r', f: 'f', z: 's', ch: 'q', ks: 'k' };
 
   function chinese(syl) {
@@ -246,6 +249,7 @@
     syl.forEach(function (s) {
       if (s.gap) { out += ' '; return; }
       var key = (CH_ON[s.on] != null ? CH_ON[s.on] : '') + (CH_VO[s.vo] || 'a');
+      if (s.vo === 'yeo' && s.co === 'ng') { out += '荣'; return; }
       var ch = CH[key];
       if (!ch) ch = CH[(CH_ON[s.on] || '') + 'a'] || '阿';
       out += ch;
@@ -262,22 +266,25 @@
   }
 
   /* ----------------------------------------------- 6 · Vietnamese */
-  var VI_ON = { b: 'b', p: 'ph', m: 'm', f: 'ph', v: 'v', d: 'đ', t: 't', n: 'n', l: 'l', r: 'r', g: 'g', k: 'c', h: 'h', j: 'gi', ch: 'ch', s: 'x', sh: 's', z: 'd', w: 'v', y: 'd', th: 'th', '': '', kw: 'qu' };
-  var VI_VO = { a: 'a', e: 'ê', i: 'i', o: 'ô', u: 'u', ai: 'ai', ei: 'ây', au: 'ao', ou: 'âu', oi: 'ôi', io: 'iô', ia: 'ia', iu: 'iu' };
+  var VI_ON = { b: 'b', p: 'ph', m: 'm', f: 'ph', v: 'v', d: 'đ', t: 't', n: 'n', l: 'l', r: 'r', g: 'g', k: 'c', h: 'h', j: 'gi', ch: 'ch', s: 'x', sh: 's', z: 'd', w: 'v', y: 'y', th: 'th', '': '', kw: 'qu' };
+  var VI_VO = { a: 'a', e: 'ê', i: 'i', o: 'ô', u: 'u', ai: 'ai', ei: 'ây', au: 'ao', ou: 'âu', oi: 'ôi', io: 'iô', ia: 'ia', iu: 'iu',
+    ya: 'ya', yeo: 'ương', yo: 'yô', yu: 'yu', ye: 'yê', wa: 'oa', we: 'uê', wi: 'uy', wo: 'ô', wu: 'u' };
   var VI_CO = { n: 'n', m: 'm', ng: 'ng', l: 'l', k: 'c', t: 't', p: 'p', s: 't', b: 'p', d: 't', g: 'c', r: 'r', f: 'p', v: 'p', z: 't', ch: 'ch', ks: 'c' };
 
   function vietnamese(syl) {
     var out = '';
     syl.forEach(function (s) {
       if (s.gap) { out += ' '; return; }
-      out += (VI_ON[s.on] != null ? VI_ON[s.on] : s.on) + (VI_VO[s.vo] || 'a') + (VI_CO[s.co] || '');
+      var viCo = s.vo === 'yeo' ? '' : (VI_CO[s.co] || '');
+      out += (VI_ON[s.on] != null ? VI_ON[s.on] : s.on) + (VI_VO[s.vo] || 'a') + viCo;
     });
     return out.trim();
   }
 
   /* --------------------------------------------------- 7 · Arabic */
   var AR_ON = { b: 'ب', p: 'ب', m: 'م', f: 'ف', v: 'ف', d: 'د', t: 'ت', n: 'ن', l: 'ل', r: 'ر', g: 'غ', k: 'ك', h: 'ه', j: 'ج', ch: 'تش', s: 'س', sh: 'ش', z: 'ز', w: 'و', y: 'ي', th: 'ث', '': '', kw: 'كو' };
-  var AR_VO = { a: 'ا', e: 'ي', i: 'ي', o: 'و', u: 'و', ai: 'اي', ei: 'ي', au: 'او', ou: 'و', oi: 'وي', io: 'يو', ia: 'يا', iu: 'يو' };
+  var AR_VO = { a: 'ا', e: 'ي', i: 'ي', o: 'و', u: 'و', ai: 'اي', ei: 'ي', au: 'او', ou: 'و', oi: 'وي', io: 'يو', ia: 'يا', iu: 'يو',
+    ya: 'يا', yeo: 'يو', yo: 'يو', yu: 'يو', ye: 'يه', wa: 'وا', we: 'وي', wi: 'وي', wo: 'و', wu: 'و' };
   var AR_CO = { n: 'ن', m: 'م', ng: 'نج', l: 'ل', k: 'ك', t: 'ت', p: 'ب', s: 'س', b: 'ب', d: 'د', g: 'غ', r: 'ر', f: 'ف', v: 'ف', z: 'ز', ch: 'تش', ks: 'كس' };
 
   function arabic(syl) {
@@ -306,7 +313,10 @@
     o: { pre: 'โ', post: '' }, u: { pre: '', post: 'ุ' },
     ai: { pre: 'ไ', post: '' }, ei: { pre: 'เ', post: 'ย' }, oi: { pre: 'โ', post: 'ย' },
     au: { pre: 'เ', post: 'า' }, ou: { pre: 'โ', post: '' }, io: { pre: 'เ', post: 'ย' },
-    ia: { pre: 'เ', post: 'ีย' }, iu: { pre: '', post: 'ิว' }
+    ia: { pre: 'เ', post: 'ีย' }, iu: { pre: '', post: 'ิว' },
+    ya: { pre: '', post: 'า' }, yeo: { pre: 'เ', post: 'อ' }, yo: { pre: '', post: 'อ' },
+    yu: { pre: '', post: 'ู' }, ye: { pre: 'เ', post: '' },
+    wa: { pre: '', post: 'า' }, we: { pre: 'เ', post: '' }, wi: { pre: '', post: 'ิ' }, wo: { pre: 'โ', post: '' }, wu: { pre: '', post: 'ู' }
   };
   var TH_CO = { n: 'น', m: 'ม', ng: 'ง', k: 'ก', t: 'ต', p: 'ป', s: 'ส', b: 'ป', d: 'ด', g: 'ก', l: 'ล', r: 'ร', f: 'ฟ', v: 'ว', z: 'ซ', ch: 'ช', ks: 'ก' };
 
@@ -323,8 +333,10 @@
 
   /* ------------------------------------------------- 9 · Devanagari */
   var HI_ON = { b: 'ब', p: 'प', m: 'म', f: 'फ', v: 'व', d: 'द', t: 'त', n: 'न', l: 'ल', r: 'र', g: 'ग', k: 'क', h: 'ह', j: 'ज', ch: 'च', s: 'स', sh: 'श', z: 'ज़', w: 'व', y: 'य', th: 'थ', '': '', kw: 'क्व' };
-  var HI_V = { a: '', e: 'े', i: 'ि', o: 'ो', u: 'ु', ai: 'ै', ei: 'े', au: 'ौ', ou: 'ो', oi: 'ोइ', io: 'ियो', ia: 'िया', iu: 'ियु' };
-  var HI_ALONE = { a: 'अ', e: 'ए', i: 'इ', o: 'ओ', u: 'उ', ai: 'ऐ', ei: 'ए', au: 'औ', ou: 'ओ' };
+  var HI_V = { a: '', e: 'े', i: 'ि', o: 'ो', u: 'ु', ai: 'ै', ei: 'े', au: 'ौ', ou: 'ो', oi: 'ोइ', io: 'ियो', ia: 'िया', iu: 'ियु',
+    ya: '्या', yeo: '्यो', yo: '्यो', yu: '्यु', ye: '्ये', wa: '्वा', we: '्वे', wi: '्वि', wo: '्वो', wu: '्वु' };
+  var HI_ALONE = { a: 'अ', e: 'ए', i: 'इ', o: 'ओ', u: 'उ', ai: 'ऐ', ei: 'ए', au: 'औ', ou: 'ओ',
+    ya: 'या', yeo: 'यो', yo: 'यो', yu: 'यु', ye: 'ये', wa: 'वा', we: 'वे', wi: 'वि', wo: 'वो', wu: 'वु' };
   var HI_CO = { n: 'न्', m: 'म्', ng: 'ंग', l: 'ल्', k: 'क्', t: 'त्', p: 'प्', s: 'स्', b: 'ब्', d: 'द्', g: 'ग्', r: 'र्', f: 'फ्', v: 'व्', z: 'ज़्', ch: 'च्', ks: 'क्स्' };
 
   function hindi(syl) {
@@ -344,7 +356,8 @@
 
   /* ------------------------------------------------- 10 · Cyrillic */
   var RU_ON = { b: 'б', p: 'п', m: 'м', f: 'ф', v: 'в', d: 'д', t: 'т', n: 'н', l: 'л', r: 'р', g: 'г', k: 'к', h: 'х', j: 'дж', ch: 'ч', s: 'с', sh: 'ш', z: 'з', w: 'в', y: 'й', th: 'т', '': '', kw: 'кв' };
-  var RU_V = { a: 'а', e: 'е', i: 'и', o: 'о', u: 'у', ai: 'ай', ei: 'ей', au: 'ау', ou: 'оу', oi: 'ой', io: 'ио', ia: 'иа', iu: 'иу' };
+  var RU_V = { a: 'а', e: 'е', i: 'и', o: 'о', u: 'у', ai: 'ай', ei: 'ей', au: 'ау', ou: 'оу', oi: 'ой', io: 'ио', ia: 'иа', iu: 'иу',
+    ya: 'я', yeo: 'о', yo: 'ё', yu: 'ю', ye: 'е', wa: 'а', we: 'е', wi: 'и', wo: 'о', wu: 'у' };
   var RU_CO = { n: 'н', m: 'м', ng: 'нг', l: 'ль', k: 'к', t: 'т', p: 'п', s: 'с', b: 'б', d: 'д', g: 'г', r: 'р', f: 'ф', v: 'в', z: 'з', ch: 'ч', ks: 'кс' };
 
   function russian(syl) {
@@ -358,7 +371,8 @@
 
   /* --------------------------------------------------- 11 · French */
   var FR_ON = { b: 'b', p: 'p', m: 'm', f: 'f', v: 'v', d: 'd', t: 't', n: 'n', l: 'l', r: 'r', g: 'gu', k: 'k', h: 'h', j: 'dj', ch: 'tch', s: 's', sh: 'ch', z: 'z', w: 'ou', y: 'y', th: 't', '': '', kw: 'qu' };
-  var FR_V = { a: 'a', e: 'é', i: 'i', o: 'o', u: 'ou', ai: 'aï', ei: 'é', au: 'aou', ou: 'ou', oi: 'oi', io: 'io', ia: 'ia', iu: 'iou' };
+  var FR_V = { a: 'a', e: 'é', i: 'i', o: 'o', u: 'ou', ai: 'aï', ei: 'é', au: 'aou', ou: 'ou', oi: 'oi', io: 'io', ia: 'ia', iu: 'iou',
+    ya: 'ya', yeo: 'o', yo: 'yo', yu: 'you', ye: 'yé', wa: 'oua', we: 'oué', wi: 'oui', wo: 'ouo', wu: 'ou' };
   var FR_CO = { n: 'n', m: 'm', ng: 'ng', l: 'l', k: 'k', t: 't', p: 'p', s: 's', b: 'b', d: 'd', g: 'g', r: 'r', f: 'f', v: 'v', z: 'z', ch: 'tch', ks: 'x' };
 
   function french(syl) {
@@ -383,6 +397,23 @@
     { id: 'fr', label: { en: 'French', ko: '프랑스어' }, native: 'Français', rtl: false, font: '"Plus Jakarta Sans",sans-serif', fn: french }
   ];
 
+  /* y/w glides: "yeo" is one vowel in Korean, Japanese and Hindi */
+  function canon(syl) {
+    return syl.map(function (s) {
+      if (s.gap) return s;
+      var on = s.on, vo = s.vo || '';
+      if (on === 'y') {
+        var ym = { a: 'ya', e: 'ye', i: 'i', o: 'yo', u: 'yu', eo: 'yeo', eu: 'yu', ae: 'yae', ai: 'yai', ei: 'yei' };
+        if (ym[vo]) return { on: '', vo: ym[vo], co: s.co };
+      }
+      if (on === 'w') {
+        var wm = { a: 'wa', e: 'we', i: 'wi', o: 'wo', u: 'u', eo: 'wo', ai: 'wai' };
+        if (wm[vo]) return { on: '', vo: wm[vo], co: s.co };
+      }
+      return s;
+    });
+  }
+
   function romanise(syl) {
     return syl.filter(function (s) { return !s.gap; }).map(function (s) {
       return (s.on || '') + (s.vo || '') + (s.co || '');
@@ -390,7 +421,7 @@
   }
 
   function translate(raw) {
-    var syl = syllablesAll(raw);
+    var syl = canon(syllablesAll(raw));
     if (!syl.length) return null;
     return {
       name: String(raw || '').trim(),

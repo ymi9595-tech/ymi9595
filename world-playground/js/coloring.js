@@ -20,6 +20,7 @@
   function prep(inner) {
     return inner
       .replace(/class="rg"/g, 'class="rg" data-rg="1" fill="#FFFFFF" stroke="#3B3038" stroke-width="3.4" stroke-linejoin="round"')
+      .replace(/class="bgr"/g, 'class="rg" data-rg="1" fill="#FFFFFF" stroke="none"')
       .replace(/class="ln"/g, 'class="ln" fill="none" stroke="#3B3038" stroke-width="2.6" stroke-linecap="round"');
   }
 
