@@ -703,7 +703,7 @@
   function terrainColor(h, d, slope, n, x, z) {
     if (!tmpCol) {
       tmpCol = new THREE.Color(); cA = new THREE.Color(); cB = new THREE.Color();
-      cC = new THREE.Color(); sandCol = new THREE.Color(0xF4E8CB); rockCol = new THREE.Color(0xA9A192);
+      cC = new THREE.Color(); sandCol = new THREE.Color(0xF4E8CB); rockCol = new THREE.Color(0xA6A48C);
     }
     var i = 0;
     while (i < BAND.length - 2 && h > BAND[i + 1][0]) i++;
@@ -713,11 +713,11 @@
     var c = tmpCol.copy(cA).lerp(cB, t);
 
     /* 해안 모래톱 */
-    var sandK = 1 - smoothstep(0.05, 0.20, d);
-    if (sandK > 0) c.lerp(sandCol, sandK * 0.92);
+    var sandK = 1 - smoothstep(0.03, 0.14, d);
+    if (sandK > 0) c.lerp(sandCol, sandK * 0.82);
 
     /* 경사가 급한 곳만 살짝 돌빛 — 산줄기의 결이 드러나는 정도로 */
-    var rockK = smoothstep(1.25, 2.50, slope) * 0.34;
+    var rockK = smoothstep(1.75, 3.10, slope) * 0.26;
     if (rockK > 0) c.lerp(rockCol, rockK);
 
     /* 낮은 평야는 논밭처럼 잘게 얼룩 */
@@ -796,12 +796,12 @@
         var k3 = j3 * W + i3, c3 = k3 * 3;
         if (!ins[k3]) { col[c3] = 0.42; col[c3 + 1] = 0.55; col[c3 + 2] = 0.62; continue; }
         var hv = hgt[k3], dv = ds[k3];
-        var hL = (i3 > 0) ? hgt[k3 - 1] : hv;
-        var hR = (i3 < nx) ? hgt[k3 + 1] : hv;
-        var hU = (j3 > 0) ? hgt[k3 - W] : hv;
-        var hD = (j3 < nz) ? hgt[k3 + W] : hv;
-        var gx = (hR - hL) / (2 * dxw);
-        var gz = (hD - hU) / (2 * dzw);
+        var hL = (i3 > 1) ? hgt[k3 - 2] : hv;
+        var hR = (i3 < nx - 1) ? hgt[k3 + 2] : hv;
+        var hU = (j3 > 1) ? hgt[k3 - W * 2] : hv;
+        var hD = (j3 < nz - 1) ? hgt[k3 + W * 2] : hv;
+        var gx = (hR - hL) / (4 * dxw);
+        var gz = (hD - hU) / (4 * dzw);
         var slope = Math.sqrt(gx * gx + gz * gz);
         var nn = fbm(px[k3] * 0.55 + 4.1, pz[k3] * 0.55 + 2.3);
         var cc = terrainColor(hv, dv, slope, nn, px[k3], pz[k3]);
@@ -1545,16 +1545,18 @@
     var pts = [], cols = [];
     var cw = new THREE.Color(0xFFD9A6), cc = new THREE.Color(0x9FE8FF);
     function addLight(x, z, big) {
-      var y = groundAt(x, z) + 0.09;
+      var gy = groundAt(x, z);
+      if (gy < 0.16) return;                 /* 바다 위에는 불을 켜지 않습니다 */
+      var y = gy + 0.09;
       pts.push(x, y, z);
       var cc2 = Math.random() < 0.16 ? cc : cw;
       var k = big ? 1 : 0.75;
       cols.push(cc2.r * k, cc2.g * k, cc2.b * k);
     }
-    var n = narrow() ? 420 : 720;
+    var n = narrow() ? 520 : 900;
     for (var q = 0; q < n; q++) {
       var pid = PLACES[q % PLACES.length];
-      var spread = Math.random() < 0.45 ? 1 : 8;
+      var spread = Math.random() < 0.45 ? 1.4 : 9;
       var lx = toX(pid.lon) + (Math.random() - 0.5) * spread;
       var lz = toZ(pid.lat) + (Math.random() - 0.5) * spread;
       addLight(lx, lz, spread < 2);
@@ -1563,7 +1565,7 @@
     lg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
     lg.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
     world.cityMat = new THREE.PointsMaterial({
-      size: 0.16, sizeAttenuation: true, vertexColors: true, transparent: true, opacity: 0,
+      size: 0.20, sizeAttenuation: true, vertexColors: true, transparent: true, opacity: 0,
       map: softTex('rgba(255,255,255,1)', 'rgba(255,255,255,0)'), depthWrite: false, blending: THREE.AdditiveBlending
     });
     world.cityLights = new THREE.Points(lg, world.cityMat);
