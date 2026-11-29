@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>World Playground · dress, cook, colour and keep the world · Danbi Lab</title>
-<meta name="description" content="Six free ways to play with the whole world: dress a paper doll in eight traditional outfits, cook six street dishes, colour six city landmarks, write your name in nine scripts, take a culture quiz and make a travel souvenir. No sign-up, nothing to buy.">
+<meta name="description" content="Six free ways to play with the whole world: dress eight painted models in traditional outfits, cook six street dishes, colour six city landmarks, write your name in nine scripts, take a culture quiz and make a travel souvenir. No sign-up, nothing to buy.">
 <meta name="keywords" content="world cultures for kids, traditional dress up game, world coloring pages, name in different languages, culture quiz, travel souvenir maker, Korea, Japan, Vietnam, Taiwan, India, Scotland, Morocco, Mexico, free, no sign-up, 단비 놀이터">
 <meta name="author" content="Danbi Lab (단비랩)">
 <meta name="theme-color" content="#FFF7F0">
@@ -24,7 +24,7 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pastel cards of a hanbok paper doll, a bowl of bibimbap, a colouring palace and a name written in nine scripts, with the words World Playground.">
+<meta property="og:image:alt" content="Pastel cards of a hanbok model, a bowl of bibimbap, a colouring palace and a name written in nine scripts, with the words World Playground.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="World Playground · 단비 세계 놀이터">
 <meta name="twitter:description" content="Dress a hanbok, cook bibimbap, colour Gyeongbokgung, write your name in nine scripts and keep a souvenir. Free, no sign-up.">
@@ -63,7 +63,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=20261130b">
+<link rel="stylesheet" href="style.css?v=20261130c">
 </head>
 <body>
 
@@ -94,7 +94,7 @@
   <section class="hero">
     <p class="eyebrow" data-i18n="hero.eyebrow">Six corners · eight countries · one world</p>
     <h1 data-i18n-html="hero.title">Dress it, cook it,<br><em>colour it, keep it.</em></h1>
-    <p class="lede" data-i18n="hero.lede">A paper doll in a hanbok, a bowl of bibimbap you build yourself, a palace waiting for colour, your own name written in nine scripts. Everything runs here in your browser — free, no sign-up, and every card you make is yours to keep.</p>
+    <p class="lede" data-i18n="hero.lede">A hanbok model painted in ink and watercolour, a bowl of bibimbap you build yourself, a palace waiting for colour, your own name written in nine scripts. Everything runs here in your browser — free, no sign-up, and every card you make is yours to keep.</p>
     <p class="hero-note" data-i18n="hero.note">Nothing is uploaded. Nothing needs an account. Start anywhere.</p>
   </section>
 
@@ -132,7 +132,7 @@
     <section class="panel is-on" id="p-dress" data-panel="dress" role="tabpanel" aria-labelledby="t-dress">
       <div class="panel-head">
         <h2><span data-i18n="dress.h">World Dress-Up</span><span class="ko">세계 전통의상 입혀 보기</span></h2>
-        <p data-i18n="dress.p">Eight outfits from eight countries, on one paper doll. Change the colourway, add the headpiece, pick a backdrop — then keep the card.</p>
+        <p data-i18n="dress.p">Eight models in eight traditional outfits, painted in soft ink and watercolour. Change the colourway, pick a backdrop — then keep the card.</p>
       </div>
       <div class="tool">
         <div class="stage">
@@ -147,17 +147,6 @@
           <div class="ctrl-block">
             <p class="ctrl-title"><span data-i18n="dress.color">Colourway</span><span class="ctrl-aside" id="dressColorName"></span></p>
             <div class="swatches" id="dressColors"></div>
-          </div>
-          <div class="ctrl-block">
-            <p class="ctrl-title"><span data-i18n="dress.skin">Skin</span></p>
-            <div class="dots" id="dressSkin"></div>
-          </div>
-          <div class="ctrl-block">
-            <p class="ctrl-title"><span data-i18n="dress.extras">Extras</span></p>
-            <div class="toggles">
-              <button class="toggle" id="dressHat" type="button" aria-pressed="true"><span class="tg-dot" aria-hidden="true"></span><span data-i18n="dress.hat">Headpiece</span></button>
-              <button class="toggle" id="dressProp" type="button" aria-pressed="true"><span class="tg-dot" aria-hidden="true"></span><span data-i18n="dress.prop">Hand prop</span></button>
-            </div>
           </div>
           <div class="ctrl-block">
             <p class="ctrl-title"><span data-i18n="dress.scene">Backdrop</span></p>
@@ -338,18 +327,17 @@
 
 <footer class="foot">
   <p><b>World Playground</b> · a corner of the <a href="../playground/">Danbi K-Culture Playground</a> by <a href="../playground/">단비랩 Danbi Lab</a></p>
-  <p class="foot-small" data-i18n="foot.small">Everything is drawn in code, made in your browser, and free. No ads, no account, nothing uploaded.</p>
+  <p class="foot-small" data-i18n="foot.small">Every card is made in your browser, and free. No ads, no account, nothing uploaded.</p>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/lang.js?v=20261129k"></script>
 <script src="js/core.js?v=20261129k"></script>
-<script src="js/art-dress.js?v=20261130b"></script>
 <script src="js/art-food.js?v=20261129k"></script>
 <script src="js/art-city.js?v=20261129k"></script>
 <script src="js/art-icons.js?v=20261129k"></script>
-<script src="js/dress.js?v=20261130b"></script>
+<script src="js/dress.js?v=20261130c"></script>
 <script src="js/kitchen.js?v=20261129k"></script>
 <script src="js/coloring.js?v=20261129k"></script>
 <script src="js/names.js?v=20261129k"></script>
