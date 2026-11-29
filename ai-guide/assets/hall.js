@@ -1938,7 +1938,7 @@
 
     /* ── AI 비서 ── */
     var bot = new THREE.Group();
-    bot.scale.setScalar(1.22);
+    bot.scale.setScalar(1.16);
     scene.add(bot);
     var botBody = new THREE.Group();
     bot.add(botBody);
