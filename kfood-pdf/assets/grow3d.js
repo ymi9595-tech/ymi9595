@@ -2152,12 +2152,12 @@
   /* ---------------------------------------------------------- 2. 배추 */
   crop('baechu', P.napa, function (map) {
     return rosette({
-      seed: 37, n: 9, map: map, len: 0.78, lenMin: 0.50, lenPow: 0.55, asp: 1.05,
-      shape: 'spoon', cup: 0.40, fold: 0.14, droop: 0.06, und: 0.10, arch: 0.30,
-      wave: 0.10, waveF: 2, rib: 0.06, petiole: 0.18, pw: 0.030, pcolor: '#e6efc8', twist: 0.06,
-      tiltOut: 0.88, tiltIn: 0.26, dist: 0.05, yStep: 0.026, rough: 0.62,
+      seed: 37, n: 9, map: map, len: 0.66, lenMin: 0.44, lenPow: 0.55, asp: 1.05,
+      shape: 'spoon', cup: 0.44, fold: 0.16, droop: 0.04, und: 0.10, arch: 0.20,
+      wave: 0.10, waveF: 2, rib: 0.06, petiole: 0.16, pw: 0.028, pcolor: '#e6efc8', twist: 0.06,
+      tiltOut: 0.66, tiltIn: 0.22, dist: 0.05, yStep: 0.030, rough: 0.62,
       a0: 0.12, b0: 0.56,
-      heart: { r: 0.24, h: 0.40, y: 0.02, n: 10, len: 0.52, color: '#cbdc92', a: 0.50, b: 0.98, seed: 71 }
+      heart: { r: 0.20, h: 0.34, y: 0.03, n: 12, len: 0.60, color: '#d2e09c', a: 0.50, b: 0.98, seed: 71 }
     });
   }, 0.78);
 
