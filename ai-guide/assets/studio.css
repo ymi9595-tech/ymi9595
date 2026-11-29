@@ -276,3 +276,11 @@ ul.st-list { padding-left: 18px; }
   .st-pre { font-size: 11.6px; padding: 11px 12px; }
   .st-run { width: 100%; justify-content: center; }
 }
+
+/* ───────── 책 파는 곳 한 줄 ───────── */
+.st-stores { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 12px; }
+.st-store {
+  font-size: 11.8px; font-weight: 800; color: #7A5744; background: #FFF6EF;
+  border: 1px solid #F3DCCB; border-radius: 999px; padding: 6px 12px;
+}
+.st-store:hover { background: #FFE7D8; }

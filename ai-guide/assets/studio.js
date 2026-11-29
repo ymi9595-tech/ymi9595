@@ -61,6 +61,7 @@
       booksTitle: '📚 이 작업, 책과 강의로 더 깊이 배우기',
       booksLead: '같은 작업을 단비랩 전자책에서 더 자세히 다룹니다.',
       bookStore: '스마트스토어',
+      storesTitle: '책 파는 곳',
       guidesTitle: '🧭 이어서 볼 무료 가이드',
       tipsTitle: '이렇게 쓰면 더 좋습니다',
       steps: ['재료 넣기', '결과 만들기', '복사해서 AI에 붙이기'],
@@ -100,6 +101,7 @@
       booksTitle: '📚 Go deeper with our books',
       booksLead: 'DanbiLab ebooks cover the same work in more detail.',
       bookStore: 'Smart Store',
+      storesTitle: 'Where to buy',
       guidesTitle: '🧭 Free guides to read next',
       tipsTitle: 'How to use it well',
       steps: ['Add ingredients', 'Create', 'Copy into your AI'],
@@ -139,6 +141,7 @@
       booksTitle: '📚 この作業を本と講座でもっと深く',
       booksLead: '同じ作業をDanbiLabの電子書でより詳しく扱っています。',
       bookStore: 'スマートストア',
+      storesTitle: '本を買える場所',
       guidesTitle: '🧭 次に読む無料ガイド',
       tipsTitle: 'こう使うとよくなります',
       steps: ['材料を入れる', '結果を作る', 'コピーしてAIへ'],
@@ -178,6 +181,7 @@
       booksTitle: '📚 用图书与课程更深入学习',
       booksLead: '同样的工作在 DanbiLab 电子书里有更详细的讲解。',
       bookStore: '智能商店',
+      storesTitle: '购书渠道',
       guidesTitle: '🧭 接着看的免费指南',
       tipsTitle: '这样用更好',
       steps: ['放入材料', '生成结果', '复制到 AI'],
@@ -1680,8 +1684,18 @@
     }).join('');
     var books = booksFor(tool, lang);
     if (!books && !guides) return '';
+    var stores = [
+      ['https://smartstore.naver.com/danbilab', '스마트스토어', 'Smart Store', 'スマートストア', '智能商店'],
+      ['https://store.kakao.com/danbilab', '톡스토어', 'Kakao Store', 'カカオストア', 'Kakao 商店'],
+      ['https://ymi9595.upaper.kr', '유페이퍼', 'Upaper', 'ユーペーパー', 'Upaper'],
+      ['https://payhip.com/DanbiLab', 'Payhip', 'Payhip', 'Payhip', 'Payhip']
+    ].map(function (x) {
+      var label = x[{ ko: 1, en: 2, jp: 3, cn: 4 }[lang] || 2];
+      return '<a class="st-store" href="' + x[0] + '" target="_blank" rel="noopener">' + esc(label) + ' ↗</a>';
+    }).join('');
     return '<section class="st-more">' +
       (books ? '<h3>' + esc(t.booksTitle) + '</h3><p class="st-mlead">' + esc(t.booksLead) + '</p>' + books : '') +
+      (books ? '<div class="st-stores"><span class="st-ol">' + esc(t.storesTitle) + '</span>' + stores + '</div>' : '') +
       (guides ? '<h3 class="st-gh3">' + esc(t.guidesTitle) + '</h3><div class="st-guides">' + guides + '</div>' : '') +
       '</section>';
   }
