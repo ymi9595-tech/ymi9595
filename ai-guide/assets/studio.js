@@ -896,7 +896,7 @@
   var EBOOK_SIZE = { p30: 30, p60: 60, p100: 100, p150: 150 };
   var EBOOK_SIZE_LABEL = { p30: S4('30쪽', '30 pages', '30ページ', '30 页'), p60: S4('60쪽', '60 pages', '60ページ', '60 页'), p100: S4('100쪽', '100 pages', '100ページ', '100 页'), p150: S4('150쪽 이상', '150 pages or more', '150ページ以上', '150 页以上') };
   var EBOOK_PROMPT = {
-    ko: '아래 목차로 전자책 《{t}》을(를) 씁니다. 독자는 {a}, 목표 분량은 {pages}쪽입니다.\n\n[목차]\n{outline}\n\n' +
+    ko: '아래 목차로 전자책 《{t}》 집필을 시작합니다. 독자는 {a}, 목표 분량은 {pages}쪽입니다.\n\n[목차]\n{outline}\n\n' +
       '1) 이 목차를 다듬어 주세요. 빠진 장 3개를 제안하고, 순서가 어색한 곳을 지적해 주세요.\n' +
       '2) 각 장마다 학습 목표 3개, 소제목 5개, 실제 예시 1개, 체크리스트 1개를 설계해 주세요.\n' +
       '3) 한 장씩 쓸 수 있도록 "N장을 써 주세요" 요청문을 {n}개 만들어 주세요. 한 장은 {per}쪽, 표 1개와 예시 1개를 포함합니다.\n' +
@@ -1001,7 +1001,7 @@
         blocks: [
           { t: pick(this.labels.outline, lang), kind: 'pre', lines: [outline.join('\n').trim()] },
           { t: pick(this.labels.pages, lang), kind: 'table', head: [pick(this.labels.colPart, lang), pick(this.labels.colCh, lang), pick(this.labels.colPages, lang)], rows: rows, copyAs: 'tsv' },
-          { t: pick(this.labels.intro, lang), kind: 'note', lines: [] }
+          { t: '', kind: 'note', lines: [pick(this.labels.intro, lang)] }
         ],
         prompt: prompt
       };
@@ -1585,10 +1585,10 @@
       body = (b.lines || []).map(function (x) { return '<p class="st-note">' + esc(x) + '</p>'; }).join('');
     }
     var hasBody = b.kind === 'note' ? false : true;
-    return '<article class="st-block">' +
-      '<div class="st-bhead"><b>' + esc(b.t) + '</b>' +
+    var head = b.t ? '<div class="st-bhead"><b>' + esc(b.t) + '</b>' +
       (hasBody ? '<button class="st-copy" type="button" data-st-copy="' + key + '">📋 ' + esc(t.copy) + '</button>' : '') +
-      '</div>' + body + '</article>';
+      '</div>' : '';
+    return '<article class="st-block">' + head + body + '</article>';
   }
 
   function bookMeta(b, lang) {
