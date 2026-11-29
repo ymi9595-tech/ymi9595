@@ -313,7 +313,7 @@
      cup (spoon), fold (keel), droop (margin sagging at the tip) and
      und (the wave that runs down the edge). */
   function leafGeo(o) {
-    var nu = o.nu || 20, nv = o.nv || 16;
+    var nu = o.nu || 24, nv = o.nv || 20;
     var shape = typeof o.shape === 'function' ? o.shape : SHAPES[o.shape || 'ovate'];
     var key = 'LF2|' + [o.shapeName || (typeof o.shape === 'string' ? o.shape : 'fn'), o.sum, o.asp, o.cup, o.fold, o.droop, o.und,
       o.wave, o.waveF, o.rib, o.arch, o.twist, o.sCurve, nu, nv].join('|');
@@ -634,8 +634,8 @@
       new T.Vector3(0, 0, 0), new T.Vector3(0.008, 0.11, 0.0), new T.Vector3(0.012, 0.21, -0.004)
     ], 0.013, 0.010, 5), smat('#c9a97a', { rough: 0.8 }));
     g.add(stake);
-    var card = new T.Mesh(new T.PlaneGeometry(0.33, 0.145),
-      new T.MeshStandardMaterial({ map: plateTexture(text), roughness: 0.9, side: T.DoubleSide }));
+    var card = new T.Mesh(new T.PlaneGeometry(0.30, 0.132),
+      new T.MeshStandardMaterial({ map: plateTexture(text), color: '#efe6cf', roughness: 0.95, side: T.DoubleSide }));
     card.position.set(0.012, 0.215, 0.006);
     card.rotation.set(-0.08, 0.26, -0.02);
     g.add(card);
@@ -2132,9 +2132,10 @@
   crop('lettuce', P.lightGreen, function (map) {
     return rosette({
       seed: 31, map: map, shape: 'spoon', asp: 1.04, cup: 0.30, fold: 0.08, droop: 0.14,
-      und: 0.24, undF: 3.2, arch: 0.30, wave: 0.26, waveF: 3.5, twist: 0.10, rib: 0.03,
+      und: 0.20, undF: 3.2, arch: 0.30, wave: 0.20, waveF: 3.2, twist: 0.10, rib: 0.03,
       pw: 0.012, pcolor: '#a8c47c', rough: 0.72, y0: 0.03,
       a0: 0.10, b0: 0.60,
+      heart: { r: 0.105, h: 0.15, y: 0.03, n: 8, len: 0.20, color: '#c8dd96', a: 0.55, b: 0.97, seed: 315 },
       rings: [
         { n: 9, len: 0.52, tilt: 1.30, tiltJit: 0.10, dist: 0.045, petiole: 0.07, cup: 0.24, arch: 0.26 },
         { n: 8, len: 0.46, tilt: 1.00, tiltJit: 0.10, dist: 0.034, petiole: 0.06, y: 0.016, cup: 0.32, arch: 0.30 },
