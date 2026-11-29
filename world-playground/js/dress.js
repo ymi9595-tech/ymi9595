@@ -289,10 +289,10 @@
     ctx.fillStyle = bot; ctx.fillRect(0, H - 250, W, 250);
 
     /* the model, feet on the floor line */
-    var feet = 1192;
+    var feet = 1200;
     try {
       var img = await loadImg(src(d, state.pal));
-      var fh = 900;
+      var fh = 980;
       var fw = fh * img.naturalWidth / img.naturalHeight;
       var figTop = feet - fh * (1 - 40 / 1500);
 
