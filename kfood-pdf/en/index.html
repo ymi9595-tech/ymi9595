@@ -69,6 +69,15 @@ header .danbi-back{font-size:11px}
 @media (max-width:560px){.danbi-back{padding:6px 10px 6px 9px;font-size:10.5px}.danbi-back .danbi-back-ar{font-size:12px}}
 @media (max-width:620px){.danbi-back{padding:8px;width:34px;height:34px;justify-content:center;gap:0}.danbi-back .danbi-back-tx{display:none}}
 </style>
+<link rel="stylesheet" href="../assets/grow3d.css">
+<style>
+  /* grow garden in the Danbi Lab cream palette */
+  .g3 { --g3-green:#2E4A38; --g3-mid:#3F6B4C; --g3-line:#E2D8C2; --g3-ink:#26261F; --g3-mute:#6B6659; --g3-soft:#F6F0E1;
+        background:radial-gradient(140% 120% at 10% -10%, #fffdf6 0%, #FBF7EE 52%, #f5efe0 100%); }
+  .g3-wrap { margin: 4px auto 34px; }
+  .g3-view { background: radial-gradient(circle at 76% 10%, rgba(255,238,184,.62), rgba(255,238,184,0) 44%),
+             linear-gradient(180deg, #eaf6e2 0%, #f7fbf0 46%, #fdf7ea 100%); }
+</style>
 </head>
 <body>
 <header>
@@ -82,6 +91,8 @@ header .danbi-back{font-size:11px}
   </div>
 </header>
 <main>
+  <!-- 3D crop growth garden -->
+  <div class="g3-wrap" id="grow3d-root" data-lang="en" data-pdf-base="../"></div>
   <div class="grid">
     <a class="card" href="https://ymi9595-tech.github.io/ymi9595/kfood-pdf/en/kfood_en_cheongyang_pepper_syrup.pdf">
       <span class="no">No. 01</span>
@@ -240,6 +251,8 @@ header .danbi-back{font-size:11px}
   &middot; &copy; Danbi Lab
 </footer>
 <!-- shared bottom bar: Playground / Next app / Share / Invite -->
+<script src="../assets/vendor/three.min.js"></script>
+<script src="../assets/grow3d.js" defer></script>
 <script src="/ymi9595/playground/danbi-nav.js"></script>
 </body>
 </html>

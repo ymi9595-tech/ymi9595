@@ -22,12 +22,19 @@
   .cta a { color:#d6f0dc; }
   footer { margin-top:26px; font-size:12px; color:#8a9a91; text-align:center; }
 </style>
+<link rel="stylesheet" href="assets/grow3d.css">
 </head>
 <body>
 <div class="wrap">
   <div class="kicker">단비랩 · K푸드농장레시피</div>
   <h1>농산물 손질·보관 무료 요약 카드</h1>
   <p class="lead">영상에서 소개한 손질·보관법을 한 장으로 정리했습니다. 휴대폰에 저장해 두고 장 볼 때 꺼내 보세요. 인쇄해서 냉장고에 붙여도 좋습니다.</p>
+</div>
+
+<!-- 🌱 3D crop growth garden (22 + 18 Korean crops) -->
+<div class="g3-wrap" id="grow3d-root" data-lang="ko" data-pdf-base=""></div>
+
+<div class="wrap">
   <ul>
     <li><div class="t">대파 손질·보관</div><div class="d">흰 부분과 잎을 나눠 보관하면 2주와 3개월로 갈립니다</div>
       <a href="kfood_pdf_daepa.pdf">PDF 내려받기</a><a href="https://youtu.be/LW8YNba3av0">영상 보기</a></li>
@@ -58,6 +65,8 @@
   <footer>단비랩 · K푸드농장레시피 · 무료 배포용</footer>
 </div>
 <!-- shared bottom bar: Playground / Next app / Share / Invite -->
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/grow3d.js" defer></script>
 <script src="/ymi9595/playground/danbi-nav.js"></script>
 </body>
 </html>
