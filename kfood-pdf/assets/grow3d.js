@@ -1795,6 +1795,8 @@
     var outer = new T.Group();
     var top = o.top;
     var root = rootBody(o.rootKind, o.root || {});
+    /* the crown sits at the soil line, so the root's shoulder shows there */
+    root.group.position.y = o.rootLift == null ? 0.045 : o.rootLift;
     outer.add(root.group);
     outer.add(top.group);
     return {
