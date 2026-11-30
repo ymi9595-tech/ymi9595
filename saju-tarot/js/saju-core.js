@@ -373,7 +373,7 @@
       groupScore: groupScore,
       godEntries: godEntries,
       strength: { score: Math.round(strengthScore * 10) / 10, label: strength },
-      daewoon: { forward: forward, dir: forward ? '순행' : '역행', startAge: startAge, ageExact: Math.round(ageExact * 10) / 10, list: daewoon },
+      daewoon: { forward: forward, dir: forward ? '순행' : '역행', startAge: startAge, ageExact: Math.round(ageExact * 10) / 10, days: Math.round(days * 10) / 10, list: daewoon },
       monthTerm: monthTerm, nextTerm: nextTerm,
       jieqiLabel: monthTerm.ko + '(' + kline(monthTerm) + ') 이후 ' + ZHI_KO[monthBranch] + '월',
       sign: sign,
