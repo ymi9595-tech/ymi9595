@@ -6,6 +6,7 @@
   'use strict';
 
   var DESIGNS = window.HANBOK_DESIGNS || [];
+  var HANBOK_COUNT = 13;          /* the hanbok lookbook pages; anything after is a K-Hip Seoul preview */
   var W = 1024, H = 1536;
 
   var T = {
@@ -17,6 +18,12 @@
       surprise: 'Surprise me',
       heroNote: '13 pages · silk, dancheong and pastel palettes · postcard & print',
       footLeft: 'Thirteen hanbok pages, drawn from the lookbook — fill, paint and zoom, then keep a postcard.',
+      hipEyebrow: 'From the new book',
+      hipTitle: 'K-Hip Seoul \u2014 four pages to try',
+      hipLede: 'A hanbok model, white sneakers and forty Seoul days: a rooftop above the river, cup noodles at midnight, market lights, a hanok alley. Color these four pages here for free \u2014 the other thirty-six are in the book.',
+      hipBtn: 'Get K-Hip Seoul \u2014 $9.99',
+      hipAlt: 'Also on',
+      hipNote: 'Instant PDF download \u00b7 40 single-sided pages \u00b7 the pages above stay free.',
       shopEyebrow: 'The printed collection',
       shopTitle: 'All forty hanbok, in one printable book',
       shopLede: 'Eighty-eight pages: every look as a finished colour plate beside a clean page to colour, ready to print at home on A4 or US Letter.',
@@ -73,6 +80,12 @@
       surprise: '아무거나 골라줘',
       heroNote: '도안 13장 · 비단·단청·파스텔 팔레트 · 엽서와 인쇄',
       footLeft: '룩북에서 그린 한복 도안 13장 — 채우고, 칠하고, 확대한 뒤 엽서로 간직하세요.',
+      hipEyebrow: '새 책에서',
+      hipTitle: 'K-Hip Seoul \u2014 네 장 미리 칠해 보기',
+      hipLede: '한복 모델과 흰 스니커즈, 그리고 서울의 마흔 날. 강 위 루프탑, 자정의 라면, 시장 불빛, 한옥 골목까지 \u2014 이 네 장은 여기서 무료로 칠해 볼 수 있어요. 나머지 서른여섯 장은 책에 있습니다.',
+      hipBtn: '책 보기 \u2014 $9.99',
+      hipAlt: '다른 판매처',
+      hipNote: 'PDF 즉시 다운로드 \u00b7 단면 40장 \u00b7 위 도안은 계속 무료입니다.',
       shopEyebrow: '인쇄용 책',
       shopTitle: '한복 마흔 벌을 한 권에 담았습니다',
       shopLede: '88쪽: 마흔 벌 모두를 컬러 도판과 흑백 도안으로 나란히 담아, 집에서 A4·US Letter로 바로 인쇄할 수 있습니다.',
@@ -276,21 +289,30 @@
   }
 
   /* ------------------------------------------------------------- gallery */
+  function cardHtml(d, i) {
+    var dots = '';
+    for (var k = 0; k < 3; k++) dots += '<i class="' + (k < d.level ? 'on' : '') + '"></i>';
+    return '<button class="card" type="button" data-i="' + i + '">' +
+      '<span class="sheet"><span class="num">' + String(i + 1).padStart(2, '0') + '</span>' +
+      '<img src="' + d.thumb + '" alt="' + d.en + ' hanbok coloring page" loading="lazy"></span>' +
+      '<span class="cbody"><h3>' + nameOf(d) + '</h3>' +
+      '<span class="crow2"><span class="type">' + typeOf(d) + '</span>' +
+      '<span class="dots">' + dots + '</span></span></span></button>';
+  }
+
   function buildGallery() {
-    el.grid.innerHTML = DESIGNS.map(function (d, i) {
-      var dots = '';
-      for (var k = 0; k < 3; k++) dots += '<i class="' + (k < d.level ? 'on' : '') + '"></i>';
-      return '<button class="card" type="button" data-i="' + i + '">' +
-        '<span class="sheet"><span class="num">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<img src="' + d.thumb + '" alt="' + d.en + ' hanbok coloring page" loading="lazy"></span>' +
-        '<span class="cbody"><h3>' + nameOf(d) + '</h3>' +
-        '<span class="crow2"><span class="type">' + typeOf(d) + '</span>' +
-        '<span class="dots">' + dots + '</span></span></span></button>';
-    }).join('');
-    el.grid.addEventListener('click', function (e) {
+    el.grid.innerHTML = DESIGNS.slice(0, HANBOK_COUNT).map(cardHtml).join('');
+    if (el.hipGrid && DESIGNS.length > HANBOK_COUNT) {
+      el.hipGrid.innerHTML = DESIGNS.slice(HANBOK_COUNT).map(function (d, k) {
+        return cardHtml(d, k + HANBOK_COUNT);
+      }).join('');
+    }
+    var onCard = function (e) {
       var c = e.target.closest ? e.target.closest('.card') : null;
       if (c) openStudio(Number(c.getAttribute('data-i')));
-    });
+    };
+    el.grid.addEventListener('click', onCard);
+    if (el.hipGrid) el.hipGrid.addEventListener('click', onCard);
     [1, 2, 3].forEach(function (k, idx) {
       var img = document.querySelector('[data-fan="' + k + '"]');
       var d = DESIGNS[[5, 0, 6][idx]] || DESIGNS[idx];
@@ -310,7 +332,9 @@
     el.dType.textContent = typeOf(d);
     el.loading.hidden = false;
     el.refImg.hidden = true;
-    el.refImg.src = d.ref;
+    el.refImg.src = d.ref || '';
+    var pipe = document.getElementById('peekBtn');
+    if (pipe) pipe.hidden = !d.ref;
 
     var img = new Image();
     img.onload = function () {
@@ -696,7 +720,7 @@
     var pages = [];
     var i = 0;
     var next = function () {
-      if (i >= DESIGNS.length) {
+      if (i >= HANBOK_COUNT) {
         var bytes = buildPdf(pages);
         download(new Blob([bytes], { type: 'application/pdf' }), 'danbi-hanbok-coloring-13-sheets.pdf');
         toast(t('toastPdfDone'));
@@ -741,7 +765,7 @@
   /* ---------------------------------------------------------------- binding */
   function bind() {
     el = {
-      grid: $('#grid'), stage: $('#stage'), pad: $('#pad'), loading: $('#loading'), refImg: $('#refImg'),
+      grid: $('#grid'), hipGrid: $('#hipGrid'), stage: $('#stage'), pad: $('#pad'), loading: $('#loading'), refImg: $('#refImg'),
       stageHint: $('#stageHint'), brushCursor: $('#brushCursor'), zoomLevel: $('#zoomLevel'), handBtn: $('#handBtn'),
       dNum: $('#dNum'), dTitle: $('#dTitle'), dType: $('#dType'),
       toolGrid: $('#toolGrid'), toolName: $('#toolName'), palette: $('#palette'), themeTabs: $('#themeTabs'),

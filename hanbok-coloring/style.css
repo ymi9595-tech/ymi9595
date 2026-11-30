@@ -296,3 +296,21 @@ p{margin:0 0 14px}
 }
 
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+
+/* ------------------------------------- K-Hip Seoul preview band */
+.hipband{margin:40px 0 6px;padding:clamp(18px,2.8vw,34px);border-radius:18px;
+  background:linear-gradient(180deg,#0d1a2e 0%,#132742 100%);color:#F6ECDB;
+  box-shadow:inset 0 0 0 1px rgba(231,205,166,.18),0 26px 60px -46px rgba(4,10,22,.8)}
+.hipband-head{max-width:58ch;margin-bottom:22px}
+.hipband .eyebrow{color:#E7CDA6;margin-bottom:10px}
+.hipband .eyebrow .dot{background:#E7CDA6;box-shadow:0 0 0 4px rgba(231,205,166,.16)}
+.hipband h2{font:500 clamp(21px,2.5vw,30px)/1.16 var(--serif);letter-spacing:-.02em;color:#F6ECDB;margin:0 0 10px}
+.hip-lede{margin:0;font-size:13.5px;line-height:1.65;color:rgba(246,236,219,.76)}
+.hipband .card{color:var(--ink);background:var(--card)}
+.hipband .card h3{color:var(--ink)}
+.hip-buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:22px}
+.hip-buy .sb-alt{color:rgba(246,236,219,.72)}
+.hip-buy .sb-alt a{color:#F6ECDB;text-decoration-color:rgba(246,236,219,.45)}
+.hip-buy .sb-alt a:hover{color:#E7CDA6}
+.hip-buy .sb-note{color:rgba(246,236,219,.6);margin:0;flex-basis:100%}
+@media (min-width:760px){.hip-buy .sb-note{flex-basis:auto;margin-left:auto}}
