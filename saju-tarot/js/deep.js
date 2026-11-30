@@ -455,7 +455,8 @@
   ];
   function arcanaNote(a, b, seed) {
     var am = isMajor(a), bm = isMajor(b);
-    if (am && bm) return pickAt(MAJOR_MAJOR, seed >> 5);
+    var n1 = (typeof a.n === 'number' ? a.n : 0), n2 = (typeof b.n === 'number' ? b.n : 0);
+    if (am && bm) return pickAt(MAJOR_MAJOR, (seed >> 4) + n1 * 5 + n2 * 3);
     if (am || bm) return '메이저와 마이너가 만난 자리입니다. 큰 흐름이 일상의 작은 선택을 이끄는 구조라, 큰 방향은 정해져 있고 세부만 조율하면 됩니다.';
     return '두 장 모두 마이너 아르카나입니다. 이 부분은 큰 운보다 매일의 선택이 결과를 바꾸는 자리라, 작은 습관이 곧 답이 됩니다.';
   }
@@ -541,7 +542,8 @@
       var ka = entries[i].card, kb = deepEntries[i].card;
       var kwA = (entries[i].reversed ? ka.rev.kw : ka.up.kw).join(' · ');
       var kwB = (kb.reversed ? kb.rev.kw : kb.up.kw);
-      var kwBtxt = kwB.join(' · ') + j(kwB[kwB.length - 1], '으로', '로');
+      var lastKw = kwB[kwB.length - 1];
+      var kwBtxt = kwB.join(' · ') + JP(lastKw, '으로', '로');
       flow += (i === 0 ? '먼저 숨은 원인은 ' : i === 1 ? ' 그리고 지금의 돌파구는 ' : ' 마지막 변곡점은 ') +
         '「' + ka.ko + '」의 ' + kwA + ' — 그 아래 「' + kb.ko + '」' + JP(kb.ko, '이', '가') + ' ' + kwBtxt + ' ' + closer[i];
     }
