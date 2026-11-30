@@ -788,9 +788,9 @@
         '<button class="btn btn-primary deep-btn" id="tarotDeepAuto" type="button">🎴 한 번에 세 장 뽑기</button></div>';
     }
     return '<div class="deep-cta">' +
-      '<div class="dc-text"><b>🔮 추가 3장 더 뽑아 디테일하게 보기</b>' +
+      '<div class="dc-text"><b>🔮 여섯 장 심층 리딩</b>' +
       '<span>1단계 카드에 보조 카드를 한 장씩 짝지어 <em>숨은 원인 · 현실적 돌파구 · 최종 변곡점</em>을 여섯 장으로 깊게 읽어 드립니다.</span></div>' +
-      '<button class="btn btn-primary deep-btn" id="tarotDeep" type="button">🔮 추가 3장 뽑기</button></div>';
+      '<button class="btn btn-primary deep-btn" id="tarotDeep" type="button">🔮 추가 3장 더 뽑아 디테일하게 보기</button></div>';
   }
 
   function renderDeepSection() {
@@ -801,10 +801,12 @@
         '<div class="dp-head"><span class="dp-no">' + p.no + '</span><div><h4>' + p.title + '</h4><span class="dp-sub">' + p.sub + ' — ' + p.hint + '</span></div></div>' +
         '<div class="dp-cards">' +
           '<div class="dp-mini"><span class="dp-art' + (p.a.reversed ? ' rev' : '') + '">' + p.a.card.svg + '</span>' +
-            '<span class="dp-tag">' + p.a.pos + '</span><b>' + p.a.card.ko + '</b><em>' + p.a.orient + ' · ' + p.a.card.roman + '</em></div>' +
+            '<span class="dp-tag">' + p.a.pos + '</span><b>' + p.a.card.ko + '</b><em>' + p.a.orient + ' · ' + p.a.card.roman + '</em>' +
+            '<span class="dp-kw">' + (p.a.reversed ? p.a.card.rev.kw : p.a.card.up.kw).slice(0, 2).join(' · ') + '</span></div>' +
           '<span class="dp-plus">+</span>' +
           '<div class="dp-mini alt"><span class="dp-art' + (p.b.reversed ? ' rev' : '') + '">' + p.b.card.svg + '</span>' +
-            '<span class="dp-tag">' + p.b.pos + '</span><b>' + p.b.card.ko + '</b><em>' + p.b.orient + ' · ' + p.b.card.roman + '</em></div>' +
+            '<span class="dp-tag">' + p.b.pos + '</span><b>' + p.b.card.ko + '</b><em>' + p.b.orient + ' · ' + p.b.card.roman + '</em>' +
+            '<span class="dp-kw">' + (p.b.reversed ? p.b.card.rev.kw : p.b.card.up.kw).slice(0, 2).join(' · ') + '</span></div>' +
         '</div>' +
         '<p class="dp-read">' + p.body + '</p>' +
         '<div class="dp-note"><b>' + p.noteLabel + '</b><p>' + p.note + '</p></div>' +
