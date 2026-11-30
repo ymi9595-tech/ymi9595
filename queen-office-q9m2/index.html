@@ -142,8 +142,10 @@
     box-shadow:0 -24px 70px -26px rgba(70,45,20,.55);
     display:flex;flex-direction:column;overflow:hidden;
     transition:transform .36s cubic-bezier(.2,.85,.2,1);
+    pointer-events:none;
   }
-  .sheet.on{transform:translate(-50%,0)}
+  .sheet.on{transform:translate(-50%,0);pointer-events:auto}
+  .sheet[hidden]{display:none}
   .sheet-head{
     display:flex;align-items:flex-start;gap:12px;padding:17px 18px 13px;
     border-bottom:1px solid var(--line);
@@ -216,6 +218,7 @@
   .row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;background:#FFFDF9;border:1px solid var(--line)}
   .row .r-main{flex:1 1 auto;min-width:0}
   .row .r-title{font-size:13.5px;font-weight:700;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+  .row.clamp .r-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .row .r-meta{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.5}
   .tag{
     display:inline-flex;align-items:center;gap:4px;padding:3.5px 9px;border-radius:999px;
@@ -399,7 +402,7 @@ if(location.search.indexOf("diag") > -1){
   // 오프라인(파일로 열었거나 연결 실패)일 때 보여 줄 마지막 사본
   const SNAP = {
     date:"2026.11.30",
-    ideas:{ count:58, fresh:12, cats:{"무인매장":"☕ 무인매장","해외 수익화":"🌍 해외 수익화","우리 웹사이트":"🌐 우리 웹사이트"},
+    ideas:{ count:58, fresh:15, cats:{"무인매장":"☕ 무인매장","해외 수익화":"🌍 해외 수익화","우리 웹사이트":"🌐 우리 웹사이트"},
       latest:[
         { cat:"무인매장", title:"무인카페 200원 인상은 ‘손님 17%까지 OK’ — 시간대·심야 숫자로 보는 손익" },
         { cat:"AI 응용", title:"구글 시트에 말로 시키면 스크립트가 나온다 — Gemini in Apps Script" },
@@ -488,6 +491,8 @@ if(location.search.indexOf("diag") > -1){
     ul.innerHTML = todoListHTML(room);
     const empty = document.querySelector('[data-empty="' + room + '"]');
     if(empty) empty.hidden = todos(room).length > 0;
+    const mc = document.querySelector("[data-memocount]");
+    if(mc) mc.textContent = todos("ideas").filter(t => !t.done).length + "개 남음";
   }
   function addTodo(room){
     const inp = document.querySelector('[data-add="' + room + '"]');
@@ -531,7 +536,7 @@ if(location.search.indexOf("diag") > -1){
           '<div class="rows">' +
             '<div class="row"><div class="r-main"><div class="r-title">모은 아이디어 ' + count + '개 · 오늘 새로 ' + fresh + '개</div>' +
               '<div class="r-meta">' + esc(updated) + ' 기준 · 식비·매출 계산까지 붙은 카드</div></div></div>' +
-            latest.map(i => '<div class="row"><div class="r-main"><div class="r-title">' + esc(i.title) + '</div>' +
+            latest.map(i => '<div class="row clamp"><div class="r-main"><div class="r-title">' + esc(i.title) + '</div>' +
               '<div class="r-meta">' + esc(cats[i.cat] || i.cat || "아이디어") + '</div></div></div>').join("") +
           '</div>' +
           '<a class="widelink" href="../vault-ideas-k9m4/">나만의 아이디어 창고 열기 <span>전체 보기 →</span></a>' +
@@ -775,8 +780,6 @@ if(location.search.indexOf("diag") > -1){
       const room = del.getAttribute("data-del"), id = del.getAttribute("data-id");
       DB.todos[room] = todos(room).filter(t => t.id !== id);
       save(); refreshTodos(room);
-      const mc = document.querySelector("[data-memocount]");
-      if(mc && room === "ideas") mc.textContent = todos("ideas").filter(t => !t.done).length + "개 남음";
       return;
     }
   });
@@ -787,8 +790,6 @@ if(location.search.indexOf("diag") > -1){
       const room = cb.getAttribute("data-check"), id = cb.getAttribute("data-id");
       const it = todos(room).find(t => t.id === id);
       if(it){ it.done = cb.checked; save(); refreshTodos(room); }
-      const mc = document.querySelector("[data-memocount]");
-      if(mc && room === "ideas") mc.textContent = todos("ideas").filter(t => !t.done).length + "개 남음";
     }
   });
 
