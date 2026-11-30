@@ -254,6 +254,18 @@ select option{background:#131A33;color:var(--ivory)}
 
 /* chips / grids */
 .chip-grid{display:flex;flex-wrap:wrap;gap:8px}
+.dyear-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));margin-top:12px}
+.dyear{border:1px solid var(--line-2);border-radius:14px;padding:12px 13px;background:rgba(8,11,26,.45);cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.dyear:hover{transform:translateY(-1px)}
+.dyear.active{border-color:var(--gold-2);box-shadow:0 0 0 1px rgba(212,175,55,.25) inset,0 10px 26px rgba(212,175,55,.12)}
+.dyear .dy-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.dyear .dy-y{font-family:var(--serif);font-size:15.5px;color:var(--gold-2)}
+.dyear .dy-sub{font-size:11px;color:var(--muted)}
+.dyear .dy-gz{font-family:var(--serif);font-size:20px;color:var(--ivory);margin-top:3px;letter-spacing:.04em}
+.dyear .dy-el{font-size:11px;color:var(--muted);margin-top:1px}
+.dyear p{font-size:12px;line-height:1.62;color:var(--ivory-2);margin:7px 0 0}
+.dyear .kw span{font-size:10.5px;padding:2px 7px}
+@media(max-width:560px){.dyear-grid{grid-template-columns:1fr 1fr}}
 .chip{border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:var(--ivory-2);border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;font-family:var(--sans);transition:.18s}
 .chip:hover{border-color:rgba(212,175,55,.45);color:var(--gold-2)}
 .chip[aria-pressed="true"]{background:rgba(212,175,55,.14);border-color:rgba(212,175,55,.6);color:var(--gold-2);font-weight:500}
@@ -658,6 +670,7 @@ footer ul{padding-left:16px;margin:0}
       </div>
       <div class="chip-grid mt14" id="dailyPicker"></div>
       <div id="dailyOut" class="mt20"></div>
+      <div id="dailyYears"></div>
     </div>
   </section>
 
@@ -822,14 +835,14 @@ footer ul{padding-left:16px;margin:0}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./lunar.min.js?v=20261130T"></script>
-<script src="./js/content.js?v=20261130T"></script>
-<script src="./js/ilju.js?v=20261130T"></script>
-<script src="./js/saju-core.js?v=20261130T"></script>
-<script src="./js/tarot.js?v=20261130T"></script>
-<script src="./js/world.js?v=20261130T"></script>
-<script src="./js/physio.js?v=20261130T"></script>
-<script src="./js/insight.js?v=20261130T"></script>
-<script src="./js/app.js?v=20261130T"></script>
+<script src="./lunar.min.js?v=20261130U"></script>
+<script src="./js/content.js?v=20261130U"></script>
+<script src="./js/ilju.js?v=20261130U"></script>
+<script src="./js/saju-core.js?v=20261130U"></script>
+<script src="./js/tarot.js?v=20261130U"></script>
+<script src="./js/world.js?v=20261130U"></script>
+<script src="./js/physio.js?v=20261130U"></script>
+<script src="./js/insight.js?v=20261130U"></script>
+<script src="./js/app.js?v=20261130U"></script>
 </body>
 </html>

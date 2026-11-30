@@ -665,12 +665,69 @@
   }
 
   /* ================= 3. 오늘의 띠·별자리 ================= */
-  var dailyState = { mode: 'zodiac', key: null };
+  var dailyState = { mode: 'zodiac', key: null, year: null };
+  var DAILY_AGE_MIN = 18, DAILY_AGE_MAX = 80;
+
+  /* 출생 연도 → 60갑자 간지 · 천간 오행 */
+  function yearGZ(y) {
+    var i = SC.mod(parseInt(y, 10) - 4, 60);
+    return { idx: i, gan: SC.GAN[i % 10], zhi: SC.ZHI[i % 12], ganIdx: i % 10, zhiIdx: i % 12, el: SC.EL[SC.EL_GAN[i % 10]], animal: SC.ZHI_ANIMAL[i % 12] };
+  }
+  /* 같은 띠의 대표 출생 연도 5개 (만 18~80세) */
+  function yearsOfBranch(zhiIdx) {
+    var now = new Date().getFullYear(), out = [];
+    for (var y = now - DAILY_AGE_MIN; y >= now - DAILY_AGE_MAX && out.length < 5; y--) {
+      if (SC.mod(y - 4, 60) % 12 === zhiIdx) out.push(y);
+    }
+    return out;
+  }
+  function signYears() {
+    var now = new Date().getFullYear(), top = now - DAILY_AGE_MIN, out = [];
+    for (var y = top; y >= 1930; y--) out.push(y);
+    return out;
+  }
+  function signDecades() {
+    var now = new Date().getFullYear(), top = now - DAILY_AGE_MIN, out = [];
+    for (var y = Math.floor(top / 10) * 10; y >= 1950; y -= 10) out.push(y);
+    return out;
+  }
+
+  /* 특정 출생 연도 + 띠/별자리의 오늘 운세 (날짜·연도·대상으로 고정) */
+  function yearDailyInfo(y, mode, key) {
+    var ds = todayStr(), gz = yearGZ(y);
+    var r = T.rnd(T.hash(ds + '|' + mode + '|' + key + '|' + y));
+    function star() { return 1 + Math.floor(r() * 5); }
+    var total = star(), money = star(), love = star(), health = star(), work = star();
+    var color = pick(r, C.LUCKY_COLORS), num = pick(r, C.LUCKY_NUMS), dir = pick(r, C.LUCKY_DIRS);
+    var one = pick(r, ONE_LINE), adv = pick(r, ADVICE);
+    var close = C.YEAR_CLOSE[Math.floor(r() * C.YEAR_CLOSE.length)];
+    return {
+      y: y, gz: gz, age: new Date().getFullYear() - y,
+      total: total, money: money, love: love, health: health, work: work,
+      color: color, num: num, dir: dir, one: one, adv: adv, close: close,
+      text: (C.GAN_TONE[gz.gan] || '') + ' ' + (C.BRANCH_TONE[gz.zhi] || '') + ' ' + (C.YEAR_EL_TODAY[gz.el] || '')
+    };
+  }
+
+  function bindYearCopy(d, title) {
+    var btn = $('#copyYear');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      copyText('[단비 오늘의 운세 · 연도별] ' + todayStr() + '\n' + title + '\n' +
+        d.y + '년 ' + d.gz.gan + d.gz.zhi + '생(' + d.gz.el + ' 기운) · 만 ' + d.age + '세\n' +
+        d.text + '\n' +
+        '총운 ' + d.total + '/5 · 금전 ' + d.money + '/5 · 연애 ' + d.love + '/5 · 건강 ' + d.health + '/5 · 일 ' + d.work + '/5\n' +
+        '행운 ' + d.color + ' · ' + d.num + ' · ' + d.dir + '\n' + d.one + '\n' +
+        '무료로 보기 → https://ymi9595-tech.github.io/ymi9595/saju-tarot/#daily');
+    });
+  }
 
   function initDaily() {
     $$('#dailyMode button').forEach(function (b) {
       b.addEventListener('click', function () {
         dailyState.mode = b.getAttribute('data-mode');
+        dailyState.key = null;
+        dailyState.year = null;
         $$('#dailyMode button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         renderDailyPicker();
       });
@@ -694,11 +751,14 @@
     $$('.chip', box).forEach(function (b) {
       b.addEventListener('click', function () {
         dailyState.key = b.getAttribute('data-key');
+        dailyState.year = null;
         $$('.chip', box).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         renderDaily();
       });
     });
-    $('#dailyOut').innerHTML = '<p class="note">띠나 별자리를 고르면 오늘의 운세가 펼쳐집니다. 매일 자정에 새로 계산됩니다.</p>';
+    $('#dailyOut').innerHTML = '<p class="note">' + (dailyState.mode === 'zodiac' ? '띠' : '별자리') + '를 고르면 오늘의 운세가 펼쳐집니다. 이어서 태어난 연도별 운세도 함께 볼 수 있어요. 매일 자정에 새로 계산됩니다.</p>';
+    if ($('#dailyYears')) $('#dailyYears').innerHTML = '';
+    if ($('#dailyBadge')) $('#dailyBadge').textContent = dailyState.mode === 'zodiac' ? '📅 12띠 · 출생 연도별 오늘의 운세' : '📅 12별자리 · 출생 연도별 오늘의 운세';
   }
 
   function renderDaily() {
@@ -744,6 +804,150 @@
     $('#copyDaily').addEventListener('click', function () {
       copyText('[단비 오늘의 운세] ' + ds + ' (' + wk + ')\n' + title + '\n총운 ' + total + '/5 · 재물 ' + money + '/5 · 연애 ' + love + '/5 · 건강 ' + health + '/5 · 일·학업 ' + work + '/5\n행운 ' + color + ' · ' + num + ' · ' + dir + ' · ' + luckyTime + '\n' + oneLine + '\n무료로 보기 → https://ymi9595-tech.github.io/ymi9595/saju-tarot/#daily');
     });
+
+    renderYears();
+  }
+
+  /* ---- 출생 연도별 블록 ---- */
+  function renderYears() {
+    var box = $('#dailyYears');
+    if (!box) return;
+    if (!dailyState.key) { box.innerHTML = ''; return; }
+    if (dailyState.mode === 'zodiac') renderZodiacYears(box);
+    else renderSignYears(box);
+  }
+
+  function renderZodiacYears(box) {
+    var zi = SC.ZHI.indexOf(dailyState.key);
+    var list = yearsOfBranch(zi).map(function (y) { return yearDailyInfo(y, 'zodiac', dailyState.key); });
+    var html = '<div class="sec"><div class="sec-head"><span class="num">Years</span><h3>' + C.ZODIAC[dailyState.key].name + ' 출생 연도별 오늘의 운세</h3><span class="tagline">60갑자 간지 · 천간 오행</span></div>' +
+      '<p class="note">같은 띠라도 태어난 해의 간지가 달라 오늘의 결이 다릅니다. 카드를 누르면 그 해에 태어난 분의 흐름을 별점과 함께 자세히 보여 드립니다.</p>' +
+      '<div class="dyear-grid">' + list.map(function (d) {
+        return '<article class="dyear' + (dailyState.year === d.y ? ' active' : '') + '" data-y="' + d.y + '" role="button" tabindex="0" aria-pressed="' + (dailyState.year === d.y ? 'true' : 'false') + '">' +
+          '<div class="dy-top"><span class="dy-y">' + d.y + '년생</span><span class="dy-sub">만 ' + d.age + '세</span></div>' +
+          '<div class="dy-gz">' + d.gz.gan + d.gz.zhi + '</div>' +
+          '<div class="dy-el">' + d.gz.el + ' 기운 · ' + d.gz.animal + '띠</div>' +
+          '<div class="mt8">' + starsEl(d.total) + '</div>' +
+          '<p>' + d.text + '</p>' +
+          '<div class="kw mt8"><span>' + d.color + '</span><span>' + d.num + '</span><span>' + d.dir + '</span></div>' +
+          '</article>';
+      }).join('') + '</div>' +
+      '<div id="dailyFocus" class="mt14"></div>' +
+      '<p class="note mt14">내 출생 연도가 없으면 만 나이 18~80세 사이의 같은 띠 해를 보여 드립니다. 띠는 음력 설 기준이라 1~2월 초 출생은 한 해 앞설 수 있어요.</p></div>';
+    box.innerHTML = html;
+
+    var cards = $$('.dyear', box);
+    cards.forEach(function (c) {
+      function choose() {
+        var y = +c.getAttribute('data-y');
+        dailyState.year = (dailyState.year === y) ? null : y;
+        cards.forEach(function (x) {
+          var on = +x.getAttribute('data-y') === dailyState.year;
+          x.classList.toggle('active', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        renderFocusBox(list);
+      }
+      c.addEventListener('click', choose);
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); } });
+    });
+    renderFocusBox(list);
+  }
+
+  function renderFocusBox(list) {
+    var f = $('#dailyFocus');
+    if (!f) return;
+    if (!dailyState.year) {
+      f.innerHTML = '<p class="note">카드를 누르면 그 해에 태어난 분의 오늘 흐름을 더 자세히 보여 드립니다.</p>';
+      return;
+    }
+    var d = list.filter(function (x) { return x.y === dailyState.year; })[0];
+    if (!d) { f.innerHTML = ''; return; }
+    f.innerHTML = '<div class="fate-card">' +
+      '<div class="fc-top"><span class="fc-label">My Birth Year</span><span class="fc-date">' + todayStr() + '</span></div>' +
+      '<div class="fc-name">' + d.y + '년 ' + d.gz.gan + d.gz.zhi + '생 · 만 ' + d.age + '세</div>' +
+      '<div class="fc-line">' + d.text + '</div>' +
+      '<div class="fc-row">' +
+      '<span class="fc-el">총운 ' + starsEl(d.total) + '</span>' +
+      '<span class="fc-el">금전 ' + starsEl(d.money) + '</span>' +
+      '<span class="fc-el">연애 ' + starsEl(d.love) + '</span>' +
+      '<span class="fc-el">건강 ' + starsEl(d.health) + '</span>' +
+      '<span class="fc-el">일 ' + starsEl(d.work) + '</span>' +
+      '</div>' +
+      '<div class="fc-line mt14" style="font-size:13px">🍀 행운의 색 <b>' + d.color + '</b> · 숫자 <b>' + d.num + '</b> · 방향 <b>' + d.dir + '</b></div>' +
+      '<div class="fc-tags"><span>오늘의 한마디 · ' + d.one + '</span></div>' +
+      '<div class="prose mt14"><p>' + d.adv + ' ' + d.close + '</p></div>' +
+      '<div class="fc-foot"><span class="fc-brand">Danbi Lab · Daily</span>' +
+      '<button class="btn btn-ghost btn-sm" id="copyYear" type="button">📋 연도 운세 복사</button></div></div>';
+    bindYearCopy(d, C.ZODIAC[dailyState.key].name);
+  }
+
+  function renderSignYears(box) {
+    var sign = C.SIGN.filter(function (s) { return s.key === dailyState.key; })[0];
+    if (!sign) { box.innerHTML = ''; return; }
+    var decades = signDecades(), years = signYears();
+    var html = '<div class="sec"><div class="sec-head"><span class="num">Year × Sign</span><h3>' + sign.symbol + ' ' + sign.name + ' · 출생 연도별 오늘의 운세</h3><span class="tagline">60갑자 기운 × 별자리 원소</span></div>' +
+      '<p class="note">태어난 해의 간지 기운과 ' + sign.name + '의 ' + sign.el + ' 원소가 만나 오늘의 결이 만들어집니다. 연도대를 누르거나 아래에서 정확한 해를 골라 보세요.</p>' +
+      '<div class="chip-grid mt8" id="signYearChips">' + decades.map(function (y) {
+        return '<button class="chip" type="button" data-y="' + y + '" aria-pressed="' + (dailyState.year === y ? 'true' : 'false') + '">' + y + '년대</button>';
+      }).join('') + '</div>' +
+      '<div class="mt14" style="max-width:280px"><span class="label">태어난 연도 직접 선택</span>' +
+      '<select id="signYearSel" aria-label="태어난 연도 선택" style="width:100%;margin-top:6px;padding:10px;border-radius:10px;background:rgba(8,11,26,.6);color:var(--ivory);border:1px solid var(--line-2)">' +
+      '<option value="">연도를 골라 주세요</option>' +
+      years.map(function (y) { var gz = yearGZ(y); return '<option value="' + y + '"' + (dailyState.year === y ? ' selected' : '') + '>' + y + '년 (' + gz.gan + gz.zhi + ')</option>'; }).join('') +
+      '</select></div><div id="dailyFocus" class="mt14"></div></div>';
+    box.innerHTML = html;
+
+    $$('#signYearChips .chip', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var y = +b.getAttribute('data-y');
+        dailyState.year = (dailyState.year === y) ? null : y;
+        renderYears();
+      });
+    });
+    var sel = $('#signYearSel');
+    if (sel) {
+      sel.addEventListener('change', function () {
+        dailyState.year = sel.value ? +sel.value : null;
+        renderYears();
+        if (dailyState.year) {
+          var f = $('#dailyFocus');
+          if (f && f.scrollIntoView) f.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+    renderSignFocus(sign);
+  }
+
+  function renderSignFocus(sign) {
+    var f = $('#dailyFocus');
+    if (!f) return;
+    if (!dailyState.year) {
+      f.innerHTML = '<p class="note">연도를 고르면 오늘의 맞춤 운세가 여기에 나타납니다. 기억나지 않으면 가까운 연도대를 눌러도 좋습니다.</p>';
+      return;
+    }
+    var y = dailyState.year, gz = yearGZ(y), d = yearDailyInfo(y, 'sign', sign.key);
+    var syn = (C.SYNERGY[gz.el] && C.SYNERGY[gz.el][sign.el]) ? C.SYNERGY[gz.el][sign.el] : '';
+    f.innerHTML = '<div class="fate-card">' +
+      '<div class="fc-top"><span class="fc-label">Year × Sign</span><span class="fc-date">' + todayStr() + '</span></div>' +
+      '<div class="fc-name">' + y + '년 ' + gz.gan + gz.zhi + '생 · ' + sign.name + '</div>' +
+      '<div class="fc-line">' + gz.el + ' 기운 × ' + sign.el + ' 기운 — ' + d.one + '</div>' +
+      '<div class="fc-row">' +
+      '<span class="fc-el">총운 ' + starsEl(d.total) + '</span>' +
+      '<span class="fc-el">금전 ' + starsEl(d.money) + '</span>' +
+      '<span class="fc-el">연애 ' + starsEl(d.love) + '</span>' +
+      '<span class="fc-el">건강 ' + starsEl(d.health) + '</span>' +
+      '<span class="fc-el">일 ' + starsEl(d.work) + '</span>' +
+      '</div>' +
+      '<div class="fc-line mt14" style="font-size:13px">🍀 행운의 색 <b>' + d.color + '</b> · 숫자 <b>' + d.num + '</b> · 방향 <b>' + d.dir + '</b></div>' +
+      '<div class="fc-foot"><span class="fc-brand">Danbi Lab · Daily</span>' +
+      '<button class="btn btn-ghost btn-sm" id="copyYear" type="button">📋 연도 운세 복사</button></div></div>' +
+      '<div class="sec mt14"><div class="sec-head"><span class="num">Reading</span><h3>' + gz.el + ' 기운 × ' + sign.el + ' 원소</h3></div>' +
+      '<div class="prose"><p>' + syn + '</p>' +
+      '<p>' + d.text + '</p>' +
+      '<p class="note">' + d.adv + '</p>' +
+      '<p class="note">💗 ' + d.close + '</p></div></div>';
+    bindYearCopy(d, sign.name);
   }
 
   /* ================= 4. 궁합 ================= */
