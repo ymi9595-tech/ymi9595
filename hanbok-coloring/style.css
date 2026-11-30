@@ -314,3 +314,5 @@ p{margin:0 0 14px}
 .hip-buy .sb-alt a:hover{color:#E7CDA6}
 .hip-buy .sb-note{color:rgba(246,236,219,.6);margin:0;flex-basis:100%}
 @media (min-width:760px){.hip-buy .sb-note{flex-basis:auto;margin-left:auto}}
+.hipband .card .sheet{aspect-ratio:2/3;background:#fff}
+.hipband .card .sheet img{object-fit:contain;object-position:center}
