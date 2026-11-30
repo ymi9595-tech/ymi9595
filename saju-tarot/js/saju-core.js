@@ -404,6 +404,7 @@
   var HYUNG = [['寅', '巳'], ['巳', '申'], ['寅', '申'], ['丑', '戌'], ['戌', '未'], ['丑', '未'], ['子', '卯']];
   var WONJIN = [['子', '未'], ['丑', '午'], ['寅', '酉'], ['卯', '申'], ['辰', '亥'], ['巳', '戌']];
   var HAE = [['子', '未'], ['丑', '午'], ['寅', '巳'], ['卯', '辰'], ['申', '亥'], ['酉', '戌']];
+  var PA = [['子', '酉'], ['午', '卯'], ['巳', '申'], ['寅', '亥'], ['辰', '丑'], ['戌', '未']];
 
   function hasPair(list, a, b) {
     for (var i = 0; i < list.length; i++) {
@@ -423,6 +424,7 @@
     if (hasPair(CHUNG, a, b)) return { type: 'chung', score: 0.15, label: '상충(相沖)', desc: '부딪히는 기운입니다. 자극이 되기도 하지만 서로의 방식을 존중해야 오래갑니다.' };
     if (hasPair(HYUNG, a, b)) return { type: 'hyung', score: 0.35, label: '형(刑)', desc: '서로의 약점을 건드리기 쉬운 관계입니다. 말투 하나로 크게 다툴 수 있습니다.' };
     if (hasPair(WONJIN, a, b)) return { type: 'wonjin', score: 0.3, label: '원진(怨嗔)', desc: '애증이 교차하는 관계입니다. 끌리지만 서운함이 쌓이기 쉽습니다.' };
+    if (hasPair(PA, a, b)) return { type: 'pa', score: 0.3, label: '파(破)', desc: '작은 균열이 쌓이는 관계입니다. 사소한 서운함을 그때그때 풀어야 합니다.' };
     if (hasPair(HAE, a, b)) return { type: 'hae', score: 0.4, label: '해(害)', desc: '작은 오해가 생기기 쉬운 관계입니다. 확인과 설명을 자주 하세요.' };
     return { type: 'plain', score: 0.55, label: '무난한 관계', desc: '특별한 충돌도, 강한 끌림도 없는 잔잔한 조합입니다.' };
   }

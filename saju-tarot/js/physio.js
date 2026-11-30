@@ -13,7 +13,7 @@
       '<g fill="none" stroke="' + GOLD + '" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + inner + '</g></svg>';
   }
 
-  var PALM = '<path d="M32 84 C26 70 26 56 28 44 C29 38 33 36 35 42 L37 54 L38 34 C38 27 44 26 45 33 L47 52 L49 28 C49 21 55 21 56 28 L57 52 L60 33 C60 26 66 27 66 34 L65 58 C66 72 62 84 52 86 Z" stroke-opacity=".55"/>';
+  var PALM = '<path d="M32 84 C26 70 26 56 28 44 C29 38 33 36 35 42 L37 54 L38 34 C38 27 44 26 45 33 L47 52 L49 28 C49 21 55 21 56 28 L57 52 L60 33 C60 26 66 27 66 34 L65 58 C66 72 60 84 50 86 Z" stroke-opacity=".3" stroke-width="1.2"/>';
 
   function palmLine(lineKey, variant) {
     var paths = {
@@ -43,7 +43,7 @@
       }
     };
     var p = paths[lineKey] && paths[lineKey][variant];
-    return wrap(PALM + (p || ''), lineKey + ' ' + variant);
+    return wrap(PALM + '<g stroke="#FFE9A8" stroke-linecap="round" stroke-width="2.6">' + (p || '') + '</g>', lineKey + ' ' + variant);
   }
 
   var FACES = {

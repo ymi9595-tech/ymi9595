@@ -199,6 +199,21 @@
     '비겁': { s: '비겁이 강해 자기 주관이 뚜렷합니다. 동료·친구와의 경쟁이 성장의 연료가 됩니다.', w: '비겁이 약해 혼자 결정하기보다 조언을 구할 때 더 좋은 결과가 나옵니다.' }
   };
 
+  var LOVE_NOTE = {
+    '관성': { s: '관성이 있어 인연이 들어오면 관계가 비교적 빨리 정해집니다. 다만 상대에게 맞추느라 나를 잃지 마세요.', w: '관성이 약해 관계의 형태를 스스로 정하는 편입니다. 자유로운 사이에서 오래 갑니다.' },
+    '재성': { s: '재성이 있어 좋아하는 사람에게 표현과 물질적 배려가 모두 큽니다. 속도 조절만 하면 좋습니다.', w: '재성이 약해 마음을 표현하는 데 시간이 걸리지만 한 번 정하면 깊고 오래갑니다.' },
+    '비겁': { s: '비겁이 강해 친구처럼 편한 연애를 합니다. 선을 넘는 간섭만 주의하세요.', w: '비겁이 약해 상대에게 지나치게 의지하지 않도록 나만의 시간을 꼭 두세요.' }
+  };
+
+  function yongsin(r) {
+    var de = SC.EL.indexOf(r.dayEl);
+    var cands = r.strength.label === '신강' ? [mod(de + 1), mod(de + 2), mod(de + 3)] : [mod(de + 4), de];
+    var best = cands.map(function (i) { return { key: SC.EL[i], pct: r.elements[i].pct }; })
+      .sort(function (a, b) { return a.pct - b.pct; })[0];
+    return { el: best.key, pct: best.pct, dir: r.strength.label === '신강' ? '기운을 덜어내는' : '나를 돕는' };
+  }
+  function mod(n) { return ((n % 5) + 5) % 5; }
+
   function sec(num, title, body, tagline, extra) {
     return '<section class="sec"><div class="sec-head"><span class="num">' + num + '</span><h3>' + title + '</h3>' +
       (tagline ? '<span class="tagline">' + tagline + '</span>' : '') + '</div>' + body + (extra || '') + '</section>';
@@ -258,6 +273,8 @@
 
     var synergy = C.SYNERGY[r.dayEl][sign.el];
     var past = r.past;
+    var ys = yongsin(r);
+    ys.hanja = C.ELEMENT_READING[ys.el].hanja;
 
     var html = '';
 
@@ -299,7 +316,8 @@
       '<div class="divider"></div>' +
       '<div class="prose"><p><b style="color:var(--gold-2)">' + r.maxEl.key + ' ' + r.maxEl.pct + '% — 넘치는 기운.</b> ' + C.ELEMENT_READING[r.maxEl.key].over + '</p>' +
       '<p><b style="color:var(--gold-2)">' + r.minEl.key + ' ' + r.minEl.pct + '% — 모자란 기운.</b> ' + C.ELEMENT_READING[r.minEl.key].under + '</p>' +
-      '<p class="note">보완 포인트 · ' + EL_TIP[r.minEl.key] + '</p></div>',
+      '<p class="note">보완 포인트 · ' + EL_TIP[r.minEl.key] + '</p>' +
+      '<p><b style="color:var(--gold-2)">용신(用神) 제안 · ' + ys.el + ' ' + ys.hanja + '</b> — ' + r.strength.label + ' 사주라 ' + ys.dir + ' 기운이 지금 필요합니다. ' + EL_TIP[ys.el] + '으로 그 힘을 채워 보세요. <span class="dim">(참고용 제안입니다)</span></p></div>',
       '천간·지지 장간 가중');
 
     /* --- 일간 --- */
@@ -325,8 +343,9 @@
       '<div class="prose">' +
       '<p><b style="color:var(--gold-2)">재물운</b> ' + dm.money + ' ' + GROUP_NOTE['재성'][r.groupScore['재성'] >= 2.5 ? 's' : 'w'] + '</p>' +
       '<p><b style="color:var(--gold-2)">직업·적성</b> ' + dm.work + ' ' + GROUP_NOTE['관성'][r.groupScore['관성'] >= 2 ? 's' : 'w'] + '</p>' +
-      '<p><b style="color:var(--gold-2)">대인·연애</b> ' + dm.love + ' ' + (r.input.gender === 'f' ? '여성 사주에서는 관성(官星)이 인연의 자리입니다. ' : '남성 사주에서는 재성(財星)이 인연의 자리입니다. ') + GROUP_NOTE[marrKey][r.groupScore[marrKey] >= 2 ? 's' : 'w'] + '</p>' +
-      '</div>', '');
+      '<p><b style="color:var(--gold-2)">대인·연애</b> ' + dm.love + ' ' + (r.input.gender === 'f' ? '여성 사주에서는 관성(官星)이 인연의 자리입니다. ' : '남성 사주에서는 재성(財星)이 인연의 자리입니다. ') + LOVE_NOTE[marrKey][r.groupScore[marrKey] >= 2 ? 's' : 'w'] + '</p>' +
+      '<p><b style="color:var(--gold-2)">관계 팁</b> ' + GROUP_NOTE['비겁'][r.groupScore['비겁'] >= 2 ? 's' : 'w'] + '</p>' +
+      '</div>' + lifeTips(r), '');
 
     /* --- 세운 --- */
     html += sec('06', '올해 · 내년 — 2026 병오년 / 2027 정미년',
@@ -390,6 +409,22 @@
         '무료로 보기 → https://ymi9595-tech.github.io/ymi9595/saju-tarot/';
       copyText(txt);
     });
+  }
+
+  function lifeTips(r) {
+    var gs = r.groupScore, tips = [];
+    tips.push({ k: '이직·커리어',
+      v: gs['관성'] >= 2.5 ? '조직 안에서 자리를 넓히는 쪽이 유리합니다. 직함이 붙는 자리를 노려 보세요.' :
+        '실력으로 평가받는 곳, 프로젝트 단위 일이 맞습니다. 작은 회사·프로젝트 팀에서 더 빨리 큽니다.' });
+    tips.push({ k: 'N잡·부업',
+      v: gs['식상'] >= 2.5 ? '콘텐츠·강의·제작으로 부업을 키우면 본업보다 커질 수 있습니다.' :
+        gs['재성'] >= 2.5 ? '사입·판매·중개처럼 돈이 도는 구조에 손대면 수익이 납니다.' :
+          '한 우물을 깊게 파서 단가를 올리는 방식이 안전합니다.' });
+    var loveByEl = { '불': '끌리면 바로 표현하는 직진형이 통합니다.', '흙': '천천히 쌓이는 관계가 오래갑니다. 서두르지 마세요.', '공기': '대화가 잘 통하는 사람에게 마음이 열립니다.', '물': '감정을 읽어 주는 사람에게 끌립니다. 혼자 상상하지 마세요.' };
+    tips.push({ k: '썸·연애', v: loveByEl[r.sign.el] + ' ' + r.sign.name + '다운 방식이 가장 자연스럽습니다.' });
+    return '<div class="stat-grid mt14">' + tips.map(function (t) {
+      return '<div class="stat"><div class="k">' + t.k + '</div><div class="v" style="font-size:13px;line-height:1.65">' + t.v + '</div></div>';
+    }).join('') + '</div>';
   }
 
   function yearBranchNote(r, zhi, year) {
@@ -481,7 +516,7 @@
   function renderTarot(entries) {
     var theme = tarotState.theme;
     var out = $('#tarotOut');
-    out.className = 'tarot-out' + (entries.length === 3 ? ' three' : '');
+    out.className = 'tarot-out' + (entries.length === 3 ? ' three' : ' one');
     var cardsHtml = entries.map(function (e, i) {
       var c = e.reversed ? e.card.rev : e.card.up;
       var pos = entries.length === 3 ? POS3[theme][i] : '메시지';
@@ -496,7 +531,8 @@
     var allUp = entries.every(function (e) { return !e.reversed; });
     var adviceText;
     if (entries.length === 1) {
-      adviceText = '한 장이 답합니다. ' + tarotLine(entries[0].card, entries[0].reversed, theme) + ' ' + (entries[0].reversed ? entries[0].card.rev.tail : entries[0].card.up.decide);
+      var line = tarotLine(entries[0].card, entries[0].reversed, theme) || entries[0].card.up.decide;
+      adviceText = '한 장이 답합니다. ' + line;
     } else {
       adviceText = '세 장의 흐름을 보면 ' + (allUp ? '전체적으로 앞으로 나아가는 신호입니다.' : allRev ? '지금은 멈추고 정리하라는 신호입니다.' : '흐름이 바뀌는 중이라는 신호입니다.') + ' ' +
         THEME_FRAME[theme] + ' ' + tarotLine(entries[entries.length - 1].card, entries[entries.length - 1].reversed, theme);
@@ -992,7 +1028,7 @@
         var el = $('#coin' + i);
         el.classList.add('flip');
         setTimeout(function () { el.classList.remove('flip'); }, 520);
-        el.textContent = head ? '乾' : '坤';
+        el.textContent = head ? '●' : '○';
         return head ? 3 : 2;
       });
       var sum = coins[0] + coins[1] + coins[2];
