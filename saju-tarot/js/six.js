@@ -735,7 +735,7 @@
       '<p><b style="color:var(--gold-2)">' + (isMale ? '남성 사주 · 관성(자녀의 별) ' : '여성 사주 · 식상(자녀의 별) ') + cnt + '</b> ' + CHILD_COUNT_TEXT(cnt, isMale) + '</p>' +
       '<p><b style="color:var(--gold-2)">소통 방식</b> ' + (CHILD_TALK[r.topGroup] || '') + '</p>' +
       (known ? '<p><b style="color:var(--gold-2)">서로 복이 되는 거리감</b> ' + relText + '</p>' : '') +
-      (known ? '<p><b style="color:var(--gold-2)">오행의 흐름</b> 자녀궁 시지의 ' + EL[SC.EL_ZHI[r.pillars[3].zhi]] + ' 기운이 나의 ' + r.dayEl + ' 기운과 만나 ' + SC.elRelation(r.dayEl, EL[SC.EL_ZHI[r.pillars[3].zhi]]).label + '을 이룹니다. ' + SC.elRelation(r.dayEl, EL[SC.EL_ZHI[r.pillars[3].zhi]]).desc + '</p>' : '') +
+      (known ? '<p><b style="color:var(--gold-2)">오행의 흐름</b> 자녀궁 시지의 ' + EL[SC.EL_ZHI[r.pillars[3].zhi]] + ' 기운이 나의 ' + r.dayEl + ' 기운과 만나 ' + SC.elRelation(r.dayEl, EL[SC.EL_ZHI[r.pillars[3].zhi]]).label + '을 이룹니다. ' + (CHILD_EL_TXT[SC.elRelation(r.dayEl, EL[SC.EL_ZHI[r.pillars[3].zhi]]).type] || '') + '</p>' : '') +
       '<p><b style="color:var(--gold-2)">자녀로 이어지는 복</b> ' +
       (hasSal(s, 'cheoneul') ? '천을귀인이 시주 쪽에 있으면 자녀·후배가 나를 돕는 복이 있습니다. 내가 키운 사람이 결정적인 순간에 힘이 됩니다. ' : '') +
       (hasSal(s, 'geumyeo') ? '금여록이 있어 자녀와 후배 덕이 따르고, 자녀가 자라서 집안을 편안하게 해 줍니다.' : '자녀 복은 기다리는 것보다 먼저 다가가는 쪽에서 커집니다. 표현을 아끼지 마세요.') + '</p>' +
@@ -756,6 +756,13 @@
     '정관': '자녀가 반듯하게 자라는 자리입니다. 약속을 지키는 부모의 모습이 가장 큰 가르침입니다.',
     '편인': '자녀의 생각이 남다른 자리입니다. 이해하지 못해도 존중해 주면 재능이 됩니다.',
     '정인': '자녀가 배움과 보호의 복을 타고난 자리입니다. 가르치기보다 함께 배우면 더 가까워집니다.'
+  };
+
+  var CHILD_EL_TXT = {
+    'same': '같은 기운이라 성격이 닮아 편하지만, 서로 물러서지 않으면 답답해질 수 있습니다.',
+    'saeng': '서로를 살려 주는 흐름이라 함께할수록 기운이 붙습니다.',
+    'geuk': '서로의 방식이 달라 부딪힐 수 있지만, 한 걸음 물러서면 오히려 서로를 크게 자라게 합니다.',
+    'plain': '서로 간섭하지 않는 담백한 흐름이라 편안한 거리를 지키면 좋습니다.'
   };
 
   var CHILD_DISTANCE = {
@@ -790,9 +797,9 @@
     var body = '<div class="prose">' +
       '<p><b style="color:var(--gold-2)">조상·부모궁 · 년주 ' + SC.GAN[r.pillars[0].gan] + yz + '(' + SC.GAN_KO[r.pillars[0].gan] + SC.ZHI_KO[r.pillars[0].zhi] + ')</b> ' + body1(YEAR_PARENT[yz]) + '</p>' +
       (yGod ? '<p><b style="color:var(--gold-2)">년간 ' + SC.GAN[r.pillars[0].gan] + ' · ' + yGod + '</b> ' + (PARENT_GOD[yGod] || '') + '</p>' : '') +
-      '<p><b style="color:var(--gold-2)">' + (r.yearAnimal ? r.yearAnimal + '띠의 집안' : '집안의 결') + ' · 년지 ' + r.pillars[0].zhiKo + '(' + yz + ') · ' + (r.pillars[0].zhiGod || '월주') + '</b> ' +
-      (r.pillars[0].zhiGod ? r.pillars[0].zhiKo + ' 지의 주된 기운은 ' + r.pillars[0].zhiGod + '입니다. ' : '') +
-      '월주 ' + r.pillars[1].zhiKo + '(' + SC.ZHI[r.pillars[1].zhi] + ')는 부모와 청년을 함께 보는 자리라, 부모님이 나를 키운 방식과 내가 사회에 나간 방식이 닮아 있습니다.</p>' +
+      '<p><b style="color:var(--gold-2)">' + (r.yearAnimal ? r.yearAnimal + '띠의 집안 · 년지 ' + r.pillars[0].zhiKo + '(' + yz + ')' : '년지 ' + yz) + '</b> ' +
+      (r.pillars[0].zhiGod ? '이 자리의 주된 기운은 ' + r.pillars[0].zhiGod + '입니다. ' : '') +
+      josa('월주 ' + r.pillars[1].zhiKo, '은', '는') + ' 부모와 청년을 함께 보는 자리라(' + SC.ZHI[r.pillars[1].zhi] + '), 부모님이 나를 키운 방식과 내가 사회에 나간 방식이 닮아 있습니다.</p>' +
       '</div>' +
       '<div class="divider"></div>' +
       '<div class="prose">' +
@@ -816,7 +823,7 @@
     var b;
     if (biCnt >= 3) b = ' 비겁이 강해 형제·친척과의 인연이 두텁고, 집안일에 자주 불려 다니는 자리입니다. 적당한 선을 정해 두면 오래 편안합니다.';
     else if (biCnt >= 1.5) b = ' 형제·친척과 무난하게 지내는 편입니다.';
-    else b = ' 형제·친척과 거리를 두는 편이 오히려 편안하게 느껴질 수 있습니다.';
+    else b = ' 형제·친척과는 많지 않아도 깊게 지내는 편입니다. 자주 연락하지 않아도 한 번 만나면 통하는 사이입니다.';
     return a + b;
   }
 
