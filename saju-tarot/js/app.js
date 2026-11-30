@@ -716,7 +716,7 @@
       copyText('[단비 오늘의 운세 · 연도별] ' + todayStr() + '\n' + title + '\n' +
         d.y + '년 ' + d.gz.gan + d.gz.zhi + '생(' + d.gz.el + ' 기운) · 만 ' + d.age + '세\n' +
         d.text + '\n' +
-        '총운 ' + d.total + '/5 · 금전 ' + d.money + '/5 · 연애 ' + d.love + '/5 · 건강 ' + d.health + '/5 · 일 ' + d.work + '/5\n' +
+        '총운 ' + d.total + '/5 · 재물 ' + d.money + '/5 · 연애 ' + d.love + '/5 · 건강 ' + d.health + '/5 · 일 ' + d.work + '/5\n' +
         '행운 ' + d.color + ' · ' + d.num + ' · ' + d.dir + '\n' + d.one + '\n' +
         '무료로 보기 → https://ymi9595-tech.github.io/ymi9595/saju-tarot/#daily');
     });
@@ -869,7 +869,7 @@
       '<div class="fc-line">' + d.text + '</div>' +
       '<div class="fc-row">' +
       '<span class="fc-el">총운 ' + starsEl(d.total) + '</span>' +
-      '<span class="fc-el">금전 ' + starsEl(d.money) + '</span>' +
+      '<span class="fc-el">재물 ' + starsEl(d.money) + '</span>' +
       '<span class="fc-el">연애 ' + starsEl(d.love) + '</span>' +
       '<span class="fc-el">건강 ' + starsEl(d.health) + '</span>' +
       '<span class="fc-el">일 ' + starsEl(d.work) + '</span>' +
@@ -931,10 +931,11 @@
     f.innerHTML = '<div class="fate-card">' +
       '<div class="fc-top"><span class="fc-label">Year × Sign</span><span class="fc-date">' + todayStr() + '</span></div>' +
       '<div class="fc-name">' + y + '년 ' + gz.gan + gz.zhi + '생 · ' + sign.name + '</div>' +
-      '<div class="fc-line">' + gz.el + ' 기운 × ' + sign.el + ' 기운 — ' + d.one + '</div>' +
+      '<div class="fc-line">' + gz.el + ' 기운 × ' + sign.el + ' 원소의 오늘</div>' +
+      '<div class="fc-tags"><span>오늘의 한마디 · ' + d.one + '</span></div>' +
       '<div class="fc-row">' +
       '<span class="fc-el">총운 ' + starsEl(d.total) + '</span>' +
-      '<span class="fc-el">금전 ' + starsEl(d.money) + '</span>' +
+      '<span class="fc-el">재물 ' + starsEl(d.money) + '</span>' +
       '<span class="fc-el">연애 ' + starsEl(d.love) + '</span>' +
       '<span class="fc-el">건강 ' + starsEl(d.health) + '</span>' +
       '<span class="fc-el">일 ' + starsEl(d.work) + '</span>' +
