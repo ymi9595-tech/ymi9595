@@ -334,7 +334,7 @@
     el.refImg.hidden = true;
     el.refImg.src = d.ref || '';
     var pipe = document.getElementById('peekBtn');
-    if (pipe) pipe.hidden = !d.ref;
+    if (pipe) pipe.style.display = d.ref ? '' : 'none';
 
     var img = new Image();
     img.onload = function () {
