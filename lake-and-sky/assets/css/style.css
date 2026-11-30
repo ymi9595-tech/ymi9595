@@ -524,7 +524,6 @@ html[data-lang="en"] .drawer-list .en-sub{display:none}
   .lang{gap:4px}
   .hero{min-height:92svh}
   .hero-inner{padding-bottom:34px}
-  .hero-foot{display:none}
   .hero h1{font-size:clamp(40px,12vw,60px)}
   .hero-sub{margin-bottom:26px}
   .hero-actions{gap:10px}
