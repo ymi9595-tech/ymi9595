@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-29",
+ "updatedAt": "2026-11-30",
  "note": "공개 채널명·플랫폼·일정만 정리했습니다. 비밀번호·계좌·연락처 등 개인정보는 넣지 않습니다.",
  "sections": [
   {
@@ -427,6 +427,27 @@
     {
      "label": "GitHub Pages (ymi9595-tech.github.io/ymi9595)",
      "items": [
+      {
+       "name": "스터디카페 OG 공식 홈페이지",
+       "status": "운영 중 · 2026-11-30 오픈",
+       "meta": "24시간 운영 · 좌석/노트북존/스터디룸 · 이용요금(당일권/정기권/사물함) · 키오스크 사용법 · 주의사항",
+       "date": "2026-11-30",
+       "url": "https://ymi9595-tech.github.io/ymi9595/studycafe-og/"
+      },
+      {
+       "name": "스터디카페 OG 이용 가이드 (og-help)",
+       "status": "운영 중 · 요금표 최신화",
+       "meta": "키오스크 결제·좌석·노트북존 당일권 요금표·와이파이 안내",
+       "date": "2026-11-30",
+       "url": "https://ymi9595-tech.github.io/ymi9595/og-help/"
+      },
+      {
+       "name": "금광저수지 전망 카페 LAKE & SKY (시안)",
+       "status": "시안 공개 · 2026-11-30 오픈",
+       "meta": "안성 금광저수지·하늘전망대 앞 건축 예정 카페 콘셉트 · 한/영 전환 · 실시간 뷰보드·날씨·골든아워 · 12개 섹션",
+       "date": "2026-11-30",
+       "url": "https://ymi9595-tech.github.io/ymi9595/lake-and-sky/"
+      },
       {
        "name": "강사 메인 — AI리터러시지도사 김영미",
        "status": "운영 중",
