@@ -871,7 +871,8 @@
   function tarotAnswer(q, entries, theme) {
     var last = entries[entries.length - 1];
     var c = last.reversed ? last.card.rev : last.card.up;
-    if (!q || !q.key || q.key === 'custom') {
+    var preset = (q && q.key && q.key !== 'custom') ? TAROT_Q.filter(function (x) { return x.key === q.key; })[0] : null;
+    if (!preset) {
       /* 직접 입력한 질문 */
       var txt = (q && q.text) ? q.text : '적어 주신 질문';
       var field = theme === 'love' ? (last.reversed ? last.card.love : last.card.up.love)
@@ -882,7 +883,7 @@
       return '‘' + esc(txt) + '’ — 카드가 이렇게 답합니다. ' + field +
         ' 키워드는 ' + c.kw.join(' · ') + ' — 이 단어가 지금 질문에 가장 가까운 힌트예요.';
     }
-    var lens = last.reversed ? q.rev : q.up;
+    var lens = last.reversed ? preset.rev : preset.up;
     var extra = (last.reversed ? last.card.rev.tail : '') || '';
     return lens + ' 키워드는 ' + c.kw.join(' · ') + '입니다. ' + (extra ? extra : '');
   }
@@ -1042,8 +1043,8 @@
     box.innerHTML =
       '<div class="seg wide" id="nameMode">' +
       '<button type="button" data-nm="nick" aria-pressed="true">✨ 별명·닉네임</button>' +
-      '<button type="button" data-nm="name" aria-pressed="false">👶 이름·개명 글자</button>' +
-      '<button type="button" data-nm="brand" aria-pressed="false">🏪 가게·브랜드명</button>' +
+      '<button type="button" data-nm="name" aria-pressed="false">👶 이름·개명</button>' +
+      '<button type="button" data-nm="brand" aria-pressed="false">🏪 가게·브랜드</button>' +
       '</div>' +
       '<div class="name-surname" id="nameSurname" hidden>' +
       '<label class="label" for="surnameIn">성씨 <em>선택 — 비워도 됩니다</em></label>' +
