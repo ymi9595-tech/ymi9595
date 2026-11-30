@@ -922,7 +922,7 @@
       if (a.good.length || a.care.length) {
         html += '<div class="ans-months">' +
           a.good.map(function (m) { return '<span class="gm good">🍀 ' + m + '월</span>'; }).join('') +
-          a.care.map(function (m) { return '<span class="gm care">⚠️ ' + m + '월</span>'; }).join('') +
+          a.care.map(function (m) { return '<span class="gm care">🌿 ' + m + '월</span>'; }).join('') +
           '</div>';
       }
       html += '<div class="fc-foot"><span class="fc-brand">Danbi Lab · 1:1 사주 상담</span>' +
@@ -935,7 +935,7 @@
         lines.push('사주 · ' + r.yearHanja + '년생 ' + r.yearAnimal + '띠 · ' + r.dayGanHan + '일간 · ' + r.strength.label);
         a.paras.forEach(function (p) { lines.push(p); });
         if (a.close) lines.push('※ ' + a.close);
-        if (a.good.length) lines.push('🍀 좋은 달 ' + fw(a.good) + (a.care.length ? ' / ⚠️ 조심할 달 ' + fw(a.care) : ''));
+        if (a.good.length) lines.push('🍀 좋은 달 ' + fw(a.good) + (a.care.length ? ' / 🌿 쉬어 갈 달 ' + fw(a.care) : ''));
         lines.push('무료로 보기 → https://ymi9595-tech.github.io/ymi9595/saju-tarot/');
         copyText(lines.join('\n'));
       });
