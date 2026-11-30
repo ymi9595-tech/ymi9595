@@ -522,8 +522,11 @@ html[data-lang="en"] .drawer-list .en-sub{display:none}
   .brand small{display:none}
   .index-btn span{display:none}
   .lang{gap:4px}
-  .hero{min-height:94svh}
-  .hero h1{font-size:clamp(42px,12.5vw,64px)}
+  .hero{min-height:92svh}
+  .hero-inner{padding-bottom:34px}
+  .hero-foot{display:none}
+  .hero h1{font-size:clamp(40px,12vw,60px)}
+  .hero-sub{margin-bottom:26px}
   .hero-actions{gap:10px}
   .btn{padding:13px 20px;font-size:9.5px}
   .hero-foot .container{padding:12px 0;font-size:9px;gap:8px 18px}
