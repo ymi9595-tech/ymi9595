@@ -114,6 +114,7 @@ p:last-child{margin-bottom:0}
 .drawer-list a:hover{padding-left:10px;color:#fff}
 .drawer-list .num{font-size:10px;letter-spacing:.2em;color:rgba(245,243,238,.5);font-family:var(--sans);min-width:20px}
 .drawer-list .en-sub{font-family:var(--sans);font-size:9px;letter-spacing:.24em;text-transform:uppercase;opacity:.45;margin-left:auto}
+html[data-lang="en"] .drawer-list .en-sub{display:none}
 .drawer-foot{display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;font-size:11px;letter-spacing:.06em;color:rgba(245,243,238,.55);border-top:1px solid rgba(245,243,238,.14);padding-top:20px}
 
 /* ---------- hero ---------- */
@@ -180,7 +181,7 @@ p:last-child{margin-bottom:0}
 .intro-figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.01);transition:transform 1.2s var(--ease)}
 .intro-figure:hover img{transform:scale(1.045)}
 .fig-cap{display:flex;gap:14px;align-items:baseline;margin-top:12px;font-size:11px;letter-spacing:.04em;color:var(--muted)}
-.fig-cap .no{letter-spacing:.2em;font-size:9.5px;text-transform:uppercase}
+.fig-cap .no{letter-spacing:.2em;font-size:9.5px;text-transform:uppercase;white-space:nowrap;flex:0 0 auto}
 
 /* ---------- quick links ---------- */
 .quick{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(48px,7vw,96px)}
@@ -208,7 +209,7 @@ p:last-child{margin-bottom:0}
 
 /* ---------- live board ---------- */
 .live{display:grid;grid-template-columns:1.45fr 1fr;gap:0;border:1px solid var(--line);background:var(--paper)}
-.live-media{position:relative;aspect-ratio:16/11;overflow:hidden;background:#1a1a18}
+.live-media{position:relative;overflow:hidden;background:#1a1a18}
 .live-media figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1s var(--ease);pointer-events:none}
 .live-media figure.is-active{opacity:1}
 .live-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
@@ -402,7 +403,7 @@ p:last-child{margin-bottom:0}
 .res-types{border-top:1px solid var(--line);margin-top:8px}
 .res-type{padding:20px 0;border-bottom:1px solid var(--line)}
 .res-type h4{font-size:18px;margin-bottom:4px;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
-.res-type h4 span{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-family:var(--sans)}
+.res-type h4 .tag{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-family:var(--sans);white-space:nowrap}
 .res-type p{font-size:12.5px;color:var(--ink-soft);margin:0}
 .steps{display:grid;gap:0;margin-top:34px;border-top:1px solid var(--line)}
 .step{display:grid;grid-template-columns:34px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-soft)}
@@ -497,6 +498,7 @@ p:last-child{margin-bottom:0}
   .sec-head h2{max-width:none}
   .intro,.about-grid,.res-grid,.notice-grid,.loc-grid,.exp-grid,.season-stage,.space-top{grid-template-columns:1fr}
   .live{grid-template-columns:1fr}
+  .live-media{aspect-ratio:16/11}
   .live-panel{border-left:0;border-top:1px solid var(--line)}
   .menu-cats{grid-template-columns:1fr}
   .events{grid-template-columns:1fr}

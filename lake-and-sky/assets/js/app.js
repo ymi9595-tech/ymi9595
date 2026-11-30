@@ -15,10 +15,23 @@
   var lang = 'kr';
   try { lang = localStorage.getItem('ls-lang') || 'kr'; } catch (e) {}
   var listeners = [];
+  var META = {
+    kr: {
+      title: 'LAKE & SKY — 호수와 하늘 사이, 잠시 머무는 시간 | 안성 금광저수지 전망 카페 콘셉트',
+      desc: '안성 금광저수지와 금광호수 하늘전망대를 마주하는 전망 카페 \'LAKE & SKY\' 건축 콘셉트 시안. 지금의 호수 풍경, 사계절, 오늘의 일출·일몰, 안성 여행 코스까지.'
+    },
+    en: {
+      title: 'LAKE & SKY — A moment above the lake | Geumgwang Reservoir, Anseong',
+      desc: 'An architectural concept for a view café facing Geumgwang Reservoir and the Anseong sky observatory — the lake now, the four seasons, today\'s sunrise and sunset, and a day out in Anseong.'
+    }
+  };
   function setLang(l) {
     lang = l;
     html.setAttribute('data-lang', l);
     html.setAttribute('lang', l === 'kr' ? 'ko' : 'en');
+    document.title = META[l].title;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', META[l].desc);
     $$('[data-lang-btn]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang-btn') === l));
     });
@@ -443,6 +456,23 @@
      Reservation draft (local only — nothing is sent)
      --------------------------------------------------------- */
   var form = $('#draftForm'), draftBox = $('#draftBox'), draftText = $('#draftText');
+  function localizeForm() {
+    var sel = $('#fType');
+    if (sel) {
+      Array.prototype.forEach.call(sel.options, function (o) {
+        if (!o.getAttribute('data-kr')) o.setAttribute('data-kr', o.textContent);
+        o.textContent = lang === 'kr' ? o.getAttribute('data-kr') : (o.getAttribute('data-en') || o.getAttribute('data-kr'));
+      });
+    }
+    var note = $('#fNote');
+    if (note) {
+      note.placeholder = lang === 'kr'
+        ? '예: 노을 시간에 맞춰 테라스를 쓰고 싶습니다.'
+        : 'e.g. We would like the terrace at sunset.';
+    }
+  }
+  listeners.push(localizeForm);
+  localizeForm();
   function fmtDate(v) {
     if (!v) return lang === 'kr' ? '날짜 미정' : 'date to be decided';
     var d = new Date(v + 'T00:00:00+09:00');
@@ -521,7 +551,7 @@
       var t = document.querySelector(id);
       if (!t) return;
       e.preventDefault();
-      var y = t.getBoundingClientRect().top + window.pageYOffset - (id === '#home' ? 0 : 64);
+      var y = t.getBoundingClientRect().top + window.pageYOffset - (id === '#home' ? 0 : 84);
       window.scrollTo({ top: y, behavior: 'smooth' });
     });
   });

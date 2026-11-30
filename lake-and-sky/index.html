@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@300;400&family=Noto+Serif+KR:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body>
 
@@ -341,7 +341,7 @@
           <div class="s en">Thirty minutes before sunset</div>
         </div>
         <div class="sun-cell">
-          <div class="k"><span class="kr">낮의 길이</span><span class="en">Day length</span><span>—</span></div>
+          <div class="k"><span class="kr">낮의 길이</span><span class="en">Day length</span><span>24H</span></div>
           <div class="v" id="sunLength">—</div>
           <div class="s kr">해가 떠 있는 시간</div>
           <div class="s en">Time above the horizon</div>
@@ -479,7 +479,7 @@
 
     <div class="menu-media" data-reveal>
       <figure><img src="assets/images/menu-espresso.jpg" alt="하얀 배경 위의 검은 커피 한 잔" loading="lazy"><figcaption class="kr">에스프레소</figcaption><figcaption class="en">Espresso</figcaption></figure>
-      <figure><img src="assets/images/menu-signature.jpg" alt="숲 바닥 위에 든 커피 한 잔" loading="lazy"><figcaption class="kr">시그니처</figcaption><figcaption class="en">Signature</figcaption></figure>
+      <figure><img src="assets/images/menu-signature.jpg" alt="라떼 아트가 그려진 카푸치노 한 잔" loading="lazy"><figcaption class="kr">시그니처</figcaption><figcaption class="en">Signature</figcaption></figure>
       <figure><img src="assets/images/menu-tea.jpg" alt="차 한 잔" loading="lazy"><figcaption class="kr">시즌 티</figcaption><figcaption class="en">Seasonal tea</figcaption></figure>
     </div>
   </div>
@@ -869,17 +869,17 @@
       <div data-reveal>
         <div class="res-types">
           <div class="res-type">
-            <h4><span class="kr">단체 방문</span><span class="en">Group visit</span><span class="kr">10인 이상</span><span class="en">10+</span></h4>
+            <h4><span class="kr">단체 방문</span><span class="en">Group visit</span><span class="tag kr">10인 이상</span><span class="tag en">10+</span></h4>
             <p class="kr">좌석을 미리 배치하고, 도착 시간에 맞춰 음료를 준비합니다.</p>
             <p class="en">Seats arranged in advance, drinks ready when you arrive.</p>
           </div>
           <div class="res-type">
-            <h4><span class="kr">공간 대관</span><span class="en">Space hire</span><span class="kr">전시 · 촬영</span><span class="en">Exhibition · shoot</span></h4>
+            <h4><span class="kr">공간 대관</span><span class="en">Space hire</span><span class="tag kr">전시 · 촬영</span><span class="tag en">Exhibition · shoot</span></h4>
             <p class="kr">영업 시간 외 전관 또는 한 층 단위로. 조명과 벽면을 그대로 쓰실 수 있습니다.</p>
             <p class="en">The whole room or one floor outside opening hours; walls and lighting as they are.</p>
           </div>
           <div class="res-type">
-            <h4><span class="kr">워크숍 · 행사</span><span class="en">Workshops</span><span class="kr">소규모</span><span class="en">Small</span></h4>
+            <h4><span class="kr">워크숍 · 행사</span><span class="en">Workshops</span><span class="tag kr">소규모</span><span class="tag en">Small</span></h4>
             <p class="kr">긴 테이블을 쓰는 클래스, 브랜드 모임, 스몰 웨딩까지 상담합니다.</p>
             <p class="en">Classes at the long table, brand gatherings, small weddings — by conversation.</p>
           </div>
@@ -897,7 +897,7 @@
         <h3 class="en">Build an enquiry</h3>
         <p class="form-sub kr">이 시안 페이지에는 문의를 받을 채널이 아직 없습니다. 문장만 만들어 두고, 오픈 후 안내되는 채널로 보내 주세요.</p>
         <p class="form-sub en">This concept page has no enquiry channel yet. Build the text now and send it once the channel is announced.</p>
-        <form id="draftForm">
+        <form id="draftForm" novalidate>
           <div class="field">
             <label for="fType"><span class="kr">문의 종류</span><span class="en">Type</span></label>
             <select id="fType">
@@ -996,8 +996,8 @@
     <div class="notice-grid">
       <div data-reveal>
         <div class="hours">
-          <div><span class="kr">평일</span><span class="en">Weekdays</span><b>10:00 — 20:00 <small class="small">(시안)</small><small class="small en">(draft)</small></b></div>
-          <div><span class="kr">주말 · 공휴일</span><span class="en">Weekends</span><b>09:30 — 21:00 <small class="small">(시안)</small><small class="small en">(draft)</small></b></div>
+          <div><span class="kr">평일</span><span class="en">Weekdays</span><b>10:00 — 20:00 <small class="small kr">(시안)</small><small class="small en">(draft)</small></b></div>
+          <div><span class="kr">주말 · 공휴일</span><span class="en">Weekends</span><b>09:30 — 21:00 <small class="small kr">(시안)</small><small class="small en">(draft)</small></b></div>
           <div><span class="kr">라스트 오더</span><span class="en">Last order</span><b class="kr">마감 30분 전</b><b class="en">30 min before close</b></div>
           <div><span class="kr">휴무</span><span class="en">Closed</span><b class="kr">연중무휴 · 악천후 시 단축</b><b class="en">Open daily · shorter in bad weather</b></div>
           <div><span class="kr">주차</span><span class="en">Parking</span><b class="kr">청록뜰 · 금북정맥탐방안내소 (무료)</b><b class="en">Cheongnokteul · trail centre (free)</b></div>
@@ -1145,6 +1145,6 @@
   </figure>
 </div>
 
-<script src="assets/js/app.js?v=4"></script>
+<script src="assets/js/app.js?v=5"></script>
 </body>
 </html>
