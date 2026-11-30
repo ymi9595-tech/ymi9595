@@ -246,21 +246,35 @@
     if (code <= 86) return ICONS.snow;
     return ICONS.storm;
   }
-  var wx = null, wxError = false;
+  var wx = null, wxError = false, wxStamp = 0, wxTries = 0;
+
+  function readCache() {
+    try {
+      var raw = localStorage.getItem('ls-wx');
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || typeof o.temp !== 'number') return null;
+      if (Date.now() - o.at > 6 * 3600 * 1000) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+  function writeCache(o) {
+    try { localStorage.setItem('ls-wx', JSON.stringify(o)); } catch (e) {}
+  }
 
   function paintWeather() {
     var desc = $('#wxDesc');
-    if (wxError) {
+    if (!wx && !wxError) {
+      desc.textContent = lang === 'kr' ? '안성 금광면 · 불러오는 중' : 'Geumgwang, Anseong · loading';
+      return;
+    }
+    if (!wx) {
       $('#wxTemp').textContent = '—';
       desc.textContent = lang === 'kr' ? '날씨를 불러오지 못했습니다' : 'Weather unavailable';
       $('#wxWind').textContent = '—';
       $('#wxHum').textContent = '—';
       $('#wxCloud').textContent = '—';
       $('#wxIcon').textContent = '◌';
-      return;
-    }
-    if (!wx) {
-      desc.textContent = lang === 'kr' ? '안성 금광면 · 불러오는 중' : 'Geumgwang, Anseong · loading';
       return;
     }
     var row = WMO[wx.code] || ['—', '—'];
@@ -270,6 +284,18 @@
     $('#wxHum').textContent = Math.round(wx.hum) + '%';
     $('#wxCloud').textContent = Math.round(wx.cloud) + '%';
     $('#wxIcon').textContent = iconFor(wx.code);
+    var note = $('#wxNote');
+    if (note) {
+      if (wx.cached) {
+        var k = kst(new Date(wx.at));
+        var hh = ('0' + k.getUTCHours()).slice(-2), mm = ('0' + k.getUTCMinutes()).slice(-2);
+        note.textContent = lang === 'kr'
+          ? '최근 관측 ' + hh + ':' + mm + ' · Open-Meteo'
+          : 'Last reading ' + hh + ':' + mm + ' · Open-Meteo';
+      } else {
+        note.textContent = lang === 'kr' ? '실시간 · 10분마다 갱신 · Open-Meteo' : 'Live · updated every 10 min · Open-Meteo';
+      }
+    }
   }
   function loadWeather() {
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + LAT + '&longitude=' + LON +
@@ -279,12 +305,22 @@
       .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
       .then(function (d) {
         var c = d && d.current;
-        if (!c) throw new Error('shape');
-        wx = { temp: c.temperature_2m, hum: c.relative_humidity_2m, code: c.weather_code, cloud: c.cloud_cover, wind: c.wind_speed_10m };
-        wxError = false;
+        if (!c || typeof c.temperature_2m !== 'number') throw new Error('shape');
+        wx = { temp: c.temperature_2m, hum: c.relative_humidity_2m, code: c.weather_code, cloud: c.cloud_cover, wind: c.wind_speed_10m, at: Date.now(), cached: false };
+        wxError = false; wxTries = 0;
+        writeCache(wx);
         paintWeather();
       })
-      .catch(function () { wxError = true; paintWeather(); });
+      .catch(function () {
+        wxTries++;
+        var c = readCache();
+        if (c && !wx) { wx = c; wx.cached = true; wxError = false; paintWeather(); }
+        if (wxTries < 3) {
+          setTimeout(loadWeather, 2500 * wxTries);
+        } else if (!wx) {
+          wxError = true; paintWeather();
+        }
+      });
   }
   listeners.push(paintWeather);
 
