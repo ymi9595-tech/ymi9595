@@ -220,7 +220,7 @@
   .row .r-title{font-size:13.5px;font-weight:700;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
   .row.clamp .r-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .row .r-meta{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.5}
-  .row .r-meta.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+  .row .r-meta.clamp1{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
   .group-label{margin:12px 0 5px;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#B8A188}
   .group-label:first-child{margin-top:0}
   .tag{
@@ -631,14 +631,14 @@ if(location.search.indexOf("diag") > -1){
           return t ? '<span class="tag">' + esc(t) + '</span>' : '';
         };
         // 상세 문구에서 계정 ID·잔액·정산 같은 내부 정보는 빼고 보여 준다
-        const cleanMeta = m => String(m || "").split(/\s*·\s*/).filter(function(seg){
+        const cleanMeta = m => String(m || "").split(/\s+·\s+/).filter(function(seg){
           return seg && seg.length <= 60 && !/(\bID\b|AID|계좌|잔액|세금|정산 통화|비밀번호|연락처)/i.test(seg);
         }).join(" · ");
         const salesHTML = salesGroups.map(g => {
           const rows = g.items.map(([name, st, meta, url]) => {
             const mm = cleanMeta(meta);
             const inner = '<div class="r-main"><div class="r-title">' + esc(name) + '</div>' +
-              (mm ? '<div class="r-meta clamp2">' + esc(mm) + '</div>' : '') + '</div>' + statusTag(st);
+              (mm ? '<div class="r-meta clamp1">' + esc(mm) + '</div>' : '') + '</div>' + statusTag(st);
             const safeUrl = (url && String(url).indexOf("ymi9595") === -1) ? url : "";
             return safeUrl
               ? '<a class="row" style="text-decoration:none;color:inherit" href="' + esc(safeUrl) + '" target="_blank" rel="noopener">' + inner + '</a>'
