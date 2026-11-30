@@ -491,6 +491,11 @@
     body += ' ' + arcanaNote(a, b, seed);
 
     var note = pickAt(NOTE[role.key], seed >> 3);
+    if (role.key === 'turn') {
+      var pool = NOTE.turn.slice(0, 3);
+      if (ra || rb || TURNAROUND[a.key] || TURNAROUND[b.key]) pool.push(NOTE.turn[3]);
+      note = pickAt(pool, seed >> 3);
+    }
     if (role.key === 'action') {
       var c = ra ? a.rev : a.up;
       var practical = (theme === 'love' ? a.love : theme === 'money' ? a.money : (c.decide || a.decide));
@@ -562,7 +567,7 @@
       daily: '오늘 하루로 좁혀 보면,', love: '연애·썸의 자리로 좁혀 보면,',
       money: '금전·사업의 자리로 좁혀 보면,', decide: '결정의 자리로 좁혀 보면,'
     }[theme] || '지금의 자리로 좁혀 보면,';
-    themeLine = frame + ' ' + (lastLine || '') + (pairLine ? ' ' + pairLine : '');
+    themeLine = frame + ' ' + (lastLine || '');
 
     var heavy = [];
     all.forEach(function (e) { if (TURNAROUND[e.card.key] && (e.reversed || ['tower', 'devil', 'death', 'moon'].indexOf(e.card.key) >= 0)) heavy.push(e); });
