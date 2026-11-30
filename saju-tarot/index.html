@@ -304,6 +304,50 @@ select option{background:#131A33;color:var(--ivory)}
 .kw span{font-size:11.5px;padding:3px 8px;border-radius:6px;background:rgba(139,107,214,.14);color:#CBB7F5;border:1px solid rgba(139,107,214,.24)}
 .tcard-big p{font-size:13.6px;color:#E4DED0;line-height:1.75;margin:0}
 
+/* ===== 2단계 심층 타로 (3장 + 보조 3장) ===== */
+.deep-cta{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border:1px solid rgba(212,175,55,.4);border-radius:var(--r-lg);padding:16px 18px;
+  background:radial-gradient(420px 200px at 0% 0%,rgba(139,107,214,.22),transparent 70%),linear-gradient(160deg,rgba(212,175,55,.1),rgba(255,255,255,.02))}
+.deep-cta .dc-text{flex:1 1 240px;min-width:0}
+.deep-cta b{display:block;font-family:var(--serif);font-size:16px;color:var(--gold-2);margin-bottom:4px;font-weight:600}
+.deep-cta span{display:block;font-size:12.5px;color:var(--ivory-2);line-height:1.72}
+.deep-cta em{font-style:normal;color:var(--gold-2)}
+.deep-cta.picking{border-style:dashed;border-color:rgba(139,107,214,.55)}
+.deep-btn{flex:0 0 auto;font-size:13.5px}
+.deep{grid-column:1/-1;margin-top:8px;border-top:1px solid var(--line);padding-top:20px}
+.deep-head{margin-bottom:14px}
+.deep-head .num{font-family:var(--latin);font-size:10.5px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.deep-head h3{font-family:var(--serif);font-size:20px;margin:5px 0 6px}
+.deep-head p{font-size:12.5px;color:var(--muted);line-height:1.7;margin:0}
+.deep-pairs{display:grid;gap:14px}
+@media(min-width:900px){.deep-pairs{grid-template-columns:repeat(3,1fr)}}
+.deep-pair{border:1px solid var(--line);border-radius:var(--r-md);padding:16px;background:rgba(8,11,26,.5);display:flex;flex-direction:column;gap:12px}
+.dp-head{display:flex;gap:11px;align-items:flex-start}
+.dp-no{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#0E1126;font-family:var(--latin);font-weight:700;font-size:12px}
+.dp-head h4{font-family:var(--serif);font-size:15px;margin:0 0 3px;line-height:1.4}
+.dp-sub{font-size:11px;color:var(--muted);line-height:1.55;display:block}
+.dp-cards{display:flex;align-items:stretch;gap:8px}
+.dp-mini{flex:1 1 0;min-width:0;text-align:center;border:1px solid var(--line-2);border-radius:12px;padding:9px 7px;background:rgba(255,255,255,.02)}
+.dp-mini.alt{border-color:rgba(139,107,214,.35);background:rgba(139,107,214,.07)}
+.dp-art{display:block;margin:0 auto 6px}
+.dp-art svg{width:100%;max-width:56px;height:auto;display:block;margin:0 auto}
+.dp-art.rev svg{transform:rotate(180deg)}
+.dp-tag{display:block;font-size:10px;color:var(--gold);letter-spacing:.05em}
+.dp-mini b{display:block;font-family:var(--serif);font-size:13.5px;color:var(--ivory);margin-top:2px;line-height:1.35}
+.dp-mini em{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:2px}
+.dp-plus{flex:0 0 auto;align-self:center;color:var(--gold);font-size:15px}
+.dp-read{font-size:13.2px;color:#E4DED0;line-height:1.82;margin:0}
+.dp-note{border-top:1px dashed rgba(212,175,55,.28);padding-top:10px;margin-top:auto}
+.dp-note b{display:block;font-size:11px;color:var(--gold-2);letter-spacing:.05em;margin-bottom:4px}
+.dp-note p{font-size:12.6px;color:var(--ivory-2);line-height:1.75;margin:0}
+.deep-final{border:1px solid rgba(212,175,55,.34);border-radius:var(--r-lg);padding:20px;margin-top:14px;
+  background:radial-gradient(520px 240px at 100% 0%,rgba(139,107,214,.18),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+.df-head .num{font-family:var(--latin);font-size:10.5px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.df-head h4{font-family:var(--serif);font-size:17.5px;margin:5px 0 10px}
+.deep-final .prose p{font-size:13.6px;line-height:1.85;color:#E4DED0;margin:0 0 10px}
+.deep-final .prose b{color:var(--gold-2);font-weight:500;margin-right:4px}
+.df-close{font-size:13.6px;line-height:1.85;color:var(--gold-2);border-top:1px dashed rgba(212,175,55,.3);padding-top:12px;margin:6px 0 0}
+
 /* rune stones */
 .rune-deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px}
 .stone{aspect-ratio:1;border-radius:50% 50% 46% 54%/52% 48% 54% 46%;border:1px solid rgba(201,211,224,.3);background:
@@ -448,6 +492,17 @@ select option{background:#131A33;color:var(--ivory)}
   #qaQ .chip{font-size:11.5px;padding:8px 9px;line-height:1.45;border-radius:12px;text-align:left}
   #tarotQuestion{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   #tarotQuestion .chip{font-size:11.5px;padding:8px 9px;line-height:1.45;border-radius:12px;text-align:left}
+  .deep-cta{padding:13px 14px;gap:10px}
+  .deep-cta b{font-size:15px}
+  .deep-cta span{font-size:12px}
+  .deep-btn{width:100%;padding:12px 16px}
+  .deep-head h3{font-size:18px}
+  .deep-pair{padding:13px}
+  .dp-cards{gap:6px}
+  .dp-mini{padding:8px 5px}
+  .dp-mini b{font-size:12.5px}
+  .dp-art svg{max-width:48px}
+  .deep-final{padding:16px}
 }
 
 .drop{border:1px dashed rgba(212,175,55,.4);border-radius:var(--r-md);padding:18px;text-align:center;background:rgba(212,175,55,.04);cursor:pointer;transition:.2s}
@@ -835,14 +890,15 @@ footer ul{padding-left:16px;margin:0}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./lunar.min.js?v=20261130X"></script>
-<script src="./js/content.js?v=20261130X"></script>
-<script src="./js/ilju.js?v=20261130X"></script>
-<script src="./js/saju-core.js?v=20261130X"></script>
-<script src="./js/tarot.js?v=20261130X"></script>
-<script src="./js/world.js?v=20261130X"></script>
-<script src="./js/physio.js?v=20261130X"></script>
-<script src="./js/insight.js?v=20261130X"></script>
-<script src="./js/app.js?v=20261130X"></script>
+<script src="./lunar.min.js?v=20261130Y"></script>
+<script src="./js/content.js?v=20261130Y"></script>
+<script src="./js/ilju.js?v=20261130Y"></script>
+<script src="./js/saju-core.js?v=20261130Y"></script>
+<script src="./js/tarot.js?v=20261130Y"></script>
+<script src="./js/deep.js?v=20261130Y"></script>
+<script src="./js/world.js?v=20261130Y"></script>
+<script src="./js/physio.js?v=20261130Y"></script>
+<script src="./js/insight.js?v=20261130Y"></script>
+<script src="./js/app.js?v=20261130Y"></script>
 </body>
 </html>

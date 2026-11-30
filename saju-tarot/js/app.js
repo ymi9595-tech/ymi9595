@@ -474,6 +474,11 @@
 
   /* ================= 2. 타로 ================= */
   var tarotState = { theme: 'daily', spread: 1, deck: [], picked: [], question: null, themeLabels: { daily: '오늘의 총운', love: '연애·썸', money: '금전·사업', decide: '고민 결정' } };
+  /* 2단계 심층 리딩: deepStage 는 null → 'picking' → 'done' */
+  tarotState.deepStage = null;
+  tarotState.deepPicked = [];
+  tarotState.deepIdx = [];
+  tarotState.deepText = null;
 
   function shuffle(arr) {
     var a = arr.slice();
@@ -549,6 +554,14 @@
 
   function updateTarotHint() {
     var q = tarotState.question ? '「' + tarotState.question.text + '」 — ' : '';
+    if (tarotState.deepStage === 'picking') {
+      $('#tarotHint').textContent = q + '보조 카드를 세 장 더 골라 주세요. (' + tarotState.deepPicked.length + '/3)';
+      return;
+    }
+    if (tarotState.deepStage === 'done') {
+      $('#tarotHint').textContent = q + '여섯 장을 모두 뽑았어요. 아래 심층 리딩을 확인해 보세요.';
+      return;
+    }
     $('#tarotHint').textContent = q + (tarotState.spread === 1
       ? '마음을 정하고 카드 한 장을 눌러 주세요.'
       : '과거 · 현재 · 미래 순서로 세 장을 눌러 주세요. (' + tarotState.picked.length + '/3)');
@@ -566,6 +579,10 @@
     tarotState.deck = shuffle(T.cards);
     tarotState.picked = [];
     tarotState.lastPicked = [];
+    tarotState.deepStage = null;
+    tarotState.deepPicked = [];
+    tarotState.deepIdx = [];
+    tarotState.deepText = null;
     var deck = $('#tarotDeck');
     deck.innerHTML = T.cards.map(function (c, i) {
       return '<button class="tcard" data-idx="' + i + '" aria-label="타로 카드 ' + (i + 1) + '번째">' +
@@ -579,22 +596,66 @@
   }
 
   function drawTarot(idx, btn) {
-    if (tarotState.picked.indexOf(idx) >= 0) return;
-    tarotState.picked.push(idx);
-    btn.classList.add('drawn');
+    var picking = tarotState.deepStage === 'picking';
+    var used = picking ? tarotState.picked.concat(tarotState.deepIdx) : tarotState.picked;
+    if (used.indexOf(idx) >= 0) return;
     var card = tarotState.deck[idx];
     var reversed = Math.random() < 0.35;
+    btn.classList.add('drawn');
     btn.classList.add('flipped');
     setTimeout(function () { btn.querySelector('.tfront').innerHTML = card.svg; }, 120);
     var entry = { card: card, reversed: reversed, idx: idx };
+
+    if (picking) {
+      tarotState.deepIdx.push(idx);
+      tarotState.deepPicked.push(entry);
+      if (tarotState.deepPicked.length >= 3) {
+        tarotState.deepStage = 'done';
+        renderTarot(tarotState.lastPicked);
+      } else {
+        renderTarot(tarotState.lastPicked, { noScroll: true });
+        updateTarotHint();
+      }
+      return;
+    }
+
+    tarotState.picked.push(idx);
     tarotState.lastPicked = tarotState.lastPicked || [];
     tarotState.lastPicked.push(entry);
     if (tarotState.picked.length >= tarotState.spread) {
-      $('#tarotHint').textContent = '카드를 모두 뽑았어요. 다시 보려면 "카드 다시 섞기"를 눌러 주세요.';
+      $('#tarotHint').textContent = '카드를 모두 뽑았어요. 세 장이면 아래에서 보조 카드 세 장을 더 뽑아 심층 리딩을 볼 수 있어요. (다시 섞으려면 "카드 다시 섞기")';
       renderTarot(tarotState.lastPicked);
     } else {
       updateTarotHint();
     }
+  }
+
+  /* ---- 2단계: 보조 카드 3장 ---- */
+  function startDeepPick() {
+    if (tarotState.spread !== 3 || tarotState.lastPicked.length < 3) return;
+    tarotState.deepStage = 'picking';
+    tarotState.deepPicked = [];
+    tarotState.deepIdx = [];
+    tarotState.deepText = null;
+    renderTarot(tarotState.lastPicked, { noScroll: true });
+    updateTarotHint();
+    var deck = $('#tarotDeck');
+    if (deck && deck.scrollIntoView) deck.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function drawDeepAuto() {
+    if (tarotState.deepStage !== 'picking') return;
+    var need = 3 - tarotState.deepPicked.length;
+    if (need <= 0) return;
+    var used = tarotState.picked.concat(tarotState.deepIdx);
+    var pool = [];
+    tarotState.deck.forEach(function (c, i) { if (used.indexOf(i) < 0) pool.push(i); });
+    shuffle(pool).slice(0, need).forEach(function (idx, k) {
+      setTimeout(function () {
+        var btns = $$('.tcard', $('#tarotDeck'));
+        if (btns[idx]) drawTarot(idx, btns[idx]);
+      }, k * 240);
+    });
   }
 
   var POS3 = { daily: ['과거', '현재', '미래'], love: ['첫 만남', '지금', '앞으로'], money: ['지난 흐름', '지금', '앞으로'], decide: ['지금 상황', '선택의 조언', '결과'] };
@@ -611,7 +672,8 @@
     return reversed ? c.tail : '';
   }
 
-  function renderTarot(entries) {
+  function renderTarot(entries, opts) {
+    opts = opts || {};
     var theme = tarotState.theme;
     var out = $('#tarotOut');
     out.className = 'tarot-out' + (entries.length === 3 ? ' three' : ' one');
@@ -645,23 +707,121 @@
         THEME_FRAME[theme] + ' ' + tarotLine(entries[entries.length - 1].card, entries[entries.length - 1].reversed, theme);
     }
 
+    var deepReady = entries.length === 3 && tarotState.deepStage === 'done' && tarotState.deepPicked.length === 3 && window.TarotDeep;
+    if (deepReady) tarotState.deepText = buildDeepText(entries, tarotState.deepPicked);
+
     out.innerHTML = qHtml + cardsHtml +
       '<div class="sec" style="margin-top:4px"><div class="sec-head"><span class="num">Summary</span><h3>' + tarotState.themeLabels[theme] + ' 종합 조언</h3></div>' +
       '<div class="prose"><p>' + adviceText + '</p></div>' +
-      '<div class="fc-foot"><span class="fc-brand">Danbi Lab · Tarot</span><button class="btn btn-ghost btn-sm" id="copyTarot" type="button">📋 결과 복사하기</button></div></div>';
+      '<div class="fc-foot"><span class="fc-brand">Danbi Lab · Tarot</span><button class="btn btn-ghost btn-sm" id="copyTarot" type="button">📋 결과 복사하기</button></div></div>' +
+      deepCtaHtml(entries) + (deepReady ? renderDeepSection() : '');
+
+    var deepBtn = $('#tarotDeep');
+    if (deepBtn) deepBtn.addEventListener('click', startDeepPick);
+    var deepAutoBtn = $('#tarotDeepAuto');
+    if (deepAutoBtn) deepAutoBtn.addEventListener('click', drawDeepAuto);
 
     $('#copyTarot').addEventListener('click', function () {
       var lines = ['[단비 타로] ' + tarotState.themeLabels[theme] + ' · ' + todayStr()];
       if (tarotState.question) lines.push('Q. ' + tarotState.question.text);
+      lines.push('[1단계] ' + (entries.length === 3 ? '과거 · 현재 · 미래' : '원카드'));
       entries.forEach(function (e, i) {
         lines.push((entries.length === 3 ? POS3[theme][i] + ' — ' : '') + e.card.ko + ' (' + (e.reversed ? '역방향' : '정방향') + '): ' + (e.reversed ? e.card.rev.kw : e.card.up.kw).join(', '));
       });
       lines.push(adviceText);
       if (qa) lines.push(qa);
+      if (deepReady && tarotState.deepText) {
+        var d = tarotState.deepText;
+        lines.push('');
+        lines.push('[2단계] 추가 3장 — 6장 심층 리딩');
+        d.pairs.forEach(function (p) {
+          lines.push('');
+          lines.push('■ ' + p.no + '. ' + p.title + ' — ' + p.a.card.ko + '(' + p.a.orient + ') + ' + p.b.card.ko + '(' + p.b.orient + ')');
+          lines.push(p.body);
+          lines.push('· ' + p.noteLabel + ': ' + p.note);
+        });
+        lines.push('');
+        lines.push('■ 6장 종합 — ' + tarotState.themeLabels[theme]);
+        lines.push(d.fin.open);
+        lines.push(d.fin.flow);
+        lines.push(d.fin.theme);
+        lines.push(d.fin.caution);
+        lines.push(d.fin.oneStep);
+        lines.push(d.fin.closing);
+      }
       lines.push('무료로 보기 → https://ymi9595-tech.github.io/ymi9595/saju-tarot/');
       copyText(lines.join('\n'));
     });
-    out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (!opts.noScroll) out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  /* ---- 심층 리딩: 문장 만들기 ---- */
+  function buildDeepText(entries, deepEntries) {
+    var D = window.TarotDeep;
+    if (!D) return null;
+    var seed = D.hash(
+      entries.map(function (e) { return e.card.key + (e.reversed ? 'R' : 'U'); }).join('|') + '#' +
+      deepEntries.map(function (e) { return e.card.key + (e.reversed ? 'R' : 'U'); }).join('|'));
+    var pairs = D.roles.map(function (role, i) {
+      return D.deepPair(role, entries[i], deepEntries[i], tarotState.theme, seed + i * 13);
+    });
+    var fin = D.finalReading(entries, deepEntries, tarotState.theme, tarotState.question, seed);
+    return { pairs: pairs, fin: fin, seed: seed };
+  }
+
+  /* ---- 심층 리딩: 화면 그리기 ---- */
+  function deepCtaHtml(entries) {
+    if (!window.TarotDeep) return '';
+    if (entries.length !== 3) return '';
+    if (tarotState.deepStage === 'done') return '';
+    if (tarotState.deepStage === 'picking') {
+      return '<div class="deep-cta picking">' +
+        '<div class="dc-text"><b>🔮 보조 카드를 세 장 더 골라 주세요 (' + tarotState.deepPicked.length + '/3)</b>' +
+        '<span>아래 카드 더미에서 직접 눌러도 되고, 한 번에 뽑아도 됩니다. 1단계에서 뽑은 세 장은 자동으로 빠집니다.</span></div>' +
+        '<button class="btn btn-primary deep-btn" id="tarotDeepAuto" type="button">🎴 한 번에 세 장 뽑기</button></div>';
+    }
+    return '<div class="deep-cta">' +
+      '<div class="dc-text"><b>🔮 추가 3장 더 뽑아 디테일하게 보기</b>' +
+      '<span>1단계 카드에 보조 카드를 한 장씩 짝지어 <em>숨은 원인 · 현실적 돌파구 · 최종 변곡점</em>을 여섯 장으로 깊게 읽어 드립니다.</span></div>' +
+      '<button class="btn btn-primary deep-btn" id="tarotDeep" type="button">🔮 추가 3장 뽑기</button></div>';
+  }
+
+  function renderDeepSection() {
+    var d = tarotState.deepText;
+    if (!d) return '';
+    var pairsHtml = d.pairs.map(function (p) {
+      return '<article class="deep-pair">' +
+        '<div class="dp-head"><span class="dp-no">' + p.no + '</span><div><h4>' + p.title + '</h4><span class="dp-sub">' + p.sub + ' — ' + p.hint + '</span></div></div>' +
+        '<div class="dp-cards">' +
+          '<div class="dp-mini"><span class="dp-art' + (p.a.reversed ? ' rev' : '') + '">' + p.a.card.svg + '</span>' +
+            '<span class="dp-tag">' + p.a.pos + '</span><b>' + p.a.card.ko + '</b><em>' + p.a.orient + ' · ' + p.a.card.roman + '</em></div>' +
+          '<span class="dp-plus">+</span>' +
+          '<div class="dp-mini alt"><span class="dp-art' + (p.b.reversed ? ' rev' : '') + '">' + p.b.card.svg + '</span>' +
+            '<span class="dp-tag">' + p.b.pos + '</span><b>' + p.b.card.ko + '</b><em>' + p.b.orient + ' · ' + p.b.card.roman + '</em></div>' +
+        '</div>' +
+        '<p class="dp-read">' + p.body + '</p>' +
+        '<div class="dp-note"><b>' + p.noteLabel + '</b><p>' + p.note + '</p></div>' +
+        '</article>';
+    }).join('');
+    var fin = d.fin;
+    var count = '정방향 ' + (6 - fin.revCount) + ' · 역방향 ' + fin.revCount;
+    return '<section class="deep" id="tarotDeepOut">' +
+      '<div class="deep-head"><span class="num">Deep Reading</span>' +
+      '<h3>추가 3장 — 여섯 장 심층 리딩</h3>' +
+      '<p>1단계 카드에 보조 카드를 1:1로 짝지었습니다. ' + count + ' · 메이저 아르카나 22장 덱' + (tarotState.question ? ' · 「' + esc(tarotState.question.text) + '」' : '') + '</p></div>' +
+      '<div class="deep-pairs">' + pairsHtml + '</div>' +
+      '<article class="deep-final">' +
+        '<div class="df-head"><span class="num">Final</span><h4>여섯 장을 하나로 엮은 심층 종합</h4></div>' +
+        '<div class="prose">' +
+          '<p><b>전체 흐름</b> ' + fin.open + '</p>' +
+          '<p>' + fin.flow + '</p>' +
+          '<p><b>' + tarotState.themeLabels[tarotState.theme] + '</b> ' + fin.theme + '</p>' +
+          '<p><b>미리 조심할 것</b> ' + fin.caution + '</p>' +
+          '<p><b>오늘의 한 걸음</b> ' + fin.oneStep + '</p>' +
+        '</div>' +
+        '<p class="df-close">' + fin.closing + '</p>' +
+      '</article>' +
+    '</section>';
   }
 
   /* ================= 3. 오늘의 띠·별자리 ================= */
