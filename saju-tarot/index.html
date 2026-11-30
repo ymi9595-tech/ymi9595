@@ -207,7 +207,7 @@ select option{background:#131A33;color:var(--ivory)}
 .fc-line{font-size:14.5px;color:#E7E1D3;position:relative;z-index:1;margin-bottom:14px}
 .fc-line b{color:var(--gold-2);font-weight:500}
 .fc-row{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:14px}
-.fc-el{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.03)}
+.fc-el{display:inline-flex;flex:0 0 auto;align-items:center;gap:6px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.03);white-space:nowrap}
 .fc-el i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .fc-tags{display:flex;flex-wrap:wrap;gap:7px;position:relative;z-index:1}
 .fc-tags span{font-size:12.5px;color:var(--gold-2);background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.22);border-radius:8px;padding:4px 9px}
@@ -215,14 +215,14 @@ select option{background:#131A33;color:var(--ivory)}
 .fc-brand{font-family:var(--latin);font-size:10.5px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase}
 
 /* pillars */
-.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-@media(max-width:620px){.pillars{gap:6px}}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:620px){.pillars{gap:5px}.pillar{padding:10px 3px}.p-label{font-size:10px}.p-god{font-size:10px;margin-bottom:4px}}
 .pillar{border:1px solid var(--line-2);border-radius:var(--r-md);padding:12px 8px;text-align:center;background:rgba(8,11,26,.42)}
 .pillar[data-unknown="1"]{opacity:.5}
 .p-label{font-size:11px;color:var(--muted);margin-bottom:8px;letter-spacing:.06em}
 .p-god{font-size:11px;color:var(--gold);margin-bottom:6px;min-height:16px}
 .gz{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;font-family:var(--serif);font-size:23px;font-weight:600;margin:3px auto;border:1px solid rgba(255,255,255,.14)}
-@media(max-width:620px){.gz{width:40px;height:40px;font-size:20px}}
+@media(max-width:620px){.gz{width:34px;height:34px;font-size:17px}.gz-pair{gap:4px}}
 .gz small{font-family:var(--sans);font-size:9.5px;font-weight:400;opacity:.85;margin-top:-2px}
 .gz.el-목{background:rgba(63,160,122,.17);color:#7FE0BB;border-color:rgba(63,160,122,.45)}
 .gz.el-화{background:rgba(228,89,79,.16);color:#FF9E93;border-color:rgba(228,89,79,.45)}
@@ -414,6 +414,7 @@ footer ul{padding-left:16px;margin:0}
 .mt8{margin-top:8px}.mt14{margin-top:14px}.mt20{margin-top:20px}
 .row-between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:520px){
+  .brk{display:none}
   .tab{font-size:12.5px;padding:9px 10px 11px}
   .tab i{font-size:13px;margin-right:3px}
   .hero h1{font-size:24px}
@@ -451,7 +452,7 @@ footer ul{padding-left:16px;margin:0}
   <section class="panel active" id="panel-saju" role="tabpanel" aria-label="통합 사주·별자리">
     <div class="hero">
       <div class="eyebrow">Danbi Fortune Studio · 01</div>
-      <h1>동양의 사주 × 서양의 별자리,<br><span class="em">한 장의 리포트</span>로 읽다</h1>
+      <h1>동양의 사주 × 서양의 별자리,<br class="brk"><span class="em">한 장의 리포트</span>로 읽다</h1>
       <p class="lead">만세력 4주8자·오행·12띠·대운에 별자리·수비학·전생까지. 생년월일만 넣으면 한 번에 나옵니다.</p>
       <div class="badges">
         <span class="badge gold">회원가입 없음</span>
@@ -737,12 +738,12 @@ footer ul{padding-left:16px;margin:0}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./lunar.min.js?v=20261130b"></script>
-<script src="./js/content.js?v=20261130b"></script>
-<script src="./js/saju-core.js?v=20261130b"></script>
-<script src="./js/tarot.js?v=20261130b"></script>
-<script src="./js/world.js?v=20261130b"></script>
-<script src="./js/physio.js?v=20261130b"></script>
-<script src="./js/app.js?v=20261130b"></script>
+<script src="./lunar.min.js?v=20261130c"></script>
+<script src="./js/content.js?v=20261130c"></script>
+<script src="./js/saju-core.js?v=20261130c"></script>
+<script src="./js/tarot.js?v=20261130c"></script>
+<script src="./js/world.js?v=20261130c"></script>
+<script src="./js/physio.js?v=20261130c"></script>
+<script src="./js/app.js?v=20261130c"></script>
 </body>
 </html>
