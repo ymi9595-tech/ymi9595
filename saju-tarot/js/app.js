@@ -703,8 +703,10 @@
       var line = tarotLine(entries[0].card, entries[0].reversed, theme) || entries[0].card.up.decide;
       adviceText = '한 장이 답합니다. ' + line;
     } else {
+      var lastE = entries[entries.length - 1];
+      var lastTail = tarotLine(lastE.card, lastE.reversed, theme) || (lastE.reversed ? lastE.card.rev.tail : lastE.card.up.decide);
       adviceText = '세 장의 흐름을 보면 ' + (allUp ? '전체적으로 앞으로 나아가는 신호입니다.' : allRev ? '지금은 멈추고 정리하라는 신호입니다.' : '흐름이 바뀌는 중이라는 신호입니다.') + ' ' +
-        THEME_FRAME[theme] + ' ' + tarotLine(entries[entries.length - 1].card, entries[entries.length - 1].reversed, theme);
+        THEME_FRAME[theme] + ' ' + lastTail;
     }
 
     var deepReady = entries.length === 3 && tarotState.deepStage === 'done' && tarotState.deepPicked.length === 3 && window.TarotDeep;
