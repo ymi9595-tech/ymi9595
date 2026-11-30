@@ -339,9 +339,11 @@
       '');
 
     /* --- 십성 --- */
+    var topSpecific = ['비견', '겁재', '식신', '상관', '편재', '정재', '편관', '정관', '편인', '정인']
+      .slice().sort(function (a, b) { return (r.tenGodCount[b] || 0) - (r.tenGodCount[a] || 0); })[0];
     html += sec('04', '십성 분포 — 재능의 지도',
       '<div class="bars">' + godBars + '</div>' +
-      '<div class="prose mt14"><p><b style="color:var(--gold-2)">' + topGod.group + '이 가장 강합니다.</b> ' + C.TEN_GOD[r.godEntries[0].group === '재성' ? '정재' : r.godEntries[0].group === '식상' ? '식신' : r.godEntries[0].group === '관성' ? '정관' : r.godEntries[0].group === '인성' ? '정인' : '비견'] + '</p>' +
+      '<div class="prose mt14"><p><b style="color:var(--gold-2)">' + topGod.group + '이 가장 강합니다.</b> ' + C.TEN_GOD[topSpecific] + '</p>' +
       '<p class="note">' + ['비견', '겁재', '식신', '상관', '편재', '정재', '편관', '정관', '편인', '정인'].filter(function (g) { return r.tenGodCount[g] > 0; }).slice(0, 4).map(function (g) { return g + ' ' + r.tenGodCount[g]; }).join(' · ') + '</p></div>',
       '');
 

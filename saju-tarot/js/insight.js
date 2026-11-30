@@ -333,6 +333,13 @@
     '인성': '배우고 가르치는 자리(연구·교육·자격직)에서 오래 갑니다.',
     '비겁': '동료와 함께 판을 키우는 자리, 또는 혼자 끝까지 해내는 1인 사업이 맞습니다.'
   };
+  var JOB_SENTENCE = {
+    '목': '교육·콘텐츠·브랜드처럼 시간이 지나며 자라는 일에서 오래 갑니다.',
+    '화': '마케팅·방송·영업처럼 사람을 향해 말하고 보여 주는 일이 천직입니다.',
+    '토': '부동산·유통·회계·돌봄처럼 기반을 다지고 사람을 챙기는 일이 맞습니다.',
+    '금': '법무·기술·디자인처럼 정확성과 감각이 값이 되는 일에서 인정받습니다.',
+    '수': '기획·전략·무역·데이터처럼 흐름을 읽고 연결하는 일이 맞습니다.'
+  };
   var LOVE_BY_EL = {
     '목': '좋아하면 먼저 다가가 관계를 시작하는 쪽입니다. 상대가 따라올 시간을 주면 오래갑니다.',
     '화': '표현이 빠르고 뜨겁습니다. 식는 순간이 오면 상대가 크게 흔들리니 온도를 꾸준히 유지하세요.',
@@ -408,7 +415,7 @@
     var w = wealth(r);
     var body = '<div class="prose"><p><b style="color:var(--gold-2)">돈이 모이는 방식</b> ' + w.mode + '</p>' +
       '<p><b style="color:var(--gold-2)">' + r.dayEl + ' 기운의 재물 그릇</b> ' + w.moneyStyle + '</p>' +
-      '<p><b style="color:var(--gold-2)">딱 맞는 일의 결</b> ' + w.jobNote + '</p></div>' +
+      '<p><b style="color:var(--gold-2)">딱 맞는 일의 결</b> ' + JOB_SENTENCE[r.dayEl] + ' ' + w.jobNote + '</p></div>' +
       '<div class="kw mt8">' + w.jobs.map(function (j) { return '<span>' + j + '</span>'; }).join('') + '</div>' +
       '<div class="divider"></div>' +
       '<div class="prose"><p><b style="color:var(--gold-2)">연애할 때의 나</b> ' + w.loveStyle + '</p>' +
