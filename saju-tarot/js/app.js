@@ -291,6 +291,10 @@
       '</div>' +
       '<div class="fc-tags">' + r.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>' +
       '<div class="fc-line mt14" style="font-size:13px;color:var(--ivory-2)">🕰️ 전생 · <b style="font-weight:400">' + esc(past.title) + '</b></div>' +
+      '<svg class="fc-moon" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="72" fill="none" stroke="#D4AF37" stroke-opacity=".35" stroke-width="1"/>' +
+      '<circle cx="100" cy="100" r="46" fill="none" stroke="#D4AF37" stroke-opacity=".22" stroke-width="1"/>' +
+      '<path d="M100 34 L108 92 L166 100 L108 108 L100 166 L92 108 L34 100 L92 92 Z" fill="#D4AF37" fill-opacity=".16" stroke="#D4AF37" stroke-opacity=".4"/>' +
+      '<circle cx="100" cy="100" r="3.4" fill="#F1DEA6"/></svg>' +
       '<div class="fc-foot"><span class="fc-brand">Danbi Lab · Saju &amp; Tarot</span>' +
       '<button class="btn btn-ghost btn-sm" id="copyFate" type="button">📋 결과 복사하기</button></div>' +
       '</div>';
@@ -1000,7 +1004,7 @@
     var omen = W.CRYSTAL_OMEN[Math.floor(Math.random() * W.CRYSTAL_OMEN.length)];
     var time = W.CRYSTAL_TIME[Math.floor(Math.random() * W.CRYSTAL_TIME.length)];
     var label = key === 'yes' ? 'YES' : key === 'no' ? 'NO' : 'MAYBE';
-    $('#crystalOut').innerHTML = '<p><b style="color:var(--gold-2);font-family:var(--serif);font-size:16px">' + label + '</b> — ' + msg + '</p>' +
+    $('#crystalOut').innerHTML = '<p><b style="color:var(--gold-2);font-family:var(--serif);font-size:16px;letter-spacing:.08em">' + label + '</b><br>' + msg + '</p>' +
       '<p class="note">오늘의 징조 · ' + omen + '</p><p class="note">행운의 시간 · ' + time + '</p>';
   }
 
