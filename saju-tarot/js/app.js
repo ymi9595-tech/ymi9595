@@ -1052,7 +1052,7 @@
       '<div class="prose"><p><b style="color:var(--gold-2)">' + h.verdict + '</b></p>' +
       '<p>상괘는 ' + h.upper.name + '(' + h.upper.hanja + ') — ' + h.upper.el + '의 ' + h.upper.line + ', 하괘는 ' + h.lower.name + '(' + h.lower.hanja + ') — ' + h.lower.el + '의 ' + h.lower.line + '을 뜻합니다.</p>' +
       '<p class="note">' + lines + '</p>' +
-      '<p class="note">' + (W.ICHING_ADVICE[lower] || '') + ' ' + (W.ICHING_ADVICE[upper] || '') + '</p></div></section>';
+      '<p class="note">' + (W.ICHING_ADVICE[upper] === W.ICHING_ADVICE[lower] ? W.ICHING_ADVICE[upper] : (W.ICHING_ADVICE[lower] || '') + ' ' + (W.ICHING_ADVICE[upper] || '')) + '</p></div></section>';
   }
 
   /* ---------------- boot ---------------- */
