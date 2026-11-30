@@ -36,6 +36,8 @@
     var has = hangul ? ((code - 0xAC00) % 28) !== 0 : false;
     return s + (has ? '이라' : '라');
   }
+  /* 머리글에 이미 자리 이름을 썼으므로 '월지가 丑 —' 같은 도입부는 떼어 낸다 */
+  function body1(s) { return String(s || '').replace(/^[^—]{0,18}—\s*/, ''); }
   function hope(r, salt) {
     var H = (global.SajuDeep && global.SajuDeep.HOPE) || [];
     if (!H.length) return '기운은 노력으로 다듬을 수 있습니다. 한 걸음씩만 가면 됩니다.';
@@ -507,6 +509,8 @@
     var mz = zhiOf(r, 1);
     var peak = peakDecade(r);
     var pt = peak ? dwGodText(r, peak) : null;
+    var ys = null;
+    try { ys = global.Insight ? global.Insight.yongsin(r) : null; } catch (e3) { ys = null; }
     var jobList = (global.SajuDeep && global.SajuDeep.GAN[ganHan]) ? global.SajuDeep.GAN[ganHan].jobs : [];
     var body = '<div class="prose">' +
       '<p><b style="color:var(--gold-2)">' + ganHan + ' ' + dayGanKo(r) + '일간 · ' + gc.head + '</b> ' + gc.core + '</p>' +
@@ -521,9 +525,10 @@
       '<p class="note">' + emp.note + '</p>' +
       '<div class="divider"></div>' +
       '<div class="prose">' +
-      '<p><b style="color:var(--gold-2)">사회에서 서는 자리 · 월주 ' + SC.ZHI_KO[r.pillars[1].zhi] + '(' + mz + ')</b> ' + (MONTH_JOB[mz] || '') + '</p>' +
+      '<p><b style="color:var(--gold-2)">사회에서 서는 자리 · 월주 ' + SC.ZHI_KO[r.pillars[1].zhi] + '(' + mz + ')</b> ' + body1(MONTH_JOB[mz]) + '</p>' +
       '<p><b style="color:var(--gold-2)">일할 때의 약점</b> ' + gc.care + '</p>' +
       (pt ? '<p><b style="color:var(--gold-2)">전성기 ' + dLabel(peak) + ' · ' + pt.head + '</b> ' + pt.career + ' 이 10년이 이 사주의 커리어 정점입니다.</p>' : '') +
+      (ys ? '<p><b style="color:var(--gold-2)">일할 때 곁에 두면 힘이 되는 기운 · ' + ys.el + ' ' + (ELHAN[ys.el] || '') + '</b> ' + r.strength.label + ' 사주라 ' + ys.dir + ' 기운이 필요합니다. 사무실·작업대에 ' + ys.el + ' 계열 소품을 두거나, 그 기운이 있는 사람과 일을 같이하면 막힘이 풀립니다.</p>' : '') +
       (emp.tip ? '<p class="note">' + emp.tip + '</p>' : '') +
       '</div>' +
       '<div class="kw mt8">' + jobList.map(function (j) { return '<span>' + j + '</span>'; }).join('') +
@@ -542,8 +547,9 @@
     var second = mid[1] || null;
     var hap = hapDecade(r, 30, 56);
     var rough = roughDecade(r, 30, 56);    var body = '<div class="prose">' +
-      '<p><b style="color:var(--gold-2)">중년의 뼈대 · 일주 ' + r.iljuKey + (r.ilju ? ' · ' + r.ilju.k : '') + '</b> ' + (r.ilju ? r.ilju.trait : '') + ' ' + (MID_ZHI[dz] || '') + '</p>' +
+      '<p><b style="color:var(--gold-2)">중년의 뼈대 · 일주 ' + r.iljuKey + (r.ilju ? ' — ' + r.ilju.img : '') + '</b> ' + (r.ilju ? r.ilju.trait : '') + ' ' + (MID_ZHI[dz] || '') + '</p>' +
       '<p><b style="color:var(--gold-2)">' + r.strength.label + ' 사주의 중년</b> ' + (STRENGTH_MID[r.strength.label] || '') + ' ' + (SEASON_MID[r.season.key] || '') + '</p>' +
+      '<p><b style="color:var(--gold-2)">중년의 무대 · 월주 ' + r.pillars[1].zhiKo + '(' + zhiOf(r, 1) + ')</b> ' + body1(MONTH_JOB[zhiOf(r, 1)]) + ' 30~50대에는 이 결의 자리에서 일할 때 가장 덜 지칩니다.</p>' +
       '</div>' +
       '<div class="divider"></div>' +
       '<div class="prose">';
@@ -591,13 +597,13 @@
     }
     body += '<p><b style="color:var(--gold-2)">말년의 안온함 · 일지 ' + r.pillars[2].zhiKo + '(' + dz + ')와 ' + (r.johu ? r.johu.need : '용신') + ' 기운</b> ' +
       (OLD_ZHI[dz] || '') + ' ' +
-      (r.johu ? '노년에는 ' + r.season.ko + '에 태어난 ' + dayGanKo(r) + '에게 필요한 ' + r.johu.need + ' ' + (ELHAN[r.johu.need] || '') + ' 기운을 곁에 두는 것이 가장 좋은 안온함입니다. ' + r.johu.fix : '') + '</p>' +
+      (r.johu ? '노년에는 ' + r.season.ko + '에 태어난 ' + dayGanKo(r) + ' 일간에게 필요한 ' + r.johu.need + ' ' + (ELHAN[r.johu.need] || '') + ' 기운을 곁에 두는 것이 가장 좋은 안온함입니다. ' + r.johu.fix : '') + '</p>' +
       '</div>' +
       '<div class="divider"></div>' +
       '<div class="prose">';
     if (d1) {
       var t = dwGodText(r, d1);
-      body += '<p><b style="color:var(--gold-2)">' + dLabel(d1) + ' · ' + t.head + '</b> ' + t.life + ' ' + t.career + '</p>';
+      body += '<p><b style="color:var(--gold-2)">' + dLabel(d1) + ' · ' + t.head + '</b> ' + t.career + ' ' + t.life + '</p>';
     } else {
       body += '<p class="note">이 사주의 대운 목록은 8개(80년)까지 계산됩니다. 그 이후는 대운보다 일지와 용신의 결을 따라갑니다.</p>';
     }
@@ -607,7 +613,7 @@
       '<p><b style="color:var(--gold-2)">건강 지키기 · ' + r.maxEl.key + ' ' + r.maxEl.pct + '%</b> ' + (OLD_KEEP[r.maxEl.key] || '') +
       ' ' + (josa(r.minEl.key, '이', '가') + ' ' + r.minEl.pct + '%로 얇아 ' + r.minEl.key + ' 기운을 채우는 습관(음식·산책·수면)을 함께 챙기면 좋습니다.') + '</p>' +
       '<p><b style="color:var(--gold-2)">재산 지키기</b> ' + (OLD_MONEY[r.topGroup] || OLD_MONEY['재성']) + ' 노년의 재산은 버는 힘보다 새는 곳을 막는 힘으로 지켜집니다. 큰 결정은 하루 뒤에 하세요.</p>' +
-      (known ? '<p><b style="color:var(--gold-2)">삶의 낙</b> ' + (HOUR_LATE[hz] || '') + '</p>' : '<p class="note">생시를 넣으면 말년의 취미와 낙까지 함께 볼 수 있습니다.</p>') +
+      (known ? '<p><b style="color:var(--gold-2)">삶의 낙</b> ' + body1(HOUR_LATE[hz]) + '</p>' : '<p class="note">생시를 넣으면 말년의 취미와 낙까지 함께 볼 수 있습니다.</p>') +
       '</div>' +
       '<p class="note mt14">💗 ' + hope(r, 'elder') + '</p>';
     return { num: '11', title: '🌙 노년운 — 말년의 안온함', tagline: '시주 · 일지 · 용신·조후 × 대운', body: body };
@@ -650,7 +656,7 @@
       : '일간이 음(陰)의 기운이라, 상대는 밝고 추진력 있는 양(陽)의 결을 가진 사람이 편안합니다.';
 
     var body = '<div class="prose">' +
-      '<p><b style="color:var(--gold-2)">배우자궁 · 일지 ' + r.pillars[2].zhiKo + '(' + dz + ', ' + SC.ZHI_ANIMAL[r.pillars[2].zhi] + ')</b> ' + (DAY_ZHI_SPOUSE[dz] || '') + '</p>' +
+      '<p><b style="color:var(--gold-2)">배우자궁 · 일지 ' + r.pillars[2].zhiKo + '(' + dz + ', ' + SC.ZHI_ANIMAL[r.pillars[2].zhi] + ')</b> ' + body1(DAY_ZHI_SPOUSE[dz]) + '</p>' +
       '<p><b style="color:var(--gold-2)">일주 ' + r.iljuKey + ' · ' + (r.ilju ? r.ilju.k : '') + '</b> ' + (r.ilju ? r.ilju.love : '') + '</p>' +
       '<p><b style="color:var(--gold-2)">잘 맞는 배우자상</b> ' + (partner ? partner + '입니다. ' : '') + yinYangText + ' ' +      (r.johu ? '조후로는 ' + r.johu.need + ' 기운을 가진 사람이 곁에 있으면 마음이 편안합니다.' : '') + '</p>' +
       '</div>' +
@@ -718,7 +724,7 @@
     }
     var body = '<div class="prose">';
     if (known) {
-      '<p><b style="color:var(--gold-2)">자녀궁 · 시주 ' + HOUR_KNOWN_LABEL(r) + '</b> ' + (HOUR_CHILD[hz] || '') +
+      body += '<p><b style="color:var(--gold-2)">자녀궁 · 시주 ' + HOUR_KNOWN_LABEL(r) + '</b> ' + body1(HOUR_CHILD[hz]) +
         (godOfGan(r, 3) ? ' 시간이 ' + ira(godOfGan(r, 3)) + ' ' + GOD_CHILD[godOfGan(r, 3)] : '') + '</p>';
     } else {
       body += '<p><b style="color:var(--gold-2)">생시를 넣으면 더 정확해요</b> 태어난 시간을 입력하면 시주(자녀궁)까지 함께 풀어 자녀와의 인연과 소통 방식을 더 또렷하게 볼 수 있습니다. 지금은 식상·관성과 일지로 읽었습니다.</p>';
@@ -729,6 +735,7 @@
       '<p><b style="color:var(--gold-2)">' + (isMale ? '남성 사주 · 관성(자녀의 별) ' : '여성 사주 · 식상(자녀의 별) ') + cnt + '</b> ' + CHILD_COUNT_TEXT(cnt, isMale) + '</p>' +
       '<p><b style="color:var(--gold-2)">소통 방식</b> ' + (CHILD_TALK[r.topGroup] || '') + '</p>' +
       (known ? '<p><b style="color:var(--gold-2)">서로 복이 되는 거리감</b> ' + relText + '</p>' : '') +
+      (known ? '<p><b style="color:var(--gold-2)">오행의 흐름</b> 자녀궁 시지의 ' + EL[SC.EL_ZHI[r.pillars[3].zhi]] + ' 기운이 나의 ' + r.dayEl + ' 기운과 만나 ' + SC.elRelation(r.dayEl, EL[SC.EL_ZHI[r.pillars[3].zhi]]).label + '을 이룹니다. ' + SC.elRelation(r.dayEl, EL[SC.EL_ZHI[r.pillars[3].zhi]]).desc + '</p>' : '') +
       '<p><b style="color:var(--gold-2)">자녀로 이어지는 복</b> ' +
       (hasSal(s, 'cheoneul') ? '천을귀인이 시주 쪽에 있으면 자녀·후배가 나를 돕는 복이 있습니다. 내가 키운 사람이 결정적인 순간에 힘이 됩니다. ' : '') +
       (hasSal(s, 'geumyeo') ? '금여록이 있어 자녀와 후배 덕이 따르고, 자녀가 자라서 집안을 편안하게 해 줍니다.' : '자녀 복은 기다리는 것보다 먼저 다가가는 쪽에서 커집니다. 표현을 아끼지 마세요.') + '</p>' +
@@ -781,10 +788,10 @@
     var dz = dayZhi(r);
     var yearRel = SC.branchRelation(dz, yz);
     var body = '<div class="prose">' +
-      '<p><b style="color:var(--gold-2)">조상·부모궁 · 년주 ' + SC.GAN[r.pillars[0].gan] + yz + '(' + SC.GAN_KO[r.pillars[0].gan] + SC.ZHI_KO[r.pillars[0].zhi] + ')</b> ' + (YEAR_PARENT[yz] || '') + '</p>' +
+      '<p><b style="color:var(--gold-2)">조상·부모궁 · 년주 ' + SC.GAN[r.pillars[0].gan] + yz + '(' + SC.GAN_KO[r.pillars[0].gan] + SC.ZHI_KO[r.pillars[0].zhi] + ')</b> ' + body1(YEAR_PARENT[yz]) + '</p>' +
       (yGod ? '<p><b style="color:var(--gold-2)">년간 ' + SC.GAN[r.pillars[0].gan] + ' · ' + yGod + '</b> ' + (PARENT_GOD[yGod] || '') + '</p>' : '') +
-      '<p><b style="color:var(--gold-2)">' + (r.yearAnimal ? r.yearAnimal + '띠의 집안 · 년지 ' + r.pillars[0].zhiKo + '(' + yz + ')' : '년지 ' + yz) + '</b> ' +
-      (r.pillars[0].zhiGod ? '년지 ' + r.pillars[0].zhiKo + '의 주된 기운은 ' + r.pillars[0].zhiGod + '입니다. ' : '') +
+      '<p><b style="color:var(--gold-2)">' + (r.yearAnimal ? r.yearAnimal + '띠의 집안' : '집안의 결') + ' · 년지 ' + r.pillars[0].zhiKo + '(' + yz + ') · ' + (r.pillars[0].zhiGod || '월주') + '</b> ' +
+      (r.pillars[0].zhiGod ? r.pillars[0].zhiKo + ' 지의 주된 기운은 ' + r.pillars[0].zhiGod + '입니다. ' : '') +
       '월주 ' + r.pillars[1].zhiKo + '(' + SC.ZHI[r.pillars[1].zhi] + ')는 부모와 청년을 함께 보는 자리라, 부모님이 나를 키운 방식과 내가 사회에 나간 방식이 닮아 있습니다.</p>' +
       '</div>' +
       '<div class="divider"></div>' +

@@ -556,7 +556,7 @@
       '<p><b style="color:var(--gold-2)">일지 ' + r.pillars[2].zhiKo + '(' + SC.ZHI[r.pillars[2].zhi] + ')의 행운 습관</b> ' + (br ? br.luck : '') + '</p>' +
       '<p class="note">이번 주 미션 · ' + GAEWOON[ys.el].color + ' 소품 하나를 몸에 지니고, ' + GAEWOON[ys.el].food.split('·')[0] + ' 같은 음식을 한 번 먹어 보세요.</p>' +
       '<p class="note">💗 ' + hope(r, 'gaewoon') + '</p></div>';
-    return { num: '09', title: '부족한 오행을 채우는 맞춤 개운법', tagline: '일주 · 조후 · 용신 · 일지 종합', body: body };
+    return { num: '15', title: '부족한 오행을 채우는 맞춤 개운법', tagline: '일주 · 조후 · 용신 · 일지 종합', body: body };
   }
 
   function secHealth(r, sal) {
@@ -606,7 +606,7 @@
       '<p class="note">귀인은 찾아가야 오는 게 아니라 내가 먼저 도움을 청할 때 나타납니다. ' + deepGroup(r).helper + '</p>' +
       '<p class="note">💗 ' + hope(r, 'health') + '</p>' +
       '</div>';
-    return { num: '10', title: '오행별 건강 주의점 & 귀인 띠', tagline: '일주 · 일지 · 십성 · 오행 연동', body: body };
+    return { num: '16', title: '오행별 건강 주의점 & 귀인 띠', tagline: '일주 · 일지 · 십성 · 오행 연동', body: body };
   }
 
   /* ======================================================================
@@ -1251,7 +1251,7 @@
     secWealth: secWealth, secShinsal: secShinsal, secYear: secYear,
     secGaewoon: secGaewoon, secHealth: secHealth,
     secNaming: function () {
-      return { num: '11', title: '🏷️ 내 사주 맞춤 작명 · 별명 · 브랜드명', tagline: '용신 · 부족 오행 기반', body: '<div id="nameMount"></div>' };
+      return { num: '17', title: '🏷️ 내 사주 맞춤 작명 · 별명 · 브랜드명', tagline: '용신 · 부족 오행 기반', body: '<div id="nameMount"></div>' };
     },
     mountNaming: mountNaming,
     nameSamples: function (r) {
