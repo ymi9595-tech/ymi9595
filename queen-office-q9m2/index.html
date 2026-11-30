@@ -220,6 +220,9 @@
   .row .r-title{font-size:13.5px;font-weight:700;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
   .row.clamp .r-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .row .r-meta{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+  .row .r-meta.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+  .group-label{margin:12px 0 5px;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#B8A188}
+  .group-label:first-child{margin-top:0}
   .tag{
     display:inline-flex;align-items:center;gap:4px;padding:3.5px 9px;border-radius:999px;
     font-size:11px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
@@ -409,9 +412,18 @@ if(location.search.indexOf("diag") > -1){
         { cat:"우리 웹사이트", title:"AI 답변에 인용되는 건 ‘내 사이트 본문 글자’" }
       ] },
     sales:[
-      ["네이버 스마트스토어","판매중 30종"],["카카오톡 스토어(톡스토어)","판매중 30종"],
-      ["크몽","판매중 6 · 심사 대기 11"],["유페이퍼","판매중 6 · 승인 대기"],
-      ["Gumroad","공개 판매중 2종"],["Payhip","영문판 6권 공개"],["Ko-fi","영문판 6권+α 공개"]
+      { label:"국내", items:[
+        ["네이버 스마트스토어","판매중 30종","사업자전환 송인(수수료 3.63%→2%) · 선물 에세이 6~8권 판매중","https://smartstore.naver.com/danbilab"],
+        ["카카오톡 스토어(톡스토어)","판매중 30종","2026-11-26 입점 승인 · 전자책은 도서+이용권/쿠퐄","https://store.kakao.com/danbilab"],
+        ["크몽","판매중 6 · 심사 대기 11","교체·신규분 심사 중 · 스티커팩 2종 승인 대기",""],
+        ["유페이퍼","판매중 6 · 승인 대기","EPUB2만 등록 가능 · 제휴서점 노출 준비 중",""]
+      ]},
+      { label:"해외", items:[
+        ["Gumroad","공개 판매중 2종","$6.99 · $9.99","https://gumroad.com"],
+        ["Payhip","영문판 6권 공개","",""],
+        ["Ko-fi","영문판 6권+α 공개","",""],
+        ["Amazon KDP","등록 준비","","https://kdp.amazon.com"]
+      ]}
     ],
     books:{ total:30, groups:[["국내 전자책·실무·AI","17종"],["체험농장 365 시리즈","3종"],["선물 에세이·스티커","3종"],["해외 영문판·컬러링북","7종"]] },
     report:{ date:"2026-11-30", views:51, users:10, sales:0, amount:0, subs:123,
@@ -508,7 +520,7 @@ if(location.search.indexOf("diag") > -1){
   function noteBlock(room, placeholder){
     const v = DB.notes[room] || "";
     return '<textarea class="note" data-note="' + room + '" maxlength="2000" placeholder="' + esc(placeholder) + '">' + esc(v) + '</textarea>' +
-      '<span class="saved" data-saved="' + room + '">저장됐어요 ✓</span>';
+      '<span class="saved" aria-hidden="true" data-saved="' + room + '">저장됐어요 ✓</span>';
   }
 
   /* ───────── 방 정의 ───────── */
@@ -595,13 +607,15 @@ if(location.search.indexOf("diag") > -1){
       ico:"📚", title:"전자책·글방", sub:"단비랩 책과 판매처",
       render(){
         const a = DATA.activities;
-        let sales = SNAP.sales, books = SNAP.books, live = !!a;
+        let salesGroups = SNAP.sales, books = SNAP.books, live = !!a;
         if(live){
           const sec = k => (a.sections || []).find(s => s.id === k);
           const s = sec("sales");
           if(s){
-            sales = [];
-            (s.groups || []).forEach(g => (g.items || []).forEach(it => sales.push([it.name, it.status || "", it.url || ""])));
+            salesGroups = (s.groups || []).map(g => ({
+              label: g.label || "",
+              items: (g.items || []).map(it => [it.name, it.status || "", it.meta || "", it.url || ""])
+            }));
           }
           const b = sec("books");
           if(b){
@@ -614,21 +628,24 @@ if(location.search.indexOf("diag") > -1){
           const t = String(st);
           if(/심사|대기|준비/.test(t)) return '<span class="tag warn">' + esc(t) + '</span>';
           if(/판매중|공개|완료|승인|활성/.test(t)) return '<span class="tag ok">' + esc(t) + '</span>';
-          return '<span class="tag">' + esc(t) + '</span>';
+          return t ? '<span class="tag">' + esc(t) + '</span>' : '';
         };
+        const salesHTML = salesGroups.map(g => {
+          const rows = g.items.map(([name, st, meta, url]) => {
+            const inner = '<div class="r-main"><div class="r-title">' + esc(name) + '</div>' +
+              (meta ? '<div class="r-meta clamp2">' + esc(meta) + '</div>' : '') + '</div>' + statusTag(st);
+            const safeUrl = (url && String(url).indexOf("ymi9595") === -1) ? url : "";
+            return safeUrl
+              ? '<a class="row" style="text-decoration:none;color:inherit" href="' + esc(safeUrl) + '" target="_blank" rel="noopener">' + inner + '</a>'
+              : '<div class="row">' + inner + '</div>';
+          }).join("");
+          return (g.label ? '<div class="group-label">' + esc(g.label) + '</div>' : '') + rows;
+        }).join("");
 
         return '' +
         '<div class="sec">' +
           '<h3 class="sec-h">판매처 ' + (live ? '<span class="tag live">실시간</span>' : '<span class="tag snap">저장된 사본</span>') + '</h3>' +
-          '<div class="rows">' +
-            sales.map(([name, st, url]) => {
-              const inner = '<div class="r-main"><div class="r-title">' + esc(name) + '</div>' +
-                (st ? '<div class="r-meta">' + esc(st) + '</div>' : '') + '</div>' + statusTag(st || "");
-              return url
-                ? '<a class="row" style="text-decoration:none;color:inherit" href="' + esc(url) + '" target="_blank" rel="noopener">' + inner + '</a>'
-                : '<div class="row">' + inner + '</div>';
-            }).join("") +
-          '</div>' +
+          '<div class="rows">' + salesHTML + '</div>' +
         '</div>' +
         '<div class="sec">' +
           '<h3 class="sec-h">등록된 책 · 디지털 상품 <span class="count">' + books.total + '종</span></h3>' +
@@ -680,7 +697,7 @@ if(location.search.indexOf("diag") > -1){
     },
 
     sites: {
-      ico:"🌐", title:"사이트·결산", sub:"네 사이트와 어제의 기록",
+      ico:"🌐", title:"사이트·결산", sub:"사이트 바로가기와 최근 결산",
       render(){
         const r = DATA.reports;
         const day = (r && r.days && r.days[0]) ? r.days[0] : null;
@@ -814,7 +831,6 @@ if(location.search.indexOf("diag") > -1){
       if(s){ s.classList.add("on"); setTimeout(() => s.classList.remove("on"), 1400); }
     }, 450);
   });
-
   loadData();
 })();
 </script>
