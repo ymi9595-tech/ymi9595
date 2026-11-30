@@ -612,6 +612,7 @@
       if (tarotState.deepPicked.length >= 3) {
         tarotState.deepStage = 'done';
         renderTarot(tarotState.lastPicked);
+        updateTarotHint();
       } else {
         renderTarot(tarotState.lastPicked, { noScroll: true });
         updateTarotHint();
