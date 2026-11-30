@@ -419,6 +419,19 @@ select option{background:#131A33;color:var(--ivory)}
 .ans-card.tarot-q{grid-column:1/-1;margin-top:0}
 #crystalQ{justify-content:center}
 
+/* ===== 작명 · 별명 · 브랜드명 ===== */
+.name-surname{margin-top:12px;max-width:280px}
+.name-surname[hidden]{display:none}
+.name-surname .hint{margin-top:5px}
+.name-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px;margin-top:10px}
+.name-item{border:1px solid var(--line-2);border-radius:12px;padding:11px 12px;background:rgba(8,11,26,.42)}
+.name-item .nm{font-family:var(--serif);font-size:16px;color:var(--gold-2);line-height:1.35}
+.name-item .dm{font-size:11.8px;color:var(--muted);margin-top:3px;line-height:1.5;word-break:keep-all}
+.name-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.name-legend{font-size:11.5px;color:var(--muted);line-height:1.75;margin-top:12px;padding-top:11px;border-top:1px solid var(--line-2)}
+.name-legend b{color:var(--ivory-2);font-weight:500}
+@media(max-width:520px){.name-list{grid-template-columns:repeat(2,1fr);gap:7px}.name-item .nm{font-size:15px}.name-item{padding:9px 10px}}
+
 .drop{border:1px dashed rgba(212,175,55,.4);border-radius:var(--r-md);padding:18px;text-align:center;background:rgba(212,175,55,.04);cursor:pointer;transition:.2s}
 .drop:hover{background:rgba(212,175,55,.08)}
 .drop.drag{background:rgba(212,175,55,.14);border-color:var(--gold)}
@@ -517,6 +530,7 @@ footer ul{padding-left:16px;margin:0}
         <span class="badge privacy">🔒 입력 정보 저장 안 함</span>
         <span class="badge">모든 계산은 내 브라우저에서</span>
         <span class="badge">고민 질문지 10종 · 2027 월별 흐름</span>
+        <span class="badge">작명 · 별명 · 상호 추천</span>
       </div>
       <svg class="hero-glyph" viewBox="0 0 300 300" aria-hidden="true">
         <g fill="none" stroke="#D4AF37" stroke-opacity=".5" stroke-width="1">

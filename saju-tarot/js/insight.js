@@ -17,6 +17,14 @@
 
   function mod(n) { return ((n % 5) + 5) % 5; }
   function idx(el) { return EL.indexOf(el); }
+  /* 받침 여부에 따라 조사를 고른다: josa('수','이','가') → '수가' */
+  function josa(word, withBatchim, without) {
+    var s = String(word);
+    var code = s.charCodeAt(s.length - 1);
+    var hangul = code >= 0xAC00 && code <= 0xD7A3;
+    var has = hangul ? ((code - 0xAC00) % 28) !== 0 : false;
+    return s + (has ? withBatchim : without);
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
 
   /* ======================================================================
@@ -306,6 +314,18 @@
     '금': ['법무·감사', '기술·제조', '디자인·편집', '금융·정밀'],
     '수': ['기획·전략', '무역·물류', 'IT·데이터', '상담·중개']
   };
+  var HELP_SPOT = {
+    '재성': '돈이 오가는 자리 — 거래처·고객·배우자 쪽에서 먼저 손을 내밉니다.',
+    '관성': '직장의 선배·상사·자격을 가진 사람 쪽에서 옵니다. 조직 안에서 한 번 더 물어보세요.',
+    '식상': '후배·제자·고객 쪽에서 옵니다. 가르치고 나눈 사람이 기회를 가져다줍니다.',
+    '인성': '스승·어른·학교 쪽에서 옵니다. 배움의 자리에 나가면 귀인이 따라옵니다.',
+    '비겁': '동기·친구·동업자 쪽에서 옵니다. 혼자 결정하지 말고 한 사람에게 상의하세요.'
+  };
+  /* 자음 → 오행 (작명 규칙) */
+  var CONS_EL = {
+    'ㄱ': '목', 'ㅋ': '목', 'ㄴ': '화', 'ㄷ': '화', 'ㄹ': '화', 'ㅌ': '화',
+    'ㅇ': '토', 'ㅎ': '토', 'ㅅ': '금', 'ㅈ': '금', 'ㅊ': '금', 'ㅁ': '수', 'ㅂ': '수', 'ㅍ': '수'
+  };
   var JOB_BY_GROUP = {
     '재성': '돈이 도는 자리(판매·유통·투자)에서 감각이 살아납니다.',
     '관성': '조직·자격·책임이 붙는 자리에서 인정받습니다.',
@@ -481,10 +501,10 @@
     var existeMun = sal && has(sal, 'munchang');
 
     var body = '<div class="two-col">' +
-      '<div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif);font-size:15px">' + r.minEl.key + '이 얇아 약해지기 쉬운 곳</h4>' +
+      '<div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif);font-size:15px">' + josa(r.minEl.key, '이', '가') + ' 얇아 약해지기 쉬운 곳</h4>' +
       '<p><b style="color:var(--ivory)">' + minH.part + '</b><br>' + minH.tip + '</p>' +
       '<p class="note">보충 음식 · ' + minH.food + ' / 계절로는 ' + SEASON[r.minEl.key] + '에 특히 챙기세요.</p></div>' +
-      '<div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif);font-size:15px">' + r.maxEl.key + '이 넘쳐 과열되기 쉬운 곳</h4>' +
+      '<div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif);font-size:15px">' + josa(r.maxEl.key, '이', '가') + ' 넘쳐 과열되기 쉬운 곳</h4>' +
       '<p><b style="color:var(--ivory)">' + maxH.part + '</b><br>' + maxH.tip + '</p>' +
       '<p class="note">' + r.maxEl.key + ' 기운이 ' + r.maxEl.pct + '%로 가장 강합니다. ' + SEASON[r.maxEl.key] + '에 특히 조심하세요.</p></div>' +
       '</div>' +
@@ -493,7 +513,7 @@
       '<p><b style="color:var(--gold-2)">나를 도와주는 귀인 띠</b> ' + (animals.length ? animals.join(' · ') + ' — 천을귀인의 자리입니다. 이 띠의 사람은 큰일 앞에서 결정적인 도움을 줍니다.' : '천을귀인의 자리가 사주 안에 뚜렷하지 않습니다. 대신 내가 먼저 손을 내밀 때 귀인이 나타나는 사주예요.') +
       (munAnimal ? ' 문창귀인은 ' + munAnimal + ' — 배움과 문서의 길을 열어 주는 사람입니다.' : '') + '</p>' +
       '<p><b style="color:var(--gold-2)">조심할 관계 패턴</b> ' + chungA + '와는 말이 엇갈리기 쉽고(충), ' + wonA + '와는 애증이 오가기 쉽습니다(원진). 다만 미리 알면 조율할 수 있으니, 이 띠의 사람과는 확인과 설명을 자주 하세요.</p>' +
-      '<p class="note">귀인은 찾아가야 오는 게 아니라, 내가 먼저 도움을 청할 때 나타납니다. ' + JOB_BY_GROUP[r.godEntries[0].group] + '</p>' +
+      '<p class="note">귀인은 찾아가야 오는 게 아니라, 내가 먼저 도움을 청할 때 나타납니다. ' + HELP_SPOT[r.godEntries[0].group] + '</p>' +
       '</div>';
     return { num: '10', title: '오행별 건강 주의점 & 귀인 띠', tagline: '부족·과다 오행 · 신살 연동', body: body };
   }
@@ -561,9 +581,10 @@
     var careM = mon.care.map(function (x) { return x.m; });
     var out = { paras: [], good: [], care: [] };
 
-    if (sit.focus) {
+    var FOCUS_FOR = { money: ['money'], job: ['job'], love: ['love'], meet: ['love'], health: ['health'], tired: ['health'] };
+    if (sit.focus && FOCUS_FOR[qKey] && FOCUS_FOR[qKey].indexOf(sit.focus) >= 0) {
       var fl = SIT_FOCUS.filter(function (f) { return f[0] === sit.focus; })[0];
-      if (fl) out.paras.push('지금은 ' + fl[1] + '이 가장 신경 쓰인다고 하셨으니, 그쪽에 답을 맞춰 읽었습니다.');
+      if (fl) out.paras.push('지금은 ' + josa(fl[1], '이', '가') + ' 가장 신경 쓰인다고 하셨으니, 그쪽에 답을 맞춰 읽었습니다.');
     }
 
     switch (qKey) {
@@ -644,7 +665,7 @@
           '비겁': '동기·친구·동업자 쪽에서 옵니다. 혼자 결정하지 말고 한 사람에게 상의하세요.'
         };
         out.paras.push('천을귀인의 자리는 ' + cheon.join(' · ') + '입니다. 이 띠의 사람은 큰일 앞에서 결정적인 도움을 줍니다. 문창귀인은 ' + mun + ' — 배움과 문서의 길을 열어 주는 사람이에요.');
-        out.paras.push('귀인은 ' + WHERE[r.godEntries[0].group] + ' ' + JOB_BY_GROUP[r.godEntries[0].group]);
+        out.paras.push('귀인은 ' + WHERE[r.godEntries[0].group]);
         out.paras.push('귀인을 부르는 법 — 도움을 청할 때 “무엇을, 언제까지, 어디까지”를 정해서 말하세요. 막연한 하소연은 귀인도 지나치게 만듭니다.');
         out.paras.push('2027년에는 ' + fw(bestM.slice(0, 2)) + '에 사람을 만나는 자리를 잡으면 인연이 남습니다.');
         out.good = bestM.slice(0, 2); out.care = careM;
@@ -654,7 +675,7 @@
         out.paras.push(r.strength.label === '신약'
           ? '기운이 얇은 사주라 남의 일에 먼저 지치는 편입니다. 의욕이 없어서가 아니라, 회복 속도보다 쓰는 속도가 빠른 구조예요.'
           : '기운이 강한 사주라 열이 위로 뜨며 지치는 편입니다. 멈추지 않고 밀어붙이다 보면 몸이 먼저 신호를 보냅니다.');
-        out.paras.push(r.maxEl.key + '이 ' + r.maxEl.pct + '%로 가장 강해 ' + ELHAN[r.maxEl.key] + ' 기운이 나를 지치게 합니다. ' + HEALTH_BY_EL[r.maxEl.key].part + ' 쪽이 먼저 신호를 보낼 수 있어요.');
+        out.paras.push(josa(r.maxEl.key, '이', '가') + ' ' + r.maxEl.pct + '%로 가장 강해 ' + ELHAN[r.maxEl.key] + ' 기운이 나를 지치게 합니다. ' + HEALTH_BY_EL[r.maxEl.key].part + ' 쪽이 먼저 신호를 보낼 수 있어요.');
         var restM = mon.best.filter(function (x) { return x.god === '인성' || x.god === '비겁'; }).map(function (x) { return x.m; }).slice(0, 1);
         if (!restM.length) restM = [mon.best[0].m];
         out.paras.push('기운이 풀리는 달은 ' + fw(mon.best.map(function (x) { return x.m; }).slice(0, 2)) + '입니다. 특히 ' + restM[0] + '월에 하루를 온전히 비워 보세요.');
@@ -676,8 +697,8 @@
       }
       case 'health': {
         var minH = HEALTH_BY_EL[r.minEl.key];
-        out.paras.push(r.minEl.key + '이 ' + r.minEl.pct + '%로 가장 얇습니다. ' + minH.part + ' 쪽이 약해지기 쉬워요. ' + minH.tip);
-        out.paras.push(r.maxEl.key + '이 ' + r.maxEl.pct + '%로 넘쳐 ' + HEALTH_BY_EL[r.maxEl.key].part + ' 과열에도 신경 쓰세요. ' + SEASON[r.maxEl.key] + '에 특히 조심하면 좋습니다.');
+        out.paras.push(josa(r.minEl.key, '이', '가') + ' ' + r.minEl.pct + '%로 가장 얇습니다. ' + minH.part + ' 쪽이 약해지기 쉬워요. ' + minH.tip);
+        out.paras.push(josa(r.maxEl.key, '이', '가') + ' ' + r.maxEl.pct + '%로 넘쳐 ' + HEALTH_BY_EL[r.maxEl.key].part + ' 과열에도 신경 쓰세요. ' + SEASON[r.maxEl.key] + '에 특히 조심하면 좋습니다.');
         out.paras.push('컨디션이 흔들리기 쉬운 달은 ' + fw(careM) + '입니다. 이 달에는 무리한 일정과 야식을 줄이세요. 회복하기 좋은 달은 ' + fw(mon.best.map(function (x) { return x.m; }).slice(0, 2)) + '입니다.');
         out.paras.push('이 사주에 맞는 음식은 ' + minH.food + '입니다. ' + GAEWOON[ys.el].hobby.split('·')[0] + '도 기운을 돌리는 데 도움이 됩니다.');
         out.paras.push('※ 재미로 보는 풀이입니다. 몸이 보내는 신호가 있으면 병원 진료가 먼저입니다.');
@@ -889,12 +910,220 @@
   }
 
   /* ======================================================================
-     8. 내보내기
+     8-1. 작명 · 별명 · 브랜드명
+     ====================================================================== */
+  var CONS_EL_FULL = {
+    'ㄱ': '목', 'ㄲ': '목', 'ㅋ': '목',
+    'ㄴ': '화', 'ㄷ': '화', 'ㄸ': '화', 'ㄹ': '화', 'ㅌ': '화',
+    'ㅇ': '토', 'ㅎ': '토',
+    'ㅅ': '금', 'ㅆ': '금', 'ㅈ': '금', 'ㅉ': '금', 'ㅊ': '금',
+    'ㅁ': '수', 'ㅂ': '수', 'ㅃ': '수', 'ㅍ': '수'
+  };
+  var HANGUL_INIT = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  var NAME_SYL = {
+    '목': [['가', '가득함'], ['강', '굳셈'], ['건', '세움'], ['경', '밝음'], ['고', '곧음'], ['규', '반듯함'], ['근', '뿌리'], ['기', '기운'], ['겸', '겸손'], ['길', '길']],
+    '화': [['나', '나눔'], ['다', '다정함'], ['단', '단단함'], ['도', '도움'], ['동', '함께'], ['라', '즐거움'], ['루', '빛남'], ['리', '맑음'], ['태', '큼'], ['탄', '탄탄함']],
+    '토': [['아', '아침'], ['안', '안온함'], ['연', '이어짐'], ['영', '영원함'], ['예', '고움'], ['온', '온기'], ['우', '우뚝함'], ['유', '유연함'], ['은', '은은함'], ['인', '사람다움'], ['하', '하늘'], ['현', '현명함'], ['혜', '지혜'], ['희', '희망']],
+    '금': [['서', '서늘함'], ['선', '선함'], ['성', '이룸'], ['소', '소담'], ['수', '맑음'], ['시', '시작'], ['신', '믿음'], ['재', '재능'], ['정', '정갈함'], ['주', '주인'], ['준', '준수함'], ['지', '지혜'], ['진', '참됨'], ['찬', '빛남'], ['채', '채움'], ['초', '풀빛']],
+    '수': [['마', '마음'], ['민', '민첩함'], ['명', '밝음'], ['미', '아름다움'], ['보', '보배'], ['봄', '봄'], ['별', '별빛'], ['반', '반짝임'], ['부', '부드러움']]
+  };
+  var NAME_BLOCK = ['기근', '노동', '사망', '사고', '부도', '실패', '우울', '불안', '가난', '수난', '지마', '마마', '준부', '미미', '소소', '명명', '규정', '기신', '가신', '지진', '성명', '신성', '불신'];
+  var KO_MOD = ['은은한', '조용한', '포근한', '맑은', '따뜻한', '느린', '투명한', '다정한', '작은', '노란'];
+  var KO_NOUN = {
+    '목': [['새순', '시작'], ['숲길', '길잡이'], ['풀잎', '유연함'], ['초록', '자람'], ['나뭇결', '결']],
+    '화': [['노을', '마무리'], ['햇살', '온기'], ['온기', '다정함'], ['등불', '안내'], ['불씨', '열정']],
+    '토': [['흙내음', '편안함'], ['언덕', '쉼'], ['돌담', '든든함'], ['고요', '평정'], ['밤톨', '알참']],
+    '금': [['서리', '맑음'], ['달빛', '정갈함'], ['유리결', '투명함'], ['종소리', '여운'], ['은빛', '단정함']],
+    '수': [['이슬', '맑음'], ['새벽', '시작'], ['물결', '흐름'], ['빗소리', '위로'], ['강물', '포용']]
+  };
+  var EN_ADJ = ['mellow', 'quiet', 'golden', 'gentle', 'slow', 'clear', 'soft', 'warm', 'little', 'honey'];
+  var EN_NOUN = {
+    '목': ['grove', 'fern', 'leaf', 'sprout'], '화': ['ember', 'glow', 'sunset', 'spark'],
+    '토': ['amber', 'clay', 'dune', 'hearth'], '금': ['frost', 'silver', 'glass', 'chime'],
+    '수': ['dew', 'tide', 'rain', 'river']
+  };
+  var BRAND_WORD = {
+    '목': ['새순', '숲', '이파리', '풀잎', '초록', '나무', '싹', '덩굴'],
+    '화': ['노을', '햇살', '온기', '불씨', '등불', '볕', '다솜', '화롯가'],
+    '토': ['흙', '돌담', '언덕', '마루', '밭', '고요', '터', '담'],
+    '금': ['서리', '달빛', '유리', '종소리', '결', '은빛', '보석', '쇠북'],
+    '수': ['이슬', '새벽', '물결', '빗소리', '강', '바다', '안개', '실개천']
+  };
+  var BRAND_SUF = ['공방', '다방', '상회', '마켓', '스튜디오', '랩', '하우스', '살롱', '작업실', '상점'];
+  var EN_BRAND = {
+    '목': ['Green', 'Leaf', 'Sprout', 'Grove'], '화': ['Sun', 'Ember', 'Glow', 'Warm'],
+    '토': ['Earth', 'Clay', 'Stone', 'Field'], '금': ['Silver', 'Frost', 'Clear', 'Fine'],
+    '수': ['Blue', 'Dew', 'River', 'Rain']
+  };
+  var EN_SUF = ['Studio', 'Atelier', 'Works', 'House', 'Lab'];
+
+  function initialOf(ch) {
+    var code = ch.charCodeAt(0) - 0xAC00;
+    if (code < 0 || code > 11171) return '';
+    return HANGUL_INIT[Math.floor(code / 588)] || '';
+  }
+  function elOfSyl(ch) { return CONS_EL_FULL[initialOf(ch)] || ''; }
+  function shuffleTake(arr, n) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a.slice(0, n);
+  }
+
+  function genNames(aEl, bEl, surname, n) {
+    var A = NAME_SYL[aEl], B = NAME_SYL[bEl] || A;
+    var out = [], seen = {}, guard = 0;
+    while (out.length < n && guard++ < 300) {
+      var a = A[Math.floor(Math.random() * A.length)];
+      var b = B[Math.floor(Math.random() * B.length)];
+      if (!a || !b || a[0] === b[0]) continue;
+      var nm = a[0] + b[0];
+      if (seen[nm] || NAME_BLOCK.indexOf(nm) >= 0) continue;
+      seen[nm] = 1;
+      out.push({
+        t: (surname || '') + nm,
+        s: a[1] + ' + ' + b[1] + ' · ' + aEl + ELHAN[aEl] + (bEl && bEl !== aEl ? '+' + bEl + ELHAN[bEl] : '') + ' 기운',
+        extra: null
+      });
+    }
+    return out;
+  }
+  function genNicks(aEl, bEl) {
+    var out = [];
+    var nouns = shuffleTake(KO_NOUN[aEl], 4);
+    var mods = shuffleTake(KO_MOD, 4);
+    nouns.forEach(function (nn, i) {
+      out.push({ t: mods[i] + ' ' + nn[0], s: josa(nn[1], '을', '를') + ' 담은 ' + aEl + ' 기운', extra: null });
+    });
+    var enAdj = shuffleTake(EN_ADJ, 3);
+    var enNoun = shuffleTake(EN_NOUN[aEl], 3);
+    enAdj.forEach(function (adj, i) {
+      out.push({ t: adj + ' ' + enNoun[i], s: 'SNS 아이디·핸들', extra: '@' + adj + enNoun[i] });
+    });
+    if (bEl && bEl !== aEl) {
+      var bn = shuffleTake(KO_NOUN[bEl], 2), bm = shuffleTake(KO_MOD, 2);
+      bn.forEach(function (nn, i) {
+        out.push({ t: bm[i] + ' ' + nn[0], s: josa(nn[1], '을', '를') + ' 담은 ' + bEl + ' 기운', extra: null });
+      });
+    }
+    return out;
+  }
+  function genBrands(aEl, bEl) {
+    var out = [];
+    var words = shuffleTake(BRAND_WORD[aEl], 3);
+    var sufs = shuffleTake(BRAND_SUF, 3);
+    words.forEach(function (w, i) {
+      out.push({ t: w + sufs[i], s: '상호 후보 · ' + aEl + ELHAN[aEl] + ' 기운', extra: null });
+    });
+    if (bEl && bEl !== aEl) {
+      var w2 = shuffleTake(BRAND_WORD[bEl], 2), s2 = shuffleTake(BRAND_SUF, 2);
+      w2.forEach(function (w, i) {
+        out.push({ t: w + s2[i], s: '상호 후보 · ' + bEl + ELHAN[bEl] + ' 기운', extra: null });
+      });
+      var mix = BRAND_WORD[aEl][Math.floor(Math.random() * BRAND_WORD[aEl].length)] + BRAND_WORD[bEl][Math.floor(Math.random() * BRAND_WORD[bEl].length)];
+      out.push({ t: mix, s: '두 기운을 합친 조합 · ' + aEl + '+' + bEl, extra: null });
+    }
+    var en = EN_BRAND[aEl], es = shuffleTake(EN_SUF, 2);
+    for (var i = 0; i < 2; i++) out.push({ t: en[(i + Math.floor(Math.random() * en.length)) % en.length] + ' ' + es[i], s: '영문 상호', extra: null });
+    return out;
+  }
+
+  function nameItem(it) {
+    return '<div class="name-item"><div class="nm">' + esc(it.t) + '</div>' +
+      (it.extra ? '<div class="dm" style="font-family:var(--latin);letter-spacing:.04em;color:var(--gold-2)">' + esc(it.extra) + '</div>' : '') +
+      '<div class="dm">' + esc(it.s) + '</div></div>';
+  }
+
+  function mountNaming(box, r) {
+    if (!box) return;
+    var ys = yongsin(r).el;
+    var second = r.minEl.key !== ys ? r.minEl.key : null;
+    var st = { mode: 'nick', surname: '' };
+
+    box.innerHTML =
+      '<div class="seg wide" id="nameMode">' +
+      '<button type="button" data-nm="nick" aria-pressed="true">✨ 별명·닉네임</button>' +
+      '<button type="button" data-nm="name" aria-pressed="false">👶 이름·개명 글자</button>' +
+      '<button type="button" data-nm="brand" aria-pressed="false">🏪 가게·브랜드명</button>' +
+      '</div>' +
+      '<div class="name-surname" id="nameSurname" hidden>' +
+      '<label class="label" for="surnameIn">성씨 <em>선택 — 비워도 됩니다</em></label>' +
+      '<input type="text" id="surnameIn" maxlength="2" placeholder="예: 김">' +
+      '<p class="hint">성씨는 화면 조합에만 쓰이고 저장되지 않습니다.</p>' +
+      '</div>' +
+      '<div id="nameOut"></div>' +
+      '<div class="name-actions">' +
+      '<button class="btn btn-ghost btn-sm" id="nameMore" type="button">🎲 다른 이름 더 추천받기</button>' +
+      '<button class="btn btn-ghost btn-sm" id="nameCopy" type="button">📋 결과 복사하기</button>' +
+      '</div>' +
+      '<div class="name-legend">초성–오행 기준 · <b>ㄱ·ㅋ = 木 목</b> · <b>ㄴ·ㄷ·ㄹ·ㅌ = 火 화</b> · <b>ㅇ·ㅎ = 土 토</b> · <b>ㅅ·ㅈ·ㅊ = 金 금</b> · <b>ㅁ·ㅂ·ㅍ = 水 수</b><br>내게 필요한 ' + ys + '(' + ELHAN[ys] + ')' + (second ? '과 부족한 ' + second + '(' + ELHAN[second] + ')' : '') + ' 기운의 초성으로 골랐습니다. 재미로 보는 제안이니 출생신고·개명 전에는 가족과 상의하세요.</div>';
+
+    var out = box.querySelector('#nameOut');
+    var surnameWrap = box.querySelector('#nameSurname');
+    var surnameIn = box.querySelector('#surnameIn');
+    var current = [];
+
+    function render() {
+      var list;
+      if (st.mode === 'name') list = genNames(ys, second || ys, st.surname, 6);
+      else if (st.mode === 'brand') list = genBrands(ys, second);
+      else list = genNicks(ys, second);
+      current = list;
+      var html = '<p class="note mt14">' + (st.mode === 'name'
+        ? '이름 두 글자의 초성을 ' + ys + (second ? '·' + second : '') + ' 기운으로 맞췄습니다. 마음에 드는 조합을 골라 성씨와 붙여 보세요.'
+        : st.mode === 'brand'
+          ? '가게·블로그·채널 이름에 쓸 수 있는 조합입니다. 짧게 부를 수 있는 쪽이 오래 남습니다.'
+          : 'SNS·유튜브·활동명으로 쓸 수 있는 별명입니다. 부르기 편한 것을 고르세요.') + '</p>' +
+        '<div class="name-list">' + list.map(nameItem).join('') + '</div>';
+      if (st.mode === 'name') {
+        var syl = shuffleTake(NAME_SYL[ys], 6);
+        html += '<p class="note" style="margin-top:12px">추천 글자 · ' + syl.map(function (s2) { return '<b style="color:var(--gold-2);font-weight:400">' + s2[0] + '</b>(' + s2[1] + ')'; }).join(' · ') + '</p>';
+      }
+      out.innerHTML = html;
+    }
+
+    var modeBox = box.querySelector('#nameMode');
+    modeBox.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-nm]'); if (!b) return;
+      st.mode = b.getAttribute('data-nm');
+      Array.prototype.forEach.call(modeBox.querySelectorAll('button'), function (x) {
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      surnameWrap.hidden = st.mode !== 'name';
+      render();
+    });
+    if (surnameIn) {
+      surnameIn.addEventListener('input', function () {
+        st.surname = surnameIn.value.trim().slice(0, 2);
+        if (st.mode === 'name') render();
+      });
+    }
+    box.querySelector('#nameMore').addEventListener('click', render);
+    box.querySelector('#nameCopy').addEventListener('click', function () {
+      var title = st.mode === 'name' ? '이름·개명 글자' : st.mode === 'brand' ? '가게·브랜드명' : '별명·닉네임';
+      var lines = ['[단비 사주 작명] ' + title + ' · ' + r.yearHanja + '년생 ' + r.dayGanHan + '일간 (' + r.strength.label + ')'];
+      lines.push((st.mode === 'name' ? '필요한 기운' : '기운') + ' · ' + ys + '(' + ELHAN[ys] + ')' + (second ? ' + 부족 ' + second : ''));
+      current.forEach(function (it) { lines.push('· ' + it.t + (it.extra ? ' (' + it.extra + ')' : '') + ' — ' + it.s); });
+      lines.push('무료로 보기 → https://ymi9595-tech.github.io/ymi9595/saju-tarot/');
+      copyText(lines.join('\n'));
+    });
+    render();
+  }
+
+  /* ======================================================================
+     9. 내보내기
      ====================================================================== */
   global.Insight = {
     yongsin: yongsin, shinsal: shinsal, monthly: monthly, wealth: wealth,
     secWealth: secWealth, secShinsal: secShinsal, secYear: secYear,
     secGaewoon: secGaewoon, secHealth: secHealth,
+    secNaming: function () {
+      return { num: '11', title: '🏷️ 내 사주 맞춤 작명 · 별명 · 브랜드명', tagline: '용신 · 부족 오행 기반', body: '<div id="nameMount"></div>' };
+    },
+    mountNaming: mountNaming,
+    nameSamples: function (r) {
+      var ys = yongsin(r).el, second = r.minEl.key !== ys ? r.minEl.key : null;
+      return { nick: genNicks(ys, second), name: genNames(ys, second || ys, '', 3), brand: genBrands(ys, second) };
+    },
     gaewoon: function (r) { return GAEWOON[yongsin(r).el]; },
     health: function (r) { return HEALTH_BY_EL[r.minEl.key]; },
     yearOneLine: function (r) {

@@ -367,8 +367,11 @@
     /* --- 10 건강 · 귀인 --- */
     html += secFrom(IX.secHealth(r, IX.shinsal(r)));
 
+    /* --- 11 작명 · 별명 · 브랜드명 --- */
+    html += secFrom(IX.secNaming(r));
+
     /* --- 별자리 --- */
-    html += sec('11', '서양 별자리 · ' + sign.name,
+    html += sec('12', '서양 별자리 · ' + sign.name,
       '<div class="row-between"><div><div class="eyebrow" style="margin:0 0 4px">' + sign.en + ' · ' + sign.el + ' · 수호행성 ' + sign.planet + '</div>' +
       '<div class="kw">' + sign.kw.map(function (k) { return '<span>' + k + '</span>'; }).join('') + '</div></div>' +
       '<span class="badge">탄생석 ' + sign.stone + '</span></div>' +
@@ -376,7 +379,7 @@
       '<p class="note">오늘의 별자리 한 줄 · <b style="color:var(--gold-2);font-weight:400">' + signLine + '</b></p></div>', '');
 
     /* --- 수비학 --- */
-    html += sec('12', '서양 수비학 · 라이프 패스 ' + num.number,
+    html += sec('13', '서양 수비학 · 라이프 패스 ' + num.number,
       '<div class="row-between"><div><div class="eyebrow" style="margin:0 0 4px">Life Path Number</div><h3 style="font-size:20px;color:var(--gold-2)">' + numInfo.title + '</h3></div>' +
       ((num.number === 11 || num.number === 22 || num.number === 33) ? '<span class="badge gold">마스터 넘버</span>' : '<span class="badge">' + num.steps.join(' → ') + '</span>') + '</div>' +
       '<div class="kw mt8">' + numInfo.kw.map(function (k) { return '<span>' + k + '</span>'; }).join('') + '</div>' +
@@ -386,12 +389,12 @@
       '<p class="note">오늘의 수 ' + num.number + ' · ' + (W.NUM_TODAY[num.number] || '') + '</p></div>', '생년월일 자릿수 합');
 
     /* --- 시너지 --- */
-    html += sec('13', '동양 × 서양 시너지',
+    html += sec('14', '동양 × 서양 시너지',
       '<div class="prose"><p>' + synergy + '</p>' +
       '<p class="note">사주의 ' + r.dayEl + ' 기운과 ' + sign.name + '의 ' + sign.el + ' 기운이 만나는 지점입니다.</p></div>', '');
 
     /* --- 전생 --- */
-    html += sec('14', '🕰️ 전생 리포트',
+    html += sec('15', '🕰️ 전생 리포트',
       '<div class="row-between"><div><div class="eyebrow" style="margin:0 0 4px">Past Life</div><h3 style="font-size:19px;color:var(--gold-2);line-height:1.5">' + esc(past.title) + '</h3></div></div>' +
       '<div class="prose mt14"><p>' + past.one + '</p>' +
       '<p><b style="color:var(--gold-2)">현생으로 이어진 재능</b> ' + past.gift + '</p>' +
@@ -399,12 +402,13 @@
       '<p><b style="color:var(--gold-2)">현생에서 꼭 만날 인연</b> ' + past.match + '</p></div>', '사주 일간 × 오행 × 별자리');
 
     /* --- 계산 정보 --- */
-    html += sec('15', '계산 정보', '<p class="note">만세력 절입은 한국 표준시(KST)로 보정했습니다. 사주는 절기(節氣) 기준, 별자리는 양력 태양궁 기준입니다. 자시(23:00–00:59)는 자정 기준으로 일주를 계산했습니다. 본 리포트는 재미와 참고용입니다.</p>', '');
+    html += sec('16', '계산 정보', '<p class="note">만세력 절입은 한국 표준시(KST)로 보정했습니다. 사주는 절기(節氣) 기준, 별자리는 양력 태양궁 기준입니다. 자시(23:00–00:59)는 자정 기준으로 일주를 계산했습니다. 본 리포트는 재미와 참고용입니다.</p>', '');
 
     var box = $('#sajuResult');
     box.innerHTML = html;
     box.hidden = false;
     if (IX && IX.mountQna) IX.mountQna($('#qnaMount'), r);
+    if (IX && IX.mountNaming) IX.mountNaming($('#nameMount'), r);
 
     $('#copyFate').addEventListener('click', function () {
       var txt = '[단비 사주·타로] ' + dateLabel + '\n' +
