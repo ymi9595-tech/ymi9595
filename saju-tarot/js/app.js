@@ -1105,8 +1105,12 @@
     var time = W.CRYSTAL_TIME[Math.floor(Math.random() * W.CRYSTAL_TIME.length)];
     var label = key === 'yes' ? 'YES' : key === 'no' ? 'NO' : 'MAYBE';
     var qHtml = (crystalState.q && IX) ? IX.crystalAnswer(crystalState.q, key) : '';
-    $('#crystalOut').innerHTML = '<p><b style="color:var(--gold-2);font-family:var(--serif);font-size:16px;letter-spacing:.08em">' + label + '</b><br>' + msg + '</p>' + qHtml +
-      '<p class="note">오늘의 징조 · ' + omen + '</p><p class="note">행운의 시간 · ' + time + '</p>';
+    var head = '<p><b style="color:var(--gold-2);font-family:var(--serif);font-size:16px;letter-spacing:.08em">' + label + '</b></p>';
+    $('#crystalOut').innerHTML = qHtml
+      ? head + qHtml + '<p class="note">수정구의 빛 · ' + msg + '</p>' +
+        '<p class="note">오늘의 징조 · ' + omen + '</p><p class="note">행운의 시간 · ' + time + '</p>'
+      : head.replace('</b></p>', '</b><br>' + msg + '</p>') +
+        '<p class="note">오늘의 징조 · ' + omen + '</p><p class="note">행운의 시간 · ' + time + '</p>';
   }
 
   var hexLines = [];
