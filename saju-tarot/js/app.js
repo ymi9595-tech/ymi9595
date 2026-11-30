@@ -466,7 +466,7 @@
     var dayZhi = SC.ZHI[r.pillars[2].zhi];
     var rel = SC.branchRelation(dayZhi, zhi);
     var map = { samhap: '삼합으로 크게 열리는 해', yukhap: '육합으로 인연이 붙는 해', chung: '부딪히며 바뀌는 해', hyung: '서로를 시험하는 해', wonjin: '애증이 오가는 해', hae: '작은 오해를 조심할 해', pa: '작은 균형이 흔들리는 해 — 무리한 확장은 피하세요', same: '기운이 겹쳐 힘이 세지는 해', plain: '무난하게 흐르는 해' };
-    return year + '년 지지 ' + zhi + '은 나의 일지 ' + dayZhi + '와 ' + rel.label + ' — ' + (map[rel.type] || '') ;
+    return year + '년 지지 ' + zhi + '은 나의 일지 ' + dayZhi + '와 ' + rel.label + ' — ' + (map[rel.type] || '무난하게 흐르는 해') + '입니다.';
   }
 
   /* ================= 2. 타로 ================= */

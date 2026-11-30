@@ -436,7 +436,7 @@
     var mood = { '신강': '그 힘이 남보다 조금 더 강해, 밀고 나가는 자리에서 빛났습니다', '신약': '그 힘이 섬세해, 사람의 마음을 살피는 자리에서 빛났습니다', '중화': '그 힘이 균형을 이뤄, 판을 조율하는 자리에서 빛났습니다' }[strength];
     return {
       title: p.role,
-      one: p.scene + ' ' + SEASON_SCENE[seasonKey] + ', ' + mood + '.',
+      one: p.scene + ' ' + SEASON_SCENE[seasonKey] + '. ' + mood + '.',
       gift: GROUP_GIFT[topGroup] + ' — 지금의 ' + ilju.img + ' 같은 결이 그 재능에 따뜻한 온도를 더합니다.',
       habit: D.STRENGTH[strength].rest + ' ' + (johu ? johu.fix : ''),
       match: ZHI_ANIMAL[ZHI.indexOf(partnerZhi)] + '띠 · ' + needKo + ' 기운이 강한 사람',

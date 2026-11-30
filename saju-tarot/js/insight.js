@@ -503,14 +503,15 @@
             '<p>' + x.miss + '</p></article>';
         }).join('') + '</div>';
     }
-    body += '<p class="note mt14">화려한 기운도 평범한 기운도, 살피고 다듬으면 모두 내 것이 됩니다. ' + hope(r, 'sal') + '</p>';
+    body += '<p class="note mt14">화려한 기운도 평범한 기운도, 살피고 다듬으면 모두 내 것이 됩니다.</p>' +
+      '<p class="note">💗 ' + hope(r, 'sal') + '</p>';
     return { num: '06', title: '내 사주 특수 기운(신살) & 캐릭터', tagline: '12지지 · 일간 기준 · 년/월/일/시 자리별 해석', body: body };
   }
 
   function secYear(r) {
     var mon = monthly(r), yc = yearCheck(r);
     var body = '<div class="prose"><p><b style="color:var(--gold-2)">2027 정미(丁未)년</b> ' + esc(C.YEAR_2027[r.dayGanHan]) + '</p>' +
-      '<p><b style="color:var(--gold-2)">' + r.iljuKey + '일주 · ' + r.season.ko + ' 태생이 보는 2027년</b> ' + r.ilju.k + '의 결로는 ' + (r.johu ? r.johu.fix : '') + '</p>' +
+      '<p><b style="color:var(--gold-2)">' + r.iljuKey + '일주 · ' + r.season.ko + ' 태생이 보는 2027년</b> ' + r.ilju.k + '의 결을 살려, 2027년에는 ' + (r.johu ? r.johu.need : '토') + ' 기운을 일상에 곁들여 보세요. ' + (r.johu ? r.johu.use : '') + '</p>' +
       '<p class="note">2027년 세운은 입춘(2/4)부터 적용됩니다. 1월은 아직 2026 병오년의 기운입니다.</p></div>' +
       '<div class="badges mt8">' + yc.badges.map(function (b) { return '<span class="' + b.cls + '">' + b.txt + '</span>'; }).join('') + '</div>' +
       '<div class="months mt14">' + mon.list.map(function (x) {
@@ -553,7 +554,8 @@
     body += '<div class="divider"></div><div class="prose">' +
       '<p><b style="color:var(--gold-2)">일주 ' + r.iljuKey + ' 맞춤 미션</b> ' + (g ? g.mission : '') + '</p>' +
       '<p><b style="color:var(--gold-2)">일지 ' + r.pillars[2].zhiKo + '(' + SC.ZHI[r.pillars[2].zhi] + ')의 행운 습관</b> ' + (br ? br.luck : '') + '</p>' +
-      '<p class="note">이번 주 미션 · ' + GAEWOON[ys.el].color + ' 소품 하나를 몸에 지니고, ' + GAEWOON[ys.el].food.split('·')[0] + ' 같은 음식을 한 번 먹어 보세요. ' + hope(r, 'gaewoon') + '</p></div>';
+      '<p class="note">이번 주 미션 · ' + GAEWOON[ys.el].color + ' 소품 하나를 몸에 지니고, ' + GAEWOON[ys.el].food.split('·')[0] + ' 같은 음식을 한 번 먹어 보세요.</p>' +
+      '<p class="note">💗 ' + hope(r, 'gaewoon') + '</p></div>';
     return { num: '09', title: '부족한 오행을 채우는 맞춤 개운법', tagline: '일주 · 조후 · 용신 · 일지 종합', body: body };
   }
 
@@ -601,7 +603,8 @@
       '<p><b style="color:var(--gold-2)">나를 도와주는 귀인 띠</b> ' + (animals.length ? animals.join(' · ') + ' — 천을귀인의 자리입니다. 이 띠의 사람은 큰일 앞에서 결정적인 도움을 줍니다.' : '천을귀인의 자리가 사주 안에 뚜렷하지 않지만, 내가 먼저 손을 내밀 때 귀인이 나타나는 사주입니다.') +
       (munAnimal ? ' 문창귀인은 ' + munAnimal + ' — 배움과 문서의 길을 열어 주는 사람입니다.' : '') + '</p>' +
       '<p><b style="color:var(--gold-2)">함께하면 편한 관계</b> ' + chungA + '와는 말이 잠시 엇갈릴 수 있어 확인과 설명을 자주 하면 충분합니다. ' + wonA + '와는 애증이 오가지만, 서운함을 그때그때 말하면 오히려 깊은 인연이 됩니다.</p>' +
-      '<p class="note">귀인은 찾아가야 오는 게 아니라 내가 먼저 도움을 청할 때 나타납니다. ' + deepGroup(r).helper + ' ' + hope(r, 'health') + '</p>' +
+      '<p class="note">귀인은 찾아가야 오는 게 아니라 내가 먼저 도움을 청할 때 나타납니다. ' + deepGroup(r).helper + '</p>' +
+      '<p class="note">💗 ' + hope(r, 'health') + '</p>' +
       '</div>';
     return { num: '10', title: '오행별 건강 주의점 & 귀인 띠', tagline: '일주 · 일지 · 십성 · 오행 연동', body: body };
   }
