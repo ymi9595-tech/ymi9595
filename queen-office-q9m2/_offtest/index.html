@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>퀸의 오피스 (폴백 확인)</title>
+<meta name="description" content="퀸의 오피스 — 나라가 지키는 다섯 개의 방. 아이디어·매장·전자책·농장·사이트를 한 장에서.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#FBF4E8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="퀸의 오피스">
+<meta property="og:description" content="나라가 지키는 다섯 개의 방">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23F7E3D1'/%3E%3Ctext x='50' y='70' font-size='58' text-anchor='middle'%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#FBF4E8;
+    --card:#FFFCF7;
+    --ink:#3A2C20;
+    --ink2:#6D5B49;
+    --muted:#A08D79;
+    --line:#F0E4D3;
+    --line2:#E6D7C3;
+    --accent:#DD7434;
+    --accent2:#F8E4D2;
+    --dot:#E2542D;
+    --ok:#5F8556;
+    --amber:#B4813A;
+    --shadow:0 22px 48px -30px rgba(94,63,32,.55);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-.01em;
+    min-height:100dvh;
+    background:
+      radial-gradient(120% 65% at 50% -12%, #FFFDF8 0%, rgba(255,253,248,0) 62%),
+      radial-gradient(90% 60% at 102% 104%, #F6E9D6 0%, rgba(246,233,214,0) 58%),
+      radial-gradient(70% 50% at -6% 82%, #F8EEDF 0%, rgba(248,238,223,0) 60%),
+      var(--paper);
+    padding:22px 15px calc(34px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:700px;margin:0 auto}
+
+  /* ── header ── */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 3px}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .mark{
+    flex:0 0 auto;width:46px;height:46px;border-radius:15px;
+    background:linear-gradient(160deg,#FFF9F0,#F9E9D6 70%,#F4DCC4);
+    border:1px solid #F1E2CE;
+    box-shadow:0 6px 14px -8px rgba(120,80,40,.55), inset 0 1px 0 #fff;
+    display:flex;align-items:center;justify-content:center;font-size:23px;line-height:1;
+  }
+  h1{margin:0;font-size:clamp(19.5px,5.3vw,25px);font-weight:800;letter-spacing:-.035em;line-height:1.25}
+  .sub{margin:3px 0 0;font-size:12.5px;color:var(--muted);font-weight:500;letter-spacing:-.005em}
+  .clock{
+    flex:0 0 auto;font-size:12.5px;font-weight:600;color:#7A6650;
+    padding:8px 13px;border-radius:999px;background:rgba(255,253,249,.86);
+    border:1px solid var(--line);box-shadow:0 4px 12px -10px rgba(120,80,40,.7);
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+
+  /* ── map card ── */
+  .map-card{
+    margin-top:17px;background:var(--card);border:1px solid var(--line);
+    border-radius:28px;padding:13px 13px 13px;box-shadow:var(--shadow);
+  }
+  .map-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 7px 11px}
+  .eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.15em;color:#B09577;white-space:nowrap}
+  .hint{font-size:11px;color:#BCA68C;font-weight:500;white-space:nowrap}
+  .stage{
+    position:relative;border-radius:21px;overflow:hidden;background:#FAF3E7;
+    box-shadow:inset 0 0 0 1px rgba(213,193,166,.5), inset 0 14px 30px -22px rgba(120,80,40,.5);
+    isolation:isolate;
+  }
+  .stage img{display:block;width:100%;height:auto}
+  .pins{position:absolute;inset:0}
+  .pin{
+    position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
+    display:flex;align-items:center;gap:5px;
+    padding:6px 12px 6px 9px;border-radius:999px;
+    background:rgba(255,253,250,.97);border:1px solid rgba(176,148,116,.28);
+    box-shadow:0 5px 12px -6px rgba(110,72,36,.55), 0 1px 0 #fff inset;
+    color:#4B3B2C;font:inherit;font-size:13px;font-weight:700;letter-spacing:-.02em;
+    cursor:pointer;white-space:nowrap;transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .pin .ico{font-size:12.5px;line-height:1;filter:saturate(1.05)}
+  .pin:before{
+    content:"";position:absolute;top:-3px;right:-3px;width:7px;height:7px;border-radius:50%;
+    background:var(--dot);box-shadow:0 0 0 3px rgba(226,84,45,.16);
+    animation:pulse 2.8s ease-in-out infinite;
+  }
+  .pin:nth-child(2):before{animation-delay:.5s}
+  .pin:nth-child(3):before{animation-delay:1s}
+  .pin:nth-child(4):before{animation-delay:1.5s}
+  .pin:nth-child(5):before{animation-delay:2s}
+  .pin:hover{transform:translate(-50%,-50%) translateY(-2px) scale(1.035);box-shadow:0 10px 18px -8px rgba(110,72,36,.6)}
+  .pin:active{transform:translate(-50%,-50%) scale(.97)}
+  .pin:focus-visible{outline:2px solid #E7A876;outline-offset:2px}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(226,84,45,.16)}50%{box-shadow:0 0 0 6px rgba(226,84,45,.04)}}
+
+  /* ── dock ── */
+  .dock{
+    margin-top:15px;background:var(--card);border:1px solid var(--line);border-radius:24px;
+    padding:7px 5px;display:grid;grid-template-columns:repeat(5,1fr);box-shadow:var(--shadow);
+  }
+  .dock button{
+    border:0;background:none;font:inherit;color:var(--ink2);
+    display:flex;flex-direction:column;align-items:center;gap:5px;
+    padding:10px 2px 9px;border-radius:17px;cursor:pointer;
+    transition:background .16s ease,transform .16s ease;letter-spacing:-.02em;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .dock button:hover{background:#FBF2E6}
+  .dock button:active{transform:scale(.96)}
+  .dock button:focus-visible{outline:2px solid #E7A876;outline-offset:-2px}
+  .dock .ico{font-size:21px;line-height:1}
+  .dock .lbl{font-size:10.5px;font-weight:700;white-space:nowrap}
+
+  .foot{
+    margin:16px 0 0;text-align:center;font-size:11px;color:#BCA892;letter-spacing:-.015em;
+  }
+
+  /* ── sheet ── */
+  .backdrop{
+    position:fixed;inset:0;background:rgba(56,40,24,.34);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+    opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:40;
+  }
+  .backdrop.on{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;left:50%;bottom:0;z-index:50;
+    width:min(560px,100%);max-height:89dvh;
+    transform:translate(-50%,102%);
+    background:var(--card);border:1px solid var(--line);border-bottom:0;
+    border-radius:26px 26px 0 0;
+    box-shadow:0 -24px 70px -26px rgba(70,45,20,.55);
+    display:flex;flex-direction:column;overflow:hidden;
+    transition:transform .36s cubic-bezier(.2,.85,.2,1);
+    pointer-events:none;
+  }
+  .sheet.on{transform:translate(-50%,0);pointer-events:auto}
+  .sheet[hidden]{display:none}
+  .sheet-head{
+    display:flex;align-items:flex-start;gap:12px;padding:17px 18px 13px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(#FFFDF8,#FFFCF7);
+    flex:0 0 auto;
+  }
+  .room-ico{
+    flex:0 0 auto;width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    font-size:20px;background:var(--accent2);border:1px solid #F3DAC6;box-shadow:inset 0 1px 0 #fff;
+  }
+  .sheet-titles{flex:1 1 auto;min-width:0}
+  .sheet-titles h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+  .sheet-titles p{margin:3px 0 0;font-size:12px;color:var(--muted);letter-spacing:-.01em}
+  .xbtn{
+    flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+    background:#FFFDF9;color:#8A7660;font-size:17px;line-height:1;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;transition:background .15s;
+  }
+  .xbtn:hover{background:#F8EEE0}
+  .sheet-body{padding:4px 16px calc(26px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+  .sec{margin-top:16px}
+  .sec-h{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:11px;font-weight:800;letter-spacing:.1em;color:#B09577}
+  .sec-h .count{font-weight:700;letter-spacing:0;color:#C0A98F;font-size:11px}
+
+  .add{display:flex;gap:7px;margin-bottom:9px}
+  .add input{
+    flex:1 1 auto;min-width:0;font:inherit;font-size:14px;color:var(--ink);
+    padding:11px 13px;border-radius:13px;border:1px solid var(--line2);background:#FFFDF9;
+  }
+  .add input::placeholder{color:#C3B09A}
+  .add input:focus{outline:none;border-color:#E7B78E;box-shadow:0 0 0 3px rgba(231,183,142,.28)}
+  .add button{
+    flex:0 0 auto;font:inherit;font-size:13.5px;font-weight:800;color:#fff;background:var(--accent);
+    border:0;border-radius:13px;padding:0 15px;cursor:pointer;transition:filter .15s;
+  }
+  .add button:hover{filter:brightness(1.05)}
+  .add button:active{transform:scale(.97)}
+
+  ul.todos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  ul.todos li{
+    display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:13px;
+    background:#FFFDF9;border:1px solid var(--line);
+  }
+  ul.todos li.done{background:#FBF7F0}
+  ul.todos label{display:flex;align-items:flex-start;gap:10px;flex:1 1 auto;cursor:pointer;min-width:0}
+  ul.todos input[type=checkbox]{
+    appearance:none;-webkit-appearance:none;flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;border-radius:6px;
+    border:1.6px solid #D9C4AC;background:#fff;cursor:pointer;position:relative;transition:.15s;
+  }
+  ul.todos input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+  ul.todos input[type=checkbox]:checked:after{
+    content:"";position:absolute;left:5px;top:1.5px;width:5px;height:9px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg);
+  }
+  ul.todos .txt{font-size:13.5px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.015em}
+  ul.todos li.done .txt{color:#AC9B87;text-decoration:line-through;text-decoration-color:#D8C7B2}
+  .del{
+    flex:0 0 auto;border:0;background:none;color:#CDBCA8;font-size:15px;line-height:1;
+    cursor:pointer;padding:2px 3px;border-radius:8px;transition:color .15s,background .15s;
+  }
+  .del:hover{color:#C9694A;background:#FBEDE6}
+
+  .empty{
+    margin:0;padding:14px 13px;border-radius:13px;border:1px dashed #E7D8C5;background:#FDF9F3;
+    font-size:12.5px;color:#B29C84;line-height:1.6;text-align:center;
+  }
+
+  .rows{display:flex;flex-direction:column;gap:7px}
+  .row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;background:#FFFDF9;border:1px solid var(--line)}
+  .row .r-main{flex:1 1 auto;min-width:0}
+  .row .r-title{font-size:13.5px;font-weight:700;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+  .row.clamp .r-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .row .r-meta{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+  .row .r-meta.clamp1{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+  .group-label{margin:12px 0 5px;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#B8A188}
+  .group-label:first-child{margin-top:0}
+  .tag{
+    display:inline-flex;align-items:center;gap:4px;padding:3.5px 9px;border-radius:999px;
+    font-size:11px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+    background:#F7EEE2;color:#8C7355;border:1px solid #EFE0CC;
+  }
+  .tag.ok{background:#EEF4E9;color:#557A4B;border-color:#DDE9D5}
+  .tag.warn{background:#FBF0DC;color:#A5742E;border-color:#F2E2C4}
+  .tag.live{background:#EEF4E9;color:#557A4B;border-color:#DDE9D5}
+  .tag.snap{background:#FBF0DC;color:#A5742E;border-color:#F2E2C4}
+  .tag.live:before,.tag.snap:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.85}
+
+  .widelink{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;
+    padding:12px 14px;border-radius:14px;text-decoration:none;color:#8A4E29;
+    background:linear-gradient(#FDF2E7,#F9E9D9);border:1px solid #F1DCC6;
+    font-size:13.5px;font-weight:800;letter-spacing:-.02em;transition:filter .15s;
+  }
+  .widelink:hover{filter:brightness(1.02)}
+  .widelink span{font-size:12px;font-weight:700;color:#B08A66}
+
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .lk{
+    display:flex;flex-direction:column;gap:3px;padding:12px 12px 11px;border-radius:14px;
+    background:#FFFDF9;border:1px solid var(--line);text-decoration:none;color:inherit;
+    transition:border-color .15s,background .15s,transform .15s;
+  }
+  .lk:hover{border-color:#EBCAA9;background:#FFF9F1}
+  .lk:active{transform:scale(.985)}
+  .lk .lk-t{font-size:13px;font-weight:800;letter-spacing:-.025em;line-height:1.35}
+  .lk .lk-m{font-size:11px;color:var(--muted);line-height:1.45}
+  .lk .lk-go{margin-top:2px;font-size:10.5px;font-weight:800;color:#C08A5D;letter-spacing:.02em}
+
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .stat{padding:12px 13px;border-radius:14px;background:#FFFDF9;border:1px solid var(--line)}
+  .stat .k{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:-.01em}
+  .stat .v{font-size:18px;font-weight:800;letter-spacing:-.035em;margin-top:2px;font-variant-numeric:tabular-nums}
+  .stat .v small{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:2px;letter-spacing:0}
+
+  .bars{display:flex;flex-direction:column;gap:9px;padding:13px;border-radius:14px;background:#FFFDF9;border:1px solid var(--line)}
+  .bar-row{display:flex;align-items:center;gap:9px;font-size:12px}
+  .bar-row .bn{flex:0 0 38%;color:#5E4B39;font-weight:700;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar{flex:1 1 auto;height:7px;border-radius:99px;background:#F4E8D8;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F0B183,#DD7434)}
+  .bar-row .bv{flex:0 0 auto;min-width:30px;text-align:right;color:#8A7460;font-weight:700;font-variant-numeric:tabular-nums}
+
+  .note{width:100%;min-height:86px;resize:vertical;font:inherit;font-size:13px;line-height:1.6;color:var(--ink);
+    padding:12px 13px;border-radius:14px;border:1px solid var(--line2);background:#FFFDF9}
+  .note::placeholder{color:#C3B09A}
+  .note:focus{outline:none;border-color:#E7B78E;box-shadow:0 0 0 3px rgba(231,183,142,.28)}
+  .saved{display:inline-block;margin-top:6px;font-size:11px;color:#8FA97F;font-weight:700;opacity:0;transition:opacity .3s}
+  .saved.on{opacity:1}
+
+  .store-card{
+    display:flex;gap:11px;align-items:flex-start;padding:13px;border-radius:15px;
+    background:linear-gradient(#FFFDF9,#FDF7EE);border:1px solid var(--line);
+  }
+  .store-card .sc-ico{flex:0 0 auto;width:36px;height:36px;border-radius:12px;background:#F9EDDF;border:1px solid #F1DFC9;display:flex;align-items:center;justify-content:center;font-size:17px}
+  .store-card .sc-t{font-size:14px;font-weight:800;letter-spacing:-.03em}
+  .store-card .sc-m{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+  .store-card + .store-card{margin-top:8px}
+
+  .src{font-size:11px;color:#B29C84;margin:8px 0 0;line-height:1.6}
+
+  @media (max-width:430px){
+    .pin{font-size:10.5px;padding:4px 9px 4px 7px;gap:4px}
+    .pin .ico{font-size:10.5px}
+    .clock{font-size:11.5px;padding:7px 10px}
+    h1{font-size:19px}
+    .sub{font-size:11.5px}
+    .eyebrow{font-size:9.5px;letter-spacing:.12em}
+    .hint{font-size:10px}
+    .dock .ico{font-size:19px}
+    .dock .lbl{font-size:9.5px;letter-spacing:-.04em}
+    .grid2{grid-template-columns:1fr}
+  }
+  @media (max-width:345px){
+    .pin{font-size:9.5px;padding:3px 7px 3px 6px}
+    .dock .lbl{font-size:9px}
+  }
+  @media (min-width:660px){
+    .pin{font-size:14px;padding:7px 14px 7px 10px}
+    .pin .ico{font-size:14px}
+    .sheet{
+      bottom:auto;top:50%;border-radius:26px;border-bottom:1px solid var(--line);
+      max-height:82vh;transform:translate(-50%,-46%) scale(.985);opacity:0;
+      transition:transform .26s cubic-bezier(.2,.85,.2,1),opacity .2s ease;
+    }
+    .sheet.on{transform:translate(-50%,-50%) scale(1);opacity:1}
+    .backdrop.on{opacity:1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">🏢</div>
+      <div>
+        <h1>퀸의 오피스</h1>
+        <p class="sub">나라가 지키는 다섯 개의 방</p>
+      </div>
+    </div>
+    <div class="clock" id="clock">—</div>
+  </header>
+
+  <section class="map-card" aria-label="오피스 지도">
+    <div class="map-head">
+      <span class="eyebrow">OFFICE MAP · 5 ROOMS</span>
+      <span class="hint">핀을 눌러 이동</span>
+    </div>
+    <div class="stage">
+      <picture>
+        <source srcset="img/room.webp" type="image/webp">
+        <img src="img/room.jpg" width="1153" height="1141" alt="크림색 방 안 — 책상에서 키보드를 치는 주황색 ㄴ 모양의 나라, 책장·커피 코너·체리 화분·메모 보드" fetchpriority="high">
+      </picture>
+      <div class="pins">
+        <button class="pin" style="--x:28.3%;--y:19.6%" data-open="books"><span class="ico">📚</span>전자책·글방</button>
+        <button class="pin" style="--x:17.6%;--y:31.5%" data-open="ideas"><span class="ico">💡</span>아이디어·메모</button>
+        <button class="pin" style="--x:81.3%;--y:34.8%" data-open="store"><span class="ico">🏬</span>매장·비서실</button>
+        <button class="pin" style="--x:17.6%;--y:52.2%" data-open="sites"><span class="ico">🌐</span>사이트·결산</button>
+        <button class="pin" style="--x:73.9%;--y:69.6%" data-open="farm"><span class="ico">🍒</span>체험농장</button>
+      </div>
+    </div>
+  </section>
+
+  <nav class="dock" aria-label="방 바로가기">
+    <button data-open="ideas"><span class="ico">💡</span><span class="lbl">아이디어·메모</span></button>
+    <button data-open="store"><span class="ico">🏬</span><span class="lbl">매장·비서실</span></button>
+    <button data-open="books"><span class="ico">📚</span><span class="lbl">전자책·글방</span></button>
+    <button data-open="farm"><span class="ico">🍒</span><span class="lbl">체험농장</span></button>
+    <button data-open="sites"><span class="ico">🌐</span><span class="lbl">사이트·결산</span></button>
+  </nav>
+
+  <p class="foot">파일 하나로 어디서든 · 메모는 이 브라우저에만 저장됩니다</p>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-head">
+    <div class="room-ico" id="sheetIco">📚</div>
+    <div class="sheet-titles">
+      <h2 id="sheetTitle">방</h2>
+      <p id="sheetSub">—</p>
+    </div>
+    <button class="xbtn" id="sheetClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</section>
+
+<script>
+/* ?diag 로 열었을 때만 동작하는 오류 수집(확인용) */
+if(location.search.indexOf("diag") > -1){
+  window.__diag = { errors: [], at: Date.now() };
+  window.addEventListener("error", function(e){ window.__diag.errors.push(String(e.message || e.type)); });
+  window.addEventListener("unhandledrejection", function(e){ window.__diag.errors.push("rejection: " + String(e.reason)); });
+}
+(function(){
+  "use strict";
+
+  /* ───────── 저장소 ───────── */
+  const LS_KEY = "queen-office.v1";
+  let DB = { todos:{}, notes:{} };
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw){ const p = JSON.parse(raw); if(p && typeof p === "object"){ DB = p; } }
+  }catch(e){}
+  DB.todos = DB.todos || {};
+  DB.notes = DB.notes || {};
+  function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(DB)); }catch(e){} }
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+  /* ───────── 실시간 데이터 ───────── */
+  const BASE = "../vault-ideas-k9m4/";
+  const DATA = { ideas:null, activities:null, reports:null, live:false };
+
+  // 오프라인(파일로 열었거나 연결 실패)일 때 보여 줄 마지막 사본
+  const SNAP = {
+    date:"2026.11.30",
+    ideas:{ count:58, fresh:15, cats:{"무인매장":"☕ 무인매장","해외 수익화":"🌍 해외 수익화","우리 웹사이트":"🌐 우리 웹사이트"},
+      latest:[
+        { cat:"무인매장", title:"무인카페 200원 인상은 ‘손님 17%까지 OK’ — 시간대·심야 숫자로 보는 손익" },
+        { cat:"AI 응용", title:"구글 시트에 말로 시키면 스크립트가 나온다 — Gemini in Apps Script" },
+        { cat:"우리 웹사이트", title:"AI 답변에 인용되는 건 ‘내 사이트 본문 글자’" }
+      ] },
+    sales:[
+      { label:"국내", items:[
+        ["네이버 스마트스토어","판매중 30종","사업자전환 송인(수수료 3.63%→2%) · 선물 에세이 6~8권 판매중","https://smartstore.naver.com/danbilab"],
+        ["카카오톡 스토어(톡스토어)","판매중 30종","2026-11-26 입점 승인 · 전자책은 도서+이용권/쿠퐄","https://store.kakao.com/danbilab"],
+        ["크몽","판매중 6 · 심사 대기 11","교체·신규분 심사 중 · 스티커팩 2종 승인 대기",""],
+        ["유페이퍼","판매중 6 · 승인 대기","EPUB2만 등록 가능 · 제휴서점 노출 준비 중",""]
+      ]},
+      { label:"해외", items:[
+        ["Gumroad","공개 판매중 2종","$6.99 · $9.99","https://gumroad.com"],
+        ["Payhip","영문판 6권 공개","",""],
+        ["Ko-fi","영문판 6권+α 공개","",""],
+        ["Amazon KDP","등록 준비","","https://kdp.amazon.com"]
+      ]}
+    ],
+    books:{ total:30, groups:[["국내 전자책·실무·AI","17종"],["체험농장 365 시리즈","3종"],["선물 에세이·스티커","3종"],["해외 영문판·컬러링북","7종"]] },
+    report:{ date:"2026-11-30", views:51, users:10, sales:0, amount:0, subs:123,
+      top:[["K푸드 농장",22],["당장 가볼까?",7],["한복 컬러링",6],["단비 놀이터",6]] }
+  };
+
+  function loadData(){
+    const files = [["ideas","ideas.json"],["activities","activities.json"],["reports","reports.json"]];
+    const jobs = files.map(([k,f]) =>
+      fetch(BASE + f, { cache:"no-cache" })
+        .then(r => { if(!r.ok) throw new Error(f + " " + r.status); return r.json(); })
+        .then(j => { DATA[k] = j; return k; })
+        .catch(() => null)
+    );
+    Promise.all(jobs).then(rs => {
+      DATA.live = rs.some(Boolean);
+      if(current) renderSheet(current);
+    });
+  }
+
+  /* ───────── 시계 ───────── */
+  const WD = ["일","월","화","수","목","금","토"];
+  function tickClock(){
+    const d = new Date();
+    const p = n => String(n).padStart(2,"0");
+    document.getElementById("clock").textContent =
+      (d.getMonth()+1) + "월 " + d.getDate() + "일 (" + WD[d.getDay()] + ") · " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  tickClock();
+  setInterval(tickClock, 20000);
+
+  /* ───────── 체크리스트 · 메모 ───────── */
+  const DEFAULTS = {
+    ideas: [],
+    store: [
+      "스터디카페 OG — 좌석·예약·결제 확인",
+      "무인카페 OG — 원두·컵·얼음 채워 두기",
+      "커피머신 수리 문의 답장",
+      "오늘 매출·지출 적어두기"
+    ],
+    farm: [
+      "농업경영체 등록 확인",
+      "농지 임대 매물 살펴보기",
+      "지원사업 공고 마감일 확인",
+      "6월 체리 수확 준비"
+    ]
+  };
+  function todos(room){
+    if(DB.todos[room] === undefined){
+      DB.todos[room] = (DEFAULTS[room] || []).map(t => ({ id: uid(), t, done:false }));
+      save();
+    }
+    return DB.todos[room];
+  }
+  function todoListHTML(room){
+    const list = todos(room);
+    if(!list.length) return "";
+    return list.map(it => {
+      return '<li class="' + (it.done ? "done" : "") + '">' +
+        '<label><input type="checkbox" data-check="' + room + '" data-id="' + it.id + '"' + (it.done ? " checked" : "") + '>' +
+        '<span class="txt">' + esc(it.t) + '</span></label>' +
+        '<button class="del" data-del="' + room + '" data-id="' + it.id + '" aria-label="삭제">✕</button>' +
+      '</li>';
+    }).join("");
+  }
+  function todoBlock(room, placeholder){
+    return '<div class="add">' +
+        '<input type="text" data-add="' + room + '" maxlength="140" placeholder="' + esc(placeholder) + '">' +
+        '<button data-addbtn="' + room + '">추가</button>' +
+      '</div>' +
+      '<ul class="todos" data-list="' + room + '">' + todoListHTML(room) + '</ul>' +
+      '<p class="empty" data-empty="' + room + '"' + (todos(room).length ? ' hidden' : '') + '>아직 비어 있어요 — 하나 적어두면 나라가 기억해 둘게요.</p>';
+  }
+  function refreshTodos(room){
+    const ul = document.querySelector('[data-list="' + room + '"]');
+    if(!ul) return;
+    ul.innerHTML = todoListHTML(room);
+    const empty = document.querySelector('[data-empty="' + room + '"]');
+    if(empty) empty.hidden = todos(room).length > 0;
+    const mc = document.querySelector("[data-memocount]");
+    if(mc) mc.textContent = todos("ideas").filter(t => !t.done).length + "개 남음";
+  }
+  function addTodo(room){
+    const inp = document.querySelector('[data-add="' + room + '"]');
+    if(!inp) return;
+    const v = inp.value.trim();
+    if(!v) { inp.focus(); return; }
+    todos(room).unshift({ id: uid(), t: v, done:false });
+    inp.value = "";
+    save(); refreshTodos(room);
+    inp.focus();
+  }
+
+  function noteBlock(room, placeholder){
+    const v = DB.notes[room] || "";
+    return '<textarea class="note" data-note="' + room + '" maxlength="2000" placeholder="' + esc(placeholder) + '">' + esc(v) + '</textarea>' +
+      '<span class="saved" aria-hidden="true" data-saved="' + room + '">저장됐어요 ✓</span>';
+  }
+
+  /* ───────── 방 정의 ───────── */
+  const ROOMS = {
+    ideas: {
+      ico:"💡", title:"아이디어·메모", sub:"오늘 떠오른 생각은 여기에",
+      render(){
+        const d = DATA.ideas, live = !!d;
+        const list = live ? (d.ideas || []) : [];
+        const count = live ? list.length : SNAP.ideas.count;
+        const fresh = live ? list.filter(i => i.isNew).length : SNAP.ideas.fresh;
+        const cats = {};
+        if(live){ (d.categories || []).forEach(c => cats[c.key] = c.label); }
+        else { Object.assign(cats, SNAP.ideas.cats); }
+        const latest = live ? list.slice(0,4).map(i => ({ cat: i.cat, title: i.title })) : SNAP.ideas.latest;
+        const updated = live ? (d.updatedAt || "") : SNAP.date;
+
+        return '' +
+        '<div class="sec">' +
+          '<h3 class="sec-h">내 메모장 <span class="count" data-memocount>' + todos("ideas").filter(t => !t.done).length + '개 남음</span></h3>' +
+          todoBlock("ideas", "지금 떠오른 생각을 한 줄로…") +
+        '</div>' +
+        '<div class="sec">' +
+          '<h3 class="sec-h">아이디어 창고 ' + (live ? '<span class="tag live">실시간</span>' : '<span class="tag snap">저장된 사본</span>') + '</h3>' +
+          '<div class="rows">' +
+            '<div class="row"><div class="r-main"><div class="r-title">모은 아이디어 ' + count + '개 · 오늘 새로 ' + fresh + '개</div>' +
+              '<div class="r-meta">' + esc(updated) + ' 기준 · 식비·매출 계산까지 붙은 카드</div></div></div>' +
+            latest.map(i => '<div class="row clamp"><div class="r-main"><div class="r-title">' + esc(i.title) + '</div>' +
+              '<div class="r-meta">' + esc(cats[i.cat] || i.cat || "아이디어") + '</div></div></div>').join("") +
+          '</div>' +
+          '<a class="widelink" href="../vault-ideas-k9m4/">나만의 아이디어 창고 열기 <span>전체 보기 →</span></a>' +
+        '</div>';
+      }
+    },
+
+    store: {
+      ico:"🏬", title:"매장·비서실", sub:"두 매장과 커피머신 수리",
+      render(){
+        const r = DATA.reports;
+        const sales = r && r.days && r.days[0] && r.days[0].sales ? r.days[0].sales : null;
+        const cnt = sales ? (sales.count || 0) : SNAP.report.sales;
+        const amt = sales ? (sales.amount || 0) : SNAP.report.amount;
+        const subs = (r && r.days && r.days[0] && r.days[0].youtube && r.days[0].youtube.items)
+          ? r.days[0].youtube.items.reduce((s,x) => s + (x.subscribers || 0), 0)
+          : SNAP.report.subs;
+        const today = new Date().getDay();
+        const BLOG = [
+          { name:"k-foodfarm 09:00", days:[0,1,2,3,4,5,6] },
+          { name:"ymi0124il 14:00", days:[1,5] },
+          { name:"ymi9595 11:30", days:[6] }
+        ];
+        const blog = BLOG.filter(b => b.days.indexOf(today) > -1).map(b => b.name).join(" · ") || "오늘은 없음";
+
+        return '' +
+        '<div class="sec">' +
+          '<h3 class="sec-h">두 매장</h3>' +
+          '<div class="store-card"><div class="sc-ico">📖</div><div><div class="sc-t">스터디카페 OG</div>' +
+            '<div class="sc-m">5층 · 24시간 연중무휴 · 좌석 알림은 매장폰으로</div></div></div>' +
+          '<div class="store-card"><div class="sc-ico">☕</div><div><div class="sc-t">무인카페 OG</div>' +
+            '<div class="sc-m">1층 102호 · 07:00–01:00 · 당근 비즈프로필 소식은 토요일</div></div></div>' +
+          '<a class="widelink" href="../studycafe-og/">스터디카페 OG 홈페이지 <span>열기 →</span></a>' +
+          '<a class="widelink" href="../og-help/" style="margin-top:7px">이용 가이드 (요금·규칙) <span>열기 →</span></a>' +
+        '</div>' +
+        '<div class="sec">' +
+          '<h3 class="sec-h">오늘 손볼 일</h3>' +
+          todoBlock("store", "오늘 매장에서 할 일을 적어두세요") +
+        '</div>' +
+        '<div class="sec">' +
+          '<h3 class="sec-h">오늘의 운영 요약 ' + (DATA.live ? '<span class="tag live">실시간</span>' : '<span class="tag snap">저장된 사본</span>') + '</h3>' +
+          '<div class="stats">' +
+            '<div class="stat"><div class="k">오늘 판매</div><div class="v">' + cnt + '<small>건</small> · ' + Number(amt).toLocaleString("ko-KR") + '<small>원</small></div></div>' +
+            '<div class="stat"><div class="k">유튜브 구독자</div><div class="v">' + subs + '<small>명</small></div></div>' +
+            '<div class="stat" style="grid-column:1/-1"><div class="k">오늘 블로그 발행 (' + WD[today] + '요일)</div><div class="v" style="font-size:14px;letter-spacing:-.02em">' + esc(blog) + '</div></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sec">' +
+          '<h3 class="sec-h">이 방에 남기는 메모</h3>' +
+          noteBlock("store", "오늘 매장에서 있었던 일, 손님 요청, 수리 일정…") +
+        '</div>';
+      }
+    },
+
+    books: {
+      ico:"📚", title:"전자책·글방", sub:"단비랩 책과 판매처",
+      render(){
+        const a = DATA.activities;
+        let salesGroups = SNAP.sales, books = SNAP.books, live = !!a;
+        if(live){
+          const sec = k => (a.sections || []).find(s => s.id === k);
+          const s = sec("sales");
+          if(s){
+            salesGroups = (s.groups || []).map(g => ({
+              label: g.label || "",
+              items: (g.items || []).map(it => [it.name, it.status || "", it.meta || "", it.url || ""])
+            }));
+          }
+          const b = sec("books");
+          if(b){
+            let total = 0;
+            const groups = (b.groups || []).map(g => { const n = (g.items || []).length; total += n; return [g.label, n + "종"]; });
+            books = { total: total, groups: groups };
+          }
+        }
+        const statusTag = st => {
+          const t = String(st);
+          if(/심사|대기|준비/.test(t)) return '<span class="tag warn">' + esc(t) + '</span>';
+          if(/판매중|공개|완료|승인|활성/.test(t)) return '<span class="tag ok">' + esc(t) + '</span>';
+          return t ? '<span class="tag">' + esc(t) + '</span>' : '';
+        };
+        // 상세 문구에서 계정 ID·잔액·정산 같은 내부 정보는 빼고 보여 준다
+        const cleanMeta = m => String(m || "").split(/\s+·\s+/).filter(function(seg){
+          return seg && seg.length <= 60 && !/(\bID\b|AID|계좌|잔액|세금|정산 통화|비밀번호|연락처)/i.test(seg);
+        }).join(" · ");
+        const salesHTML = salesGroups.map(g => {
+          const rows = g.items.map(([name, st, meta, url]) => {
+            const mm = cleanMeta(meta);
+            const inner = '<div class="r-main"><div class="r-title">' + esc(name) + '</div>' +
+              (mm ? '<div class="r-meta clamp1">' + esc(mm) + '</div>' : '') + '</div>' + statusTag(st);
+            const safeUrl = (url && String(url).indexOf("ymi9595") === -1) ? url : "";
+            return safeUrl
+              ? '<a class="row" style="text-decoration:none;color:inherit" href="' + esc(safeUrl) + '" target="_blank" rel="noopener">' + inner + '</a>'
+              : '<div class="row">' + inner + '</div>';
+          }).join("");
+          return (g.label ? '<div class="group-label">' + esc(g.label) + '</div>' : '') + rows;
+        }).join("");
+
+        return '' +
+        '<div class="sec">' +
+          '<h3 class="sec-h">판매처 ' + (live ? '<span class="tag live">실시간</span>' : '<span class="tag snap">저장된 사본</span>') + '</h3>' +
+          '<div class="rows">' + salesHTML + '</div>' +
+        '</div>' +
+        '<div class="sec">' +
+          '<h3 class="sec-h">등록된 책 · 디지털 상품 <span class="count">' + books.total + '종</span></h3>' +
+          '<div class="rows">' +
+            books.groups.map(([label, n]) => '<div class="row"><div class="r-main"><div class="r-title">' + esc(label) + '</div></div><span class="tag">' + esc(n) + '</span></div>').join("") +
+          '</div>' +
+          '<a class="widelink" href="../vault-ideas-k9m4/">활동 현황에서 책 목록 보기 <span>열기 →</span></a>' +
+        '</div>' +
+        '<div class="sec">' +
+          '<h3 class="sec-h">이 방에 남기는 메모</h3>' +
+          noteBlock("books", "이번 주에 올릴 책, 고칠 표지·문장을 적어두세요") +
+        '</div>';
+      }
+    },
+
+    farm: {
+      ico:"🍒", title:"체험농장", sub:"안성 체리 농장 준비",
+      render(){
+        const d = DATA.ideas;
+        let farmIdeas = [];
+        if(d && d.ideas){
+          farmIdeas = d.ideas.filter(i => i.cat === "체험농장").slice(0,2);
+        }
+        const ideaHTML = farmIdeas.length
+          ? '<div class="rows" style="margin-top:9px">' + farmIdeas.map(i =>
+              '<div class="row"><div class="r-main"><div class="r-title">' + esc(i.title) + '</div><div class="r-meta">아이디어 창고 · ' + esc(i.date || "") + '</div></div></div>'
+            ).join("") + '</div>'
+          : '<p class="src">아이디어 창고의 체험농장 카드는 창고를 열면 함께 보여요.</p>';
+
+        return '' +
+        '<div class="sec">' +
+          '<h3 class="sec-h">농장 사이트</h3>' +
+          '<div class="row"><div class="r-main"><div class="r-title">K푸드농장 (안성 체리·사계절 체험농장)</div>' +
+            '<div class="r-meta">6월 체리 · 365일 셀프 수확 안내 · 5단계</div></div><span class="tag warn">준비 중 (시안)</span></div>' +
+          '<a class="widelink" href="../kfood-farm/">K푸드농장 시안 보기 <span>열기 →</span></a>' +
+        '</div>' +
+        '<div class="sec">' +
+          '<h3 class="sec-h">준비 체크리스트</h3>' +
+          todoBlock("farm", "농지·장비·지원사업에서 할 일") +
+        '</div>' +
+        '<div class="sec">' +
+          '<h3 class="sec-h">체험농장 아이디어</h3>' + ideaHTML +
+        '</div>' +
+        '<div class="sec">' +
+          '<h3 class="sec-h">이 방에 남기는 메모</h3>' +
+          noteBlock("farm", "농지·지원사업·장비 — 다음에 확인할 것") +
+        '</div>';
+      }
+    },
+
+    sites: {
+      ico:"🌐", title:"사이트·결산", sub:"사이트 바로가기와 최근 결산",
+      render(){
+        const r = DATA.reports;
+        const day = (r && r.days && r.days[0]) ? r.days[0] : null;
+        const live = !!day;
+        const views = live && day.sites ? (day.sites.views || 0) : SNAP.report.views;
+        const users = live && day.sites ? (day.sites.users || 0) : SNAP.report.users;
+        const sCount = live && day.sales ? (day.sales.count || 0) : SNAP.report.sales;
+        const subs = live && day.youtube && day.youtube.items
+          ? day.youtube.items.reduce((s,x) => s + (x.subscribers || 0), 0)
+          : SNAP.report.subs;
+        const top = live && day.sites && day.sites.items
+          ? day.sites.items.slice(0,4).map(x => [x.name, x.views || 0])
+          : SNAP.report.top;
+        const max = Math.max(1, ...top.map(t => t[1]));
+        const dateLabel = live ? day.date : SNAP.report.date;
+
+        return '' +
+        '<div class="sec">' +
+          '<h3 class="sec-h">바로 가기</h3>' +
+          '<div class="grid2">' +
+            '<a class="lk" href="../ai-guide/"><span class="lk-t">AI 가이드</span><span class="lk-m">단비랩 AI 활용·응용</span><span class="lk-go">열기 →</span></a>' +
+            '<a class="lk" href="../korea-travel/"><span class="lk-t">당장 가볼까?</span><span class="lk-m">방방곳곡 대한민국</span><span class="lk-go">열기 →</span></a>' +
+            '<a class="lk" href="../playground/"><span class="lk-t">단비 놀이터</span><span class="lk-m">K-컬처 놀이터 18코너</span><span class="lk-go">열기 →</span></a>' +
+            '<a class="lk" href="../saju-tarot/"><span class="lk-t">단비 사주·타로</span><span class="lk-m">무료 운세 · 11/30 오픈</span><span class="lk-go">열기 →</span></a>' +
+          '</div>' +
+          '<p class="src">공개 사이트는 세 개까지 — 나머지는 이 오피스 안에서만 봅니다.</p>' +
+        '</div>' +
+        '<div class="sec">' +
+          '<h3 class="sec-h">최근 결산 <span class="count">' + esc(dateLabel) + '</span>' + (live ? '<span class="tag live">실시간</span>' : '<span class="tag snap">저장된 사본</span>') + '</h3>' +
+          '<div class="stats">' +
+            '<div class="stat"><div class="k">사이트 조회</div><div class="v">' + views + '<small>회</small></div></div>' +
+            '<div class="stat"><div class="k">방문한 사람</div><div class="v">' + users + '<small>명</small></div></div>' +
+            '<div class="stat"><div class="k">판매</div><div class="v">' + sCount + '<small>건</small></div></div>' +
+            '<div class="stat"><div class="k">유튜브 구독자</div><div class="v">' + subs + '<small>명</small></div></div>' +
+          '</div>' +
+          '<div class="bars" style="margin-top:8px">' +
+            top.map(([n,v]) => '<div class="bar-row"><span class="bn">' + esc(String(n).replace(/\(.*?\)/g,"").trim()) + '</span>' +
+              '<span class="bar"><i style="width:' + Math.max(4, Math.round(v / max * 100)) + '%"></i></span><span class="bv">' + v + '</span></div>').join("") +
+          '</div>' +
+          (live && day.summary ? '<p class="src">' + esc(day.summary) + '</p>' : '<p class="src">결산 기록을 못 불러와 마지막 사본을 보여 드려요.</p>') +
+          '<a class="widelink" href="../vault-ideas-k9m4/">아이디어 창고에서 결산 전체 보기 <span>열기 →</span></a>' +
+        '</div>';
+      }
+    }
+  };
+
+  /* ───────── 시트 열고 닫기 ───────── */
+  const sheet = document.getElementById("sheet");
+  const body = document.getElementById("sheetBody");
+  const backdrop = document.getElementById("backdrop");
+  let current = null, lastFocus = null;
+
+  function renderSheet(key){
+    const room = ROOMS[key];
+    if(!room) return;
+    document.getElementById("sheetIco").textContent = room.ico;
+    document.getElementById("sheetTitle").textContent = room.title;
+    document.getElementById("sheetSub").textContent = room.sub;
+    body.innerHTML = room.render();
+    body.scrollTop = 0;
+    const memoCount = body.querySelector("[data-memocount]");
+    if(memoCount) memoCount.textContent = todos("ideas").filter(t => !t.done).length + "개 남음";
+  }
+  function openRoom(key){
+    if(!ROOMS[key]) return;
+    current = key;
+    lastFocus = document.activeElement;
+    renderSheet(key);
+    sheet.hidden = false;
+    void sheet.offsetHeight;
+    sheet.classList.add("on");
+    backdrop.classList.add("on");
+    document.documentElement.style.overflow = "hidden";
+    setTimeout(() => { const x = document.getElementById("sheetClose"); if(x) x.focus({preventScroll:true}); }, 180);
+  }
+  function closeRoom(){
+    if(!current) return;
+    current = null;
+    sheet.classList.remove("on");
+    backdrop.classList.remove("on");
+    document.documentElement.style.overflow = "";
+    setTimeout(() => { if(!current) sheet.hidden = true; }, 380);
+    if(lastFocus && lastFocus.focus) { try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+
+  document.addEventListener("click", function(e){
+    const opener = e.target.closest("[data-open]");
+    if(opener){ openRoom(opener.getAttribute("data-open")); return; }
+    if(e.target.closest("#sheetClose")){ closeRoom(); return; }
+    if(e.target === backdrop){ closeRoom(); return; }
+
+    const addBtn = e.target.closest("[data-addbtn]");
+    if(addBtn){ addTodo(addBtn.getAttribute("data-addbtn")); return; }
+
+    const del = e.target.closest("[data-del]");
+    if(del){
+      const room = del.getAttribute("data-del"), id = del.getAttribute("data-id");
+      DB.todos[room] = todos(room).filter(t => t.id !== id);
+      save(); refreshTodos(room);
+      return;
+    }
+  });
+
+  document.addEventListener("change", function(e){
+    const cb = e.target.closest("[data-check]");
+    if(cb){
+      const room = cb.getAttribute("data-check"), id = cb.getAttribute("data-id");
+      const it = todos(room).find(t => t.id === id);
+      if(it){ it.done = cb.checked; save(); refreshTodos(room); }
+    }
+  });
+
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && current){ closeRoom(); return; }
+    if(e.key === "Enter" && e.target.matches("[data-add]")){
+      e.preventDefault();
+      addTodo(e.target.getAttribute("data-add"));
+    }
+  });
+
+  let noteTimer = null;
+  document.addEventListener("input", function(e){
+    const ta = e.target.closest("[data-note]");
+    if(!ta) return;
+    const room = ta.getAttribute("data-note");
+    DB.notes[room] = ta.value;
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(function(){
+      save();
+      const s = document.querySelector('[data-saved="' + room + '"]');
+      if(s){ s.classList.add("on"); setTimeout(() => s.classList.remove("on"), 1400); }
+    }, 450);
+  });
+  loadData();
+})();
+</script>
+</body>
+</html>
