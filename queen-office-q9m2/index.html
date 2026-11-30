@@ -630,10 +630,15 @@ if(location.search.indexOf("diag") > -1){
           if(/판매중|공개|완료|승인|활성/.test(t)) return '<span class="tag ok">' + esc(t) + '</span>';
           return t ? '<span class="tag">' + esc(t) + '</span>' : '';
         };
+        // 상세 문구에서 계정 ID·잔액·정산 같은 내부 정보는 빼고 보여 준다
+        const cleanMeta = m => String(m || "").split(/\s*·\s*/).filter(function(seg){
+          return seg && seg.length <= 60 && !/(\bID\b|AID|계좌|잔액|세금|정산 통화|비밀번호|연락처)/i.test(seg);
+        }).join(" · ");
         const salesHTML = salesGroups.map(g => {
           const rows = g.items.map(([name, st, meta, url]) => {
+            const mm = cleanMeta(meta);
             const inner = '<div class="r-main"><div class="r-title">' + esc(name) + '</div>' +
-              (meta ? '<div class="r-meta clamp2">' + esc(meta) + '</div>' : '') + '</div>' + statusTag(st);
+              (mm ? '<div class="r-meta clamp2">' + esc(mm) + '</div>' : '') + '</div>' + statusTag(st);
             const safeUrl = (url && String(url).indexOf("ymi9595") === -1) ? url : "";
             return safeUrl
               ? '<a class="row" style="text-decoration:none;color:inherit" href="' + esc(safeUrl) + '" target="_blank" rel="noopener">' + inner + '</a>'
