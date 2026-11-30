@@ -504,7 +504,7 @@
      ① 직업운
      ====================================================================== */
   function secCareer(r) {
-    var ganHan = dayGan(r), gc = GAN_CAREER[ganHan], dm = C.DAY_MASTER[ganHan];
+    var ganHan = dayGan(r), gc = GAN_CAREER[ganHan];
     var emp = employ(r);
     var mz = zhiOf(r, 1);
     var peak = peakDecade(r);
@@ -645,7 +645,6 @@
     var isMale = r.input.gender === 'm';
     var starGroup = isMale ? '재성' : '관성';
     var starCnt = gsOf(r, starGroup);
-    var g = gs(r);
     var s = sal(r);
     var hapT = spouseDecade(r);
     var deepGan = (global.SajuDeep && global.SajuDeep.GAN[ganHan]) ? global.SajuDeep.GAN[ganHan] : null;
@@ -658,7 +657,7 @@
     var body = '<div class="prose">' +
       '<p><b style="color:var(--gold-2)">배우자궁 · 일지 ' + r.pillars[2].zhiKo + '(' + dz + ', ' + SC.ZHI_ANIMAL[r.pillars[2].zhi] + ')</b> ' + body1(DAY_ZHI_SPOUSE[dz]) + '</p>' +
       '<p><b style="color:var(--gold-2)">일주 ' + r.iljuKey + ' · ' + (r.ilju ? r.ilju.k : '') + '</b> ' + (r.ilju ? r.ilju.love : '') + '</p>' +
-      '<p><b style="color:var(--gold-2)">잘 맞는 배우자상</b> ' + (partner ? partner + '입니다. ' : '') + yinYangText + ' ' +      (r.johu ? '조후로는 ' + r.johu.need + ' 기운을 가진 사람이 곁에 있으면 마음이 편안합니다.' : '') + '</p>' +
+      '<p><b style="color:var(--gold-2)">잘 맞는 배우자상</b> ' + (partner ? partner + '입니다. ' : '') + yinYangText + ' ' + (r.johu ? '조후로는 ' + r.johu.need + ' 기운을 가진 사람이 곁에 있으면 마음이 편안합니다.' : '') + '</p>' +
       '</div>' +
       '<div class="divider"></div>' +
       '<div class="prose">' +
