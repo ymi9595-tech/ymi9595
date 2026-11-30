@@ -708,7 +708,11 @@
     }
 
     var deepReady = entries.length === 3 && tarotState.deepStage === 'done' && tarotState.deepPicked.length === 3 && window.TarotDeep;
-    if (deepReady) tarotState.deepText = buildDeepText(entries, tarotState.deepPicked);
+    if (deepReady) {
+      try { tarotState.deepText = buildDeepText(entries, tarotState.deepPicked); }
+      catch (err) { tarotState.deepText = null; if (window.console && console.warn) console.warn('[deep tarot]', err); }
+      if (!tarotState.deepText) deepReady = false;
+    }
 
     out.innerHTML = qHtml + cardsHtml +
       '<div class="sec" style="margin-top:4px"><div class="sec-head"><span class="num">Summary</span><h3>' + tarotState.themeLabels[theme] + ' 종합 조언</h3></div>' +

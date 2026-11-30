@@ -438,7 +438,7 @@
     for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
     return h >>> 0;
   }
-  function pickAt(arr, seed) { return arr[seed % arr.length]; }
+  function pickAt(arr, seed) { var i = Math.abs(Math.floor(seed)) % arr.length; return arr[i]; }
 
   function isMajor(card) {
     if (!card) return true;
