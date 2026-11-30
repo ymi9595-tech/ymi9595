@@ -55,7 +55,9 @@
   onScroll();
 
   var drawer = $('#drawer'), openBtn = $('#drawerOpen'), closeBtn = $('#drawerClose');
+  drawer.setAttribute('inert', '');
   function openDrawer() {
+    drawer.removeAttribute('inert');
     drawer.setAttribute('aria-hidden', 'false');
     openBtn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
@@ -63,6 +65,7 @@
   }
   function closeDrawer() {
     drawer.setAttribute('aria-hidden', 'true');
+    drawer.setAttribute('inert', '');
     openBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
     openBtn.focus();
