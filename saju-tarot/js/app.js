@@ -220,6 +220,8 @@
   }
   function secFrom(o) { return o ? sec(o.num, o.title, o.body, o.tagline) : ''; }
 
+  var TG_OF = { '비견': '비겁', '겁재': '비겁', '식신': '식상', '상관': '식상', '편재': '재성', '정재': '재성', '편관': '관성', '정관': '관성', '편인': '인성', '정인': '인성' };
+
   function renderSaju(r) {
     var dm = r.dayMaster, sign = r.sign;
     var name = (r.input.name || '').trim();
@@ -328,7 +330,7 @@
       '<div class="prose"><p><b style="color:var(--gold-2)">' + r.maxEl.key + ' ' + r.maxEl.pct + '% — 넘치는 기운.</b> ' + C.ELEMENT_READING[r.maxEl.key].over + '</p>' +
       '<p><b style="color:var(--gold-2)">' + r.minEl.key + ' ' + r.minEl.pct + '% — 모자란 기운.</b> ' + C.ELEMENT_READING[r.minEl.key].under + '</p>' +
       '<p class="note">보완 포인트 · ' + EL_TIP[r.minEl.key] + '</p>' +
-      '<p><b style="color:var(--gold-2)">용신(用神) 제안 · ' + ys.el + ' ' + ys.hanja + '</b> — ' + r.strength.label + ' 사주라 ' + ys.dir + ' 기운이 지금 필요합니다. ' + EL_TIP[ys.el] + '으로 그 힘을 채워 보세요. <span class="dim">(참고용 제안입니다)</span></p>' +
+      '<p><b style="color:var(--gold-2)">용신(用神) 제안 · ' + ys.el + ' ' + ys.hanja + '</b> — ' + r.strength.label + ' 사주라 ' + ys.dir + ' 기운이 지금 필요합니다. ' + EL_TIP[ys.el] + ' 같은 습관으로 그 힘을 채워 보세요. <span class="dim">(참고용 제안입니다)</span></p>' +
       (C.GAN_NUANCE && C.GAN_NUANCE[r.dayGanHan] ? '<p class="note"><b>일간 ' + r.dayGanHan + '에게는 이렇게 다가옵니다</b> — 넘칠 때는 ' + C.GAN_NUANCE[r.dayGanHan].over + ' 모자랄 때는 ' + C.GAN_NUANCE[r.dayGanHan].under + '</p>' : '') +
       '<p class="note">' + (C.ELEMENT_CLOSE ? C.ELEMENT_CLOSE[r.minEl.key] : '') + '</p></div>',
       '천간·지지 장간 가중');
@@ -355,8 +357,9 @@
       '60갑자 일주 · 40계절 조후');
 
     /* --- 십성 --- */
-    var topSpecific = ['비견', '겁재', '식신', '상관', '편재', '정재', '편관', '정관', '편인', '정인']
-      .slice().sort(function (a, b) { return (r.tenGodCount[b] || 0) - (r.tenGodCount[a] || 0); })[0];
+    var GODS10 = ['비견', '겁재', '식신', '상관', '편재', '정재', '편관', '정관', '편인', '정인'];
+    var topSpecific = GODS10.filter(function (g) { return TG_OF[g] === topGod.group; })
+      .sort(function (a, b) { return (r.tenGodCount[b] || 0) - (r.tenGodCount[a] || 0); })[0] || GODS10[0];
     html += sec('04', '십성 분포 — 재능의 지도',
       '<div class="bars">' + godBars + '</div>' +
       '<div class="prose mt14"><p><b style="color:var(--gold-2)">' + topGod.group + '이 가장 강합니다.</b> ' + C.TEN_GOD[topSpecific] + '</p>' +
