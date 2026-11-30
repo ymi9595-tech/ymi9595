@@ -1,7 +1,89 @@
 {
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "note": "매일 밤 10시 결산 스케줄이 오늘 기록을 이 파일에 추가합니다. days 배열에 날짜별로 쌓입니다.",
   "days": [
+    {
+      "date": "2026-11-30",
+      "summary": "사이트 전체 51회 조회(활성 사용자 10명) · 판매 0건 · 유튜브 4채널 구독자 123명",
+      "sites": {
+        "users": 10,
+        "views": 51,
+        "items": [
+          {
+            "name": "K푸드 농장(kfood-farm)",
+            "users": 9,
+            "views": 22
+          },
+          {
+            "name": "당장 가볼까?(korea-travel)",
+            "users": 1,
+            "views": 7
+          },
+          {
+            "name": "한복 컬러링(hanbok-coloring)",
+            "users": 2,
+            "views": 6
+          },
+          {
+            "name": "단비 놀이터(playground)",
+            "users": 3,
+            "views": 6
+          },
+          {
+            "name": "세계 놀이터(world-playground)",
+            "users": 3,
+            "views": 4
+          },
+          {
+            "name": "AI 가이드(ai-guide)",
+            "users": 3,
+            "views": 3
+          },
+          {
+            "name": "한옥 등불(hanok-lantern)",
+            "users": 2,
+            "views": 2
+          },
+          {
+            "name": "체크리스트 메이커(checklist-maker)",
+            "users": 1,
+            "views": 1
+          }
+        ],
+        "note": "GA4 2026-11-30 00:00~21:55 합계 — 조회수 51회·활성 사용자 10명·이벤트 144건·평균 참여시간 4분 55초. 사이트 3곳(놀이터 6·AI 가이드 3·당장 가볼까 7) 합계 16회. 사주·타로 페이지는 오늘 조회 기록이 없어 항목 없음. 어제(309회·3명)의 크롤러성 급증과 달리 사람 트래픽 패턴."
+      },
+      "sales": {
+        "count": 0,
+        "amount": 0,
+        "items": [],
+        "note": "오늘 판매 없음. 스마트스토어 신규주문 0건(판매중 상품 30개·오늘정산 0원·정산예정 0원·미답변 문의 0건, 판매성과 11-29 방문 1건·결제 0건), 톡스토어 입금대기 0건·정산예상 0원·오늘 출고 0건·취소/반품/교환 0건·당월 누적 주문 0건(판매중 30개·문의 0), 메일 판매 알림 0건(newer_than:1d 조회). 메일에는 KDP 종이책 출간 알림(06:25) 1건만 있었고 판매 알림은 없음. Gumroad·Payhip·Ko-fi는 메일 알림 기준 0건(대시보드 직접 확인은 오늘 하지 않음, 직전 확인 누적 0건)."
+      },
+      "youtube": {
+        "items": [
+          {
+            "name": "K푸드농장레시피",
+            "subscribers": 111,
+            "views": null
+          },
+          {
+            "name": "그때, 그 우리",
+            "subscribers": 5,
+            "views": null
+          },
+          {
+            "name": "K-Food Farm Kitchen",
+            "subscribers": 5,
+            "views": null
+          },
+          {
+            "name": "Seoul Study Cafe Ambience",
+            "subscribers": 2,
+            "views": null
+          }
+        ],
+        "note": "YouTube Studio 기준(구독자 합계 123명, 11-29 117명보다 6명 증가). 채널별 당일 조회수는 Studio 고급 모드에서 오늘(11-30) 날짜가 아직 선택되지 않아 —로 둠. 최근 28일 조회수: K푸드농장레시피 17.1만·K-Food Farm Kitchen 5.2천·그때, 그 우리 1.2천·Seoul Study Cafe 61회. 오늘 업로드: K푸드농장레시피 1편(양배추 보관법, 13시경, 4회 — 구독자 100명 달성 업적), K-Food Farm Kitchen 1편(Oi Muchim, 10시경, 2회), Seoul Study Cafe Ambience 2편(Sunlit Morning Part 3·4, 각 0회), 그때, 그 우리 0편(최신 11-26 삐삐편 125회). 지난 48시간 인기: K푸드농장레시피 배추구별법 4.9만·김장육수 1.3천, K-Food Farm Kitchen Tiny Hands Kimbap 955회."
+      }
+    },
     {
       "date": "2026-11-29",
       "summary": "사이트 전체 309회 조회 · 판매 0건 · 유튜브 4채널 구독자 117명",
