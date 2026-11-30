@@ -340,26 +340,34 @@
     var signKey = sunSign(sm, sd);
     var sign = C.SIGN.filter(function (s2) { return s2.key === signKey; })[0] || C.SIGN[0];
 
-    /* 전생 */
-    var pastIdx = mod(dayGan * 7 + maxIdx * 3 + C.SIGN.indexOf(sign) * 5 + dayZhi, PAST.length);
-    var past = PAST[pastIdx];
+    /* --- 60갑자 일주 · 계절 조후 --- */
+    var D = global.SajuDeep || null;
+    var iljuKey = GAN[dayGan] + ZHI[dayZhi];
+    var ilju = D ? D.ILJU[iljuKey] : null;
+    var seasonKey = D ? D.SEASON_OF[ZHI[monthBranch]] : 'winter';
+    var seasonKo = D ? D.SEASON_KO[seasonKey] : '겨울';
+    var johu = D ? D.JOHU[GAN[dayGan]][seasonKey] : null;
 
     /* 요약 카드 */
     var WEEK = WEEKDAY[new Date(Date.UTC(sy, sm - 1, sd)).getUTCDay()];
     var dm = C.DAY_MASTER[GAN[dayGan]];
-    var tags = [];
-    tags = tags.concat(TAG_GAN[GAN[dayGan]].slice(0, 2));
-    tags.push(TAG_STRENGTH[strength][0]);
-    if (groupScore['재성'] >= 2.5) tags.push('#재테크감각');
-    else if (groupScore['식상'] >= 2.5) tags.push('#N잡러기질');
-    else tags.push(TAG_MONEY[pastIdx % TAG_MONEY.length]);
-    tags = tags.filter(function (t, i2, arr) { return arr.indexOf(t) === i2; }).slice(0, 4);
-
-    var charLine = dm.kw[0] + ' · ' + sign.name + ' · ' +
-      (strength === '신강' ? '앞줄에서 판을 여는 사람' : strength === '신약' ? '주변을 살피며 길을 찾는 사람' : '균형으로 판을 굴리는 사람');
-
     var godEntries = Object.keys(groupScore).map(function (k3) { return { group: k3, score: Math.round(groupScore[k3] * 10) / 10 }; });
     godEntries.sort(function (a, b) { return b.score - a.score; });
+    var topGroup = godEntries[0].group;
+    var GROUP_TAG = { '재성': '#돈의흐름을읽는사람', '관성': '#책임지는사람', '식상': '#만들어내는사람', '인성': '#배우는사람', '비겁': '#사람모으는힘' };
+
+    /* 전생 — 일주(60) × 십성 × 강약 × 계절 조합 */
+    var past = buildPast(D, iljuKey, ilju, topGroup, strength, seasonKey, seasonKo, johu, dayZhi, sign);
+
+    var tags = [];
+    tags.push(TAG_GAN[GAN[dayGan]][0]);
+    if (ilju) tags.push(ilju.tag);
+    tags.push(TAG_STRENGTH[strength][0]);
+    tags.push(GROUP_TAG[topGroup] || TAG_MONEY[maxIdx % TAG_MONEY.length]);
+    tags = tags.filter(function (t, i2, arr) { return arr.indexOf(t) === i2; }).slice(0, 4);
+
+    var charLine = (ilju ? ilju.k + ' · ' : dm.kw[0] + ' · ') + seasonKo + '의 ' + EL[dayEl] + ' · ' +
+      (D ? D.STRENGTH[strength].flow : (strength === '신강' ? '내 힘으로 밀고 나가는 결' : strength === '신약' ? '주변을 살피며 길을 찾는 결' : '균형으로 판을 굴리는 결'));
 
     return {
       ok: true,
@@ -378,6 +386,11 @@
       jieqiLabel: monthTerm.ko + '(' + kline(monthTerm) + ') 이후 ' + ZHI_KO[monthBranch] + '월',
       sign: sign,
       past: past,
+      iljuKey: iljuKey,
+      ilju: ilju,
+      season: { key: seasonKey, ko: seasonKo, tag: D ? D.SEASON_TAG[seasonKey] : '' },
+      johu: johu,
+      topGroup: topGroup,
       dayMaster: dm,
       dayGanKo: GAN_KO[dayGan],
       dayGanHan: GAN[dayGan],
@@ -395,6 +408,41 @@
   function kline(t) {
     var dt = new Date(t.utc + 9 * 3600000);
     return (dt.getUTCMonth() + 1) + '/' + dt.getUTCDate() + ' ' + pad2(dt.getUTCHours()) + ':' + pad2(dt.getUTCMinutes());
+  }
+
+  /* ---- 전생 리포트: 일주 60 × 십성 × 강약 × 계절 ---- */
+  var YUKHAP_OF = { '子': '丑', '丑': '子', '寅': '亥', '亥': '寅', '卯': '戌', '戌': '卯', '辰': '酉', '酉': '辰', '巳': '申', '申': '巳', '午': '未', '未': '午' };
+  var SEASON_SCENE = {
+    spring: '봄에 태어나 새것을 시작하는 계절의 기운을 타고났습니다',
+    summer: '여름에 태어나 사람을 밝히는 계절의 기운을 타고났습니다',
+    autumn: '가을에 태어나 마무리하는 계절의 기운을 타고났습니다',
+    winter: '겨울에 태어나 조용히 준비하는 계절의 기운을 타고났습니다'
+  };
+  var GROUP_GIFT = {
+    '재성': '사람과 물건 사이에서 값을 만들어 내는 감각',
+    '관성': '규칙을 세우고 끝까지 책임지는 힘',
+    '식상': '만들어서 보여 주고 마음을 움직이는 재능',
+    '인성': '배운 것을 정리해 남에게 건네는 힘',
+    '비겁': '사람을 모으고 함께 판을 키우는 힘'
+  };
+
+  function buildPast(D, iljuKey, ilju, topGroup, strength, seasonKey, seasonKo, johu, dayZhi, sign) {
+    if (!D || !D.PAST[iljuKey] || !ilju) {
+      return PAST[mod(iljuKey.length * 7, PAST.length)];
+    }
+    var p = D.PAST[iljuKey];
+    var needKo = johu ? johu.need : '토';
+    var partnerZhi = YUKHAP_OF[ZHI[dayZhi]];
+    var mood = { '신강': '그 힘이 남보다 조금 더 강해, 밀고 나가는 자리에서 빛났습니다', '신약': '그 힘이 섬세해, 사람의 마음을 살피는 자리에서 빛났습니다', '중화': '그 힘이 균형을 이뤄, 판을 조율하는 자리에서 빛났습니다' }[strength];
+    return {
+      title: p.role,
+      one: p.scene + ' ' + SEASON_SCENE[seasonKey] + ', ' + mood + '.',
+      gift: GROUP_GIFT[topGroup] + ' — 지금의 ' + ilju.img + ' 같은 결이 그 재능에 따뜻한 온도를 더합니다.',
+      habit: D.STRENGTH[strength].rest + ' ' + (johu ? johu.fix : ''),
+      match: ZHI_ANIMAL[ZHI.indexOf(partnerZhi)] + '띠 · ' + needKo + ' 기운이 강한 사람',
+      tags: [ilju.tag, D.SEASON_TAG[seasonKey], '#전생의기질'],
+      oneLine: ilju.img + ' — ' + seasonKo + '의 기운을 타고난 ' + ilju.k
+    };
   }
 
   /* ---------- 궁합 ---------- */

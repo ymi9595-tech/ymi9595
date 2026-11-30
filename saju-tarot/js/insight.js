@@ -14,6 +14,22 @@
   var ELHAN = { '목': '木', '화': '火', '토': '土', '금': '金', '수': '水' };
   var TG = { '비견': '비겁', '겁재': '비겁', '식신': '식상', '상관': '식상', '편재': '재성', '정재': '재성', '편관': '관성', '정관': '관성', '편인': '인성', '정인': '인성' };
   var SEASON = { '목': '봄', '화': '여름', '토': '환절기', '금': '가을', '수': '겨울' };
+  var D = global.SajuDeep || null;
+
+  /* 따뜻한 마무리 문장 — 같은 사람에게는 늘 같은 문장이 오도록 위치값으로 고른다 */
+  function hope(r, salt) {
+    if (!D || !D.HOPE || !D.HOPE.length) return '기운은 노력으로 다듬을 수 있습니다. 한 걸음씩만 가면 됩니다.';
+    var s = 0, str = (r.iljuKey || '') + (salt || '') + (r.strength ? r.strength.label : '');
+    for (var i = 0; i < str.length; i++) s = (s * 31 + str.charCodeAt(i)) % 9973;
+    return D.HOPE[s % D.HOPE.length];
+  }
+  function ganKey(r) { return SC.GAN[r.pillars[2].gan]; }
+  function zhiKey(r) { return SC.ZHI[r.pillars[2].zhi]; }
+  function deepGan(r) { return (D && D.GAN[ganKey(r)]) || null; }
+  function deepBranch(r) { return (D && D.BRANCH[zhiKey(r)]) || null; }
+  function deepGroup(r) { return (D && D.GROUP[r.topGroup]) || D.GROUP['비겁']; }
+  function deepStrength(r) { return (D && D.STRENGTH[r.strength.label]) || D.STRENGTH['중화']; }
+  function deepSeason(r, kind) { return (D && r.season) ? D.SEASON[kind][r.season.key] : ''; }
 
   function mod(n) { return ((n % 5) + 5) % 5; }
   function idx(el) { return EL.indexOf(el); }
@@ -101,7 +117,7 @@
       name: '양인살', hanja: '羊刃煞', emoji: '🗡️', tag: '칼 같은 결단 양인',
       read: '필요할 때 칼을 뽑을 줄 아는 결단의 기운입니다. 승부처에서 강하고, 남이 못 하는 일을 밀고 나가는 힘이 있습니다.',
       tip: '날을 세우면 관계가 먼저 베입니다. 결단은 하되 말은 부드럽게 — 그 균형이 성패를 가릅니다.',
-      miss: '양인이 없어 부드럽게 조율하는 쪽입니다. 다만 잘라야 할 때 미루면 손해가 커져요.'
+      miss: '양인이 없어 부드럽게 조율하는 쪽입니다. 다만 잘라야 할 때 한 박자 늦으면 아까운 기회가 지나가니, 작은 결단부터 연습하면 충분합니다.'
     },
     goegang: {
       name: '괴강살', hanja: '魁罡煞', emoji: '🐯', tag: '범 같은 카리스마 괴강',
@@ -128,52 +144,64 @@
     });
   }
 
+  var POS_KEY = ['year', 'month', 'day', 'hour'];
+
   function shinsal(r) {
     var b = branchesOf(r);
     var dayGanHan = SC.GAN[r.pillars[2].gan];
     var dayPillar = SC.GAN[r.pillars[2].gan] + SC.ZHI[r.pillars[2].zhi];
     var active = [], quiet = [];
 
-    function push(list, key, ev) {
+    function posReads(key, idxs) {
+      var tbl = D.SAL_POS[key] || {};
+      return idxs.map(function (i) { return tbl[POS_KEY[i]] || ''; }).filter(function (x) { return !!x; });
+    }
+    function push(list, key, hits) {
       var info = SAL_INFO[key];
-      list.push({ key: key, name: info.name, hanja: info.hanja, emoji: info.emoji, tag: info.tag, read: info.read, tip: info.tip, miss: info.miss, evidence: ev });
+      var idxs = hits.map(function (h) { return h.i; });
+      list.push({ key: key, name: info.name, hanja: info.hanja, emoji: info.emoji, tag: info.tag,
+        read: info.read, tip: info.tip, miss: info.miss,
+        evidence: hits.map(function (h) { return h.ev; }).join(' / '),
+        posLabels: hits.map(function (h) { return h.lb + '지'; }),
+        posReads: posReads(key, idxs) });
     }
 
     /* 지지 삼합 기준 — 년지·일지에서 출발 */
     [['dohwa', DOHWA], ['yeokma', YEOKMA], ['hwagae', HWAGAE]].forEach(function (pair) {
-      var key = pair[0], map = pair[1], ev = null;
+      var key = pair[0], map = pair[1], hits = [];
       [0, 2].forEach(function (baseIdx) {
-        if (ev) return;
         var base = b[baseIdx];
         if (!base.ch) return;
         var target = map[G3[base.ch]];
         b.forEach(function (cur, i) {
-          if (ev || !cur.ch) return;
-          if (cur.ch === target && i !== baseIdx) ev = base.lb + '지 ' + base.ch + ' 기준 ' + target + ' → ' + cur.lb + '지에 자리';
+          if (!cur.ch || i === baseIdx) return;
+          if (cur.ch === target && !hits.some(function (h) { return h.i === i; })) {
+            hits.push({ i: i, lb: cur.lb, ev: base.lb + '지 ' + base.ch + ' 기준 ' + target + ' → ' + cur.lb + '지에 자리' });
+          }
         });
       });
-      if (ev) push(active, key, ev); else push(quiet, key, '');
+      if (hits.length) push(active, key, hits); else push(quiet, key, []);
     });
 
     /* 일간 기준 */
     [['cheoneul', CHEONEUL], ['munchang', MUNCHANG], ['hongyeom', HONGYEOM], ['geumyeo', GEUMYEO], ['yangin', YANGIN]].forEach(function (pair) {
       var key = pair[0], tbl = pair[1];
       var targets = tbl[dayGanHan];
-      if (!targets) { push(quiet, key, ''); return; }
+      if (!targets) { push(quiet, key, []); return; }
       if (typeof targets === 'string') targets = [targets];
-      var ev = null;
-      b.forEach(function (cur) {
-        if (ev || !cur.ch) return;
-        if (targets.indexOf(cur.ch) >= 0) ev = '일간 ' + dayGanHan + ' 기준 ' + targets.join('·') + ' → ' + cur.lb + '지에 자리';
+      var hits = [];
+      b.forEach(function (cur, i) {
+        if (!cur.ch) return;
+        if (targets.indexOf(cur.ch) >= 0) hits.push({ i: i, lb: cur.lb, ev: '일간 ' + dayGanHan + ' 기준 ' + targets.join('·') + ' → ' + cur.lb + '지에 자리' });
       });
-      if (ev) push(active, key, ev); else push(quiet, key, '');
+      if (hits.length) push(active, key, hits); else push(quiet, key, []);
     });
 
     /* 일주 기준 */
-    if (GOEGANG.indexOf(dayPillar) >= 0) push(active, 'goegang', '일주 ' + dayPillar);
-    else push(quiet, 'goegang', '');
-    if (BAEKHO.indexOf(dayPillar) >= 0) push(active, 'baekho', '일주 ' + dayPillar);
-    else push(quiet, 'baekho', '');
+    if (GOEGANG.indexOf(dayPillar) >= 0) push(active, 'goegang', [{ i: 2, lb: '일', ev: '일주 ' + dayPillar }]);
+    else push(quiet, 'goegang', []);
+    if (BAEKHO.indexOf(dayPillar) >= 0) push(active, 'baekho', [{ i: 2, lb: '일', ev: '일주 ' + dayPillar }]);
+    else push(quiet, 'baekho', []);
 
     /* 표시 순서 고정 */
     var ORDER = ['dohwa', 'yeokma', 'hwagae', 'hongyeom', 'cheoneul', 'munchang', 'geumyeo', 'yangin', 'goegang', 'baekho'];
@@ -195,27 +223,27 @@
     '재성': {
       good: '돈이 도는 달 — 정산·판매·계약·협상에 손대면 실제 수익이 붙습니다.',
       ok: '수입과 지출이 같이 움직이는 달 — 장부를 한 번 정리하세요.',
-      care: '돈이 새기 쉬운 달 — 큰 지출·보증·충동구매를 미루세요.'
+      care: '돈이 새기 쉬운 달 — 큰 지출만 하루 미루면 충분히 막을 수 있습니다. 그 하루가 한 달의 여유를 만들어 줍니다.'
     },
     '관성': {
       good: '직장·문서의 달 — 지원·승진·계약서 검토에 유리합니다.',
       ok: '해야 할 일이 정리되는 달 — 미뤄 둔 서류를 처리하세요.',
-      care: '압박이 큰 달 — 무리한 약속과 윗사람과의 정면충돌을 피하세요.'
+      care: '압박이 큰 달 — 무리한 약속만 줄이면 됩니다. 윗사람에게는 정면보다 한 발 물러 말하면 오히려 신뢰가 쌓입니다.'
     },
     '인성': {
       good: '배움·문서의 달 — 자격·공부·집 정리에 좋습니다.',
       ok: '머리를 쓰는 일이 풀리는 달 — 계획을 세우고 정리하세요.',
-      care: '생각만 많아지는 달 — 정보만 모으고 결정을 미루지 마세요.'
+      care: '생각이 많아지는 달 — 작은 결정 하나를 오늘 정해 보세요. 그것만으로도 충분히 흐름이 풀립니다.'
     },
     '식상': {
       good: '표현의 달 — 홍보·발표·콘텐츠를 내놓으면 반응이 옵니다.',
       ok: '말과 결과물이 필요한 달 — 하나만 끝내도 성과입니다.',
-      care: '말이 앞서기 쉬운 달 — 구설과 즉흥 발언을 조심하세요.'
+      care: '말이 앞서기 쉬운 달 — 한 번만 더 듣고 말하면 구설이 오히려 호감으로 바뀝니다.'
     },
     '비겁': {
       good: '사람의 달 — 모임·소개·동업이 기회로 이어집니다.',
       ok: '동료와 손발 맞출 일이 많은 달 — 역할을 미리 나누세요.',
-      care: '경쟁과 신경전이 생기는 달 — 돈거래·보증은 피하세요.'
+      care: '경쟁과 신경전이 생기는 달 — 돈거래만 잠시 미루면 됩니다. 역할을 나누면 오히려 든든한 동료가 됩니다.'
     }
   };
 
@@ -257,17 +285,17 @@
     var yearZhi = SC.ZHI[r.pillars[0].zhi];
     var grp = G3[yearZhi];
 
-    /* 삼재 */
+    /* 삼재 — 겁주지 않고 준비의 해로 읽는다 */
     var sam;
-    if (grp === 'D') sam = '2027년은 ' + (r.yearAnimal) + '띠의 삼재 마지막 해(날삼재)입니다. 3년의 시험이 끝나는 해라, 마무리와 정리에 집중하면 다음 9년이 편안해집니다.';
-    else if (grp === 'C') sam = r.yearAnimal + '띠는 2028년부터 삼재가 시작됩니다(들삼재 2028 → 눌삼재 2029 → 날삼재 2030). 2027년은 삼재 전의 준비 해로, 몸과 재정의 기반을 미리 다져 두면 좋습니다.';
-    else if (grp === 'A') sam = r.yearAnimal + '띠의 삼재는 2031년에 시작됩니다. 2027년은 삼재와 무관한 해입니다.';
-    else sam = r.yearAnimal + '띠의 삼재는 2022~2024년에 이미 지나갔습니다. 2027년은 그 반동으로 힘이 올라오는 해입니다.';
+    if (grp === 'D') sam = '2027년은 ' + r.yearAnimal + '띠의 삼재 마지막 해(날삼재)입니다. 3년의 흐름이 마무리되는 해라 정리와 마무리에 힘을 주면, 다음 9년이 한결 가벼워집니다. 정리는 곧 새 출발의 준비입니다.';
+    else if (grp === 'C') sam = r.yearAnimal + '띠는 2028년부터 삼재가 시작됩니다(2028 → 2029 → 2030). 2027년은 그 전의 준비 해로, 몸과 재정의 기반을 미리 다져 두면 삼재도 충분히 편안하게 지나갑니다.';
+    else if (grp === 'A') sam = r.yearAnimal + '띠의 삼재는 2031년에 시작됩니다. 2027년은 삼재와 무관한 해이라 마음 놓고 새 일을 펼쳐도 좋습니다.';
+    else sam = r.yearAnimal + '띠의 삼재는 2022~2024년에 이미 지나갔습니다. 그 경험으로 단단해진 힘이 2027년에 결실로 돌아옵니다.';
 
     /* 아홉수 */
     var nine = null;
     if (ageSe % 10 === 9 || ageMan % 10 === 9) {
-      nine = '2027년은 아홉수(세는나이 ' + ageSe + '세)입니다. 크게 벌이기보다 새는 곳을 막는 해로 쓰면, 오히려 다음 10년의 발판이 됩니다.';
+      nine = '2027년은 아홉수(세는나이 ' + ageSe + '세)입니다. 크게 벌이기보다 새는 곳을 막는 해로 쓰면, 다음 10년의 발판이 됩니다. 아홉수는 원래 몸과 지출을 한 번 돌아보라는 친절한 신호입니다.';
     } else {
       var nextAge = ageSe; while (nextAge % 10 !== 9) nextAge++;
       nine = '2027년은 아홉수가 아닙니다(세는나이 ' + ageSe + '세). 다음 아홉수는 ' + (2027 + (nextAge - ageSe)) + '년입니다.';
@@ -281,7 +309,7 @@
     });
     var dw;
     if (turn) {
-      dw = '2027년은 ' + turn.ageFrom + '세 ' + turn.gan + turn.zhi + '(' + turn.ganKo + turn.zhiKo + ') 대운으로 넘어가는 전환기입니다. 사람·일·사는 곳이 한 번 정리될 수 있으니, 새 판에 올라탈 준비를 하세요.';
+      dw = '2027년은 ' + turn.ageFrom + '세 ' + turn.gan + turn.zhi + '(' + turn.ganKo + turn.zhiKo + ') 대운으로 넘어가는 전환기입니다. 사람·일·사는 곳이 한 번 정리될 수 있는데, 이는 더 좋은 판에 올라타기 위한 자연스러운 정리입니다.';
     } else if (cur) {
       var next = null;
       r.daewoon.list.forEach(function (d2) { if (!next && d2.ageFrom > ageSe) next = d2; });
@@ -294,6 +322,9 @@
     badges.push({ cls: 'badge', txt: '삼재 · ' + (grp === 'D' ? '날삼재(마지막 해)' : grp === 'C' ? '삼재 전 준비 해' : '해당 없음') });
     badges.push({ cls: 'badge', txt: '아홉수 · ' + ((ageSe % 10 === 9 || ageMan % 10 === 9) ? '해당' : '해당 없음') });
     badges.push({ cls: 'badge gold', txt: '대운 · ' + r.daewoon.dir + ' ' + r.daewoon.startAge + '세 시작' });
+    if (r.johu) {
+      badges.push({ cls: 'badge', txt: '2027 보충 · ' + r.johu.need + ' 기운' });
+    }
     return { badges: badges, notes: [sam, nine, dw], ageSe: ageSe };
   }
 
@@ -377,18 +408,25 @@
     return { key: 'none', text: '재성이 얇은 사주입니다. 돈 자체보다 ‘잘하는 것’이 먼저 커져야 돈이 따라오는 구조예요. 전문성·명성·콘텐츠의 값을 올리면 단가가 올라가고, 그때 재물이 자연스럽게 붙습니다.' };
   }
 
+  /* 일주(日柱) · 십성 · 강약 · 계절 · 일지 동물을 모두 겹쳐 만드는 재물/직업/연애 문장 */
   function wealth(r) {
     var mm = moneyMode(r);
+    var g = deepGan(r) || D.GAN['甲'];
+    var br = deepBranch(r) || D.BRANCH['子'];
+    var grp = deepGroup(r);
+    var st = deepStrength(r);
+    var ys = yongsin(r);
     var moneyEl = EL[mod(idx(r.dayEl) + 2)];
-    var jobs = JOB_BY_EL[r.dayEl].slice(0, 3);
-    var topGroup = r.godEntries[0].group;
     return {
       mode: mm.text, modeKey: mm.key, moneyEl: moneyEl,
-      moneyStyle: MONEY_BY_EL[r.dayEl],
-      jobs: jobs, jobNote: JOB_BY_GROUP[topGroup],
-      loveStyle: LOVE_BY_EL[r.dayEl],
-      partner: PARTNER[yongsin(r).el],
-      health: HEALTH_BY_EL[r.minEl.key]
+      moneyLines: [mm.text, g.money, grp.money, st.money, deepSeason(r, 'money'), br.money],
+      jobs: g.jobs.slice(0, 4),
+      jobLines: [g.job, grp.job, deepSeason(r, 'job'), st.job],
+      loveLines: [g.love, grp.love, st.love, deepSeason(r, 'love'), br.love],
+      partner: g.partner,
+      partnerNote: '오행으로는 ' + josa(ys.el, '이', '가') + ' 강한 사람, 조후로는 ' + (r.johu ? r.johu.need : ys.el) + ' 기운을 가진 사람이 결에 있으면 마음이 편안합니다.',
+      healthLines: [g.health, br.body, grp.health],
+      talent: g.talent
     };
   }
 
@@ -413,14 +451,32 @@
      ====================================================================== */
   function secWealth(r) {
     var w = wealth(r);
-    var body = '<div class="prose"><p><b style="color:var(--gold-2)">돈이 모이는 방식</b> ' + w.mode + '</p>' +
-      '<p><b style="color:var(--gold-2)">' + r.dayEl + ' 기운의 재물 그릇</b> ' + w.moneyStyle + '</p>' +
-      '<p><b style="color:var(--gold-2)">딱 맞는 일의 결</b> ' + JOB_SENTENCE[r.dayEl] + ' ' + w.jobNote + '</p></div>' +
+    var body =
+      '<div class="prose">' +
+      '<p><b style="color:var(--gold-2)">' + r.iljuKey + '일주 · ' + (r.ilju ? r.ilju.img : '') + '</b> ' + (r.ilju ? r.ilju.trait : '') + '</p>' +
+      '<p><b style="color:var(--gold-2)">돈이 모이는 방식</b> ' + w.moneyLines[0] + '</p>' +
+      '<p><b style="color:var(--gold-2)">' + ganKey(r) + '일간의 재물 그릇</b> ' + w.moneyLines[1] + '</p>' +
+      '<p><b style="color:var(--gold-2)">' + r.topGroup + ' 중심의 돈 구조</b> ' + w.moneyLines[2] + '</p>' +
+      '<p><b style="color:var(--gold-2)">' + r.strength.label + ' 사주의 벌이·쓰임</b> ' + w.moneyLines[3] + '</p>' +
+      '<p><b style="color:var(--gold-2)">' + r.season.ko + ' 태생의 계절 결</b> ' + w.moneyLines[4] + '</p>' +
+      '<p><b style="color:var(--gold-2)">' + r.pillars[2].zhiKo + '(' + SC.ZHI[r.pillars[2].zhi] + ') 일지 — ' + SC.ZHI_ANIMAL[r.pillars[2].zhi] + '의 습관</b> ' + w.moneyLines[5] + '</p>' +
+      '</div>' +
+      '<div class="divider"></div>' +
+      '<div class="prose">' +
+      '<p><b style="color:var(--gold-2)">딱 맞는 일의 결</b> ' + w.jobLines[0] + '</p>' +
+      '<p>' + w.jobLines[1] + ' ' + w.jobLines[2] + '</p>' +
+      '<p class="note">' + w.jobLines[3] + '</p>' +
+      '</div>' +
       '<div class="kw mt8">' + w.jobs.map(function (j) { return '<span>' + j + '</span>'; }).join('') + '</div>' +
       '<div class="divider"></div>' +
-      '<div class="prose"><p><b style="color:var(--gold-2)">연애할 때의 나</b> ' + w.loveStyle + '</p>' +
-      '<p><b style="color:var(--gold-2)">잘 맞는 파트너</b> ' + w.partner + '. 내게 부족한 기운을 가진 사람일수록 오래 편안합니다.</p></div>';
-    return { num: '05', title: '재물운 · 직업 적성 · 연애 스타일', tagline: '일간 · 십성 · 오행 연동', body: body };
+      '<div class="prose">' +
+      '<p><b style="color:var(--gold-2)">연애할 때의 나</b> ' + w.loveLines[0] + '</p>' +
+      '<p>' + w.loveLines[1] + ' ' + w.loveLines[2] + '</p>' +
+      '<p>' + w.loveLines[3] + ' ' + w.loveLines[4] + '</p>' +
+      '<p><b style="color:var(--gold-2)">잘 맞는 파트너</b> ' + w.partner + '. ' + w.partnerNote + '</p>' +
+      '<p class="note">※ ' + hope(r, 'wealth') + '</p>' +
+      '</div>';
+    return { num: '05', title: '재물운 · 직업 적성 · 연애 스타일', tagline: '일주 60 × 십성 5 × 강약 3 × 계절 4 × 일지 12 겹쳐 풀기', body: body };
   }
 
   function secShinsal(r) {
@@ -431,25 +487,30 @@
         return '<article class="sal"><div class="ic">' + x.emoji + ' <b>' + x.name + '</b> <span class="dim" style="font-size:11px">' + x.hanja + '</span></div>' +
           '<div class="tg">' + x.tag + '</div>' +
           '<p>' + x.read + '</p>' +
+          x.posReads.map(function (p, i) {
+            return '<p class="note" style="margin-top:6px"><b style="color:var(--gold-2);font-weight:400">' + x.posLabels[i] + ' 자리 —</b> ' + p + '</p>';
+          }).join('') +
           '<div class="tip">💡 ' + x.tip + '</div>' +
           '<div class="note" style="margin-top:6px">' + x.evidence + '</div></article>';
       }).join('') + '</div>';
     } else {
-      body += '<p class="note">이 사주에는 큰 신살이 많지 않아, 화려한 기복보다는 꾸준함으로 쌓는 흐름이 강합니다.</p>';
+      body += '<p class="note">이 사주에는 큰 신살이 많지 않아, 화려한 기복보다는 꾸준함으로 쌓는 흐름이 강합니다. 그 자체가 오래 가는 복입니다.</p>';
     }
     if (s.quiet.length) {
-      body += '<div class="divider"></div><p class="note" style="margin-bottom:8px">없는 기운도 성격의 일부입니다 — 가볍게 읽어 보세요.</p>' +
+      body += '<div class="divider"></div><p class="note" style="margin-bottom:8px">없는 기운도 성격의 일부입니다 — 가볍게 읽어 보세요. 없는 것은 채워 가면 되는 것이고, 그만큼 다른 복이 이미 있습니다.</p>' +
         '<div class="sal-grid">' + s.quiet.map(function (x) {
           return '<article class="sal miss"><div class="ic">' + x.emoji + ' <b>' + x.name + '</b> <span class="dim" style="font-size:11px">없음</span></div>' +
             '<p>' + x.miss + '</p></article>';
         }).join('') + '</div>';
     }
-    return { num: '06', title: '내 사주 특수 기운(신살) & 캐릭터', tagline: '12지지 · 일간 기준 판별', body: body };
+    body += '<p class="note mt14">화려한 기운도 평범한 기운도, 살피고 다듬으면 모두 내 것이 됩니다. ' + hope(r, 'sal') + '</p>';
+    return { num: '06', title: '내 사주 특수 기운(신살) & 캐릭터', tagline: '12지지 · 일간 기준 · 년/월/일/시 자리별 해석', body: body };
   }
 
   function secYear(r) {
     var mon = monthly(r), yc = yearCheck(r);
     var body = '<div class="prose"><p><b style="color:var(--gold-2)">2027 정미(丁未)년</b> ' + esc(C.YEAR_2027[r.dayGanHan]) + '</p>' +
+      '<p><b style="color:var(--gold-2)">' + r.iljuKey + '일주 · ' + r.season.ko + ' 태생이 보는 2027년</b> ' + r.ilju.k + '의 결로는 ' + (r.johu ? r.johu.fix : '') + '</p>' +
       '<p class="note">2027년 세운은 입춘(2/4)부터 적용됩니다. 1월은 아직 2026 병오년의 기운입니다.</p></div>' +
       '<div class="badges mt8">' + yc.badges.map(function (b) { return '<span class="' + b.cls + '">' + b.txt + '</span>'; }).join('') + '</div>' +
       '<div class="months mt14">' + mon.list.map(function (x) {
@@ -467,19 +528,33 @@
         return '<div class="md-row"><span>' + x.m + '월 · ' + x.gz + '</span><span>' + x.act + '</span></div>';
       }).join('') + '</div>' +
       '<div class="divider"></div>' +
-      '<div class="prose">' + yc.notes.map(function (n) { return '<p class="note">• ' + n + '</p>'; }).join('') + '</div>';
+      '<div class="prose">' + yc.notes.map(function (n) { return '<p class="note">• ' + n + '</p>'; }).join('') +
+      '<p class="note mt14">어느 달이든 내가 어떻게 쓰느냐에 달려 있습니다. 조심할 달은 쉬어 가고, 열리는 달은 한 걸음 더 나가면 충분합니다. ' + hope(r, 'year') + '</p></div>';
     return { num: '07', title: '2027년 신년운세 & 월별 흐름', tagline: '일간 · 일지 · 대운 연동', body: body };
   }
 
   function secGaewoon(r) {
     var ys = yongsin(r);
-    var body = gwCard(ys.el, '용신 · ' + r.strength.label + ' 사주라 ' + ys.dir + ' 기운이 필요해요') +
-      '<p class="note mt14">' + r.strength.label + ' 사주는 ' + ys.dir + ' 쪽으로 기울일 때 마음이 편해집니다. ' + r.minEl.key + ' 기운이 ' + r.minEl.pct + '%로 가장 얇아, ' + ELHAN[r.minEl.key] + ' 기운을 채우는 습관이 특히 중요합니다.</p>';
-    if (ys.el !== r.minEl.key) {
+    var g = deepGan(r), br = deepBranch(r), grp = deepGroup(r);
+    var needEl = r.johu ? r.johu.need : ys.el;
+    var body = gwCard(ys.el, '균형 용신 · ' + r.strength.label + ' 사주라 ' + ys.dir + ' 기운이 필요해요') +
+      '<p class="note mt14">' + r.strength.label + ' 사주는 ' + ys.dir + ' 쪽으로 기울일 때 마음이 편해집니다. ' + josa(r.minEl.key, '이', '가') + ' ' + r.minEl.pct + '%로 가장 얇아 ' + ELHAN[r.minEl.key] + ' 기운을 채우는 습관이 특히 도움이 됩니다.</p>';
+    if (r.johu) {
+      if (needEl !== ys.el) {
+        body += '<div class="divider"></div>' + gwCard(needEl, '조후 보완 · ' + r.season.ko + '에 태어난 ' + ganKey(r) + '에게 필요한 기운');
+      }
+      body += '<div class="' + (needEl !== ys.el ? 'prose mt14' : 'prose mt14') + '"><p><b style="color:var(--gold-2)">조후 · ' + r.johu.title + '</b> ' + r.johu.use + '</p>' +
+        '<p>' + r.johu.fix + '</p>' +
+        (needEl === ys.el ? '<p class="note">용신과 조후가 같은 ' + needEl + ' 기운으로 모였습니다. 한 방향으로 힘을 모으면 효과가 더 또렷합니다.</p>' : '') + '</div>';
+    }
+    if (ys.el !== r.minEl.key && ys.el !== needEl) {
       body += '<div class="divider"></div>' + gwCard(r.minEl.key, '부족한 오행 · ' + r.minEl.pct + '%로 가장 얇아요');
     }
-    body += '<div class="divider"></div><div class="prose"><p class="note">이번 주 미션 · ' + GAEWOON[ys.el].color + ' 소품 하나를 몸에 지니고, ' + GAEWOON[ys.el].food.split('·')[0] + ' 같은 음식을 한 번 먹어 보세요. 작은 반복이 기운을 바꿉니다.</p></div>';
-    return { num: '09', title: '부족한 오행을 채우는 맞춤 개운법', tagline: '용신 · 오행 기반', body: body };
+    body += '<div class="divider"></div><div class="prose">' +
+      '<p><b style="color:var(--gold-2)">일주 ' + r.iljuKey + ' 맞춤 미션</b> ' + (g ? g.mission : '') + '</p>' +
+      '<p><b style="color:var(--gold-2)">일지 ' + r.pillars[2].zhiKo + '(' + SC.ZHI[r.pillars[2].zhi] + ')의 행운 습관</b> ' + (br ? br.luck : '') + '</p>' +
+      '<p class="note">이번 주 미션 · ' + GAEWOON[ys.el].color + ' 소품 하나를 몸에 지니고, ' + GAEWOON[ys.el].food.split('·')[0] + ' 같은 음식을 한 번 먹어 보세요. ' + hope(r, 'gaewoon') + '</p></div>';
+    return { num: '09', title: '부족한 오행을 채우는 맞춤 개운법', tagline: '일주 · 조후 · 용신 · 일지 종합', body: body };
   }
 
   function secHealth(r, sal) {
@@ -508,21 +583,27 @@
     var existeMun = sal && has(sal, 'munchang');
 
     var body = '<div class="two-col">' +
-      '<div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif);font-size:15px">' + josa(r.minEl.key, '이', '가') + ' 얇아 약해지기 쉬운 곳</h4>' +
+      '<div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif);font-size:15px">' + josa(r.minEl.key, '이', '가') + ' 얇아 조금 더 챙길 곳</h4>' +
       '<p><b style="color:var(--ivory)">' + minH.part + '</b><br>' + minH.tip + '</p>' +
       '<p class="note">보충 음식 · ' + minH.food + ' / 계절로는 ' + SEASON[r.minEl.key] + '에 특히 챙기세요.</p></div>' +
-      '<div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif);font-size:15px">' + josa(r.maxEl.key, '이', '가') + ' 넘쳐 과열되기 쉬운 곳</h4>' +
+      '<div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif);font-size:15px">' + josa(r.maxEl.key, '이', '가') + ' 넘쳐 살짝 식혀 줄 곳</h4>' +
       '<p><b style="color:var(--ivory)">' + maxH.part + '</b><br>' + maxH.tip + '</p>' +
-      '<p class="note">' + r.maxEl.key + ' 기운이 ' + r.maxEl.pct + '%로 가장 강합니다. ' + SEASON[r.maxEl.key] + '에 특히 조심하세요.</p></div>' +
+      '<p class="note">' + r.maxEl.key + ' 기운이 ' + r.maxEl.pct + '%로 가장 강합니다. ' + SEASON[r.maxEl.key] + '에 조금만 더 챙기면 충분히 균형을 찾습니다.</p></div>' +
       '</div>' +
       '<div class="divider"></div>' +
       '<div class="prose">' +
-      '<p><b style="color:var(--gold-2)">나를 도와주는 귀인 띠</b> ' + (animals.length ? animals.join(' · ') + ' — 천을귀인의 자리입니다. 이 띠의 사람은 큰일 앞에서 결정적인 도움을 줍니다.' : '천을귀인의 자리가 사주 안에 뚜렷하지 않습니다. 대신 내가 먼저 손을 내밀 때 귀인이 나타나는 사주예요.') +
+      '<p><b style="color:var(--gold-2)">' + r.iljuKey + '일주가 챙길 몸</b> ' + (deepGan(r) ? deepGan(r).health : minH.tip) + '</p>' +
+      '<p><b style="color:var(--gold-2)">일지 ' + r.pillars[2].zhiKo + '(' + SC.ZHI[r.pillars[2].zhi] + ')의 신호</b> ' + (deepBranch(r) ? deepBranch(r).body : '') + '</p>' +
+      '<p><b style="color:var(--gold-2)">' + r.topGroup + ' 중심 사주의 회복법</b> ' + deepGroup(r).health + '</p>' +
+      '</div>' +
+      '<div class="divider"></div>' +
+      '<div class="prose">' +
+      '<p><b style="color:var(--gold-2)">나를 도와주는 귀인 띠</b> ' + (animals.length ? animals.join(' · ') + ' — 천을귀인의 자리입니다. 이 띠의 사람은 큰일 앞에서 결정적인 도움을 줍니다.' : '천을귀인의 자리가 사주 안에 뚜렷하지 않지만, 내가 먼저 손을 내밀 때 귀인이 나타나는 사주입니다.') +
       (munAnimal ? ' 문창귀인은 ' + munAnimal + ' — 배움과 문서의 길을 열어 주는 사람입니다.' : '') + '</p>' +
-      '<p><b style="color:var(--gold-2)">조심할 관계 패턴</b> ' + chungA + '와는 말이 엇갈리기 쉽고(충), ' + wonA + '와는 애증이 오가기 쉽습니다(원진). 다만 미리 알면 조율할 수 있으니, 이 띠의 사람과는 확인과 설명을 자주 하세요.</p>' +
-      '<p class="note">귀인은 찾아가야 오는 게 아니라, 내가 먼저 도움을 청할 때 나타납니다. ' + HELP_SPOT[r.godEntries[0].group] + '</p>' +
+      '<p><b style="color:var(--gold-2)">함께하면 편한 관계</b> ' + chungA + '와는 말이 잠시 엇갈릴 수 있어 확인과 설명을 자주 하면 충분합니다. ' + wonA + '와는 애증이 오가지만, 서운함을 그때그때 말하면 오히려 깊은 인연이 됩니다.</p>' +
+      '<p class="note">귀인은 찾아가야 오는 게 아니라 내가 먼저 도움을 청할 때 나타납니다. ' + deepGroup(r).helper + ' ' + hope(r, 'health') + '</p>' +
       '</div>';
-    return { num: '10', title: '오행별 건강 주의점 & 귀인 띠', tagline: '부족·과다 오행 · 신살 연동', body: body };
+    return { num: '10', title: '오행별 건강 주의점 & 귀인 띠', tagline: '일주 · 일지 · 십성 · 오행 연동', body: body };
   }
 
   /* ======================================================================
@@ -577,6 +658,40 @@
       .map(function (x) { return x.m; }).sort(function (a, b) { return a - b; });
   }
 
+  var CONTRACT_TIP = {
+    '목': '면적과 구조, 앞으로의 확장 가능성',
+    '화': '채광과 전기 용량, 환기',
+    '토': '누수와 벽·바닥 상태, 주변 공사 계획',
+    '금': '금액과 등기, 특약의 정확성',
+    '수': '배수와 방음, 주변 환경'
+  };
+
+  var Q_SIG = {
+    money: { f: 'trait', tail: '재물은 이 결이 가장 잘 쓰일 때 자연스럽게 따라옵니다.' },
+    job: { f: 'work', tail: '이 결에 맞는 자리가 곧 실력이 인정받는 자리입니다.' },
+    love: { f: 'love', tail: '이 결을 알면 상대에게 무엇을 말해야 하는지도 보입니다.' },
+    meet: { f: 'love', tail: '새 인연도 결국 이 결을 알아봐 주는 사람에게 이어집니다.' },
+    home: { f: 'trait', tail: '자리를 정하는 일은 이 결이 편안해지는 쪽으로 고르면 됩니다.' },
+    helper: { f: 'work', tail: '귀인도 이 결을 알아보는 사람으로 만나게 됩니다.' },
+    tired: { f: 'trait', tail: '지칠 때는 이 결이 잠시 얇아진 것이니, 결을 되돌리는 작은 습관이 회복의 시작입니다.' },
+    talent: { f: 'work', tail: '이미 가진 결이 곧 재능의 뿌리입니다.' },
+    health: { f: 'trait', tail: '몸이 보내는 신호도 이 결의 리듬을 따릅니다.' },
+    study: { f: 'work', tail: '배움도 이 결에 맞는 방식으로 하면 훨씬 빨라집니다.' }
+  };
+
+  function sigLine(r, qKey, kind) {
+    var F = Q_SIG[qKey] || Q_SIG.money;
+    var il = r.ilju || { img: '', k: '', trait: '', work: '', love: '' };
+    var ys = yongsin(r);
+    var needEl = r.johu ? r.johu.need : ys.el;
+    if (kind === 'ilju') {
+      return '사주 근거 하나 — 일주 ' + r.iljuKey + '(' + il.img + ', ' + il.k + ')입니다. ' + (il[F.f] || il.trait) + ' ' + F.tail;
+    }
+    return '사주 근거 둘 — ' + r.season.ko + '에 태어난 ' + ganKey(r) + '이라 ' + (r.johu ? r.johu.use : '') +
+      ' 가장 강한 십성은 ' + r.topGroup + ', 가장 얇은 오행은 ' + josa(r.minEl.key, '이', '가') + ' ' + r.minEl.pct + '%입니다. ' +
+      deepGroup(r).talent + '을 살리면서 ' + r.minEl.key + ' 기운을 채우면 막힘이 풀리고, 조후의 ' + needEl + ' 기운(용신은 ' + ys.el + ')을 곁들이면 훨씬 편안해집니다.';
+  }
+
   function answer(qKey, r, sit) {
     sit = sit || {};
     var mon = monthly(r), s = shinsal(r), w = wealth(r), ys = yongsin(r);
@@ -593,6 +708,9 @@
       var fl = SIT_FOCUS.filter(function (f) { return f[0] === sit.focus; })[0];
       if (fl) out.paras.push('지금은 ' + josa(fl[1], '이', '가') + ' 가장 신경 쓰인다고 하셨으니, 그쪽에 답을 맞춰 읽었습니다.');
     }
+
+    out.paras.push(sigLine(r, qKey, 'ilju'));
+    out.paras.push(sigLine(r, qKey, 'balance'));
 
     switch (qKey) {
       case 'money': {
@@ -623,7 +741,8 @@
       case 'love': {
         var lm = byRel(mon, ['yukhap', 'samhap'], 3);
         if (!lm.length) lm = bestM.slice(0, 2);
-        out.paras.push(w.loveStyle);
+        out.paras.push(w.loveLines[0] + ' ' + w.loveLines[1]);
+        out.paras.push(w.loveLines[3] + ' ' + w.loveLines[4]);
         var marr = r.input.gender === 'f' ? '관성' : '재성';
         out.paras.push((r.input.gender === 'f' ? '여성 사주에서는 관성(官星)이 인연의 자리입니다. ' : '남성 사주에서는 재성(財星)이 인연의 자리입니다. ') +
           marr + '이 ' + (gs[marr] || 0) + '개 — ' + (gs[marr] >= 2 ? '인연이 들어오면 관계가 비교적 빨리 정해지는 편입니다. 다만 상대에게 맞추느라 나를 잃지 마세요.' : '관계의 형태를 내가 정하는 편입니다. 자유로운 사이에서 오래 갑니다.'));
@@ -642,7 +761,7 @@
         var mm = byRel(mon, ['yukhap', 'samhap'], 2);
         if (!mm.length) mm = bestM.slice(0, 2);
         out.paras.push('재회든 새 인연이든, 2027년의 문은 ' + fw(mm) + '에 열립니다. 이 달에 연락·만남이 닿으면 훨씬 자연스럽게 이어집니다.');
-        out.paras.push('전 연인과의 재회는 카드보다 ‘내가 달라졌는지’로 판별됩니다. 같은 자리로 돌아가면 같은 곳에서 멈춥니다. 다시 만나기 전에 내가 바뀐 점을 한 줄로 말할 수 있어야 해요.');
+        out.paras.push('재회는 카드보다 ‘내가 달라졌는지’로 판별됩니다. 같은 자리로 돌아가면 같은 곳에서 멈춥니다. ' + r.iljuKey + '일주인 당신은 ' + (r.ilju ? r.ilju.love : '') + ' 달라진 점을 한 줄로 말할 수 있을 때 만나는 것이 가장 좋습니다.');
         out.paras.push((has(s, 'dohwa') || has(s, 'hongyeom') ? '매력의 기운이 있어 새 인연은 생각보다 빨리 들어옵니다. ' : '매력이 천천히 드러나는 사주라, 새 인연은 아는 사람의 소개로 들어오는 쪽이 더 잘 맞습니다. ') +
           '기다리는 동안 ' + GAEWOON[ys.el].color + ' 소품을 챙기고 ' + GAEWOON[ys.el].hobby.split('·')[0] + '을 시작해 보세요. 기운이 먼저 움직이면 사람이 따라옵니다.');
         if (sit.love === 'ssam' || sit.love === 'dating') out.paras.push('지금 곁에 있는 사람이 있다면, 이 질문의 답은 ‘새 인연’이 아니라 ‘지금 관계를 어떻게 할지’입니다. ' + fw(mm) + '에 한 번 진짜 대화를 해 보세요.');
@@ -652,11 +771,13 @@
       case 'home': {
         var hm = byGod(mon, '인성', 2).concat(byGod(mon, '재성', 1)).filter(function (m, i, a) { return a.indexOf(m) === i; }).slice(0, 3);
         if (!hm.length) hm = bestM.slice(0, 2);
-        out.paras.push('2027 정미년의 未는 土 — 집·땅·자리를 뜻하는 기운입니다. 그래서 2027년은 이사·계약·등기처럼 ‘자리를 정하는 일’이 비교적 잘 풀리는 해예요.');
+        out.paras.push('2027 정미년의 未는 土 — 집·땅·자리를 뜻하는 기운입니다. 그래서 2027년은 이사·계약·등기처럼 ‘자리를 정하는 일’이 비교적 잘 풀리는 해입니다. ' +
+          (r.johu ? '특히 ' + r.season.ko + '에 태어난 ' + ganKey(r) + '에게는 ' + r.johu.need + ' 기운을 곁들일 때 계약이 한결 편안해집니다.' : ''));
         out.paras.push('내 사주에서 문서·계약을 뜻하는 인성은 ' + (gs['인성'] || 0) + '개입니다. ' + (gs['인성'] >= 2.5 ? '문서의 복이 있는 사주라 계약서를 꼼꼼히 읽는 것만으로 손해를 크게 줄입니다.' : '문서의 기운이 얇아 구두 약속에 의지하기 쉬운 사주입니다. 반드시 서면으로 남기세요.'));
         out.paras.push('계약·이사에 좋은 달은 ' + fw(hm) + '입니다. ' + fw(careM) + '에는 계약금을 걸지 말고 조건만 비교하세요.');
         if (has(s, 'yeokma')) out.paras.push('역마살이 있어 이사·이전이 오히려 운을 여는 사주입니다. 같은 동네보다 조금 멀어지는 쪽이 기회가 큽니다.');
-        out.paras.push('체크리스트 — 특약사항(수리·원상복구), 등기부등본 갑구, 보증금 반환 조건, 관리비 항목. 이 네 가지를 확인하고 도장을 찍으세요.');
+        out.paras.push('체크리스트 — 특약사항(수리·원상복구), 등기부등본 갑구, 보증금 반환 조건, 관리비 항목. 이 네 가지를 확인하고 도장을 찍으세요. ' +
+          (CONTRACT_TIP[r.dayEl] ? '이 사주는 특히 ' + CONTRACT_TIP[r.dayEl] + '을 꼼꼼히 보면 좋습니다.' : ''));
         out.good = hm; out.care = careM;
         break;
       }
@@ -727,7 +848,7 @@
       }
     }
     var q = QLIST.filter(function (x) { return x.key === qKey; })[0] || QLIST[0];
-    return { q: q, paras: out.paras, good: out.good || [], care: out.care || [] };
+    return { q: q, paras: out.paras, good: out.good || [], care: out.care || [], close: hope(r, qKey) };
   }
 
   /* ----- 복사/토스트 (이 모듈 단독 사용) ----- */
@@ -793,7 +914,8 @@
       var html = '<div class="ans-card">' +
         '<div class="ans-head"><span class="ans-q">Q</span><div><h4>' + a.q.emoji + ' ' + esc(a.q.text) + '</h4>' +
         '<span class="ans-sit">' + (sit ? sit + ' · ' : '') + r.dayGanHan + '일간 · ' + r.yearHanja + '년생</span></div></div>' +
-        '<div class="prose">' + a.paras.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>';
+        '<div class="prose">' + a.paras.map(function (p) { return '<p>' + p + '</p>'; }).join('') + '</div>' +
+        (a.close ? '<p class="note" style="margin-top:10px">※ ' + a.close + '</p>' : '');
       if (a.good.length || a.care.length) {
         html += '<div class="ans-months">' +
           a.good.map(function (m) { return '<span class="gm good">🍀 ' + m + '월</span>'; }).join('') +
@@ -809,6 +931,7 @@
         if (sit) lines.push('(' + sit + ')');
         lines.push('사주 · ' + r.yearHanja + '년생 ' + r.yearAnimal + '띠 · ' + r.dayGanHan + '일간 · ' + r.strength.label);
         a.paras.forEach(function (p) { lines.push(p); });
+        if (a.close) lines.push('※ ' + a.close);
         if (a.good.length) lines.push('🍀 좋은 달 ' + fw(a.good) + (a.care.length ? ' / ⚠️ 조심할 달 ' + fw(a.care) : ''));
         lines.push('무료로 보기 → https://ymi9595-tech.github.io/ymi9595/saju-tarot/');
         copyText(lines.join('\n'));
@@ -903,7 +1026,7 @@
     { key: 'firstcall', emoji: '📞', text: '그 사람이 먼저 연락해 올까?',
       yes: '먼저 오는 쪽은 상대입니다. 다만 채널은 열어 두세요.', no: '기다리기만 하면 흐려집니다. 먼저 가볍게 건네보세요.', maybe: '타이밍이 반반입니다. 계기 하나를 만들어 보세요.' },
     { key: 'movejob', emoji: '🚪', text: '지금 이직·이사해도 될까?',
-      yes: '움직여도 됩니다. 조건을 서면으로 남기세요.', no: '지금 움직이면 손해가 큽니다. 준비를 더 하세요.', maybe: '장소가 아니라 조건이 문제입니다. 다시 따져 보세요.' },
+      yes: '움직여도 됩니다. 조건을 서면으로 남기세요.', no: '지금은 서두르지 않는 편이 좋습니다. 준비를 조금만 더 하면 더 좋은 조건이 옵니다.', maybe: '장소가 아니라 조건이 문제입니다. 다시 따져 보세요.' },
     { key: 'direction', emoji: '🧭', text: '내가 지금 가는 방향이 맞을까?',
       yes: '방향은 맞습니다. 속도만 조절하세요.', no: '지금 방향은 나를 지치게 합니다. 한 번 돌아보세요.', maybe: '방향은 맞지만 이유를 다시 확인해야 합니다.' },
     { key: 'spend', emoji: '💳', text: '이 일에 돈을 써도 될까?',

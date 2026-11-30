@@ -284,6 +284,7 @@
       '<div class="fc-top"><span class="fc-label">My Fate Card</span><span class="fc-date">' + dateLabel + '</span></div>' +
       '<div class="fc-name">' + (name ? '<em>' + esc(name) + '</em> 님의 ' : '') + '운명 요약</div>' +
       '<div class="fc-line"><b>' + r.yearHanja + '년생 ' + r.yearAnimal + '띠</b> · ' + r.dayGanHan + '(' + r.dayGanKo + ')일간<br>' + esc(r.charLine) + '</div>' +
+      '<div class="fc-line mt8" style="font-size:12.5px;color:var(--ivory-2)">일주 <b style="font-weight:400">' + r.iljuKey + '</b> · ' + (r.ilju ? r.ilju.img : '') + ' · ' + r.season.ko + ' 태생</div>' +
       '<div class="fc-row">' +
       r.elements.filter(function (e) { return e.pct >= 12; }).slice(0, 3).map(function (e) {
         return '<span class="fc-el"><i style="background:' + HEXC[e.key] + '"></i>' + e.key + ' ' + e.pct + '%</span>';
@@ -310,6 +311,8 @@
       '<span class="badge gold">' + r.jieqiLabel + '</span>' +
       '<span class="badge">' + r.strength.label + ' (' + r.strength.score + ')</span>' +
       '<span class="badge">대운 ' + dw.dir + ' · ' + dw.startAge + '세 시작</span>' +
+      '<span class="badge gold">일주 ' + r.iljuKey + ' · ' + (r.ilju ? r.ilju.k : '') + '</span>' +
+      (r.johu ? '<span class="badge">' + r.season.ko + ' 조후 · ' + r.johu.need + ' 보완</span>' : '') +
       '</div>' +
       '<p class="note mt14">' + r.solar.y + '년 ' + r.solar.m + '월 ' + r.solar.d + '일 (' + r.solar.weekday + ') · 음력 ' +
       r.lunar.y + '년 ' + (r.lunar.leap ? '윤' : '') + r.lunar.m + '월 ' + r.lunar.d + '일 · ' + (r.input.hour >= 0 ? SC.ZHI_KO[r.input.hour] + '시' : '시간 모름') + '</p>' +
@@ -325,18 +328,31 @@
       '<div class="prose"><p><b style="color:var(--gold-2)">' + r.maxEl.key + ' ' + r.maxEl.pct + '% — 넘치는 기운.</b> ' + C.ELEMENT_READING[r.maxEl.key].over + '</p>' +
       '<p><b style="color:var(--gold-2)">' + r.minEl.key + ' ' + r.minEl.pct + '% — 모자란 기운.</b> ' + C.ELEMENT_READING[r.minEl.key].under + '</p>' +
       '<p class="note">보완 포인트 · ' + EL_TIP[r.minEl.key] + '</p>' +
-      '<p><b style="color:var(--gold-2)">용신(用神) 제안 · ' + ys.el + ' ' + ys.hanja + '</b> — ' + r.strength.label + ' 사주라 ' + ys.dir + ' 기운이 지금 필요합니다. ' + EL_TIP[ys.el] + '으로 그 힘을 채워 보세요. <span class="dim">(참고용 제안입니다)</span></p></div>',
+      '<p><b style="color:var(--gold-2)">용신(用神) 제안 · ' + ys.el + ' ' + ys.hanja + '</b> — ' + r.strength.label + ' 사주라 ' + ys.dir + ' 기운이 지금 필요합니다. ' + EL_TIP[ys.el] + '으로 그 힘을 채워 보세요. <span class="dim">(참고용 제안입니다)</span></p>' +
+      (C.GAN_NUANCE && C.GAN_NUANCE[r.dayGanHan] ? '<p class="note"><b>일간 ' + r.dayGanHan + '에게는 이렇게 다가옵니다</b> — 넘칠 때는 ' + C.GAN_NUANCE[r.dayGanHan].over + ' 모자랄 때는 ' + C.GAN_NUANCE[r.dayGanHan].under + '</p>' : '') +
+      '<p class="note">' + (C.ELEMENT_CLOSE ? C.ELEMENT_CLOSE[r.minEl.key] : '') + '</p></div>',
       '천간·지지 장간 가중');
 
-    /* --- 일간 --- */
-    html += sec('03', '일간 — 나를 뜻하는 글자',
+    /* --- 일간 + 60일주 + 조후 --- */
+    var il = r.ilju, jh = r.johu;
+    var needHan = jh && C.ELEMENT_READING[jh.need] ? C.ELEMENT_READING[jh.need].hanja : '';
+    html += sec('03', '일간 — 나를 뜻하는 글자 · 일주 ' + r.iljuKey,
       '<div class="row-between"><div><div class="eyebrow" style="margin:0 0 6px">' + r.dayGanHan + ' ' + r.dayGanKo + ' · ' + dm.image + '</div>' +
       '<div class="kw">' + dm.kw.map(function (k) { return '<span>' + k + '</span>'; }).join('') + '</div></div>' +
       '<span class="badge gold">' + r.dayEl + ' · ' + (r.strength.label) + '</span></div>' +
       '<div class="prose mt14"><p>' + dm.nature + '</p>' +
       '<p><b style="color:var(--gold-2)">강점</b> ' + dm.strength + '</p>' +
-      '<p><b style="color:var(--gold-2)">보완</b> ' + dm.weak + '</p></div>',
-      '');
+      '<p><b style="color:var(--gold-2)">보완</b> ' + dm.weak + '</p></div>' +
+      (il ? '<div class="divider"></div><div class="prose">' +
+        '<p><b style="color:var(--gold-2)">일주 ' + r.iljuKey + ' · ' + il.img + '</b> — ' + il.trait + '</p>' +
+        '<p><b style="color:var(--gold-2)">일할 때의 강점</b> ' + il.work + '</p>' +
+        '<p><b style="color:var(--gold-2)">관계에서의 특징</b> ' + il.love + '</p>' +
+        '<p class="note">60갑자 중 ' + r.iljuKey + '일주 — ' + il.k + '의 결을 가진 사람입니다.</p></div>' : '') +
+      (jh ? '<div class="divider"></div><div class="prose">' +
+        '<p><b style="color:var(--gold-2)">조후(調候) · ' + jh.title + '</b> ' + jh.use + '</p>' +
+        '<p>' + jh.fix + '</p>' +
+        '<p class="note">' + r.season.ko + '(' + SC.ZHI_KO[r.pillars[1].zhi] + '월)에 태어난 ' + r.dayGanHan + '에게 필요한 기운은 ' + jh.need + ' ' + needHan + ' — 이 기운을 곁에 두면 한결 편안해집니다.</p></div>' : ''),
+      '60갑자 일주 · 40계절 조후');
 
     /* --- 십성 --- */
     var topSpecific = ['비견', '겁재', '식신', '상관', '편재', '정재', '편관', '정관', '편인', '정인']
@@ -397,11 +413,15 @@
 
     /* --- 전생 --- */
     html += sec('15', '🕰️ 전생 리포트',
-      '<div class="row-between"><div><div class="eyebrow" style="margin:0 0 4px">Past Life</div><h3 style="font-size:19px;color:var(--gold-2);line-height:1.5">' + esc(past.title) + '</h3></div></div>' +
+      '<div class="row-between"><div><div class="eyebrow" style="margin:0 0 4px">Past Life · 일주 ' + r.iljuKey + ' × ' + r.topGroup + ' × ' + r.strength.label + ' × ' + r.season.ko + '</div><h3 style="font-size:19px;color:var(--gold-2);line-height:1.5">' + esc(past.title) + '</h3></div></div>' +
       '<div class="prose mt14"><p>' + past.one + '</p>' +
       '<p><b style="color:var(--gold-2)">현생으로 이어진 재능</b> ' + past.gift + '</p>' +
-      '<p><b style="color:var(--gold-2)">이번 생에 조심할 습관</b> ' + past.habit + '</p>' +
-      '<p><b style="color:var(--gold-2)">현생에서 꼭 만날 인연</b> ' + past.match + '</p></div>', '사주 일간 × 오행 × 별자리');
+      '<p><b style="color:var(--gold-2)">이번 생에 다듬으면 좋은 습관</b> ' + past.habit + '</p>' +
+      '<p><b style="color:var(--gold-2)">현생에서 꼭 만날 인연</b> ' + past.match + '</p>' +
+      (past.tags ? '<div class="kw mt8">' + past.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>' : '') +
+      (past.oneLine ? '<p class="note mt8">한 줄 요약 · ' + esc(past.oneLine) + '</p>' : '') +
+      '<p class="note">전생은 재미로 읽는 이야기입니다. 지금의 결을 다듬는 데 보탬이 되면 충분합니다.</p></div>',
+      '일주 60 × 십성 5 × 강약 3 × 계절 4');
 
     /* --- 계산 정보 --- */
     html += sec('16', '계산 정보', '<p class="note">만세력 절입은 한국 표준시(KST)로 보정했습니다. 사주는 절기(節氣) 기준, 별자리는 양력 태양궁 기준입니다. 자시(23:00–00:59)는 자정 기준으로 일주를 계산했습니다. 본 리포트는 재미와 참고용입니다.</p>', '');
@@ -599,7 +619,8 @@
         '<div class="pos">' + pos + '</div><h4>' + e.card.ko + ' · ' + e.card.en + '</h4>' +
         '<div class="ori">' + (e.reversed ? '역방향 (Reversed)' : '정방향 (Upright)') + ' · ' + e.card.roman + '</div>' +
         '<div class="kw">' + c.kw.map(function (k) { return '<span>' + k + '</span>'; }).join('') + '</div>' +
-        '<p>' + c.text + '</p></div></article>';
+        '<p>' + c.text + '</p>' +
+        (e.reversed ? '<p class="note">💗 역방향은 나쁜 뜻이 아니라, 잠시 속도를 늦추고 한 가지만 정리하면 카드가 제자리로 돌아온다는 다정한 신호입니다.</p>' : '') + '</div></article>';
     }).join('');
 
     var allRev = entries.every(function (e) { return e.reversed; });
@@ -612,8 +633,7 @@
         esc(tarotState.question.text) + '</h4><span class="ans-sit">' + tarotState.themeLabels[theme] + ' · ' +
         (entries.length === 3 ? '3장 스프레드' : '원카드') + '</span></div></div>' +
         '<div class="prose"><p>' + qa + '</p></div></div>';
-    }
-    var adviceText;
+    }    var adviceText;
     if (entries.length === 1) {
       var line = tarotLine(entries[0].card, entries[0].reversed, theme) || entries[0].card.up.decide;
       adviceText = '한 장이 답합니다. ' + line;
@@ -781,7 +801,8 @@
       res.good.map(function (g) { return '<li>' + g + '</li>'; }).join('') + '</ul></div></div>';
 
     html += '<div class="sec"><div class="sec-head"><span class="num">03</span><h3>주의할 점</h3></div><div class="prose"><ul>' +
-      res.care.map(function (g) { return '<li>' + g + '</li>'; }).join('') + '</ul></div></div>';
+      res.care.map(function (g) { return '<li>' + g + '</li>'; }).join('') + '</ul>' +
+      '<p class="note">두 사람의 결이 다른 곳은 서로를 보완해 주는 자리이기도 합니다. 오늘 한 가지씩만 맞춰 가면 충분히 오래 가는 인연입니다.</p></div></div>';
 
     html += '<div class="sec"><div class="sec-head"><span class="num">04</span><h3>각자의 기질</h3></div>' +
       '<div class="duo"><div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif)">' + esc(n1) + '</h4><p>' + C.DAY_MASTER[A.dayGanHan].nature + '</p></div>' +
@@ -1163,7 +1184,8 @@
       '<div class="prose"><p><b style="color:var(--gold-2)">' + h.verdict + '</b></p>' +
       '<p>상괘는 ' + h.upper.name + '(' + h.upper.hanja + ') — ' + h.upper.el + '의 ' + h.upper.line + ', 하괘는 ' + h.lower.name + '(' + h.lower.hanja + ') — ' + h.lower.el + '의 ' + h.lower.line + '을 뜻합니다.</p>' +
       '<p class="note">' + lines + '</p>' +
-      '<p class="note">' + (W.ICHING_ADVICE[upper] === W.ICHING_ADVICE[lower] ? W.ICHING_ADVICE[upper] : (W.ICHING_ADVICE[lower] || '') + ' ' + (W.ICHING_ADVICE[upper] || '')) + '</p></div></section>';
+      '<p class="note">' + (W.ICHING_ADVICE[upper] === W.ICHING_ADVICE[lower] ? W.ICHING_ADVICE[upper] : (W.ICHING_ADVICE[lower] || '') + ' ' + (W.ICHING_ADVICE[upper] || '')) + '</p>' +
+      '<p class="note">괘는 결말이 아니라 지금의 방향을 비추는 거울입니다. 오늘 태도 하나만 바꾸면 흐름은 충분히 좋아집니다.</p></div></section>';
   }
 
   /* ---------------- boot ---------------- */
