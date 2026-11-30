@@ -5,7 +5,7 @@
 <script>window.__errs=[];window.addEventListener("error",function(e){window.__errs.push((e.message||"")+" @"+(e.filename||"")+":"+(e.lineno||""));});window.addEventListener("unhandledrejection",function(e){window.__errs.push("promise: "+((e.reason&&e.reason.message)||e.reason));});</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>단비 사주·타로 — 전통 사주 × 별자리 × 타로 × 손금관상, 무료·회원가입 없음</title>
-<meta name="description" content="생년월일 하나로 만세력 사주 4주8자·오행·12띠·용신과 서양 별자리·수비학·전생 리포트를 한 번에. 타로 22장, 북유럽 룬, 수정구, 주역 64괘, 손금·관상·귀상·족상까지 무료로. 회원가입 없음, 입력한 생년월일은 서버에 저장하지 않습니다.">
+<meta name="description" content="생년월일 하나로 만세력 사주 4주8자·오행·12띠·용신, 재물·직업·연애, 신살 캐릭터, 2027년 월별 운세, 맞춤 개운법과 고민 질문지까지. 서양 별자리·수비학·전생 리포트, 타로 22장, 북유럽 룬, 수정구, 주역 64괘, 손금·관상·귀상·족상까지 무료로. 회원가입 없음, 입력한 생년월일은 서버에 저장하지 않습니다.">
 <meta name="keywords" content="사주,무료사주,만세력,사주팔자,오행,용신,별자리,수비학,라이프패스,전생,타로,타로카드,룬,주역,수정구,손금,관상,귀상,족상,궁합,띠별운세,오늘의운세,단비랩">
 <meta name="author" content="단비랩 DanbiLab">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -365,6 +365,60 @@ select option{background:#131A33;color:var(--ivory)}
 .part-read ul{margin:6px 0 0;padding-left:18px}
 .part-read li{margin-bottom:6px}
 
+/* ===== 확장 인사이트 (신살·2027 월별·개운법·질문지) ===== */
+.qna-sec{background:linear-gradient(158deg,rgba(139,107,214,.10),rgba(255,255,255,.02) 60%),var(--glass)}
+.qa-sit{display:grid;gap:14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-2)}
+@media(min-width:700px){.qa-sit{grid-template-columns:1fr 1fr}}
+.qa-sit .label em{font-style:normal;color:var(--muted);font-size:10.5px;margin-left:4px}
+.ans-card{margin-top:16px;border:1px solid rgba(212,175,55,.34);border-radius:var(--r-lg);padding:20px;
+  background:radial-gradient(520px 240px at 100% 0%,rgba(139,107,214,.18),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  box-shadow:0 18px 50px rgba(3,5,16,.45)}
+.ans-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.ans-q{flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#0E1126;font-family:var(--latin);font-weight:700;font-size:15px}
+.ans-head h4{font-family:var(--serif);font-size:16.5px;margin:0;line-height:1.45}
+.ans-sit{font-size:11.5px;color:var(--muted)}
+.ans-months{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ans-months .gm{font-size:11.5px;border-radius:8px;padding:4px 9px;border:1px solid var(--line-2)}
+.gm.good{color:#8FD9BB;border-color:rgba(63,160,122,.4);background:rgba(63,160,122,.08)}
+.gm.care{color:#F0A79F;border-color:rgba(228,89,79,.4);background:rgba(228,89,79,.08)}
+
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
+@media(max-width:620px){.months{grid-template-columns:repeat(4,1fr);gap:5px}}
+.mo{border:1px solid var(--line-2);border-radius:10px;padding:7px 4px;text-align:center;background:rgba(8,11,26,.42)}
+.mo .m{font-size:11px;color:var(--ivory-2)}
+.mo .g{font-family:var(--serif);font-size:13px;margin:2px 0;line-height:1.2}
+.mo .d{font-size:9.5px;color:var(--muted)}
+.mo.good{border-color:rgba(63,160,122,.55);background:rgba(63,160,122,.11)}
+.mo.good .d{color:#8FD9BB}
+.mo.care{border-color:rgba(228,89,79,.5);background:rgba(228,89,79,.09)}
+.mo.care .d{color:#F0A79F}
+.mo-detail{display:flex;flex-direction:column;gap:0;margin-top:6px}
+.md-row{display:grid;grid-template-columns:92px 1fr;gap:10px;font-size:12.9px;color:#E4DED0;padding:8px 0;border-top:1px dashed rgba(255,255,255,.07);line-height:1.7}
+.md-row span:first-child{color:var(--gold-2);font-size:12px;white-space:nowrap}
+@media(max-width:520px){.md-row{grid-template-columns:76px 1fr;font-size:12.4px}}
+
+.sal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:10px}
+.sal{border:1px solid var(--line);border-radius:var(--r-md);padding:14px;background:rgba(8,11,26,.42)}
+.sal .ic{font-size:14px;color:var(--gold-2);font-family:var(--serif)}
+.sal .tg{font-size:11.5px;color:var(--muted);margin-top:3px}
+.sal p{font-size:12.8px;color:#E4DED0;margin:8px 0 0;line-height:1.72}
+.sal .tip{font-size:11.8px;color:var(--gold-2);margin-top:7px;line-height:1.6}
+.sal.miss{opacity:.7;border-style:dashed}
+.sal.miss p{font-size:12.4px;color:var(--ivory-2)}
+
+.gw-head{display:flex;align-items:baseline;gap:9px;margin-bottom:10px}
+.gw-el{font-family:var(--serif);font-size:17px;font-weight:600}
+.gw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:9px}
+.gw{border:1px solid var(--line-2);border-radius:12px;padding:10px 11px;background:rgba(8,11,26,.42)}
+.gw .k{font-size:11px;color:var(--muted)}
+.gw .v{font-size:12.8px;color:var(--ivory);margin-top:3px;line-height:1.55}
+.swatch{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1px solid rgba(255,255,255,.25)}
+#tarotCustom{margin-top:9px}
+#tarotCustom[hidden]{display:none}
+.ans-card.tarot-q{grid-column:1/-1;margin-top:0}
+#crystalQ{justify-content:center}
+
 .drop{border:1px dashed rgba(212,175,55,.4);border-radius:var(--r-md);padding:18px;text-align:center;background:rgba(212,175,55,.04);cursor:pointer;transition:.2s}
 .drop:hover{background:rgba(212,175,55,.08)}
 .drop.drag{background:rgba(212,175,55,.14);border-color:var(--gold)}
@@ -457,12 +511,12 @@ footer ul{padding-left:16px;margin:0}
     <div class="hero">
       <div class="eyebrow">Danbi Fortune Studio · 01</div>
       <h1>동양의 사주 × 서양 별자리,<br class="brk"><span class="em">한 장의 리포트</span>로 읽다</h1>
-      <p class="lead">만세력 4주8자·오행·12띠·대운에 별자리·수비학·전생까지. 생년월일만 넣으면 한 번에 나옵니다.</p>
+      <p class="lead">만세력 4주8자·오행·12띠·대운에 별자리·수비학·전생까지. 재물·직업·연애, 신살 캐릭터, 2027년 월별 흐름, 맞춤 개운법과 고민 질문지까지 한 번에 나옵니다.</p>
       <div class="badges">
         <span class="badge gold">회원가입 없음</span>
         <span class="badge privacy">🔒 입력 정보 저장 안 함</span>
         <span class="badge">모든 계산은 내 브라우저에서</span>
-        <span class="badge">이름 없이 생년월일만 OK</span>
+        <span class="badge">고민 질문지 10종 · 2027 월별 흐름</span>
       </div>
       <svg class="hero-glyph" viewBox="0 0 300 300" aria-hidden="true">
         <g fill="none" stroke="#D4AF37" stroke-opacity=".5" stroke-width="1">
@@ -552,6 +606,11 @@ footer ul{padding-left:16px;margin:0}
             <button type="button" data-spread="3" aria-pressed="false">3장 (과거·현재·미래)</button>
           </div>
         </div>
+      </div>
+      <div class="mt14">
+        <span class="label">자주 묻는 질문 <em>고르면 그 질문에 맞춰 읽어 드려요</em></span>
+        <div class="chip-grid mt8" id="tarotQuestion"></div>
+        <input type="text" id="tarotCustom" maxlength="60" placeholder="직접 질문을 적어 보세요 — 예: 그 사람과 이번 달에 만날 수 있을까?" hidden>
       </div>
       <div class="divider"></div>
       <div class="row-between">
@@ -694,7 +753,8 @@ footer ul{padding-left:16px;margin:0}
           <div class="prose mt14" id="auraOut"></div>
         </div>
         <div>
-          <p class="note">수정구에 질문을 마음속으로 담고, 구슬을 눌러 주세요. 예/아니오로 답합니다.</p>
+          <p class="note">질문을 하나 고르고, 수정구에 마음속으로 담아 구슬을 눌러 주세요. 예/아니오로 답합니다.</p>
+          <div class="chip-grid mt8" id="crystalQ"></div>
           <div class="crystal-stage">
             <div class="crystal" id="crystal" role="button" tabindex="0" aria-label="수정구 굴리기"></div>
             <button class="btn btn-ghost btn-sm" id="crystalBtn" type="button">🔮 수정구에 물어보기</button>
@@ -748,6 +808,7 @@ footer ul{padding-left:16px;margin:0}
 <script src="./js/tarot.js?v=20261130h"></script>
 <script src="./js/world.js?v=20261130h"></script>
 <script src="./js/physio.js?v=20261130h"></script>
-<script src="./js/app.js?v=20261130h"></script>
+<script src="./js/insight.js?v=20261130i"></script>
+<script src="./js/app.js?v=20261130i"></script>
 </body>
 </html>

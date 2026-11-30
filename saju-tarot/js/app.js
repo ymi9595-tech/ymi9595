@@ -3,7 +3,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  var C = window.SajuContent, SC = window.SajuCore, W = window.World, T = window.Tarot, PH = window.Physio;
+  var C = window.SajuContent, SC = window.SajuCore, W = window.World, T = window.Tarot, PH = window.Physio, IX = window.Insight;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -218,6 +218,7 @@
     return '<section class="sec"><div class="sec-head"><span class="num">' + num + '</span><h3>' + title + '</h3>' +
       (tagline ? '<span class="tagline">' + tagline + '</span>' : '') + '</div>' + body + (extra || '') + '</section>';
   }
+  function secFrom(o) { return o ? sec(o.num, o.title, o.body, o.tagline) : ''; }
 
   function renderSaju(r) {
     var dm = r.dayMaster, sign = r.sign;
@@ -299,6 +300,9 @@
       '<button class="btn btn-ghost btn-sm" id="copyFate" type="button">📋 결과 복사하기</button></div>' +
       '</div>';
 
+    /* --- 선택형 고민 질문지 (마운트 지점) --- */
+    html += '<div id="qnaMount"></div>';
+
     /* --- 원국 --- */
     html += sec('01', '사주 원국 · 4주 8자',
       '<div class="pillars">' + pillarHtml + '</div>' +
@@ -341,31 +345,30 @@
       '<p class="note">' + ['비견', '겁재', '식신', '상관', '편재', '정재', '편관', '정관', '편인', '정인'].filter(function (g) { return r.tenGodCount[g] > 0; }).slice(0, 4).map(function (g) { return g + ' ' + r.tenGodCount[g]; }).join(' · ') + '</p></div>',
       '');
 
-    /* --- 운세 상세 --- */
-    var marrKey = r.input.gender === 'f' ? '관성' : '재성';
-    html += sec('05', '운세 상세 — 재물 · 직업 · 관계',
-      '<div class="prose">' +
-      '<p><b style="color:var(--gold-2)">재물운</b> ' + dm.money + ' ' + GROUP_NOTE['재성'][r.groupScore['재성'] >= 2.5 ? 's' : 'w'] + '</p>' +
-      '<p><b style="color:var(--gold-2)">직업·적성</b> ' + dm.work + ' ' + GROUP_NOTE['관성'][r.groupScore['관성'] >= 2 ? 's' : 'w'] + '</p>' +
-      '<p><b style="color:var(--gold-2)">대인·연애</b> ' + dm.love + ' ' + (r.input.gender === 'f' ? '여성 사주에서는 관성(官星)이 인연의 자리입니다. ' : '남성 사주에서는 재성(財星)이 인연의 자리입니다. ') + LOVE_NOTE[marrKey][r.groupScore[marrKey] >= 2 ? 's' : 'w'] + '</p>' +
-      '<p><b style="color:var(--gold-2)">관계 팁</b> ' + GROUP_NOTE['비겁'][r.groupScore['비겁'] >= 2 ? 's' : 'w'] + '</p>' +
-      '</div>' + lifeTips(r), '');
+    /* --- 05 재물·직업·연애 --- */
+    html += secFrom(IX.secWealth(r));
 
-    /* --- 세운 --- */
-    html += sec('06', '올해 · 내년 — 2026 병오년 / 2027 정미년',
-      '<div class="prose">' +
-      '<p><b style="color:var(--gold-2)">2026 병오년</b> ' + C.YEAR_2026[r.dayGanHan] + '</p>' +
-      '<p><b style="color:var(--gold-2)">2027 정미년</b> ' + C.YEAR_2027[r.dayGanHan] + '</p>' +
-      '<p class="note">' + yearBranchNote(r, '午', '2026') + '<br>' + yearBranchNote(r, '未', '2027') + '</p>' +
-      '</div>', '입춘(2/4)부터 적용');
+    /* --- 06 신살 캐릭터 --- */
+    html += secFrom(IX.secShinsal(r));
 
-    /* --- 대운 --- */
-    html += sec('07', '대운 — 10년의 흐름',
-      dwHtml + '<p class="note mt8">' + dw.dir + '으로 흐르며 ' + dw.startAge + '세에 첫 대운이 시작됩니다(출생에서 절입까지 ' + dw.days + '일 ÷ 3 = ' + dw.ageExact + '년).</p>',
+    /* --- 07 2027 신년운세 · 월별 흐름 --- */
+    html += secFrom(IX.secYear(r));
+
+    /* --- 08 대운 --- */
+    html += sec('08', '대운 — 10년의 흐름',
+      dwHtml + '<p class="note mt8">' + dw.dir + '으로 흐르며 ' + dw.startAge + '세에 첫 대운이 시작됩니다(출생에서 절입까지 ' + dw.days + '일 ÷ 3 = ' + dw.ageExact + '년).</p>' +
+      '<p class="note" style="margin-top:6px">2026 병오년 · ' + C.YEAR_2026[r.dayGanHan] + '</p>' +
+      '<p class="note" style="margin-top:4px">' + yearBranchNote(r, '未', '2027') + '</p>',
       dw.dir + ' 대운');
 
+    /* --- 09 개운법 --- */
+    html += secFrom(IX.secGaewoon(r));
+
+    /* --- 10 건강 · 귀인 --- */
+    html += secFrom(IX.secHealth(r, IX.shinsal(r)));
+
     /* --- 별자리 --- */
-    html += sec('08', '서양 별자리 · ' + sign.name,
+    html += sec('11', '서양 별자리 · ' + sign.name,
       '<div class="row-between"><div><div class="eyebrow" style="margin:0 0 4px">' + sign.en + ' · ' + sign.el + ' · 수호행성 ' + sign.planet + '</div>' +
       '<div class="kw">' + sign.kw.map(function (k) { return '<span>' + k + '</span>'; }).join('') + '</div></div>' +
       '<span class="badge">탄생석 ' + sign.stone + '</span></div>' +
@@ -373,7 +376,7 @@
       '<p class="note">오늘의 별자리 한 줄 · <b style="color:var(--gold-2);font-weight:400">' + signLine + '</b></p></div>', '');
 
     /* --- 수비학 --- */
-    html += sec('09', '서양 수비학 · 라이프 패스 ' + num.number,
+    html += sec('12', '서양 수비학 · 라이프 패스 ' + num.number,
       '<div class="row-between"><div><div class="eyebrow" style="margin:0 0 4px">Life Path Number</div><h3 style="font-size:20px;color:var(--gold-2)">' + numInfo.title + '</h3></div>' +
       ((num.number === 11 || num.number === 22 || num.number === 33) ? '<span class="badge gold">마스터 넘버</span>' : '<span class="badge">' + num.steps.join(' → ') + '</span>') + '</div>' +
       '<div class="kw mt8">' + numInfo.kw.map(function (k) { return '<span>' + k + '</span>'; }).join('') + '</div>' +
@@ -383,12 +386,12 @@
       '<p class="note">오늘의 수 ' + num.number + ' · ' + (W.NUM_TODAY[num.number] || '') + '</p></div>', '생년월일 자릿수 합');
 
     /* --- 시너지 --- */
-    html += sec('10', '동양 × 서양 시너지',
+    html += sec('13', '동양 × 서양 시너지',
       '<div class="prose"><p>' + synergy + '</p>' +
       '<p class="note">사주의 ' + r.dayEl + ' 기운과 ' + sign.name + '의 ' + sign.el + ' 기운이 만나는 지점입니다.</p></div>', '');
 
     /* --- 전생 --- */
-    html += sec('11', '🕰️ 전생 리포트',
+    html += sec('14', '🕰️ 전생 리포트',
       '<div class="row-between"><div><div class="eyebrow" style="margin:0 0 4px">Past Life</div><h3 style="font-size:19px;color:var(--gold-2);line-height:1.5">' + esc(past.title) + '</h3></div></div>' +
       '<div class="prose mt14"><p>' + past.one + '</p>' +
       '<p><b style="color:var(--gold-2)">현생으로 이어진 재능</b> ' + past.gift + '</p>' +
@@ -396,11 +399,12 @@
       '<p><b style="color:var(--gold-2)">현생에서 꼭 만날 인연</b> ' + past.match + '</p></div>', '사주 일간 × 오행 × 별자리');
 
     /* --- 계산 정보 --- */
-    html += sec('12', '계산 정보', '<p class="note">만세력 절입은 한국 표준시(KST)로 보정했습니다. 사주는 절기(節氣) 기준, 별자리는 양력 태양궁 기준입니다. 자시(23:00–00:59)는 자정 기준으로 일주를 계산했습니다. 본 리포트는 재미와 참고용입니다.</p>', '');
+    html += sec('15', '계산 정보', '<p class="note">만세력 절입은 한국 표준시(KST)로 보정했습니다. 사주는 절기(節氣) 기준, 별자리는 양력 태양궁 기준입니다. 자시(23:00–00:59)는 자정 기준으로 일주를 계산했습니다. 본 리포트는 재미와 참고용입니다.</p>', '');
 
     var box = $('#sajuResult');
     box.innerHTML = html;
     box.hidden = false;
+    if (IX && IX.mountQna) IX.mountQna($('#qnaMount'), r);
 
     $('#copyFate').addEventListener('click', function () {
       var txt = '[단비 사주·타로] ' + dateLabel + '\n' +
@@ -408,6 +412,7 @@
         '사주 ' + r.yearHanja + ' ' + r.pillars.slice(0, 3).map(function (p) { return p.ganHan + p.zhiHan; }).join(' ') + ' · ' + r.dayGanHan + '일간\n' +
         '오행 ' + r.elements.map(function (e) { return e.key + e.pct + '%'; }).join(' / ') + '\n' +
         sign.name + ' · 수비학 ' + num.number + ' · ' + numInfo.title + '\n' +
+        '2027 ' + IX.yearOneLine(r) + '\n' +
         '전생 ' + past.title + '\n' +
         r.tags.join(' ') + '\n' +
         '무료로 보기 → https://ymi9595-tech.github.io/ymi9595/saju-tarot/';
@@ -439,7 +444,7 @@
   }
 
   /* ================= 2. 타로 ================= */
-  var tarotState = { theme: 'daily', spread: 1, deck: [], picked: [], themeLabels: { daily: '오늘의 총운', love: '연애·썸', money: '금전·사업', decide: '고민 결정' } };
+  var tarotState = { theme: 'daily', spread: 1, deck: [], picked: [], question: null, themeLabels: { daily: '오늘의 총운', love: '연애·썸', money: '금전·사업', decide: '고민 결정' } };
 
   function shuffle(arr) {
     var a = arr.slice();
@@ -452,6 +457,7 @@
       b.addEventListener('click', function () {
         tarotState.theme = b.getAttribute('data-theme');
         $$('#tarotTheme .chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        clearTarotQuestion();
         resetTarot();
       });
     });
@@ -463,7 +469,68 @@
       });
     });
     $('#tarotReset').addEventListener('click', resetTarot);
+    initTarotQuestions();
     resetTarot();
+  }
+
+  function initTarotQuestions() {
+    var qBox = $('#tarotQuestion'), input = $('#tarotCustom');
+    if (!qBox || !IX) return;
+    qBox.innerHTML = IX.tarotQuestions.map(function (q) {
+      return '<button class="chip" type="button" data-q="' + q.key + '" aria-pressed="false">' + q.emoji + ' ' + q.text + '</button>';
+    }).join('') + '<button class="chip" type="button" data-q="__custom" aria-pressed="false">✏️ 직접 질문 입력</button>';
+
+    $$('.chip', qBox).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-q');
+        if (k === '__custom') {
+          $$('.chip', qBox).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          input.hidden = false;
+          input.focus();
+          var v = input.value.trim();
+          tarotState.question = v ? { key: 'custom', text: v } : null;
+          refreshTarotLens();
+          return;
+        }
+        var q = IX.tarotQuestions.filter(function (x) { return x.key === k; })[0];
+        if (!q) return;
+        input.value = ''; input.hidden = true;
+        tarotState.question = { key: q.key, text: q.text };
+        tarotState.theme = q.theme;
+        $$('#tarotTheme .chip').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-theme') === q.theme ? 'true' : 'false'); });
+        $$('.chip', qBox).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        refreshTarotLens();
+      });
+    });
+    if (input) {
+      input.addEventListener('input', function () {
+        var v = input.value.trim();
+        tarotState.question = v ? { key: 'custom', text: v } : null;
+        refreshTarotLens();
+      });
+    }
+  }
+
+  function clearTarotQuestion() {
+    tarotState.question = null;
+    var input = $('#tarotCustom');
+    if (input) { input.value = ''; input.hidden = true; }
+    $$('#tarotQuestion .chip').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+  }
+
+  function updateTarotHint() {
+    var q = tarotState.question ? '「' + tarotState.question.text + '」 — ' : '';
+    $('#tarotHint').textContent = q + (tarotState.spread === 1
+      ? '마음을 정하고 카드 한 장을 눌러 주세요.'
+      : '과거 · 현재 · 미래 순서로 세 장을 눌러 주세요. (' + tarotState.picked.length + '/3)');
+  }
+
+  function refreshTarotLens() {
+    if (tarotState.lastPicked && tarotState.lastPicked.length && tarotState.lastPicked.length >= tarotState.spread) {
+      renderTarot(tarotState.lastPicked);
+    } else {
+      updateTarotHint();
+    }
   }
 
   function resetTarot() {
@@ -479,9 +546,7 @@
       btn.addEventListener('click', function () { drawTarot(+btn.getAttribute('data-idx'), btn); });
     });
     $('#tarotOut').innerHTML = '';
-    $('#tarotHint').textContent = tarotState.spread === 1
-      ? '마음을 정하고 카드 한 장을 눌러 주세요.'
-      : '과거 · 현재 · 미래 순서로 세 장을 눌러 주세요. (' + tarotState.picked.length + '/3)';
+    updateTarotHint();
   }
 
   function drawTarot(idx, btn) {
@@ -499,7 +564,7 @@
       $('#tarotHint').textContent = '카드를 모두 뽑았어요. 다시 보려면 "카드 다시 섞기"를 눌러 주세요.';
       renderTarot(tarotState.lastPicked);
     } else {
-      $('#tarotHint').textContent = '과거 · 현재 · 미래 순서로 세 장을 눌러 주세요. (' + tarotState.picked.length + '/3)';
+      updateTarotHint();
     }
   }
 
@@ -533,6 +598,15 @@
 
     var allRev = entries.every(function (e) { return e.reversed; });
     var allUp = entries.every(function (e) { return !e.reversed; });
+    var qa = '';
+    var qHtml = '';
+    if (tarotState.question && IX) {
+      qa = IX.tarotAnswer(tarotState.question, entries, theme);
+      qHtml = '<div class="ans-card tarot-q"><div class="ans-head"><span class="ans-q">Q</span><div><h4>' +
+        esc(tarotState.question.text) + '</h4><span class="ans-sit">' + tarotState.themeLabels[theme] + ' · ' +
+        (entries.length === 3 ? '3장 스프레드' : '원카드') + '</span></div></div>' +
+        '<div class="prose"><p>' + qa + '</p></div></div>';
+    }
     var adviceText;
     if (entries.length === 1) {
       var line = tarotLine(entries[0].card, entries[0].reversed, theme) || entries[0].card.up.decide;
@@ -542,17 +616,19 @@
         THEME_FRAME[theme] + ' ' + tarotLine(entries[entries.length - 1].card, entries[entries.length - 1].reversed, theme);
     }
 
-    out.innerHTML = cardsHtml +
+    out.innerHTML = qHtml + cardsHtml +
       '<div class="sec" style="margin-top:4px"><div class="sec-head"><span class="num">Summary</span><h3>' + tarotState.themeLabels[theme] + ' 종합 조언</h3></div>' +
       '<div class="prose"><p>' + adviceText + '</p></div>' +
       '<div class="fc-foot"><span class="fc-brand">Danbi Lab · Tarot</span><button class="btn btn-ghost btn-sm" id="copyTarot" type="button">📋 결과 복사하기</button></div></div>';
 
     $('#copyTarot').addEventListener('click', function () {
       var lines = ['[단비 타로] ' + tarotState.themeLabels[theme] + ' · ' + todayStr()];
+      if (tarotState.question) lines.push('Q. ' + tarotState.question.text);
       entries.forEach(function (e, i) {
         lines.push((entries.length === 3 ? POS3[theme][i] + ' — ' : '') + e.card.ko + ' (' + (e.reversed ? '역방향' : '정방향') + '): ' + (e.reversed ? e.card.rev.kw : e.card.up.kw).join(', '));
       });
       lines.push(adviceText);
+      if (qa) lines.push(qa);
       lines.push('무료로 보기 → https://ymi9595-tech.github.io/ymi9595/saju-tarot/');
       copyText(lines.join('\n'));
     });
@@ -944,6 +1020,7 @@
     crystal.addEventListener('click', askCrystal);
     crystal.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); askCrystal(); } });
     $('#crystalBtn').addEventListener('click', askCrystal);
+    initCrystalQuestions();
 
     /* iching */
     $('#ichingBtn').addEventListener('click', tossIChing);
@@ -994,6 +1071,25 @@
     $('#auraOut').innerHTML = '<p>' + a.msg + '</p><p class="note">오늘의 징조 · ' + a.sign + '</p>';
   }
 
+  var crystalState = { q: null };
+
+  function initCrystalQuestions() {
+    var box = $('#crystalQ');
+    if (!box || !IX) return;
+    box.innerHTML = IX.crystalQuestions.map(function (q) {
+      return '<button class="chip" type="button" data-cq="' + q.key + '" aria-pressed="false">' + q.emoji + ' ' + q.text + '</button>';
+    }).join('');
+    $$('.chip', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-cq');
+        crystalState.q = crystalState.q === k ? null : k;
+        $$('.chip', box).forEach(function (x) {
+          x.setAttribute('aria-pressed', crystalState.q === x.getAttribute('data-cq') ? 'true' : 'false');
+        });
+      });
+    });
+  }
+
   function askCrystal() {
     var c = $('#crystal');
     c.classList.add('glow');
@@ -1004,7 +1100,8 @@
     var omen = W.CRYSTAL_OMEN[Math.floor(Math.random() * W.CRYSTAL_OMEN.length)];
     var time = W.CRYSTAL_TIME[Math.floor(Math.random() * W.CRYSTAL_TIME.length)];
     var label = key === 'yes' ? 'YES' : key === 'no' ? 'NO' : 'MAYBE';
-    $('#crystalOut').innerHTML = '<p><b style="color:var(--gold-2);font-family:var(--serif);font-size:16px;letter-spacing:.08em">' + label + '</b><br>' + msg + '</p>' +
+    var qHtml = (crystalState.q && IX) ? IX.crystalAnswer(crystalState.q, key) : '';
+    $('#crystalOut').innerHTML = '<p><b style="color:var(--gold-2);font-family:var(--serif);font-size:16px;letter-spacing:.08em">' + label + '</b><br>' + msg + '</p>' + qHtml +
       '<p class="note">오늘의 징조 · ' + omen + '</p><p class="note">행운의 시간 · ' + time + '</p>';
   }
 
