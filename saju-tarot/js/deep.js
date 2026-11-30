@@ -14,6 +14,7 @@
     return ((c - 0xAC00) % 28) !== 0;
   }
   function j(s, a, b) { return s + (hasJong(s) ? a : b); }
+  function JP(s, a, b) { return hasJong(s) ? a : b; }
 
   /* ---- 역할 3가지 ---- */
   var ROLES = [
@@ -446,9 +447,15 @@
     if (typeof card.suit === 'string' && card.suit) return false;
     return typeof card.n === 'number' && card.n <= 21;
   }
-  function arcanaNote(a, b) {
+  var MAJOR_MAJOR = [
+    '두 장 모두 메이저 아르카나입니다. 이 부분은 내 의지보다 큰 흐름(때·환경·인연)이 크게 작용하는 축이라, 애쓰기보다 순서를 맞추는 쪽이 유리합니다.',
+    '큰 카드 두 장이 겹쳤습니다. 이 자리는 하루아침에 바뀌지 않는 축이라, 조급함보다 타이밍이 결과를 가릅니다.',
+    '두 장 다 큰 흐름을 다루는 카드입니다. 그래서 이 부분은 노력의 양보다 방향이 맞느냐가 결말을 정합니다.',
+    '메이저 아르카나끼리 만난 짝입니다. 내 손 밖의 조건이 크게 작용하니, 통제할 수 있는 것에만 힘을 쏟으세요.'
+  ];
+  function arcanaNote(a, b, seed) {
     var am = isMajor(a), bm = isMajor(b);
-    if (am && bm) return '두 장 모두 메이저 아르카나입니다. 이 부분은 내 의지보다 큰 흐름(때·환경·인연)이 크게 작용하는 축이라, 애쓰기보다 순서를 맞추는 쪽이 유리합니다.';
+    if (am && bm) return pickAt(MAJOR_MAJOR, seed >> 5);
     if (am || bm) return '메이저와 마이너가 만난 자리입니다. 큰 흐름이 일상의 작은 선택을 이끄는 구조라, 큰 방향은 정해져 있고 세부만 조율하면 됩니다.';
     return '두 장 모두 마이너 아르카나입니다. 이 부분은 큰 운보다 매일의 선택이 결과를 바꾸는 자리라, 작은 습관이 곧 답이 됩니다.';
   }
@@ -474,7 +481,7 @@
     body += ' ' + LINK[role.key][combo];
     var tail = THEME_TAIL[role.key][theme] || THEME_TAIL[role.key].daily;
     body += ' ' + pickAt(tail, seed);
-    body += ' ' + arcanaNote(a, b);
+    body += ' ' + arcanaNote(a, b, seed);
 
     var note = pickAt(NOTE[role.key], seed >> 3);
     if (role.key === 'action') {
@@ -489,6 +496,7 @@
     if (role.key === 'cause') {
       var shadow = TURNAROUND[b.key];
       if (shadow && rb) note += ' ' + shadow;
+      else if (rb && b.rev.tail) note += ' ' + b.rev.tail;
     }
     return {
       no: role.no, key: role.key, title: role.title, sub: role.sub, hint: role.hint,
@@ -524,13 +532,18 @@
     }
 
     var flow = '';
+    var closer = [
+      '가 뒤에서 받쳐 주고 있습니다.',
+      '가 그 자리를 조용히 떠받치고 있습니다.',
+      '가 그 옆에서 균형을 잡아 주고 있습니다.'
+    ];
     for (var i = 0; i < 3; i++) {
-      var p = deepPair(ROLES[i], entries[i], deepEntries[i], theme, seed + i * 7);
       var ka = entries[i].card, kb = deepEntries[i].card;
       var kwA = (entries[i].reversed ? ka.rev.kw : ka.up.kw).join(' · ');
-      var kwB = (kb.reversed ? kb.rev.kw : kb.up.kw).join(' · ');
+      var kwB = (kb.reversed ? kb.rev.kw : kb.up.kw);
+      var kwBtxt = kwB.join(' · ') + j(kwB[kwB.length - 1], '으로', '로');
       flow += (i === 0 ? '먼저 숨은 원인은 ' : i === 1 ? ' 그리고 지금의 돌파구는 ' : ' 마지막 변곡점은 ') +
-        '「' + ka.ko + '」의 ' + kwA + ' — 그 아래 「' + kb.ko + '」가 ' + kwB + '로 받쳐 주고 있습니다.';
+        '「' + ka.ko + '」의 ' + kwA + ' — 그 아래 「' + kb.ko + '」' + JP(kb.ko, '이', '가') + ' ' + kwBtxt + ' ' + closer[i];
     }
 
     var themeLine = '';
@@ -538,9 +551,9 @@
     var lastLine = line(last.card, last.reversed, 'decide', theme);
     var pairLine = line(lastPair.card, lastPair.reversed, 'decide', theme);
     var frame = {
-      daily: '오늘 하루로 좁혀 보면', love: '연애·썸의 자리로 좁혀 보면',
-      money: '금전·사업의 자리로 좁혀 보면', decide: '결정의 자리로 좁혀 보면'
-    }[theme] || '지금의 자리로 좁혀 보면';
+      daily: '오늘 하루로 좁혀 보면,', love: '연애·썸의 자리로 좁혀 보면,',
+      money: '금전·사업의 자리로 좁혀 보면,', decide: '결정의 자리로 좁혀 보면,'
+    }[theme] || '지금의 자리로 좁혀 보면,';
     themeLine = frame + ' ' + (lastLine || '') + (pairLine ? ' ' + pairLine : '');
 
     var heavy = [];

@@ -819,7 +819,7 @@
         '<div class="prose">' +
           '<p><b>전체 흐름</b> ' + fin.open + '</p>' +
           '<p>' + fin.flow + '</p>' +
-          '<p><b>' + tarotState.themeLabels[tarotState.theme] + '</b> ' + fin.theme + '</p>' +
+          '<p><b>주제별 결론</b> ' + fin.theme + '</p>' +
           '<p><b>미리 조심할 것</b> ' + fin.caution + '</p>' +
           '<p><b>오늘의 한 걸음</b> ' + fin.oneStep + '</p>' +
         '</div>' +
