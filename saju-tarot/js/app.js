@@ -282,7 +282,7 @@
     html += '<div class="fate-card" id="fateCard">' +
       '<div class="fc-top"><span class="fc-label">My Fate Card</span><span class="fc-date">' + dateLabel + '</span></div>' +
       '<div class="fc-name">' + (name ? '<em>' + esc(name) + '</em> 님의 ' : '') + '운명 요약</div>' +
-      '<div class="fc-line"><b>' + r.yearHanja + '년생 ' + r.yearAnimal + '띠</b> · ' + r.dayGanHan + '(' + r.dayGanKo + ')일간 · <b>' + sign.name + '</b><br>' + esc(r.charLine) + '</div>' +
+      '<div class="fc-line"><b>' + r.yearHanja + '년생 ' + r.yearAnimal + '띠</b> · ' + r.dayGanHan + '(' + r.dayGanKo + ')일간<br>' + esc(r.charLine) + '</div>' +
       '<div class="fc-row">' +
       r.elements.filter(function (e) { return e.pct >= 12; }).slice(0, 3).map(function (e) {
         return '<span class="fc-el"><i style="background:' + HEXC[e.key] + '"></i>' + e.key + ' ' + e.pct + '%</span>';
@@ -352,7 +352,7 @@
       '<div class="prose">' +
       '<p><b style="color:var(--gold-2)">2026 병오년</b> ' + C.YEAR_2026[r.dayGanHan] + '</p>' +
       '<p><b style="color:var(--gold-2)">2027 정미년</b> ' + C.YEAR_2027[r.dayGanHan] + '</p>' +
-      '<p class="note">' + yearBranchNote(r, '午', '2026') + ' ' + yearBranchNote(r, '未', '2027') + '</p>' +
+      '<p class="note">' + yearBranchNote(r, '午', '2026') + '<br>' + yearBranchNote(r, '未', '2027') + '</p>' +
       '</div>', '입춘(2/4)부터 적용');
 
     /* --- 대운 --- */
@@ -370,7 +370,7 @@
 
     /* --- 수비학 --- */
     html += sec('09', '서양 수비학 · 라이프 패스 ' + num.number,
-      '<div class="row-between"><div><div class="eyebrow" style="margin:0 0 4px">Life Path Number</div><h3 style="font-size:20px;color:var(--gold-2)">' + num.number + ' · ' + numInfo.title + '</h3></div>' +
+      '<div class="row-between"><div><div class="eyebrow" style="margin:0 0 4px">Life Path Number</div><h3 style="font-size:20px;color:var(--gold-2)">' + numInfo.title + '</h3></div>' +
       ((num.number === 11 || num.number === 22 || num.number === 33) ? '<span class="badge gold">마스터 넘버</span>' : '<span class="badge">' + num.steps.join(' → ') + '</span>') + '</div>' +
       '<div class="kw mt8">' + numInfo.kw.map(function (k) { return '<span>' + k + '</span>'; }).join('') + '</div>' +
       '<div class="prose mt14"><p>' + numInfo.text + '</p>' +
