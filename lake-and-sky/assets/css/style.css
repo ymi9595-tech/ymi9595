@@ -29,6 +29,7 @@ body{
   margin:0;background:var(--paper);color:var(--ink);
   font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.75;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  word-break:keep-all;overflow-wrap:break-word;
 }
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
@@ -166,8 +167,8 @@ p:last-child{margin-bottom:0}
 .dark .rule{background:rgba(245,243,238,.18)}
 
 /* ---------- statement / intro ---------- */
-.intro{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,90px);align-items:center}
-.intro-statement{font-family:var(--serif);font-size:clamp(26px,3.3vw,45px);line-height:1.42;letter-spacing:-.01em;color:var(--ink)}
+.intro{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(30px,6vw,90px);align-items:center}
+.intro-statement{font-family:var(--serif);font-size:clamp(25px,2.9vw,40px);line-height:1.45;letter-spacing:-.01em;color:var(--ink)}
 .intro-statement em{font-style:italic;color:var(--bronze)}
 .intro-meta{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:40px}
 .meta-item{border-top:1px solid var(--line);padding-top:14px}
