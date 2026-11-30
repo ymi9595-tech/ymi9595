@@ -1189,7 +1189,7 @@
       '<button class="btn btn-ghost btn-sm" id="nameMore" type="button">🎲 다른 이름 더 추천받기</button>' +
       '<button class="btn btn-ghost btn-sm" id="nameCopy" type="button">📋 결과 복사하기</button>' +
       '</div>' +
-      '<div class="name-legend">초성–오행 기준 · <b>ㄱ·ㅋ = 木 목</b> · <b>ㄴ·ㄷ·ㄹ·ㅌ = 火 화</b> · <b>ㅇ·ㅎ = 土 토</b> · <b>ㅅ·ㅈ·ㅊ = 金 금</b> · <b>ㅁ·ㅂ·ㅍ = 水 수</b><br>내게 필요한 ' + josa(ys, '과', '와') + ' ' + ys + '(' + ELHAN[ys] + ')' + (second ? ' 그리고 부족한 ' + second + '(' + ELHAN[second] + ')' : '') + ' 기운의 초성으로 골랐습니다. 재미로 보는 제안이니 출생신고·개명 전에는 가족과 상의하세요.</div>';
+      '<div class="name-legend">초성–오행 기준 · <b>ㄱ·ㅋ = 木 목</b> · <b>ㄴ·ㄷ·ㄹ·ㅌ = 火 화</b> · <b>ㅇ·ㅎ = 土 토</b> · <b>ㅅ·ㅈ·ㅊ = 金 금</b> · <b>ㅁ·ㅂ·ㅍ = 水 수</b><br>내게 필요한 ' + ys + '(' + ELHAN[ys] + ')' + (second ? ' 기운과 부족한 ' + second + '(' + ELHAN[second] + ')' : '') + ' 기운의 초성으로 골랐습니다. 재미로 보는 제안이니 출생신고·개명 전에는 가족과 상의하세요.</div>';
 
     var out = box.querySelector('#nameOut');
     var surnameWrap = box.querySelector('#nameSurname');
