@@ -259,7 +259,7 @@ select option{background:#131A33;color:var(--ivory)}
 /* tarot */
 .deck{display:grid;grid-template-columns:repeat(11,1fr);gap:8px;margin-top:6px;max-width:760px}
 @media(max-width:760px){.deck{grid-template-columns:repeat(6,1fr);gap:6px}}
-.tarot-out.one{max-width:440px}
+.tarot-out.one{max-width:440px;margin-left:auto;margin-right:auto}
 .tcard{position:relative;aspect-ratio:2/3;background:none;border:0;padding:0;cursor:pointer;perspective:900px}
 .tcard:disabled{cursor:default}
 .tcard-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -280,7 +280,7 @@ select option{background:#131A33;color:var(--ivory)}
 @media(min-width:760px){.tarot-out.three{grid-template-columns:repeat(3,1fr)}}
 .tcard-big{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:rgba(8,11,26,.5)}
 .tcard-big .art{display:block;padding:14px 14px 4px}
-.tcard-big .art svg{display:block;width:100%;height:auto;max-width:230px;margin:0 auto}
+.tcard-big .art svg{display:block;width:100%;height:auto;max-width:260px;margin:0 auto}
 .tcard-big .art.rev svg{transform:rotate(180deg)}
 .tcard-big .body{padding:14px 15px 16px}
 .tcard-big .pos{font-family:var(--latin);font-size:10.5px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
