@@ -472,10 +472,12 @@ h1 .h1-em{color:var(--clay);font-family:var(--serif);font-style:italic;font-weig
 @media print{
   body{background:#fff;padding:0}
   .site-head,.hero,.section,.site-foot,.toast,.modal,.stage,.panel{display:none !important}
+  /* 단비 놀이터 하단 바·토스트·초대 배너는 종이에 찍히지 않게 */
+  .dbn-bar,.dbn-toast,.dbn-welcome,.dbn-sheet{display:none !important}
   #printSheet{display:block}
-  .print-page{page-break-after:always;text-align:center;padding:6mm}
-  .print-page img{width:100%;max-height:250mm;object-fit:contain}
-  .print-credit{font-size:8pt;color:#777;margin-top:4mm;font-family:var(--sans)}
+  .print-page{page-break-after:always;page-break-inside:avoid;text-align:center;padding:4mm}
+  .print-page img{width:auto;max-width:100%;max-height:238mm;object-fit:contain}
+  .print-credit{font-size:8pt;color:#777;margin-top:3mm;font-family:var(--sans)}
   .print-page:last-child{page-break-after:auto}
 }
 
