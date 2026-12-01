@@ -14,7 +14,7 @@
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
   var NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
   var PACK = { en: './js/i18n/en.js', ja: './js/i18n/ja.js', zh: './js/i18n/zh.js' };
-  var VER = '20261201I18N18';
+  var VER = '20261201I18N19';
   var HANGUL = /[\uac00-\ud7a3\u3131-\u318e]/;
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
 
@@ -211,12 +211,14 @@
     var val = node.nodeValue;
     if (val == null) return;
     var rec = origText.get(node);
-    if (!hasHangul(val)) {
-      if (rec && rec.out !== val) origText.delete(node); // 외부에서 새 값으로 바뀜
-      return;
+    if (!hasHangul(val) && !rec) return;
+    if (!rec) {
+      if (!hasHangul(val)) return;
+      rec = { src: val, out: null };
+      origText.set(node, rec);
+    } else if (val !== rec.out) {
+      rec.src = val; // 외부에서 새 값으로 바뀜
     }
-    if (!rec) { rec = { src: val, out: null }; origText.set(node, rec); }
-    else if (val !== rec.out) { rec.src = val; }
     if (lang === 'ko') {
       if (rec.src !== val) node.nodeValue = rec.src;
       rec.out = rec.src;
@@ -241,10 +243,12 @@
       var a = ATTRS[i];
       if (!el.hasAttribute(a)) continue;
       var val = el.getAttribute(a);
-      if (!hasHangul(val)) { if (rec[a] && rec[a].out !== val) delete rec[a]; continue; }
+      if (!hasHangul(val) && !rec[a]) continue;
       var r = rec[a];
-      if (!r) { r = rec[a] = { src: val, out: null }; }
-      else if (val !== r.out) { r.src = val; }
+      if (!r) {
+        if (!hasHangul(val)) continue;
+        r = rec[a] = { src: val, out: null };
+      } else if (val !== r.out) { r.src = val; }
       if (lang === 'ko') {
         if (r.src !== val) el.setAttribute(a, r.src);
         r.out = r.src;
