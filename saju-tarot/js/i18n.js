@@ -14,7 +14,7 @@
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
   var NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
   var PACK = { en: './js/i18n/en.js', ja: './js/i18n/ja.js', zh: './js/i18n/zh.js' };
-  var VER = '20261201I18N11';
+  var VER = '20261201I18N12';
   var HANGUL = /[\uac00-\ud7a3\u3131-\u318e]/;
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
 
@@ -148,12 +148,32 @@
     return out;
   }
 
+  var ELS = { '목': ['Wood', '木', '木'], '화': ['Fire', '火', '火'], '토': ['Earth', '土', '土'],
+    '금': ['Metal', '金', '金'], '수': ['Water', '水', '水'] };
+  var EL_HAN = { '목': '木', '화': '火', '토': '土', '금': '金', '수': '水' };
+  var EL_ONLY = /^([목화토금수])\s*(木|火|土|金|水)?$/;
+  var EL_PCT = /^([목화토금수])\s*(木|火|土|金|水)?\s*(\d+(?:\.\d+)?)\s*%$/;
+
+  function elFix(key) {
+    var li = lang === 'en' ? 0 : lang === 'ja' ? 1 : 2;
+    var m = EL_PCT.exec(key);
+    if (m) {
+      var t = ELS[m[1]][li];
+      return (lang === 'en' ? t + ' ' : t + ' ') + m[3] + '%';
+    }
+    m = EL_ONLY.exec(key);
+    if (m) return ELS[m[1]][li];
+    return null;
+  }
+
   function trCore(text, depth) {
     var d = DICT[lang];
     if (!d) return null;
     var key = norm(text);
     if (!key) return null;
     if (d[key] != null) return d[key];
+    var e = elFix(key);
+    if (e != null) return e;
     var u = unitFix(key);
     if (u != null) return u;
     if ((depth || 0) > 2) return null;

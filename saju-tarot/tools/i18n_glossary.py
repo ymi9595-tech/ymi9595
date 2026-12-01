@@ -499,3 +499,10 @@ SHELL_AND_OVERRIDES.update({
         'AIと文章を書くDanbiLabです。このサイトは登録も個人情報の収集もなく、誰でも今日の気を気軽に確かめられる無料ツールです。',
         'DanbiLab 与 AI 一起写作。本网站是免费工具,无需注册、不收集个人信息,任何人都能轻松查看今日的气运。'),
 })
+
+SHELL_AND_OVERRIDES.update({
+    '12띠': ('12 zodiac animals', '12干支', '12生肖'),
+    '12띠 · 출생 연도별 오늘의 운세': ('12 zodiac animals · today’s fortune by birth year', '12干支・生まれ年別の今日の運勢', '12生肖·按出生年份的今日运势'),
+    '12별자리 · 출생 연도별 오늘의 운세': ('12 star signs · today’s fortune by birth year', '12星座・生まれ年別の今日の運勢', '12星座·按出生年份的今日运势'),
+    '오늘의 운세 · 매일 오전 0시 자동 갱신': ('Today’s fortune · refreshed every midnight', '今日の運勢・毎日0時に自動更新', '今日运势·每天0点自动更新'),
+})
