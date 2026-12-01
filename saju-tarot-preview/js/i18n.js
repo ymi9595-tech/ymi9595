@@ -67,16 +67,47 @@
     return matched ? out : null;
   }
 
+  var UNIT = {
+    '년': ['', '年', '年'], '월': ['', '月', '月'], '일': ['', '日', '日'],
+    '세': ['', '歳', '岁'], '시': ['', '時', '时'], '분': [' min', '分', '分'],
+    '개': ['', '個', '个'], '명': ['', '名', '名'], '점': [' pts', '点', '分'],
+    '시간': [' h', '時間', '小时'], '개월': [' months', 'ヶ月', '个月'],
+    '주': [' wk', '週', '周'], '번': ['', '回', '次'], '배': ['x', '倍', '倍'],
+    '위': ['', '位', '位'], '살': ['', '歳', '岁'], '년생': ['', '年生', '年生'],
+    '가지': ['', '種類', '种'], '장': ['', '枚', '张'], '종': ['', '種', '种']
+  };
+  var UNUM = /^(\d{1,4})\s*(년생|시간|개월|년|월|일|세|시|분|개|명|점|주|번|배|위|살|가지|장|종)$/;
+
+  function unitFix(key) {
+    var m = UNUM.exec(key);
+    if (!m) return null;
+    var u = UNIT[m[2]];
+    if (!u) return null;
+    var li = lang === 'en' ? 0 : lang === 'ja' ? 1 : 2;
+    if (lang === 'en' && m[2] === '년생') return 'born ' + m[1];
+    var tail = u[li];
+    return tail === '' ? m[1] : m[1] + tail;
+  }
+
   function trCore(text) {
     var d = DICT[lang];
     if (!d) return null;
     var key = norm(text);
     if (!key) return null;
     if (d[key] != null) return d[key];
+    var u = unitFix(key);
+    if (u != null) return u;
     var seg = segment(key);
     if (seg != null) return seg;
     return null;
   }
+
+  var WEEK = {
+    ko: ['일', '월', '화', '수', '목', '금', '토'],
+    en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    ja: ['日', '月', '火', '水', '木', '金', '土'],
+    zh: ['日', '一', '二', '三', '四', '五', '六']
+  };
 
   /* 화면·캔버스·공유 문구에서 직접 부르는 번역 함수 */
   function tr(s) {
@@ -142,21 +173,70 @@
     }
   }
 
-  function walk(root) {
-    if (!root) return;
-    if (root.nodeType === 3) { transTextNode(root); return; }
-    if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
-    if (root.nodeType === 1) transAttrs(root);
-    var tw = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, null, false);
-    var n;
-    while ((n = tw.nextNode())) {
-      if (n.nodeType === 3) transTextNode(n);
-      else {
-        var tag = n.tagName;
-        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') continue;
-        transAttrs(n);
+  var origEl = new WeakMap();
+  var INLINE_OK = { SPAN: 1, EM: 1, B: 1, I: 1, BR: 1, STRONG: 1, SMALL: 1, A: 1, SUP: 1, U: 1, WBR: 1 };
+  var SKIP_TAG = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, SVG: 1 };
+
+  /* 인라인 태그로 나뉜 한 문장(예: <h1>동양의 사주 × <span>한 장의 리포트</span>로 읽다</h1>)은
+     조각만 옮기면 말이 되지 않습니다. 요소 전체 문장이 사전에 있으면 그 문장으로 바꿔 넣습니다. */
+  function shellize(el) {
+    var d = DICT[lang];
+    if (!d) return false;
+    var kids = el.children;
+    if (!kids || !kids.length) return false;
+    if (el.getElementsByTagName('*').length > 8) return false;
+    for (var i = 0; i < kids.length; i++) {
+      if (!INLINE_OK[kids[i].tagName]) return false;
+    }
+    var full = norm(el.textContent);
+    if (!full || !hasHangul(full)) return false;
+    var hit = d[full];
+    if (hit == null || hit === full) return false;
+    var rec = origEl.get(el);
+    if (rec) {
+      if (el.innerHTML !== rec.out) { origEl.delete(el); rec = null; }
+    }
+    if (!rec) { rec = { src: el.innerHTML, out: null }; }
+    if (/<[a-z][\s\S]*>/i.test(hit)) el.innerHTML = hit;
+    else el.textContent = hit;
+    rec.out = el.innerHTML;
+    origEl.set(el, rec);
+    return true;
+  }
+
+  function restoreShells() {
+    var all = document.querySelectorAll('[data-i18n-el]');
+    Array.prototype.forEach.call(all, function (el) {
+      var rec = origEl.get(el);
+      if (rec && el.innerHTML === rec.out) el.innerHTML = rec.src;
+      origEl.delete(el);
+      el.removeAttribute('data-i18n-el');
+    });
+  }
+
+  function walkNode(node) {
+    if (!node) return;
+    if (node.nodeType === 3) { transTextNode(node); return; }
+    if (node.nodeType !== 1 && node.nodeType !== 9 && node.nodeType !== 11) return;
+    if (node.nodeType === 1) {
+      if (SKIP_TAG[node.tagName]) return;
+      transAttrs(node);
+      if (lang !== 'ko' && hasHangul(node.textContent || '') && shellize(node)) {
+        node.setAttribute('data-i18n-el', '1');
+        return;
       }
     }
+    var c = node.firstChild;
+    while (c) {
+      var nxt = c.nextSibling;
+      walkNode(c);
+      c = nxt;
+    }
+  }
+
+  function walk(root) {
+    if (!root) return;
+    walkNode(root);
   }
 
   /* ---------------- 문서 정보(제목·설명·OG) ---------------- */
@@ -196,6 +276,7 @@
       lang = next;
       document.documentElement.lang = HTML_LANG[lang] || lang;
       document.documentElement.setAttribute('data-lang', lang);
+      restoreShells();
       walk(document.body);
       applyMeta();
       syncSwitch();
@@ -348,6 +429,7 @@
   global.DANBI_I18N.label = function (l) { return LABEL[l || lang]; };
   global.DANBI_I18N.refresh = function () { if (lang !== 'ko') { useTrie(lang); } walk(document.body); };
   global.DANBI_I18N.miss = function () { return Object.keys(miss); };
+  global.DANBI_I18N.weekday = function (i) { return (WEEK[lang] || WEEK.ko)[i % 7]; };
   global.__danbiMiss = miss;
 
   if (document.readyState === 'loading') {

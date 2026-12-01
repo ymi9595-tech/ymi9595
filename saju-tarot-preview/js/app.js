@@ -71,11 +71,21 @@
     if (h) { var b = $('.tab[data-tab="' + h + '"]'); if (b) b.click(); }
   }
 
+  function weekdayOf(d) {
+    var I = window.DANBI_I18N;
+    return I && I.weekday ? I.weekday(d.getDay()) : ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+  }
+
   function initToday() {
     var d = new Date();
-    var wk = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    var wk = weekdayOf(d);
     $('#todayChip').innerHTML = '오늘 <b>' + (d.getMonth() + 1) + '.' + d.getDate() + ' (' + wk + ')</b><span class="chip-sub"> · 매일 0시 갱신</span>';
   }
+
+  document.addEventListener('danbi:lang', function () {
+    initToday();
+    if (dailyState && dailyState.key) renderDaily();
+  });
 
   /* ---------------- 홈 화면 추가 · 공유 ---------------- */
   var INSTALL_STEPS = {
@@ -1116,7 +1126,7 @@
 
   function renderDaily() {
     var d = new Date(), ds = todayStr(d);
-    var wk = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    var wk = weekdayOf(d);
     var key = dailyState.key;
     var isZodiac = dailyState.mode === 'zodiac';
     var title, base;

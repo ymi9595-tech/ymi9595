@@ -227,3 +227,87 @@ OVERRIDES = {
     '오늘의 운세': ('Today’s Fortune', '今日の運勢', '今日运势'),
     '띠': ('zodiac animal', '干支', '生肖'),
 }
+
+# 인라인 태그로 나뉜 문장 — 요소 전체를 통째로 바꿔 넣는 표제(HTML 허용)
+SHELL = {
+    '동양의 사주 × 서양 별자리,한 장의 리포트로 읽다': (
+        'Eastern saju meets Western zodiac —<br class="brk">read as <span class="em">one report</span>',
+        '東洋の四柱 × 西洋の星座を<br class="brk"><span class="em">一枚のレポート</span>で読む',
+        '东方四柱 × 西方星座,<br class="brk">读成<span class="em">一份报告</span>'),
+    '카드를 섞고, 직접 뽑으세요': (
+        'Shuffle the deck, <span class="em">draw your own card</span>',
+        'カードを混ぜて、<span class="em">自分で引いてください</span>',
+        '洗好牌,<span class="em">自己抽一张</span>'),
+    '오늘의 띠 · 별자리 운세': (
+        'Today’s <span class="em">zodiac animal &amp; star sign</span> fortune',
+        '今日の<span class="em">干支・星座</span>運勢',
+        '今日<span class="em">生肖·星座</span>运势'),
+    '우리, 몇 점일까?': (
+        'How <span class="em">compatible</span> are we?',
+        '私たち、<span class="em">何点</span>でしょう？',
+        '我们,<span class="em">能得几分</span>?'),
+    '손금 · 관상 · 귀상 · 족상': (
+        '<span class="em">Palm</span> · Face · Ear · Foot reading',
+        '<span class="em">手相</span>・顔相・耳相・足相',
+        '<span class="em">手相</span>·面相·耳相·足相'),
+    '세계의 점술 한자리에': (
+        'The world’s <span class="em">divination</span> in one place',
+        '世界の<span class="em">占術</span>をひとところに',
+        '世界<span class="em">占卜</span>汇聚一堂'),
+    '사주 다음은, 지금의 나': (
+        'After the chart, <span class="em">the you of now</span>',
+        '四柱の次は、<span class="em">今の私</span>',
+        '四柱之后,<span class="em">现在的我</span>'),
+}
+
+SHELL_AND_OVERRIDES = {
+    # 탭 이름
+    '✨통합 사주·별자리': ('✨Saju & Zodiac', '✨四柱・星座', '✨四柱与星座'),
+    '🃏타로': ('🃏Tarot', '🃏タロット', '🃏塔罗'),
+    '📅오늘의 띠·별자리': ('📅Today’s Signs', '📅今日の干支・星座', '📅今日生肖·星座'),
+    '💞궁합': ('💞Compatibility', '💞相性', '💞合盘'),
+    '🖐️손금·관상': ('🖐️Palm & Face', '🖐️手相・顔相', '🖐️手相·面相'),
+    '🌍세계 점술': ('🌍World Divination', '🌍世界の占術', '🌍世界占卜'),
+    '🧠AI 성향': ('🧠AI Personality', '🧠AI性格', '🧠AI性格'),
+    '통합 사주·별자리': ('Saju & Zodiac', '四柱・星座', '四柱与星座'),
+    '오늘의 띠·별자리': ('Today’s Zodiac', '今日の干支・星座', '今日生肖·星座'),
+    '손금·관상': ('Palm & Face', '手相・顔相', '手相·面相'),
+    '세계 점술': ('World Divination', '世界の占術', '世界占卜'),
+    'AI 성향': ('AI Personality', 'AI性格', 'AI性格'),
+    '사주 궁합': ('Saju Compatibility', '四柱相性', '四柱合盘'),
+    '세계의 점술': ('World Divination', '世界の占術', '世界占卜'),
+    '띠 · 별자리': ('Zodiac animal · Sign', '干支・星座', '生肖·星座'),
+    '손금 관상 귀상 족상': ('Palm · Face · Ear · Foot', '手相・顔相・耳相・足相', '手相·面相·耳相·足相'),
+    'AI ME · 나의 AI 성향 리포트': ('AI ME · My AI Personality Report', 'AI ME・私のAI性格レポート', 'AI ME·我的AI性格报告'),
+    '지금의 나 · 후천운': ('The present me · acquired fortune', '今の私・後天運', '现在的我·后天运'),
+    '사주 × AI 성향 비교': ('Saju × AI personality', '四柱 × AI性格', '四柱 × AI性格'),
+    '조합형 AI 성향 유형': ('combined AI personality type', '組み合わせ型AI性格タイプ', '组合型AI性格类型'),
+    '사주 × AI 성향': ('Saju × AI personality', '四柱 × AI性格', '四柱 × AI性格'),
+    '사주·별자리 리포트': ('Saju & Zodiac Report', '四柱・星座レポート', '四柱·星座报告'),
+    '단비 사주·별자리 리포트': ('Danbi Saju & Zodiac Report', 'Danbi 四柱・星座レポート', 'Danbi 四柱·星座报告'),
+    '단비 타로 리포트': ('Danbi Tarot Reading', 'Danbi タロットリーディング', 'Danbi 塔罗解读'),
+    '단비 오늘의 운세': ('Danbi Daily Fortune', 'Danbi 今日の運勢', 'Danbi 今日运势'),
+    '단비 궁합 리포트': ('Danbi Compatibility Report', 'Danbi 相性レポート', 'Danbi 合盘报告'),
+    '단비 손금·관상 리포트': ('Danbi Palm & Face Report', 'Danbi 手相・顔相レポート', 'Danbi 手相·面相报告'),
+    '단비 AI 성향 리포트': ('Danbi AI Personality Report', 'Danbi AI性格レポート', 'Danbi AI性格报告'),
+    '단비 세계 점술': ('Danbi World Divination', 'Danbi 世界の占術', 'Danbi 世界占卜'),
+    '주역 괘 풀이': ('I Ching hexagram reading', '易経の卦読み', '易经卦解'),
+    '주역 64괘': ('64 hexagrams of the I Ching', '易経64卦', '易经64卦'),
+    '오라 컬러': ('Aura color', 'オーラカラー', '气场颜色'),
+    '수정구의 답': ('The crystal ball’s answer', '水晶玉の答え', '水晶球的答案'),
+    '오늘의 오라': ('Today’s aura', '今日のオーラ', '今日气场'),
+    '라이프 패스 리포트': ('Life Path Report', 'ライフパスレポート', '生命灵数报告'),
+    'AI 성향 리포트': ('AI Personality Report', 'AI性格レポート', 'AI性格报告'),
+    '궁합 리포트': ('Compatibility Report', '相性レポート', '合盘报告'),
+    '사주·별자리 리포트': ('Saju & Zodiac Report', '四柱・星座レポート', '四柱·星座报告'),
+    '손금·관상 종합 리포트': ('Palm & Face Summary Report', '手相・顔相の総合レポート', '手相·面相综合报告'),
+    '타로 리딩': ('Tarot Reading', 'タロットリーディング', '塔罗解读'),
+    '룬 리딩': ('Rune Reading', 'ルーンリーディング', '卢恩解读'),
+    '괘 ·': ('Hexagram ·', '卦・', '卦·'),
+    '확인해 보면 생각보다 별일 아닙니다.': (
+        'Once you look, it is usually smaller than you feared.',
+        '確認してみると、思ったより大したことではありません。',
+        '仔细看看,往往没有想的那么严重。'),
+    '모름': ('Unknown', '不明', '未知'),
+    '시간 모름': ('Unknown time', '時刻不明', '时辰未知'),
+}

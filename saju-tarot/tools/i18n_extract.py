@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 """단비 사주·타로 — i18n 번역 대상 문자열 추출기.
 
-JS 소스의 문자열 리터럴(한글 포함)과 index.html의 텍스트 노드·번역 대상 속성을 모아
-JSON으로 떨어뜨립니다. 번역 결과는 js/i18n/*.js 언어팩으로 다시 씁니다.
+JS 소스의 문자열 리터럴(한글 포함), index.html의 텍스트 노드·속성, 그리고
+인라인 태그로 나뉜 문장(예: <h1>동양의 사주 × <span>한 장의 리포트</span>로 읽다</h1>)을
+요소 단위로 합친 문자열까지 모아 JSON으로 떨어뜨립니다.
 """
 import esprima, html, json, os, re, sys
+from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HANGUL = re.compile(r'[\uac00-\ud7a3\u3131-\u318e]')
 JS_FILES = ['content.js', 'ilju.js', 'saju-core.js', 'tarot.js', 'deep.js',
-            'world.js', 'physio.js', 'insight.js', 'six.js', 'aime.js', 'app.js']
+            'world.js', 'physio.js', 'insight.js', 'six.js', 'aime.js', 'app.js',
+            'i18n.js', 'share-card.js']
+
+INLINE_TAGS = {'span', 'em', 'b', 'i', 'br', 'strong', 'small', 'a', 'sup', 'u', 'wbr'}
 
 
 def walk_strings(node, out):
@@ -46,6 +51,8 @@ def js_strings():
     seen = {}
     for f in JS_FILES:
         path = os.path.join(ROOT, 'js', f)
+        if not os.path.exists(path):
+            continue
         src = open(path, encoding='utf-8').read()
         tree = esprima.parseScript(src)
         out = []
@@ -56,35 +63,76 @@ def js_strings():
             s = s.strip()
             if not s:
                 continue
-            seen.setdefault(s, 0)
-            seen[s] += 1
+            seen[s] = seen.get(s, 0) + 1
     return seen
 
 
-ATTRS = ('placeholder', 'aria-label', 'title', 'alt', 'content')
-HTML_SKIP = re.compile(r'<(script|style|svg)\b[^>]*>.*?</\1>', re.S | re.I)
+class Shell(HTMLParser):
+    """index.html에서 텍스트·속성·인라인 결합 문자열을 모은다."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.out = {}
+        self.text_run = []   # (depth, text)
+
+    def add(self, s):
+        s = (s or '').strip()
+        if s and HANGUL.search(s):
+            self.out[s] = self.out.get(s, 0) + 1
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        for k in ('placeholder', 'aria-label', 'title', 'alt', 'content'):
+            if k in a:
+                self.add(a[k])
+        if tag in ('br', 'img', 'input', 'meta', 'link', 'hr', 'source'):
+            return
+        self.stack.append({'tag': tag, 'text': '', 'inline': True, 'kids': []})
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in ('br', 'img', 'input', 'meta', 'link', 'hr', 'source'):
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        if not self.stack:
+            return
+        node = self.stack.pop()
+        if node['kids']:
+            node['inline'] = node['inline'] and all(k in INLINE_TAGS for k in node['kids'])
+        if node['inline'] and node['kids']:
+            self.add(re.sub(r'\s+', ' ', node['text']))
+        if self.stack:
+            self.stack[-1]['text'] += node['text']
+            self.stack[-1]['kids'].append(tag)
+
+    def handle_data(self, data):
+        if not self.stack:
+            self.add(data)
+            return
+        self.stack[-1]['text'] += data
+        self.add(re.sub(r'\s+', ' ', data))
 
 
 def html_strings():
     src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
-    body = src[src.find('<body'):]
-    body = HTML_SKIP.sub(' ', body)
     out = {}
-    for m in re.finditer(r'>([^<>]+)<', body):
-        txt = html.unescape(m.group(1)).strip()
-        if txt and HANGUL.search(txt):
-            out.setdefault(txt, 0)
-            out[txt] += 1
-    # 속성값
-    for m in re.finditer(r'\b(' + '|'.join(ATTRS) + r')\s*=\s*"([^"]*)"', body):
-        txt = html.unescape(m.group(2)).strip()
-        if txt and HANGUL.search(txt):
-            out.setdefault(txt, 0)
-            out[txt] += 1
-    # <title> / ld+json 은 따로
-    m = re.search(r'<title>(.*?)</title>', body, re.S)
-    if m:
-        out.setdefault(html.unescape(m.group(1)).strip(), 1)
+    # head: title·meta·OG
+    head = src[:src.find('<body')]
+    for m in re.finditer(r'<title>(.*?)</title>', head, re.S):
+        out[html.unescape(m.group(1)).strip()] = 1
+    for m in re.finditer(r'<meta[^>]+(?:content)="([^"]+)"', head):
+        s = html.unescape(m.group(1)).strip()
+        if HANGUL.search(s):
+            out[s] = 1
+    body = src[src.find('<body'):]
+    body = re.sub(r'<(script|style)\b[^>]*>.*?</\1>', ' ', body, flags=re.S | re.I)
+    body = re.sub(r'<svg\b.*?</svg>', ' ', body, flags=re.S | re.I)
+    p = Shell()
+    p.feed(body)
+    for k, v in p.out.items():
+        out[k] = out.get(k, 0) + v
     return out
 
 

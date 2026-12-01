@@ -98,6 +98,9 @@ def write_pack(lang):
     table = {}
     untranslated = []
     for a in atoms:
+        if a in G.SHELL_AND_OVERRIDES:
+            table[a] = G.SHELL_AND_OVERRIDES[a][li]
+            continue
         if a in G.OVERRIDES:
             table[a] = G.OVERRIDES[a][li]
             continue
@@ -112,6 +115,8 @@ def write_pack(lang):
     extra = os.path.join(OUT, 'extra-%s.json' % lang)
     if os.path.exists(extra):
         table.update(json.load(open(extra, encoding='utf-8')))
+    for k, v in G.SHELL.items():
+        table[k] = v[li]
     dest = os.path.join(ROOT, 'js', 'i18n', '%s.js' % lang)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     with open(dest, 'w', encoding='utf-8') as fp:
