@@ -456,3 +456,12 @@ PAT_OVERRIDES = {
         '% — 不足する気。{0} {1} {2}の四柱なので',
         '% — 不足的能量。{0} {1} {2}四柱需要'),
 }
+
+SHELL_AND_OVERRIDES.update({
+    '📩 제휴·협찬 문의': ('📩 Partnership & sponsorship', '📩 提携・協賛のご相談', '📩 合作·赞助咨询'),
+    '제휴·협찬 문의': ('Partnership & sponsorship', '提携・協賛のご相談', '合作·赞助咨询'),
+    '제휴·협찬 문의 메일 보내기': (
+        'Email us about partnership or sponsorship',
+        '提携・協賛についてメールで問い合わせる',
+        '发送合作·赞助咨询邮件'),
+})
