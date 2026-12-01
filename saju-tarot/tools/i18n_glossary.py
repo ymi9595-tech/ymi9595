@@ -505,3 +505,29 @@ SHELL_AND_OVERRIDES.update({
     '12별자리 · 출생 연도별 오늘의 운세': ('12 star signs · today’s fortune by birth year', '12星座・生まれ年別の今日の運勢', '12星座·按出生年份的今日运势'),
     '오늘의 운세 · 매일 오전 0시 자동 갱신': ('Today’s fortune · refreshed every midnight', '今日の運勢・毎日0時に自動更新', '今日运势·每天0点自动更新'),
 })
+
+SHELL_AND_OVERRIDES.update({
+    '22장의 메이저 아르카나가 뒤집혀 있습니다. 마음속으로 질문을 정하고 1장 또는 3장을 골라 주세요.': (
+        'The 22 Major Arcana cards are face down. Hold a question in mind and choose 1 card or 3 cards.',
+        '22枚の大アルカナが伏せてあります。心の中で質問を決めて、1枚か3枚を選んでください。',
+        '22张大阿尔卡那牌背面朝上。在心里定好问题,选择1张或3张。'),
+    '뽑을 장수': ('Number of cards', '引く枚数', '抽牌张数'),
+    '아래 카드 더미에서 마음을 정하고 한 장을 눌러 주세요.': (
+        'Look over the deck below, settle your mind, and press one card.',
+        '下のカードの束から心を決めて、一枚を押してください。',
+        '在下面的牌堆中静心后,点选一张。'),
+    '아래 카드 더미에서 마음을 정하고 한 장을 눌러 주세요': (
+        'Look over the deck below, settle your mind, and press one card.',
+        '下のカードの束から心を決めて、一枚を押してください。',
+        '在下面的牌堆中静心后,点选一张。'),
+    '카드 다시 섞기': ('Reshuffle cards', 'カードを切り直す', '重新洗牌'),
+    '직접 질문을 적어 보세요 — 예: 그 사람과 이번 달에 만날 수 있을까?': (
+        'Write your own question — e.g. Will I meet that person this month?',
+        '質問を直接入力してみてください — 例：あの人と今月会える？',
+        '请写下你的问题 — 例:这个月能见到那个人吗?'),
+    '자주 묻는 질문': ('Frequently asked', 'よくある質問', '常见问题'),
+    '고르면 그 질문에 맞춰 읽어 드려요': ('Pick one and the reading follows your question', '選ぶとその質問に合わせて読みます', '选择后会按你的问题解读'),
+    'tarot 카드 {0}번째': ('Tarot card {0}', 'タロットカード {0}枚目', '塔罗牌第{0}张'),
+    'tarot 카드 {0}': ('Tarot card {0}', 'タロットカード {0}', '塔罗牌 {0}'),
+    '고민 주제': ('Topic of concern', '悩みのテーマ', '咨询主题'),
+})
