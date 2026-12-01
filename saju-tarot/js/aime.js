@@ -38,6 +38,13 @@
     var has = hangul ? ((c - 0xAC00) % 28) !== 0 : false;
     return s + (has ? withB : without);
   }
+  /* 두 목록에서 서로 다른 단어 한 쌍을 고른다 ("분석과 분석" 같은 중복 방지) */
+  function pairWords(a, b) {
+    for (var i = 0; i < a.length; i++) {
+      for (var j = 0; j < b.length; j++) if (a[i] !== b[j]) return [a[i], b[j]];
+    }
+    return [a[0] || '', b[0] || ''];
+  }
   function todayLabel() {
     var d = new Date();
     return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
@@ -1039,13 +1046,11 @@
     return t;
   }
 
-  function topTag(map, order, fb) {
-    var best = fb, bv = 0;
+  function topTag(map, order, fb) {    var best = fb, bv = 0;
     order.forEach(function (k) { var v = (map && map[k]) || 0; if (v > bv) { bv = v; best = k; } });
     return best;
   }
-  function secondTag(map, order, first) {
-    var best = null, bv = 0;
+  function secondTag(map, order, first) {    var best = null, bv = 0;
     order.forEach(function (k) { if (k === first) return; var v = (map && map[k]) || 0; if (v > bv) { bv = v; best = k; } });
     return best;
   }
@@ -1058,7 +1063,7 @@
     var talent = topTag(tags.talent, TL_ORDER, '기획');
     var stress = topTag(tags.stress, ST_ORDER, '정리');
     var recover = topTag(tags.recover, RC_ORDER, axes.energy >= 55 ? '사람' : '혼자');
-    var decide = topTag(tags.decide, DE_ORDER, axes.decide >= 50 ? '속도' : '안전');
+    var decide = axes.decide <= 38 ? '안전' : (axes.decide >= 62 ? '속도' : topTag(tags.decide, DE_ORDER, axes.decide >= 50 ? '속도' : '안전'));
     var rel = topTag(tags.rel, RL_ORDER, axes.relation >= 55 ? '독립' : (axes.relation <= 45 ? '밀착' : '균형'));
     return {
       axes: axes, tags: tags, done: done, count: done.length,
@@ -1172,6 +1177,7 @@
       : an.axes.energy >= 58 ? '사람이 오가는 열린 환경과 자주 이야기하는 팀'
         : '집중과 교류가 번갈아 있는 환경';
     var nextMod = MODULES.filter(function (m) { return an.done.indexOf(m.key) < 0; })[0];
+    var pw = pairWords(ta.kw, th.kw);
 
     var out = [];
     out.push('<div class="fate-card aime-type">' +
@@ -1193,7 +1199,7 @@
 
     out.push('<section class="sec"><div class="sec-head"><span class="num">Detail 01</span><h3>사고방식</h3></div>' +
       '<div class="prose"><p>' + esc(th.core) + '</p>' +
-      '<p>' + esc(th.edge) + (th2 ? ' 여기에 ' + esc(th2.name) + '의 결이 겹쳐 있어, ' + esc(th.kw[0]) + '과 ' + esc(th2.kw[0]) + '을 함께 쓰는 드문 조합이 됩니다.' : '') + '</p></div>' +
+      '<p>' + esc(th.edge) + (th2 ? ' 여기에 ' + esc(th2.name) + '의 결이 겹쳐 있어, ' + esc(josa(th.kw[0], '과', '와')) + ' ' + esc(josa(th2.kw[0], '을', '를')) + ' 함께 쓰는 드문 조합이 됩니다.' : '') + '</p></div>' +
       '<div class="rp-blocks"><div class="rp-block"><b>이 사고가 잘 맞는 판</b><p>' + esc(th.work) + '</p></div></div></section>');
 
     out.push('<section class="sec"><div class="sec-head"><span class="num">Detail 02</span><h3>감정의 결</h3><span class="tagline">' + esc(stx.name) + ' · ' + esc(rc.name) + '</span></div>' +
@@ -1220,7 +1226,7 @@
       '<p class="note">함정은 성격의 결점이 아니라, 강점을 너무 세게 쓸 때 생기는 그림자입니다.</p></section>');
 
     out.push('<section class="sec"><div class="sec-head"><span class="num">Detail 07</span><h3>잘 맞는 환경·일</h3></div>' +
-      '<div class="prose"><p>' + esc(josa(ta.name, '과', '와')) + ' ' + esc(josa(th.name, '이', '가')) + ' 함께 쓰이는 자리에서 가장 오래 갑니다. 남이 시키는 일을 받아 처리하는 것보다, 스스로 기준을 세워 굴리는 일에서 결과가 큽니다.</p></div>' +
+      '<div class="prose"><p>' + esc(josa(pw[0], '과', '와')) + ' ' + esc(josa(pw[1], '이', '가')) + ' 함께 쓰이는 자리에서 가장 오래 갑니다. 남이 시키는 일을 받아 처리하는 것보다, 스스로 기준을 세워 굴리는 일에서 결과가 큽니다.</p></div>' +
       '<div class="rp-blocks"><div class="rp-block"><b>환경</b><p>' + esc(env) + '에서 가장 오래 갑니다.</p></div></div></section>');
 
     out.push('<section class="sec"><div class="sec-head"><span class="num">Today</span><h3>오늘의 실천 조언</h3></div>' +
