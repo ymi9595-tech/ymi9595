@@ -1090,14 +1090,20 @@
   function matchSentence(key, pct, sajuPole) {
     var a = axOf(key), up = poleOf(pct), ok = up === sajuPole;
     var uPh = AX_PHRASE[key][up], sPh = AX_PHRASE[key][sajuPole];
+    if (Math.abs(pct - 50) <= 6) {
+      return {
+        kind: 'mid', ok: false,
+        text: a.label + ' 축(' + pct + '%)은 거의 가운데라 상황에 따라 양쪽을 다 씁니다. 타고난 기운은 ' + sPh + ' 쪽이라, 필요할 때 그 방향을 꺼내 쓸 수 있는 여유가 있습니다.'
+      };
+    }
     if (ok) {
       return {
-        ok: true,
+        kind: 'match', ok: true,
         text: a.label + ' 축(' + pct + '%)은 ' + uPh + ' 쪽입니다. 타고난 기운도 ' + sPh + ' 쪽이라, 이 부분은 억지로 바꾸지 않아도 자연스럽게 힘이 나는 자리입니다.'
       };
     }
     return {
-      ok: false,
+      kind: 'fill', ok: false,
       text: a.label + ' 축(' + pct + '%)은 ' + uPh + ' 쪽인데, 타고난 기운은 ' + sPh + ' 쪽입니다. 살아오며 환경이 길러 준 근육이라, 두 결을 번갈아 쓰면 오히려 폭이 넓어집니다.'
     };
   }
@@ -1117,24 +1123,30 @@
     }
     var nature = String(dm.nature || '').split('. ').slice(0, 2).join('. ');
     if (nature && nature.charAt(nature.length - 1) !== '.') nature += '.';
-    var lines = [], okCount = 0, total = 0;
+    var lines = [], okCount = 0, scored = 0;
+    var TAG = { match: '🤝 조화', fill: '🧩 보완', mid: '↔ 유연' };
     Object.keys(P.expect).forEach(function (k) {
       var s = matchSentence(k, an.axes[k], P.expect[k]);
-      total++; if (s.ok) okCount++;
-      lines.push('<div class="rp-block' + (s.ok ? '' : ' act') + '"><b>' + (s.ok ? '🤝 조화' : '🧩 보완') + ' · ' + axOf(k).label + '</b><p>' + s.text + '</p></div>');
+      if (s.kind !== 'mid') scored++;
+      if (s.kind === 'match') okCount++;
+      lines.push('<div class="rp-block' + (s.kind === 'match' ? '' : ' act') + '"><b>' + TAG[s.kind] + ' · ' + axOf(k).label + '</b><p>' + s.text + '</p></div>');
     });
-    var pctMatch = total ? Math.round(okCount / total * 100) : 0;
+    var pctMatch = scored ? Math.round(okCount / scored * 100) : null;
+    var close = '타고난 결과 지금의 결이 다른 지점은 약점이 아니라, 지난 몇 해 동안 일하며 길러 온 근육입니다. 두 결을 번갈아 쓰면 같은 상황에서 선택지가 두 배가 됩니다.';
+    if (scored && okCount === 0) close = '지금은 타고난 결과 다른 방향에 선 축이 많습니다. 그만큼 환경이 만들어 준 근육이 많다는 뜻이고, 새 자리에서 힘을 쓰는 폭이 넓다는 뜻입니다. 다만 지칠 때는 타고난 쪽으로 돌아가 쉬면 빨리 회복됩니다.';
+    else if (scored && okCount === scored) close = '타고난 결을 지금도 거의 그대로 쓰고 있습니다. 힘이 자연스럽게 나오는 대신, 낯선 방식이 필요할 때만 일부러 연습해 보면 좋습니다.';
     return '<section class="sec aime-saju">' + head +
       '<div class="aime-fate">' +
       '<div class="af-row"><span class="af-k">타고난 기질</span>' +
       '<span class="af-v">' + esc((saju.dayGanKo || '') + '(' + (saju.dayGanHan || '') + ') · ' + (saju.strength ? saju.strength.label : '')) + '</span></div>' +
       '<div class="af-row"><span class="af-k">지금의 성향</span><span class="af-v">' + esc(type.name) + '</span></div>' +
       '<div class="af-chips"><span>' + P.name + '</span>' + dm.kw.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('') +
-      '<span>기질 일치 ' + okCount + '/' + total + ' · ' + pctMatch + '%</span></div>' +
+      '<span>기질 일치 ' + okCount + '/' + (scored || '—') + (pctMatch !== null ? ' · ' + pctMatch + '%' : '') + '</span></div>' +
       '</div>' +
-      '<div class="prose"><p>' + esc(nature) + ' ' + esc(P.core) + '의 결이 지금도 당신 안에 흐르고 있습니다.</p></div>' +
+      '<div class="prose"><p>' + esc(nature) + '</p>' +
+      '<p>사주에서는 이 일간을 <b>' + P.name + '</b> — ' + esc(P.core) + '으로 봅니다. 그 결 위에 지금의 생활이 만든 성향이 겹쳐 있습니다.</p></div>' +
       '<div class="rp-blocks">' + lines.join('') + '</div>' +
-      '<p class="note">타고난 결과 지금의 결이 다른 지점은 약점이 아니라, 지난 몇 해 동안 일하며 길러 온 근육입니다. 두 결을 번갈아 쓰면 같은 상황에서 선택지가 두 배가 됩니다.</p>' +
+      '<p class="note">' + esc(close) + '</p>' +
       '</section>';
   }
 
@@ -1172,7 +1184,7 @@
     out.push('<section class="sec"><div class="sec-head"><span class="num">Detail 01</span><h3>사고방식</h3></div>' +
       '<div class="prose"><p>' + esc(th.core) + '</p>' +
       '<p>' + esc(th.edge) + (th2 ? ' 여기에 ' + esc(th2.name) + '의 결이 겹쳐 있어, ' + esc(th.kw[0]) + '과 ' + esc(th2.kw[0]) + '을 함께 쓰는 드문 조합이 됩니다.' : '') + '</p></div>' +
-      '<div class="rp-blocks"><div class="rp-block"><b>한 걸음 더</b><p>' + esc(th.work) + '</p></div></div></section>');
+      '<div class="rp-blocks"><div class="rp-block"><b>이 사고가 잘 맞는 판</b><p>' + esc(th.work) + '</p></div></div></section>');
 
     out.push('<section class="sec"><div class="sec-head"><span class="num">Detail 02</span><h3>감정의 결</h3><span class="tagline">' + esc(stx.name) + ' · ' + esc(rc.name) + '</span></div>' +
       '<div class="prose"><p>' + esc(stx.core) + '</p><p>' + esc(rc.tip) + '</p></div>' +
@@ -1198,8 +1210,8 @@
       '<p class="note">함정은 성격의 결점이 아니라, 강점을 너무 세게 쓸 때 생기는 그림자입니다.</p></section>');
 
     out.push('<section class="sec"><div class="sec-head"><span class="num">Detail 07</span><h3>잘 맞는 환경·일</h3></div>' +
-      '<div class="rp-blocks"><div class="rp-block"><b>일의 결</b><p>' + esc(ta.work) + ' ' + esc(th.work) + '</p></div>' +
-      '<div class="rp-block"><b>환경</b><p>' + esc(env) + '에서 가장 오래 갑니다.</p></div></div></section>');
+      '<div class="prose"><p>' + esc(ta.kw[0]) + '과 ' + esc(th.kw[0]) + '이 함께 쓰이는 자리에서 가장 오래 갑니다. 남이 시키는 일을 받아 처리하는 것보다, 스스로 기준을 세워 굴리는 일에서 결과가 큽니다.</p></div>' +
+      '<div class="rp-blocks"><div class="rp-block"><b>환경</b><p>' + esc(env) + '에서 가장 오래 갑니다.</p></div></div></section>');
 
     out.push('<section class="sec"><div class="sec-head"><span class="num">Today</span><h3>오늘의 실천 조언</h3></div>' +
       '<div class="rp-blocks">' +
@@ -1260,16 +1272,17 @@
     L.push('2) ' + de.action);
     L.push('3) ' + pickSeed(HABITS, type.name + '|' + an.count + '|habit'));
     if (saju && saju.dayMaster && SAJU_EL[saju.dayEl]) {
-      var P = SAJU_EL[saju.dayEl], oks = [], fills = [];
+      var P = SAJU_EL[saju.dayEl], oks = [], fills = [], mids = [];
       Object.keys(P.expect).forEach(function (k) {
         var s = matchSentence(k, an.axes[k], P.expect[k]);
-        (s.ok ? oks : fills).push(s.text);
+        (s.kind === 'match' ? oks : (s.kind === 'mid' ? mids : fills)).push(s.text);
       });
       L.push('');
       L.push('■ 사주 × AI 성향');
       L.push('타고난 기질: ' + (saju.dayGanKo || '') + '(' + (saju.dayGanHan || '') + ') · ' + (saju.strength ? saju.strength.label : ''));
       oks.forEach(function (s) { L.push('· 조화: ' + s); });
       fills.forEach(function (s) { L.push('· 보완: ' + s); });
+      mids.forEach(function (s) { L.push('· 유연: ' + s); });
     }
     L.push('');
     L.push('모듈 ' + an.count + '/' + MODULES.length + ' 반영 · ' + todayLabel());
@@ -1457,7 +1470,7 @@
         '<p class="note">MBTI식 네 글자가 아니라, 지금의 나를 여섯 축으로 재서 조합형 유형을 만듭니다.</p></div>';
     }
     var html = '<div class="card aime-intro"><div class="aime-top">' + head +
-      '<div class="aime-top-r"><div class="aime-dial"><b>' + an.count + '</b><span>/ ' + MODULES.length + '</span></div>' +
+      '<div class="aime-top-r"><div class="aime-dial"><b>' + an.count + '</b><span>/' + MODULES.length + '</span></div>' +
       '<div class="aime-dial-cap">완료 모듈</div></div></div>' +
       '<div class="aime-progbar"><i style="width:' + pct + '%"></i></div>' +
       '<p class="note">' + (an.count === 0
