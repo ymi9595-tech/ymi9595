@@ -97,6 +97,10 @@ def write_pack(lang):
     li = LANG_IDX[lang]
     table = {}
     untranslated = []
+    # 손으로 다듬은 표제·보정은 원문 목록에 없어도 항상 싣는다
+    for src in (G.OVERRIDES, G.SHELL_AND_OVERRIDES, G.SHELL):
+        for k, v in src.items():
+            table[k] = v[li]
     for a in atoms:
         if a in G.SHELL_AND_OVERRIDES:
             table[a] = G.SHELL_AND_OVERRIDES[a][li]
