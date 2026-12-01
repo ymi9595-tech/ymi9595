@@ -14,7 +14,7 @@
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
   var NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
   var PACK = { en: './js/i18n/en.js', ja: './js/i18n/ja.js', zh: './js/i18n/zh.js' };
-  var VER = '20261201I18N13';
+  var VER = '20261201I18N14';
   var HANGUL = /[\uac00-\ud7a3\u3131-\u318e]/;
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
 
@@ -258,7 +258,7 @@
   }
 
   var origEl = new WeakMap();
-  var INLINE_OK = { SPAN: 1, EM: 1, B: 1, I: 1, BR: 1, STRONG: 1, SMALL: 1, A: 1, SUP: 1, U: 1, WBR: 1 };
+  var INLINE_OK = { SPAN: 1, EM: 1, B: 1, I: 1, BR: 1, STRONG: 1, SMALL: 1, SUP: 1, U: 1, WBR: 1 };
   var SKIP_TAG = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, SVG: 1 };
 
   /* 인라인 태그로 나뉜 한 문장(예: <h1>동양의 사주 × <span>한 장의 리포트</span>로 읽다</h1>)은
@@ -269,6 +269,7 @@
     var kids = el.children;
     if (!kids || !kids.length) return false;
     if (el.getElementsByTagName('*').length > 8) return false;
+    if (el.querySelector('a,button,input,select,textarea')) return false;
     for (var i = 0; i < kids.length; i++) {
       if (!INLINE_OK[kids[i].tagName]) return false;
     }
