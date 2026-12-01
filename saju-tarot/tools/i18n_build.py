@@ -114,8 +114,23 @@ def run_mt_patterns(langs):
                       ensure_ascii=False, indent=0)
 
 
+BAD_START = re.compile(r'^([가-힣]{0,3}(라|으로|기운이|같은|합니다|입니다)\s|기운이|같은 )')
+
+
+def usable_pattern(pat):
+    first = pat.split('{')[0]
+    if len(re.findall(r'[\uac00-\ud7a3]', first)) < 4:
+        return False
+    if BAD_START.match(pat):
+        return False
+    if pat.startswith(('기운이', '같은 ', '합니다', '입니다', '이라', '라 ')):
+        return False
+    return True
+
+
 def write_pattern_pack(lang):
-    pats = json.load(open(os.path.join(OUT, 'patterns.json'), encoding='utf-8'))['patterns']
+    pats = [p for p in json.load(open(os.path.join(OUT, 'patterns.json'), encoding='utf-8'))['patterns']
+            if usable_pattern(p) or p in getattr(G, 'PAT_OVERRIDES', {})]
     cache = load_cache('pat-' + lang)
     table = {p: cache[p] for p in pats if p in cache}
     for k, v in getattr(G, 'PAT_OVERRIDES', {}).items():

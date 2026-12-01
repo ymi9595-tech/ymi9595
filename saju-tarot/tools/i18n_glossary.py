@@ -430,32 +430,6 @@ SHELL_AND_OVERRIDES.update({
 })
 
 # 기계번역이 특히 어색하게 옮긴 조합 문장 — 손으로 고친 번역을 그대로 씁니다.
-PAT_OVERRIDES = {
-    '사주라 {0} 기운이 지금 필요합니다. {1} 같은 습관으로 그 힘을 채워 보세요. {2}(참고용 제안입니다)': (
-        'This is a {0} chart, so {1} energy is what you need now. Build that strength with habits like {2}. {3} (for reference only)',
-        '{0}の四柱なので、今は{1}の気が必要です。{2}のような習慣でその力を満たしてください。{3}（参考のための提案です）',
-        '这是{0}四柱,现在需要{1}的能量。用{2}这样的习惯来补充这份力量。{3}(仅供参考)'),
-    '사주라 {0} 기운이 지금 필요합니다.': (
-        'This is a {0} chart, so {1} energy is what you need now.',
-        '{0}の四柱なので、今は{1}の気が必要です。',
-        '这是{0}四柱,现在需要{1}的能量。'),
-    '사주라 {0} 기운이 필요합니다. 사무실·작업대에 {1} 계열 소품을 두거나, 그 기운이 있는 사람과 일을 같이하면 막힘이 풀립니다.': (
-        'Because this is a {0} chart, you need {1} energy. Keep {2}-series items on your desk, or work alongside someone who carries that energy, and blockages clear.',
-        '{0}の四柱なので{1}の気が必要です。机や作業台に{2}系の小物を置くか、その気を持つ人と一緒に仕事をすると詰まりが解けます。',
-        '这是{0}四柱,需要{1}的能量。在办公桌放{2}系小物,或与带有这种能量的人共事,阻塞就会打开。'),
-    '사주라 {0} 기운이 필요합니다.': (
-        'Because this is a {0} chart, you need {1} energy.',
-        '{0}の四柱なので{1}の気が必要です。',
-        '这是{0}四柱,需要{1}的能量。'),
-    '균형 용신 · {0} 사주라 {1} 기운이 필요해요': (
-        'Balanced useful element · a {0} chart needs {1} energy',
-        'バランス用神 · {0}の四柱には{1}の気が必要です',
-        '平衡用神·{0}四柱需要{1}的能量'),
-    '% — 모자란 기운.{0} {1} {2} 사주라': (
-        '% — a lacking element.{0} {1} {2} chart needs',
-        '% — 不足する気。{0} {1} {2}の四柱なので',
-        '% — 不足的能量。{0} {1} {2}四柱需要'),
-}
 
 SHELL_AND_OVERRIDES.update({
     '📩 제휴·협찬 문의': ('📩 Partnership & sponsorship', '📩 提携・協賛のご相談', '📩 合作·赞助咨询'),
@@ -465,3 +439,32 @@ SHELL_AND_OVERRIDES.update({
         '提携・協賛についてメールで問い合わせる',
         '发送合作·赞助咨询邮件'),
 })
+
+PAT_OVERRIDES = {
+    # 문장 중간에서 시작하는 템플릿 — 앞 문맥에 이어지는 소문자/연결 표현으로 옮긴다
+    '사주라 {0} 기운이 지금 필요합니다. {1} 같은 습관으로 그 힘을 채워 보세요. {2}(참고용 제안입니다)': (
+        'so you need {0} energy now. Build that strength with habits like {1}. {2} (for reference only)',
+        'なので、今は{0}の気が必要です。{1}のような習慣でその力を満たしてください。{2}（参考のための提案です）',
+        ',现在需要{0}的能量。用{1}这样的习惯来补充这份力量。{2}(仅供参考)'),
+    '사주라 {0} 기운이 지금 필요합니다.': (
+        'so you need {0} energy now.',
+        'なので今は{0}の気が必要です。',
+        ',现在需要{0}的能量。'),
+    '사주라 {0} 기운이 필요합니다. 사무실·작업대에 {1} 계열 소품을 두거나, 그 기운이 있는 사람과 일을 같이하면 막힘이 풀립니다.': (
+        'so {0} energy is what you need. Keep {1} items on your desk, or work alongside someone who carries that energy, and the blockages clear.',
+        'なので{0}の気が必要です。机や作業台に{1}の小物を置くか、その気を持つ人と一緒に仕事をすると詰まりが解けます。',
+        ',需要{0}的能量。在桌上放{1}系小物,或与带有这种能量的人共事,阻塞就会打开。'),
+    '사주라 {0} 기운이 필요합니다.': (
+        'so {0} energy is what you need.',
+        'なので{0}の気が必要です。',
+        ',需要{0}的能量。'),
+    '기운이 지금 필요합니다. {0} 같은 습관으로 그 힘을 채워 보세요. {1}(참고용 제안입니다)': (
+        'energy is needed now. Build that strength with habits like {0}. {1} (for reference only)',
+        '今その気が必要です。{0}のような習慣で力満たしてください。{1}（参考のための提案です）',
+        '现在需要这份能量。用{0}这样的习惯补充。{1}(仅供参考)'),
+    '기운이 지금 필요합니다.': ('energy is needed now.', '今その気が必要です。', '现在需要这份能量。'),
+    '같은 습관으로 그 힘을 채워 보세요. {0}(참고용 제안입니다)': (
+        'Build that strength with habits like {0}. {1}',
+        '{0}のような習慣でその力を満たしてください。{1}',
+        '用{0}这样的习惯来补充这份力量。{1}'),
+}
