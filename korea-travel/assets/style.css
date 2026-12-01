@@ -166,6 +166,10 @@ h1 em::after{content:"";position:absolute;left:1%;right:1%;bottom:-.05em;height:
   font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);
   box-shadow:0 8px 16px -12px rgba(120,80,110,.8)}
 .card .badge b{font-size:13px;line-height:1}
+/* 겨울 코스 표시 (2026-12-01) */
+.card .wbadge{position:absolute;right:10px;top:10px;width:27px;height:27px;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:999px;background:rgba(255,255,255,.93);backdrop-filter:blur(6px);font-size:14px;line-height:1;
+  color:#3F7CA8;box-shadow:0 8px 16px -12px rgba(60,110,150,.9)}
 .card .body{padding:13px 11px 8px;display:flex;flex-direction:column;gap:7px;flex:1 1 auto}
 .card .cname{font-size:21px;font-weight:800;letter-spacing:-.036em;line-height:1.15;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .card .cname .cen{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}

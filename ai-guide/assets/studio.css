@@ -284,3 +284,20 @@ ul.st-list { padding-left: 18px; }
   border: 1px solid #F3DCCB; border-radius: 999px; padding: 6px 12px;
 }
 .st-store:hover { background: #FFE7D8; }
+
+/* ───────── 쇼츠 대본 — '내 해설 한 줄' 안내 (2026-12-01) ───────── */
+.st-shorts-note {
+  margin: 14px 0 0; padding: 14px 16px 15px;
+  background: #FFF8F0; border: 1px solid #F1DCC6; border-left: 4px solid var(--coral-d, #C8614A);
+  border-radius: var(--r-md, 14px);
+}
+.st-shorts-note .ssn-check {
+  margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .02em; color: var(--coral-d, #C8614A);
+}
+.st-shorts-note .ssn-check span { margin-right: 4px; }
+.st-shorts-note b { display: block; margin: 0 0 5px; font-size: 13.2px; color: #6B3A2A; }
+.st-shorts-note p { margin: 0; font-size: 12.6px; line-height: 1.75; color: #5A4A44; }
+@media (max-width: 760px) {
+  .st-shorts-note { padding: 12px 13px 13px; }
+  .st-shorts-note p { font-size: 13px; }
+}

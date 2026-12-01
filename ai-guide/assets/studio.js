@@ -69,7 +69,10 @@
       priceWord: '원',
       done: '만들었습니다',
       again: '값을 바꿔 다시 만들면 새로 나옵니다.',
-      langNote: '결과는 지금 고른 언어로 나옵니다.'
+      langNote: '결과는 지금 고른 언어로 나옵니다.',
+      shortsCheck: '내 해설 한 줄 넣기',
+      shortsNoteT: '남의 영상을 그대로 올린 것만으로는 도달이 줄 수 있어요',
+      shortsNote: '유튜브 쇼츠는 원본을 우선합니다. 남의 영상를 다시 올리거나 기계적으로 변형한 것만으로는 노출이 줄 수 있습니다. 위 대본을 그대로 쓰지 말고, 내가 직접 겪은 일이나 내 해설 한 줄을 꼭 넣어 주세요. 예: “제가 직접 해보니 여기서 3분을 아꼈어요.” 영상 설명과 제목에도 같은 말을 한 줄 넣으면 더 분명해집니다.'
     },
     en: {
       nav: 'AI LIFE STUDIO', navSub: 'Seven everyday AI tools', navCount: '7 free',
@@ -109,7 +112,10 @@
       priceWord: 'KRW',
       done: 'Created',
       again: 'Change a value and create again for a fresh result.',
-      langNote: 'Results appear in the language you selected.'
+      langNote: 'Results appear in the language you selected.',
+      shortsCheck: 'Add one line of your own commentary',
+      shortsNoteT: 'A re-upload alone can cost you reach',
+      shortsNote: 'YouTube Shorts rewards originals. Re-posting someone else\u2019s video, or only mechanically altering it, can reduce how far it travels. Do not publish this script as it stands — add one line you know from doing it yourself. For example: “I tried this and saved three minutes here.” Putting the same line in the title or description makes it clearer still.'
     },
     jp: {
       nav: 'AI LIFE STUDIO', navSub: '暮らしのAIツール7種', navCount: '7種無料',
@@ -149,7 +155,10 @@
       priceWord: 'ウォン',
       done: '作成しました',
       again: '値を変えてもう一度作ると新しくなります。',
-      langNote: '結果は選んだ言語で表示されます。'
+      langNote: '結果は選んだ言語で表示されます。',
+      shortsCheck: '自分の解説を1行入れる',
+      shortsNoteT: '人の動画をそのまま上げるだけでは届きにくくなります',
+      shortsNote: 'YouTubeショートはオリジナルを優先します。他の人の動画を再アップしたり、機械的に変形しただけでは表示が減ることがあります。この台本をそのまま出さず、自分が実際にやってみたことや解説を1行入れてください。例:「実際にやってみたら、ここで3分短縮できました」。タイトルや説明にも同じ1行を入れると、もっとはっきりします。'
     },
     cn: {
       nav: 'AI LIFE STUDIO', navSub: '七种生活 AI 工具', navCount: '7 种免费',
@@ -189,7 +198,10 @@
       priceWord: '韩元',
       done: '已生成',
       again: '换一个数值再生成，会得到新的结果。',
-      langNote: '结果按当前选择的语言显示。'
+      langNote: '结果按当前选择的语言显示。',
+      shortsCheck: '加上一句自己的解说',
+      shortsNoteT: '只是转发别人的视频，反而可能减少推荐',
+      shortsNote: 'YouTube 短视频优先原生内容。转载别人的视频，或只做机械式改动，推荐范围可能变小。请不要直接发布上面的脚本，一定加上自己亲身经历过的一件事或一句解说。例如：“我亲自试过，在这里省了3分钟。”标题和简介里也放上同一句，会更清楚。'
     }
   };
 
@@ -1700,6 +1712,15 @@
       '</section>';
   }
 
+  function shortsNoteHTML(lang) {
+    var t = TX[lang] || TX.en;
+    return '<aside class="st-shorts-note" aria-label="' + esc(t.shortsCheck) + '">' +
+      '<p class="ssn-check"><span aria-hidden="true">☑</span> ' + esc(t.shortsCheck) + '</p>' +
+      '<b>' + esc(t.shortsNoteT) + '</b>' +
+      '<p>' + esc(t.shortsNote) + '</p>' +
+      '</aside>';
+  }
+
   function render(lang, sub) {
     lastLang = lang;
     if (sub && toolById(String(sub).replace(/^studio\/?/, ''))) state.tool = String(sub).replace(/^studio\/?/, '');
@@ -1731,6 +1752,7 @@
         '<ol class="st-steps">' + t.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>' +
         formHTML(tool, v, lang) +
         '<div class="st-out" id="stOut" aria-live="polite">' + resultHTML(tool, res, lang) + '</div>' +
+        (tool.id === 'shorts' ? shortsNoteHTML(lang) : '') +
         '<div class="st-why"><h3>' + esc(t.tipsTitle) + '</h3><ul class="st-list">' +
           ((tool.tips && (tool.tips[lang] || tool.tips.en)) || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') +
         '</ul><p class="st-langnote">🌐 ' + esc(t.langNote) + '</p></div>' +

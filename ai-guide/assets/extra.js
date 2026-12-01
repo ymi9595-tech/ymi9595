@@ -29,7 +29,8 @@ const UITEXT = {
     promptsLead: "일이 정해져 있을 때 꺼내 쓰는 서랍입니다. 분야를 고르고, 프롬프트를 복사한 뒤 [ ] 안만 내 상황으로 바꾸세요. 각 프롬프트에는 입력 예시와 완성 결과, 더 좋게 만드는 법이 함께 있습니다.",
     promptsCount: (n) => `${n}개 프롬프트`,
     promptsHomeTitle: "📚 프롬프트 도서관 & 오늘의 프롬프트",
-    promptsHomeLead: "블로그부터 홈페이지까지 열 가지 분야, 스물일곱 개. 오늘 것은 날마다 바뀝니다.",
+    promptsHomeLead: "블로그부터 홈페이지까지 열 가지 분야, 스물아홉 개. 오늘 것은 날마다 바뀝니다.",
+    promptSteps: "진행 순서",
     todayTitle: "✨ 오늘의 프롬프트",
     todayLead: "날짜가 바뀌면 다른 프롬프트가 나옵니다. 오늘 것을 오늘 한 번 써 보세요.",
     todayDate: (d) => `${d}의 프롬프트`,
@@ -99,7 +100,8 @@ const UITEXT = {
     promptsLead: "The drawer you open when the job is already decided. Choose a field, copy the prompt, and change only the [brackets]. Each one comes with a sample input, a sample answer and a way to make it better.",
     promptsCount: (n) => `${n} prompts`,
     promptsHomeTitle: "📚 Prompt library & today's prompt",
-    promptsHomeLead: "Ten fields from blogging to websites, twenty-seven prompts. Today's changes every day.",
+    promptsHomeLead: "Ten fields from blogging to websites, twenty-nine prompts. Today's changes every day.",
+    promptSteps: "How to do it",
     todayTitle: "✨ Today's prompt",
     todayLead: "A different prompt each day. Try today's once, today.",
     todayDate: (d) => `Prompt for ${d}`,
@@ -686,6 +688,43 @@ PROMPTS.push(
     inp: { ko: "TypeError: Cannot read properties of undefined (reading 'map') — 배열을 불러온 뒤 map을 돌리는 부분.", en: "TypeError: Cannot read properties of undefined (reading 'map') — a map call after loading an array." },
     out: { ko: "원인: 데이터가 아직 도착하기 전에 map을 호출했습니다.\n이유: “of undefined”는 값이 비어 있다는 뜻이고, 읽으려 한 것이 map입니다.\n고치기: ① items || [] 로 감싸기 ② 불러온 뒤에만 그리도록 if (!items) return; 추가\n확인: 새로고침했을 때 콘솔에 같은 에러가 없고 화면이 비어 있지 않으면 고쳐진 것입니다.", en: "Cause: map ran before the data arrived.\nWhy: “of undefined” means the value was empty and the thing being read was map.\nFix: wrap with items || [], or return early with if (!items) return;.\nCheck: reload; if the console shows no such error and the view is not empty, it is fixed." },
     tip: { ko: "“확인 방법”을 반드시 받으세요. 고쳤는지 아닌지를 알 수 있어야 다음으로 갑니다.", en: "Always take the “how to check”. You need to know it is fixed before moving on." }
+  }
+);
+
+/* ───────── 2026-12-01 추가: 업체 등록(클레임) · 겨울 시즌 달력 ───────── */
+PROMPTS.push(
+  {
+    id: "ad-business-profile", cat: "ad",
+    t: { ko: "챗GPT에 내 가게 등록하기 5단계 + 사업 정보 한 장 점검", en: "Put your shop on ChatGPT in five steps — and check the page it reads" },
+    use: { ko: "챗GPT가 내 가게를 엉뚱하게 소개하지 않게, 등록과 점검을 한 번에 (2026년 12월 기준)", en: "When you want ChatGPT to describe your shop correctly — register it, then check it (as of December 2026)" },
+    steps: [
+      { ko: "OpenAI 도움말에서 업체 등록('Businesses in ChatGPT', claim your business) 안내를 먼저 찾아 엽니다. 메뉴 이름과 입구는 나라·계정에 따라 다르고 자주 바뀌므로, 블로그 글보다 공식 안내를 기준으로 삼으세요.", en: "Start at OpenAI's help page for Businesses in ChatGPT (claim your business). Names and entry points differ by country and account and change often — trust the official page over any blog post." },
+      { ko: "상호·업종·주소·영업시간·전화번호를 사업자등록증과 지도 서비스에 적힌 그대로 적습니다. 띄어쓰기나 영업시간 표기가 다르면 다른 가게로 알아듣습니다.", en: "Type the name, category, address, hours and phone exactly as they appear on your business registration and map listing. A different spelling or set of hours is often read as a different shop." },
+      { ko: "대표 상품·서비스 세 가지와 가격대, 환불·교환 규칙을 한 줄씩 적습니다. 하지 않는 혜택이나 '최고' 같은 말은 쓰지 않습니다.", en: "Add three main products or services with a price range, and one line each on refunds and exchanges. No offers you do not run, no 'the best'." },
+      { ko: "사진과 소개 문구는 내가 직접 찍고 쓴 것만 올립니다. 남의 사진, 다른 지점 사진, 손님 사진은 쓰지 않습니다.", en: "Upload only photos you took and words you wrote — never another shop's pictures or photos of customers." },
+      { ko: "등록한 뒤에는 시크릿 창의 다른 계정으로 '○○ 근처 △△'처럼 물어 확인합니다. 틀린 정보는 수정 요청을 하고, 반영까지 며칠 걸릴 수 있다는 점을 기억하세요.", en: "After registering, ask from a private window on another account — '△△ near ○○'. Request a correction for anything wrong, and allow a few days for it to appear." }
+    ],
+    b: {
+      ko: "너는 동네 가게의 온라인 정보를 점검하는 사람이야. 아래 내 가게 정보를 한 장으로 정리하고, 챗GPT·지도·검색에 등록할 때 틀리기 쉬운 곳을 짚어 줘.\n\n· 상호: [ ]\n· 업종: [ ]\n· 주소: [ ]\n· 영업시간: [요일별, 휴무일, 라스트오더]\n· 전화: [매장 번호만]\n· 대표 상품·가격대: [3개]\n· 환불·교환: [한 줄]\n· 주차·오시는 길: [한 줄]\n\n① 위 항목을 표로 정리 (항목 / 적을 내용 / 빠졌거나 애매한 곳)\n② 서로 어긋나는 정보 (예: 영업시간과 휴무일이 겹치지는 않는지)\n③ 손님이 오해할 만한 표현 3개와 고친 문장\n④ 처음 온 사람이 꼭 알아야 하는데 빠진 정보 2개\n⑤ 등록 화면에 그대로 붙여 넣을 소개 3문장 (문장마다 80자 안쪽, 과장 없이)\n\n내가 주지 않은 정보는 만들지 말고 '확인 필요'로 남겨 줘. 집 주소·개인 휴대전화·계좌는 쓰지 말고 매장 주소와 매장 번호만 써. 법적 효력이 있는 문구(환불 규정 등)는 내가 원문을 확인해야 한다고 알려 줘.",
+      en: "You check the online information of small neighbourhood shops. Turn my shop details below into one page, and point out what usually goes wrong when they are entered into ChatGPT, maps and search.\n\n· Name: [ ]\n· Category: [ ]\n· Address: [ ]\n· Hours: [by day, closed days, last order]\n· Phone: [shop number only]\n· Main items and price range: [three]\n· Refunds and exchanges: [one line]\n· Parking and how to get there: [one line]\n\n(1) A table: item / what to write / what is missing or vague\n(2) Details that contradict each other, such as hours overlapping a closed day\n(3) Three phrases a customer could misread, with a corrected sentence for each\n(4) Two things a first-time visitor must know that are missing\n(5) Three sentences to paste into the listing page, each under 80 characters, no hype\n\nInvent nothing I did not give you; mark gaps 'needs checking'. Use the shop address and shop number only — never a home address, personal mobile or bank account. Where wording has legal weight, such as a refund policy, tell me to check the original text."
+    },
+    inp: { ko: "상호: 골목서점 / 업종: 독립서점·작은 카페 / 주소: ○○시 ○○로 12, 1층 / 영업시간: 화~일 11:00~20:00, 월 휴무, 라스트오더 19:30 / 전화: 02-000-0000 / 대표 상품: 필사 노트 6,000원, 원두 100g 12,000원, 아메리카노 4,500원 / 환불: 미개봉 7일 / 주차: 골목 주차 불가, 근처 공영주차장 3분", en: "Name: Alley Bookshop / Category: independent bookshop and small cafe / Address: 12, ○○-ro, ground floor / Hours: Tue–Sun 11:00–20:00, closed Monday, last order 19:30 / Phone: 02-000-0000 / Main items: copywriting notebook 6,000 won, 100g beans 12,000 won, americano 4,500 won / Refunds: unopened within 7 days / Parking: no parking in the alley, public car park 3 minutes away" },
+    out: { ko: "표: 상호·업종·주소·영업시간·전화·대표 상품·환불·주차 여덟 줄로 정리. '확인 필요'는 두 곳 — 라스트오더가 주말에도 같은지, 공영주차장 요금.\n어긋나는 곳: 영업시간이 화~일 11:00~20:00인데 라스트오더 19:30이면 일요일 마감도 같은지 확인이 필요합니다.\n오해할 표현: ① '작은 카페' → 손님이 식사 메뉴를 기대합니다 → '음료와 디저트만 있는 서점 카페' ② '미개봉 7일' → '미개봉 상품에 한해 구입 후 7일 이내' ③ '주차 불가' → '골목 주차는 어렵고, 도보 3분 공영주차장이 있습니다'\n빠진 것: 휴무일(월요일)이 소개 문장에 없음, 카드 결제 가능 여부.\n등록용 소개: '골목 안 작은 독립서점입니다. 필사 노트와 직접 고른 원두를 팝니다.' / '화요일부터 일요일, 11시에 열어 8시에 닫습니다. 월요일은 쉽니다.' / '음료와 디저트만 준비합니다. 골목 주차는 어렵고 3분 거리에 공영주차장이 있습니다.'\n환불 규정은 원문을 직접 확인해 주세요.", en: "Table: eight rows covering name, category, address, hours, phone, main items, refunds and parking. Two 'needs checking' points — whether last order is the same at weekends, and the car-park rate.\nConflict: hours run to 20:00 with last order 19:30, so confirm Sunday closing works the same way.\nMisreadable: (1) 'small cafe' makes people expect meals → 'a bookshop cafe with drinks and desserts only'; (2) 'unopened within 7 days' → 'unopened items within 7 days of purchase'; (3) 'no parking' → 'parking in the alley is difficult; a public car park is a 3-minute walk'.\nMissing: the Monday closure is not in the description, and card payment is not mentioned.\nListing copy: 'A small independent bookshop in an alley. Copywriting notebooks and beans I choose myself.' / 'Open Tuesday to Sunday, 11am to 8pm. Closed Mondays.' / 'Drinks and desserts only. Parking in the alley is difficult; a public car park is three minutes away.'\nPlease check the refund wording against your own policy."
+    },
+    tip: { ko: "등록은 대표가 직접 하세요. 대행을 맡길 때는 사업자 정보와 계정 접근 권한을 어디까지 주는지 먼저 확인하고, 끝난 뒤 비밀번호를 바꾸세요. 화면 이름과 기능은 바뀔 수 있으니 등록 전에 공식 안내를 한 번 더 보세요.", en: "Register it yourself as the owner. If you hand it to an agency, agree first how much business information and account access they get, and change the password afterwards. Screen names and features change — read the official page once more before you start." }
+  },
+  {
+    id: "blog-winter-calendar", cat: "blog",
+    t: { ko: "겨울 시즌 키워드 달력 (12월 · 1월 · 2월)", en: "A winter keyword calendar — December, January, February" },
+    use: { ko: "석 달치 블로그·쇼츠·상품 문구를 한 번에 잡을 때", en: "Planning three months of posts, Shorts and product copy at once" },
+    b: {
+      ko: "12월·1월·2월 석 달 동안 쓸 키워드를 달력으로 짜 줘.\n\n· 내 가게·채널: [ ]\n· 팔거나 보여 줄 것: [ ]\n· 손님: [동네 30~50대 / 해외에서 오는 사람]\n\n· 달마다 큰 흐름: 12월은 크리스마스·연말, 1월은 새해·겨울 나들이·방학, 2월은 설날·졸업·입학\n· 표로: 월 / 주제 / 블로그 제목 하나 / 쇼츠 첫 문장 / 상품·메뉴에 붙일 말\n· 달마다 실제로 검색될 만한 말 10개씩. '카페'처럼 너무 넓은 말은 빼고, '겨울 방학 아이와 갈 만한 곳'처럼 붙여 쓴 말로\n· 설날·졸업식처럼 해마다 날짜가 바뀌는 것은 '음력 설날 기준'처럼 적고, 정확한 날짜는 내가 확인한다고 표시\n· 연도가 들어간 키워드(2026년 등)는 따로 표시해서, 새해에 2027로 바꿔야 할 것을 한눈에 보이게\n\n마지막에 '지금 바로 만들 수 있는 것 3개'와 '자료가 더 필요한 것 2개'를 알려 줘.",
+      en: "Plan a keyword calendar for December, January and February.\n\n· My shop or channel: [ ]\n· What I sell or show: [ ]\n· Customers: [local, 30s to 50s / visitors from abroad]\n\n· The arc of each month: December Christmas and year-end, January new year, winter outings and school holidays, February Seollal, graduation and the new school year\n· Table: month / theme / one blog title / the first line of a Short / words for products or menu\n· Ten phrases per month that people actually search. Drop anything as broad as 'cafe'; use joined phrases such as 'places to take children in the winter holidays'\n· For dates that move each year, like Seollal or graduation, write 'relative to Seollal (lunar new year)' and mark that I will confirm the exact date\n· Flag any keyword containing a year (2026 and so on) separately, so I can see at a glance what to change to 2027 in January\n\nFinish with three things I can make right now and two that need more material."
+    },
+    inp: { ko: "가게: 안성의 무인카페, 겨울에 따뜻한 음료를 많이 팜. 채널: 네이버 블로그와 유튜브 쇼츠. 손님: 동네 30~50대와 주말 나들이 오는 가족.", en: "Shop: an unmanned cafe in Korea that sells hot drinks in winter. Channels: a blog and YouTube Shorts. Customers: locals in their thirties to fifties and families out for the weekend." },
+    out: { ko: "12월｜주제: 크리스마스·연말｜블로그: '12월에 무인카페에서 크리스마스 분위기 내는 법'｜쇼츠 첫 문장: '12월엔 이 자리가 제일 따뜻합니다'｜메뉴 말: 크리스마스 한정, 따뜻한 라테\n1월｜주제: 새해·겨울 나들이｜블로그: '1월 겨울 나들이, 따뜻한 음료 들고 걷기 좋은 코스'｜쇼츠: '새해 첫 주말, 어디부터 걸을까요'｜메뉴 말: 새해 첫 잔, 겨울 방학\n2월｜주제: 설날·졸업·입학｜블로그: '설날 연휴에 문 여는 동네 카페와 따뜻한 차'｜쇼츠: '설날 아침, 다들 어디 가세요'｜메뉴 말: 설날 선물, 졸업 축하\n키워드 예(12월): 크리스마스 카페, 연말 약속 장소, 12월 따뜻한 음료, 겨울 라테, 크리스마스 한정 메뉴, 연말 모임 장소, 12월 무인카페, 겨울 시즌 음료, 성탄 장식 카페, 연말 감사 인사\n연도 키워드: '2026년 12월 크리스마스 카페', '2026 겨울 음료' → 2027년 1월에 '2027'로 바꾸기\n바로 만들 수 있는 것: 크리스마스 한정 음료 안내, 1월 나들이 코스 글, 설날 연휴 영업 안내\n자료가 필요한 것: 동네 겨울 나들이 코스(실제 거리·시간 확인), 설날 연휴 영업일(달력 확인 필요)", en: "December | theme: Christmas and year-end | blog: 'How to feel Christmassy in an unmanned cafe in December' | Short opening: 'In December this seat is the warmest one' | menu words: Christmas only, hot latte\nJanuary | theme: new year and winter outings | blog: 'A January walk with a hot drink in hand' | Short: 'First weekend of the year — where do we start walking?' | menu words: first cup of the year, winter holidays\nFebruary | theme: Seollal, graduation, new term | blog: 'Neighbourhood cafes open over Seollal, and warm tea' | Short: 'Seollal morning — where is everyone going?' | menu words: Seollal gift, graduation\nSample keywords (December): Christmas cafe, year-end meeting place, warm drinks in December, winter latte, Christmas-only menu, year-end party spot, unmanned cafe December, winter seasonal drink, Christmas decorations cafe, year-end thank-you\nYear keywords: 'December 2026 Christmas cafe', 'winter drinks 2026' → change to 2027 in January\nCan make now: a Christmas-only drink notice, a January walking course post, a Seollal holiday opening notice\nNeeds material: a local winter walking route (real distances and times), Seollal opening days (check the calendar)"
+    },
+    tip: { ko: "연도가 들어간 글은 새해 첫날 한 번에 바꾸세요. 12월에 쓴 '2026 겨울' 글을 1월에 그대로 두면 검색에서 밀립니다. 날짜가 바뀌는 명절·졸업식은 달력을 직접 확인해 제목에 넣으세요.", en: "Swap the year in one pass on 1 January — a post written as 'winter 2026' in December loses ground in January. For holidays and graduations that move, check a calendar yourself before putting a date in a title." }
   }
 );
 

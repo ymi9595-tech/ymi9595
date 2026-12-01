@@ -389,7 +389,7 @@ body.dlg-lock{overflow:hidden}
         + '<div class="dlg-litem-tx"><h4>' + esc(t.items[i].h) + '</h4><p>' + esc(t.items[i].p) + '</p></div></div>';
     }
     m.body.innerHTML = items;
-    m.meta.innerHTML = '<p>' + esc(t.meta) + '</p>'
+    m.meta.innerHTML = '<p>' + esc(pageMeta(modalLang, t.meta)) + '</p>'
       + '<p class="dlg-lmail">' + esc(t.contactLabel) + ' '
       + '<a href="mailto:' + MAIL + '">' + MAIL + '</a></p>';
     m.body.scrollTop = 0;
@@ -420,6 +420,28 @@ body.dlg-lock{overflow:hidden}
     modal.wrap.hidden = true;
     document.body.classList.remove('dlg-lock');
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  }
+
+  /* 페이지가 data-updated="2026.12.01" 을 두면 그 사이트만 날짜를 바꿔 보여 줍니다.
+     (띠는 여러 사이트가 함께 쓰므로, 날짜를 올린 사이트만 값을 적습니다) */
+  var MONTH_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function pageUpdated(l, fallback) {
+    var el = document.getElementById('danbi-guide-bar');
+    var v = el ? el.getAttribute('data-updated') : '';
+    if (!v || !/^\d{4}\.\d{2}\.\d{2}$/.test(v)) return fallback;
+    if (l === 'en') {
+      var p = v.split('.');
+      return 'Updated ' + MONTH_EN[Number(p[1]) - 1] + ' ' + Number(p[2]) + ', ' + p[0];
+    }
+    return '최근 업데이트 ' + v;
+  }
+  function pageMeta(l, fallback) {
+    var el = document.getElementById('danbi-guide-bar');
+    var v = el ? el.getAttribute('data-updated') : '';
+    if (!v || !/^\d{4}\.\d{2}\.\d{2}$/.test(v)) return fallback;
+    var p = v.split('.');
+    if (l === 'en') return 'Operated by DanbiLab (단비랩) · Last updated: ' + Number(p[2]) + ' ' + ['January','February','March','April','May','June','July','August','September','October','November','December'][Number(p[1]) - 1] + ' ' + p[0];
+    return '운영: DanbiLab (단비랩) · 최종 업데이트: ' + p[0] + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일';
   }
 
   /* ------------------------------------------------------------------ 띠 */
@@ -456,7 +478,7 @@ body.dlg-lock{overflow:hidden}
       + '<ul class="dlg-links">' + links + '</ul>'
       + '<p class="dlg-foot">' + esc(t.philosophy) + '</p>'
       + '<div class="dlg-legal"><p>' + esc(legalLine)
-      + ' · <span class="dlg-upd">' + esc(t.updated) + '</span></p>'
+      + ' · <span class="dlg-upd">' + esc(pageUpdated(l, t.updated)) + '</span></p>'
       + '<button type="button" class="dlg-legal-btn" data-dlg-legal aria-haspopup="dialog" aria-controls="dlg-legal-modal">'
       + esc(t.legalBtn) + '</button></div>'
       + '</div>';

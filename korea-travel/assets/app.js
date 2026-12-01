@@ -301,11 +301,11 @@
     const hit = (hay) => words.every((w) => hay.indexOf(w) !== -1);
     let tHit = 0, cHit = 0;
     $$('#themeGrid .card').forEach((el) => {
-      const ok = hit(el.dataset.search || '') && (!taste || el.dataset.taste === taste);
+      const ok = hit(el.dataset.search || '') && (!taste || (taste === 'winter' ? el.dataset.winter === '1' : el.dataset.taste === taste));
       el.hidden = !ok; if (ok) tHit++;
     });
     $$('#grid .card').forEach((el) => {
-      const ok = hit(el.dataset.search || '');
+      const ok = hit(el.dataset.search || '') && (taste !== 'winter' || el.dataset.winter === '1');
       el.hidden = !ok; if (ok) cHit++;
     });
     const themeCount = $('#themeCount');
@@ -313,11 +313,13 @@
     const count = $('#count');
     if (count) count.textContent = t.count(cHit);
     const te = $('#themeEmpty'); if (te) te.hidden = !(tHit === 0 && (words.length || taste));
-    const ce = $('#cityEmpty'); if (ce) ce.hidden = !(cHit === 0 && words.length);
+    const ce = $('#cityEmpty'); if (ce) ce.hidden = !(cHit === 0 && (words.length || taste));
     const note = $('#findNote');
     if (note) {
       let msg = '';
-      if (taste && !words.length) {
+      if (taste === 'winter') {
+        msg = t.findWinterOnly(cHit, tHit);
+      } else if (taste && !words.length) {
         const th = themeById(taste);
         msg = th ? t.findTasteOnly(th.name[state.lang], tHit) : '';
       } else if (words.length) {
@@ -372,14 +374,23 @@
     }).join('');
   }
 
+  /* 겨울 코스 표시 — seasons 에 '겨울'류가 있으면 겨울 코스로 봅니다 */
+  function isWinter(seasons) {
+    return (seasons || []).some((s) => /겨울|winter|冬/i.test([s.ko, s.en, s.ja, s.zh].join(' ')));
+  }
+  function winterBadge(on) {
+    return on ? '<span class="wbadge" aria-hidden="true" title="Winter">❄️</span>' : '';
+  }
+
   function cityCard(c) {
     const t = T();
     const first = c.courses[0];
     const stops = first.steps.length;
-    return `<button class="card" type="button" data-open="city:${c.id}" data-search="${esc(cityHay(c))}" style="--tint:${c.tint}">
+    return `<button class="card" type="button" data-open="city:${c.id}" data-search="${esc(cityHay(c))}" data-winter="${isWinter(c.seasons) ? '1' : '0'}" style="--tint:${c.tint}">
       <span class="ph">
-        <img src="images/${c.id}-cover.jpg" alt="${esc(c.name[state.lang])}" loading="lazy" decoding="async" width="1300" height="900">
+        <img src="images/${c.cover || c.id + '-cover'}.jpg" alt="${esc(c.name[state.lang])}" loading="lazy" decoding="async" width="1300" height="900">
         <span class="badge"><b aria-hidden="true">${c.emoji}</b>${esc(regionName(c.region))}</span>
+        ${winterBadge(isWinter(c.seasons))}
       </span>
       <span class="body">
         <span class="cname">${esc(c.name[state.lang])}<span class="cen">${esc(alt(c.name))}</span></span>
@@ -394,10 +405,11 @@
 
   function themeCard(th) {
     const t = T();
-    return `<a class="card tcard" href="${themeHash(th.id)}" data-open="theme:${th.id}" data-search="${esc(themeHay(th))}" data-taste="${th.id}" style="--tint:${th.tint}">
+    return `<a class="card tcard" href="${themeHash(th.id)}" data-open="theme:${th.id}" data-search="${esc(themeHay(th))}" data-taste="${th.id}" data-winter="${isWinter(th.seasons) ? '1' : '0'}" style="--tint:${th.tint}">
       <span class="ph">
-        <img src="images/th-${th.id}.jpg" alt="${esc(th.name[state.lang])}" loading="lazy" decoding="async" width="1600" height="1000">
+        <img src="images/${th.cover || 'th-' + th.id}.jpg" alt="${esc(th.name[state.lang])}" loading="lazy" decoding="async" width="1600" height="1000">
         <span class="badge"><b aria-hidden="true">${th.emoji}</b>${esc(t.themeTag)}</span>
+        ${winterBadge(isWinter(th.seasons))}
       </span>
       <span class="body">
         <span class="cname">${esc(th.name[state.lang])}<span class="cen">${esc(alt(th.name))}</span></span>
@@ -617,7 +629,7 @@
     return `
     ${barHTML(th.name[state.lang], t.themeBack)}
     <div class="city-hero">
-      <img src="images/th-${th.id}.jpg" alt="${esc(th.name[state.lang])}" width="1600" height="1000">
+      <img src="images/${th.cover || 'th-' + th.id}.jpg" alt="${esc(th.name[state.lang])}" width="1600" height="1000">
       <div class="cap">
         <p class="region">${esc(th.emoji)} ${esc(th.sub[state.lang])}</p>
         <h2>${esc(th.name[state.lang])}<span>${esc(alt(th.name))}</span></h2>

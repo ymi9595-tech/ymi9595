@@ -91,7 +91,8 @@ for t in themes:
         bi(f.get("slot"), w + ".food.slot"); bi(f.get("dish"), w + ".food.dish"); bi(f.get("note"), w + ".food.note")
     if not t.get("food"):
         problems.append(w + ": no food")
-    if "th-%s.jpg" % t["id"] not in files:
+    cover_slot = t.get("cover") or ("th-" + t["id"])
+    if cover_slot + ".jpg" not in files:
         problems.append(w + ": cover image missing")
     for ph in t.get("photos") or []:
         if ph["file"] + ".jpg" not in files:
@@ -99,7 +100,7 @@ for t in themes:
         bi(ph.get("cap"), w + ".photo.cap")
         if ph["file"] not in credits:
             problems.append(w + ": no credit for " + ph["file"])
-    if t["id"] + "-cover" != "x" and "th-" + t["id"] not in credits:
+    if cover_slot not in credits:
         problems.append(w + ": no credit for cover")
     if t.get("course"):
         check_course(t["course"], w + ".course")

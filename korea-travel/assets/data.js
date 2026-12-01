@@ -27,7 +27,7 @@ const UI = {
     heroSub: '바로 출발, 한국 하루 코스',
     h1a: '당장',
     h1b: '가볼까?',
-    lede: '터미널에 내려서부터 하루. 도착역에서 시작해 저녁 야경까지 이어지는 당일치기 코스로 우리나라 열 곳을, 그리고 산·바다·시장·축제·동물농장·반려견·일출·사계절까지 스물두 가지 테마로 소개합니다. 사진은 모두 실제 촬영한 풍경이고, 안쪽은 그 동네에서 먹는 음식까지 담았어요.',
+    lede: '터미널에 내려서부터 하루. 도착역에서 시작해 저녁 야경까지 이어지는 당일치기 코스로 우리나라 열 곳을, 그리고 산·바다·시장·축제·동물농장·반려견·일출·사계절까지 스물세 가지 테마로 소개합니다. 사진은 모두 실제 촬영한 풍경이고, 안쪽은 그 동네에서 먹는 음식까지 담았어요.',
     dice: '오늘 어디 갈까?',
     share: '공유',
     shareDone: '링크를 복사했어요',
@@ -45,6 +45,8 @@ const UI = {
     findClear: '지우기',
     findResult: (c, t) => `도시 ${c}곳 · 테마 ${t}가지가 맞습니다`,
     findTasteOnly: (name, t) => `‘${name}’ 테마 ${t}가지 — 아래 테마 코스에서 골라 보세요`,
+    findWinterOnly: (c, t) => `겨울 코스 — 도시 ${c}곳 · 테마 ${t}가지. 설경·온천·겨울 음식처럼 추운 날에 맞는 코스만 남겼습니다.`,
+    winterTag: '겨울',
     findNone: '맞는 곳이 없습니다. “바다”, “시장”, “한옥”처럼 짧게 써 보세요.',
     findNoneCity: '맞는 도시가 없습니다.',
     findNoneTheme: '맞는 테마가 없습니다.',
@@ -110,7 +112,7 @@ const UI = {
     heroSub: 'Ready-to-Go Korea Day Trips',
     h1a: 'Go',
     h1b: 'now?',
-    lede: 'Step off the bus and the day starts right there. Ten one-day routes from the station you arrive at to the evening lights, plus twenty-two themes from mountains and markets to animal farms, dogs, sunrise and all four seasons — with real photographs and the food each town is known for.',
+    lede: 'Step off the bus and the day starts right there. Ten one-day routes from the station you arrive at to the evening lights, plus twenty-three themes from mountains and markets to animal farms, dogs, sunrise and all four seasons — with real photographs and the food each town is known for.',
     dice: 'Surprise me',
     share: 'Share',
     shareDone: 'Link copied',
@@ -128,6 +130,8 @@ const UI = {
     findClear: 'Clear',
     findResult: (c, t) => `${c} cities · ${t} themes match`,
     findTasteOnly: (name, t) => `‘${name}’ — ${t} theme, see the course below`,
+    findWinterOnly: (c, t) => `Winter courses — ${c} cities and ${t} themes, kept to snow, hot springs and cold-day food.`,
+    winterTag: 'Winter',
     findNone: 'Nothing matched. Try a shorter word such as “sea”, “market” or “hanok”.',
     findNoneCity: 'No city matched.',
     findNoneTheme: 'No theme matched.',
@@ -861,5 +865,6 @@ const TASTES = [
   { id: 'hanok',    emoji: '🏯', ko: '한옥', ja: '韓屋', zh: '韩屋',    en: 'Hanok' },
   { id: 'onsen',    emoji: '♨️', ko: '온천', ja: '温泉', zh: '温泉',    en: 'Hot springs' },
   { id: 'market',   emoji: '🧺', ko: '시장', ja: '市場', zh: '市场',    en: 'Markets' },
-  { id: 'photo',    emoji: '📸', ko: '인생샷', ja: '映え写真', zh: '出片照',  en: 'Photo spots' }
+  { id: 'photo',    emoji: '📸', ko: '인생샷', ja: '映え写真', zh: '出片照',  en: 'Photo spots' },
+  { id: 'winter',   emoji: '❄️', ko: '겨울 코스', ja: '冬のコース', zh: '冬季路线', en: 'Winter courses' }
 ];

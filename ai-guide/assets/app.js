@@ -919,6 +919,11 @@
       '<div class="pc-head"><span class="pc-num" aria-hidden="true">' + n + '</span><h3>' + esc(L(p.t)) + '</h3>' +
         '<button class="copy" type="button" data-copy="' + key + '" aria-label="' + esc(t.copy) + '">📋 <span>' + esc(t.copy) + '</span></button></div>' +
       '<p class="pc-use"><b>' + esc(t.promptUse) + '</b> ' + esc(L(p.use)) + '</p>' +
+      (p.steps && p.steps.length
+        ? '<div class="pc-steps"><h4>' + esc(t.promptSteps || '') + '</h4><ol>' +
+            p.steps.map(function (s) { return '<li>' + esc(L(s)) + '</li>'; }).join('') +
+          '</ol></div>'
+        : '') +
       '<pre class="prompt-body" data-prompt="' + key + '">' + esc(L(p.b)) + '</pre>' +
       '<details class="pc-more"><summary>' + esc(t.promptMore) + '</summary>' +
         '<div class="pc-blk"><h4>' + esc(t.promptInput) + '</h4><p>' + nl2br(L(p.inp)) + '</p></div>' +
