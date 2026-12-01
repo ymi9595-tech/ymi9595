@@ -74,27 +74,187 @@
   function initToday() {
     var d = new Date();
     var wk = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
-    $('#todayChip').innerHTML = '오늘 <b>' + (d.getMonth() + 1) + '.' + d.getDate() + ' (' + wk + ')</b> · 매일 0시 갱신';
+    $('#todayChip').innerHTML = '오늘 <b>' + (d.getMonth() + 1) + '.' + d.getDate() + ' (' + wk + ')</b><span class="chip-sub"> · 매일 0시 갱신</span>';
   }
 
-  /* ---------------- PWA ---------------- */
+  /* ---------------- 홈 화면 추가 · 공유 ---------------- */
+  var INSTALL_STEPS = {
+    android: { t: '안드로이드 · 크롬', d: '오른쪽 위 ⋮ 메뉴 → “홈 화면에 추가’ (또는 ‘앱 설치’)를 눌러 주세요.' },
+    samsung: { t: '안드로이드 · 삼성 인터넷', d: '아래 ≡ 메뉴 → ‘현재 페이지 추가’ → ‘홈 화면’을 눌러 주세요.' },
+    ios: { t: '아이폰 · 사파리', d: '아래 공유 버튼 → ‘홈 화면에 추가’를 눌러 주세요.' },
+    desktop: { t: 'PC · 크롬 · 엣지', d: '주소창 오른쪽의 설치 아이콘을 누르거나, 브라우저 메뉴 → ‘앱 설치’를 선택하세요.' },
+    inapp: { t: '카카오톡·인스타그램 안에서 열렸다면', d: '오른쪽 위 ⋯ → ‘다른 브라우저로 열기’를 누른 뒤 위 방법대로 추가하세요.' }
+  };
+
+  function isStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches) return true;
+    } catch (e) { }
+    return window.navigator.standalone === true;
+  }
+
+  function platform() {
+    var ua = navigator.userAgent || '';
+    if (/KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER\(inapp|Snapchat/i.test(ua)) return 'inapp';
+    if (/iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+    if (/SamsungBrowser/.test(ua)) return 'samsung';
+    if (/Android/.test(ua)) return 'android';
+    return 'desktop';
+  }
+
   function initPWA() {
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () { });
     }
-    var btn = $('#installBtn'), prompt = null;
+
+    var installBtn = $('#installBtn'), shareBtn = $('#shareBtn');
+    var modal = $('#installModal'), stepList = $('#installSteps'), modalBtn = $('#modalInstallBtn');
+    var deferred = window.__danbiInstall || null;
+    var lastFocus = null;
+
+    function track(name, params) {
+      try { if (window.gtag) gtag('event', name, params || {}); } catch (e) { }
+    }
+
+    /* ---------- 설치 안내 시트 ---------- */
+    function paintSteps() {
+      if (!stepList) return;
+      var os = platform();
+      var order = os === 'ios' ? ['ios', 'android', 'samsung', 'desktop', 'inapp']
+        : os === 'samsung' ? ['samsung', 'android', 'ios', 'desktop', 'inapp']
+          : os === 'inapp' ? ['inapp', 'android', 'ios', 'samsung', 'desktop']
+            : os === 'desktop' ? ['desktop', 'android', 'ios', 'samsung', 'inapp']
+              : ['android', 'samsung', 'ios', 'desktop', 'inapp'];
+      stepList.innerHTML = order.map(function (k) {
+        var s = INSTALL_STEPS[k];
+        return '<li class="app-step' + (k === os ? ' is-you' : '') + '"><span class="app-step-k">' +
+          (k === os ? '<em>이 기기</em>' : '') + '<b>' + s.t + '</b><span>' + s.d + '</span></span></li>';
+      }).join('');
+      if (modalBtn) modalBtn.hidden = !(deferred && !isStandalone());
+    }
+
+    function openSheet() {
+      if (!modal) return;
+      lastFocus = document.activeElement;
+      paintSteps();
+      modal.hidden = false;
+      document.body.classList.add('app-lock');
+      var x = modal.querySelector('.app-x');
+      if (x) x.focus();
+      track('install_help', { platform: platform() });
+    }
+
+    function closeSheet() {
+      if (!modal || modal.hidden) return;
+      modal.hidden = true;
+      document.body.classList.remove('app-lock');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    function runPrompt() {
+      if (!deferred || typeof deferred.prompt !== 'function') { openSheet(); return; }
+      var ev = deferred;
+      try {
+        ev.prompt();
+        var choice = ev.userChoice;
+        if (choice && choice.then) {
+          choice.then(function (c) {
+            if (c && c.outcome === 'accepted') { closeSheet(); toast('홈 화면에 추가했어요! 다음부터 아이콘으로 바로 열립니다.'); }
+            else { deferred = window.__danbiInstall = null; paintSteps(); }
+            track('install_prompt', { result: c ? c.outcome : 'unknown' });
+          }, function () { deferred = null; paintSteps(); });
+        }
+      } catch (e) { openSheet(); }
+    }
+
     window.addEventListener('beforeinstallprompt', function (e) {
-      e.preventDefault(); prompt = e; btn.hidden = false;
+      e.preventDefault();
+      deferred = window.__danbiInstall = e;
+      if (modal && !modal.hidden) paintSteps();
     });
-    btn.addEventListener('click', function () {
-      if (prompt) {
-        prompt.prompt();
-        prompt.userChoice.then(function () { prompt = null; btn.hidden = true; });
-      } else {
-        toast('브라우저 메뉴 ⋮ → "홈 화면에 추가"를 눌러 주세요.');
+
+    window.addEventListener('appinstalled', function () {
+      deferred = window.__danbiInstall = null;
+      closeSheet();
+      toast('홈 화면에 추가했어요! 다음부터 아이콘으로 바로 열립니다.');
+      track('install_done', {});
+    });
+
+    if (installBtn) {
+      installBtn.addEventListener('click', function () {
+        if (isStandalone()) { toast('이미 홈 화면 앱으로 열려 있어요.'); return; }
+        if (deferred) { runPrompt(); return; }
+        openSheet();
+      });
+    }
+
+    if (modal) {
+      modal.addEventListener('click', function (e) {
+        if (e.target.closest('[data-app-close]')) { closeSheet(); return; }
+        if (e.target.closest('[data-app-install]')) { runPrompt(); return; }
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (!modal || modal.hidden) return;
+      if (e.key === 'Escape') { closeSheet(); return; }
+      if (e.key !== 'Tab') return;
+      var items = Array.prototype.slice.call(modal.querySelectorAll('button:not([tabindex="-1"])'));
+      if (!items.length) return;
+      var first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    /* ---------- 공유 ---------- */
+    function shareURL() {
+      var u = location.origin + location.pathname;
+      if (location.hash && location.hash.length > 1) u += location.hash;
+      return u;
+    }
+
+    function copyLink(url) {
+      function legacy() {
+        var ta = document.createElement('textarea');
+        ta.value = url; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        toast(ok ? '링크가 복사되었어요! 카톡에 붙여넣기 하세요.' : '주소창의 주소를 길게 눌러 복사해 주세요.');
+        track('share', { method: ok ? 'copy-legacy' : 'fail' });
       }
-    });
-    window.addEventListener('appinstalled', function () { btn.hidden = true; toast('홈 화면에 추가했어요. 매일 아침 열어 보세요.'); });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          toast('링크가 복사되었어요! 카톡에 붙여넣기 하세요.');
+          track('share', { method: 'copy' });
+        }, legacy);
+        return;
+      }
+      legacy();
+    }
+
+    function sharePage() {
+      var payload = {
+        title: '단비 사주·타로 — 무료 사주·별자리·타로·손금관상',
+        text: '생년월일 하나로 사주 4주8자·오행·용신부터 타로·룬·주역·손금관상까지. 무료, 회원가입 없음.',
+        url: shareURL()
+      };
+      if (navigator.share) {
+        navigator.share(payload).then(function () {
+          track('share', { method: 'sheet' });
+        }).catch(function (err) {
+          if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return; /* 사용자가 닫음 */
+          copyLink(payload.url);
+        });
+        return;
+      }
+      copyLink(payload.url);
+    }
+
+    if (shareBtn) shareBtn.addEventListener('click', sharePage);
   }
 
   /* ================= 1. 사주 ================= */
