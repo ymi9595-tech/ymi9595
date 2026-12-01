@@ -64,6 +64,12 @@ def js_strings():
             if not s:
                 continue
             seen[s] = seen.get(s, 0) + 1
+            # HTML 덩어리 안의 문장도 따로 담는다 (화면에는 태그 없이 나오므로)
+            if '<' in s:
+                for piece in re.split(r'<[^>]*>', s):
+                    piece = re.sub(r'\s+', ' ', piece).strip()
+                    if len(piece) >= 2 and HANGUL.search(piece):
+                        seen[piece] = seen.get(piece, 0) + 1
     return seen
 
 

@@ -14,7 +14,7 @@
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
   var NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
   var PACK = { en: './js/i18n/en.js', ja: './js/i18n/ja.js', zh: './js/i18n/zh.js' };
-  var VER = '20261201I18N5';
+  var VER = '20261201I18N6';
   var HANGUL = /[\uac00-\ud7a3\u3131-\u318e]/;
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
 
@@ -131,7 +131,7 @@
     }
     var total = hangulCount(text);
     if (!total) return out;
-    if (covered / total < 0.62 && text.length > 16) return { partial: out, ratio: covered / total };
+    if (covered / total < 0.45 && text.length > 16) return { partial: out, ratio: covered / total };
     return out;
   }
 

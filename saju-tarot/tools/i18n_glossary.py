@@ -41,6 +41,7 @@ INLINE = [
     ('월주', 'month pillar (月柱)', '月柱', '月柱'),
     ('연주', 'year pillar (年柱)', '年柱', '年柱'),
     ('사주팔자', 'four pillars and eight characters (四柱八字)', '四柱八字', '四柱八字'),
+    ('사주', 'saju (四柱)', '四柱', '四柱'),
     ('만세력', 'Myeongri calendar', '万歳暦', '万年历'),
     ('천간', 'heavenly stems (天干)', '天干', '天干'),
     ('지지', 'earthly branches (地支)', '地支', '地支'),
