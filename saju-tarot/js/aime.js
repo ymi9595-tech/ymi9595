@@ -1139,6 +1139,9 @@
       lines.push('<div class="rp-block' + (s.kind === 'match' ? '' : ' act') + '"><b>' + TAG[s.kind] + ' · ' + axOf(k).label + '</b><p>' + s.text + '</p></div>');
     });
     var pctMatch = scored ? Math.round(okCount / scored * 100) : null;
+    var chipMatch = okCount === 0
+      ? (scored ? '기질과는 보완 관계 ' + scored + '/' + scored : '기질 비교 준비 중')
+      : '기질 일치 ' + okCount + '/' + scored + (pctMatch !== null ? ' · ' + pctMatch + '%' : '');
     var close = '타고난 결과 지금의 결이 다른 지점은 약점이 아니라, 지난 몇 해 동안 일하며 길러 온 근육입니다. 두 결을 번갈아 쓰면 같은 상황에서 선택지가 두 배가 됩니다.';
     if (scored && okCount === 0) close = '지금은 타고난 결과 다른 방향에 선 축이 많습니다. 그만큼 환경이 만들어 준 근육이 많다는 뜻이고, 새 자리에서 힘을 쓰는 폭이 넓다는 뜻입니다. 다만 지칠 때는 타고난 쪽으로 돌아가 쉬면 빨리 회복됩니다.';
     else if (scored && okCount === scored) close = '타고난 결을 지금도 거의 그대로 쓰고 있습니다. 힘이 자연스럽게 나오는 대신, 낯선 방식이 필요할 때만 일부러 연습해 보면 좋습니다.';
@@ -1148,7 +1151,7 @@
       '<span class="af-v">' + esc((saju.dayGanKo || '') + '(' + (saju.dayGanHan || '') + ') · ' + (saju.strength ? saju.strength.label : '')) + '</span></div>' +
       '<div class="af-row"><span class="af-k">지금의 성향</span><span class="af-v">' + esc(type.name) + '</span></div>' +
       '<div class="af-chips"><span>' + P.name + '</span>' + dm.kw.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('') +
-      '<span>기질 일치 ' + okCount + '/' + (scored || '—') + (pctMatch !== null ? ' · ' + pctMatch + '%' : '') + '</span></div>' +
+      '<span>' + chipMatch + '</span></div>' +
       '</div>' +
       '<div class="prose"><p>' + esc(nature) + '</p>' +
       '<p>사주에서는 이 일간을 <b>' + P.name + '</b> — ' + esc(P.core) + '으로 봅니다. 그 결 위에 지금의 생활이 만든 성향이 겹쳐 있습니다.</p></div>' +
@@ -1370,34 +1373,34 @@
     x.fillStyle = '#E7E1D3'; x.font = '300 28px ' + SANS;
     wrapText(x, type.line, 800).forEach(function (ln) { x.fillText(ln, W / 2, y); y += 42; });
 
-    var ay = Math.max(y + 40, 632);
+    var ay = Math.max(y + 36, 600);
     AX.forEach(function (a) {
       var pct = an.axes[a.key], right = pct >= 50;
       x.textAlign = 'left';
-      x.fillStyle = '#F1DEA6'; x.font = '500 27px ' + SANS;
+      x.fillStyle = '#F1DEA6'; x.font = '500 26px ' + SANS;
       x.fillText(a.label, 118, ay);
       x.textAlign = 'right';
-      x.fillStyle = '#F5EEDC'; x.font = '600 27px ' + SANS;
+      x.fillStyle = '#F5EEDC'; x.font = '600 26px ' + SANS;
       x.fillText(pct + '%', 962, ay);
       x.fillStyle = 'rgba(255,255,255,.10)';
-      roundRect(x, 118, ay + 16, 844, 12, 6); x.fill();
+      roundRect(x, 118, ay + 14, 844, 12, 6); x.fill();
       var fg = x.createLinearGradient(118, 0, 962, 0);
       fg.addColorStop(0, a.dark); fg.addColorStop(1, a.color);
       x.fillStyle = fg;
-      roundRect(x, 118, ay + 16, Math.max(14, 844 * pct / 100), 12, 6); x.fill();
-      x.fillStyle = 'rgba(207,201,188,.60)'; x.font = '300 19px ' + SANS;
-      x.textAlign = 'left'; x.fillText(a.left, 118, ay + 56);
-      x.textAlign = 'right'; x.fillText(a.right, 962, ay + 56);
-      ay += 78;
+      roundRect(x, 118, ay + 14, Math.max(14, 844 * pct / 100), 12, 6); x.fill();
+      x.fillStyle = 'rgba(207,201,188,.60)'; x.font = '300 16px ' + SANS;
+      x.textAlign = 'left'; x.fillText(a.left, 118, ay + 48);
+      x.textAlign = 'right'; x.fillText(a.right, 962, ay + 48);
+      ay += 84;
     });
 
     x.textAlign = 'center';
-    x.fillStyle = 'rgba(207,201,188,.66)'; x.font = '300 21px ' + SANS;
-    x.fillText('모듈 ' + an.count + ' / ' + MODULES.length + ' 반영 · ' + todayLabel(), W / 2, 1186);
+    x.fillStyle = 'rgba(207,201,188,.66)'; x.font = '300 20px ' + SANS;
+    x.fillText('모듈 ' + an.count + ' / ' + MODULES.length + ' 반영 · ' + todayLabel(), W / 2, 1178);
     x.fillStyle = '#D4AF37'; x.font = '500 23px ' + LAT;
-    x.fillText('단비 사주·타로  ·  DanbiLab', W / 2, 1222);
+    x.fillText('단비 사주·타로  ·  DanbiLab', W / 2, 1214);
     x.fillStyle = 'rgba(156,153,172,.85)'; x.font = '300 18px ' + SANS;
-    var dy = 1258;
+    var dy = 1252;
     wrapText(x, '정식 MBTI®·공인 심리검사가 아닌 자기이해용 참고 리포트입니다. 응답은 서버로 전송되지 않고 브라우저에서만 처리됩니다.', 800).forEach(function (ln) {
       x.fillText(ln, W / 2, dy); dy += 27;
     });
