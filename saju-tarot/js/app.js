@@ -151,6 +151,9 @@
       });
       if (!r.ok) { toast(r.error); return; }
       sajuState.last = r;
+      /* 7번째 탭(AI 성향)이 타고난 기질과 비교할 수 있도록 마지막 사주 결과를 넘긴다 */
+      window.SajuLast = r;
+      try { document.dispatchEvent(new CustomEvent('danbi:saju', { detail: r })); } catch (err) { }
       renderSaju(r);
       document.getElementById('sajuResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });

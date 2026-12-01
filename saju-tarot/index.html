@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <script>window.__errs=[];window.addEventListener("error",function(e){window.__errs.push((e.message||"")+" @"+(e.filename||"")+":"+(e.lineno||""));});window.addEventListener("unhandledrejection",function(e){window.__errs.push("promise: "+((e.reason&&e.reason.message)||e.reason));});</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>단비 사주·타로 — 전통 사주 × 별자리 × 타로 × 손금관상, 무료·회원가입 없음</title>
-<meta name="description" content="생년월일 하나로 만세력 사주 4주8자·오행·12띠·용신, 재물·직업·연애, 신살 캐릭터, 2027년 월별 운세, 직업·중년·노년·배우자·자녀·부모 6대 운세, 맞춤 개운법과 고민 질문지까지. 서양 별자리·수비학·전생 리포트, 타로 22장, 북유럽 룬, 수정구, 주역 64괘, 손금·관상·귀상·족상까지 무료로. 회원가입 없음, 입력한 생년월일은 서버에 저장하지 않습니다.">
-<meta name="keywords" content="사주,무료사주,만세력,사주팔자,오행,용신,직업운,중년운,노년운,배우자운,자녀운,부모운,별자리,수비학,라이프패스,전생,타로,타로카드,룬,주역,수정구,손금,관상,귀상,족상,궁합,띠별운세,오늘의운세,단비랩">
+<title>단비 사주·타로 — 전통 사주 × 별자리 × 타로 × AI 성향 분석, 무료·회원가입 없음</title>
+<meta name="description" content="생년월일 하나로 만세력 사주 4주8자·오행·12띠·용신, 재물·직업·연애, 신살 캐릭터, 2027년 월별 운세, 직업·중년·노년·배우자·자녀·부모 6대 운세, 맞춤 개운법과 고민 질문지까지. 서양 별자리·수비학·전생 리포트, 타로 22장, 북유럽 룬, 수정구, 주역 64괘, 손금·관상·귀상·족상, 그리고 6개 모듈로 보는 AI 성향 분석(AI ME)까지 무료로. 회원가입 없음, 응답은 내 브라우저에만 저장됩니다.">
+<meta name="keywords" content="사주,무료사주,만세력,사주팔자,오행,용신,직업운,중년운,노년운,배우자운,자녀운,부모운,별자리,수비학,라이프패스,전생,타로,타로카드,룬,주역,수정구,손금,관상,귀상,족상,궁합,띠별운세,오늘의운세,AI성향,AI성향분석,성격테스트,MBTI대신,심리테스트,단비랩">
 <meta name="author" content="단비랩 DanbiLab">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0E1126">
@@ -21,8 +21,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="단비 사주·타로">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="단비 사주·타로 — 전통 사주 × 별자리 × 타로, 무료">
-<meta property="og:description" content="생년월일 하나로 사주 4주8자·오행·별자리·수비학·전생 리포트. 타로 22장·룬·수정구·주역·손금관상까지 한곳에서. 회원가입 없음.">
+<meta property="og:title" content="단비 사주·타로 — 전통 사주 × 별자리 × 타로 × AI 성향 분석, 무료">
+<meta property="og:description" content="생년월일 하나로 사주 4주8자·오행·별자리·수비학·전생 리포트. 타로 22장·룬·수정구·주역·손금관상, 그리고 6개 모듈 AI 성향 분석까지 한곳에서. 회원가입 없음.">
 <meta property="og:url" content="https://ymi9595-tech.github.io/ymi9595/saju-tarot/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="단비 사주·타로 — 전통 사주 × 별자리 × 타로">
@@ -597,6 +597,93 @@ footer ul{padding-left:16px;margin:0}
 .shop-btn:hover{background:rgba(212,175,55,.14);text-decoration:none}
 .foot-note{font-size:11.4px;color:#7C7A8C;margin-top:18px;line-height:1.8}
 
+/* ===== 7. AI 성향 (AI ME) ===== */
+#aimeReport{display:flex;flex-direction:column;gap:16px;margin-top:20px}
+#aimeReport:empty{display:none}
+.aime-mods:empty{display:none}
+.aime-intro .aime-top{display:flex;align-items:flex-start;gap:18px;justify-content:space-between;flex-wrap:wrap}
+.aime-top-l{flex:1 1 260px;min-width:0}
+.aime-top-l h2{margin:4px 0 6px;font-size:clamp(19px,2.6vw,24px)}
+.aime-top-r{flex:0 0 auto;text-align:center;border:1px solid var(--line);border-radius:var(--r-md);padding:10px 14px;background:rgba(212,175,55,.06)}
+.aime-dial{font-family:var(--serif);color:var(--gold-2);line-height:1}
+.aime-dial b{font-size:30px;font-weight:600}
+.aime-dial span{font-size:12px;color:var(--muted);margin-left:2px}
+.aime-dial-cap{font-size:10.5px;color:var(--muted);margin-top:4px;letter-spacing:.08em}
+.aime-progbar{height:7px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:14px 0 10px}
+.aime-progbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--amethyst),var(--gold-2));transition:width .6s ease}
+.aime-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.aime-mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px;margin-top:18px}
+.aime-mod{border:1px solid var(--line-2);border-radius:var(--r-lg);background:var(--glass);padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow)}
+.aime-mod.done{border-color:rgba(212,175,55,.42);background:linear-gradient(160deg,rgba(212,175,55,.09),rgba(255,255,255,.02))}
+.aime-mod.now{border-color:rgba(139,107,214,.55)}
+.am-top{display:flex;align-items:center;gap:8px}
+.am-ic{font-size:18px}
+.am-no{font-family:var(--latin);font-size:11px;letter-spacing:.22em;color:var(--gold)}
+.am-st{margin-left:auto;font-size:10.5px;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.aime-mod.done .am-st{color:var(--gold-2);border-color:var(--gold-dim)}
+.aime-mod h3{font-size:16px;margin:2px 0 0}
+.am-sub{font-size:11.5px;color:var(--muted);margin:0;line-height:1.55}
+.am-bar{height:4px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:6px 0 8px}
+.am-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amethyst-2),var(--gold-2))}
+.am-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.am-act .btn{flex:1 1 auto}
+.am-mini{flex:0 0 auto}
+.am-redo{color:var(--muted)}
+.aime-quiz{margin-top:18px;border-color:rgba(139,107,214,.4)}
+.aim-head{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.aim-head-l{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.aim-mod{font-size:13px;color:var(--gold-2)}
+.aim-step{font-family:var(--latin);font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.aim-prog{height:4px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:12px 0 16px}
+.aim-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--amethyst),var(--gold-2));transition:width .4s}
+.aim-lead{border-left:2px solid rgba(139,107,214,.6);padding:8px 12px;background:rgba(139,107,214,.09);border-radius:0 10px 10px 0;margin-bottom:12px}
+.aim-lead b{display:block;font-size:11px;letter-spacing:.12em;color:#C7B4F2;margin-bottom:3px}
+.aim-lead span{font-size:13px;color:var(--ivory-2);line-height:1.66}
+.aim-q{font-size:clamp(17px,2.4vw,21px);margin:0 0 14px;line-height:1.5}
+.aim-opts{display:flex;flex-direction:column;gap:9px}
+.aim-opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:1px solid var(--line-2);border-radius:14px;background:rgba(8,11,26,.45);color:var(--ivory);font-family:var(--sans);font-size:14px;line-height:1.55;padding:13px 15px;cursor:pointer;transition:.18s}
+.aim-opt:hover{border-color:rgba(212,175,55,.5);background:rgba(212,175,55,.06);transform:translateY(-1px)}
+.aim-opt[aria-pressed="true"]{border-color:rgba(212,175,55,.75);background:rgba(212,175,55,.12);color:var(--gold-2)}
+.aim-opt-n{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--latin);font-size:12px;color:var(--gold-2);border:1px solid var(--gold-dim);background:rgba(212,175,55,.08)}
+.aim-nav{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.aime-axes{display:flex;flex-direction:column;gap:14px}
+.aime-axis{border:1px solid var(--line-2);border-radius:14px;padding:11px 13px;background:rgba(8,11,26,.35)}
+.ax-top{display:flex;align-items:baseline;gap:8px;margin-bottom:7px}
+.ax-nm{font-size:12.5px;color:var(--ivory);letter-spacing:.02em}
+.ax-dom{font-size:11.5px;color:var(--gold-2)}
+.ax-pc{margin-left:auto;font-family:var(--serif);font-size:15px;color:var(--gold-2);font-variant-numeric:tabular-nums}
+.ax-pc em{font-style:normal;font-size:10px;color:var(--muted);margin-left:1px}
+.ax-track{height:10px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.ax-track i{display:block;height:100%;border-radius:99px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.ax-poles{display:flex;justify-content:space-between;margin-top:5px;font-size:10.5px;color:var(--muted)}
+.ax-poles .on{color:var(--gold-2)}
+.aime-note{font-size:11.5px;color:var(--muted);line-height:1.75;border:1px dashed rgba(212,175,55,.28);border-radius:12px;padding:10px 13px;background:rgba(212,175,55,.04);margin:0}
+.aime-guide{border:1px solid rgba(212,175,55,.34);border-radius:var(--r-md);padding:14px 16px;margin-top:14px;background:rgba(212,175,55,.06)}
+.aime-guide b{display:block;font-size:13.5px;color:var(--gold-2);margin-bottom:4px}
+.aime-guide span{font-size:12.5px;color:var(--ivory-2);line-height:1.7}
+.aime-fate{border:1px solid var(--line);border-radius:var(--r-md);padding:13px 15px;background:rgba(8,11,26,.42);margin-bottom:12px}
+.af-row{display:grid;grid-template-columns:78px 1fr;gap:9px;font-size:12.6px;padding:3px 0}
+.af-k{color:var(--muted);white-space:nowrap}
+.af-v{color:var(--ivory)}
+.af-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.af-chips span{font-size:11px;border:1px solid var(--line-2);border-radius:999px;padding:3px 9px;color:var(--gold-2)}
+.aime-share{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:6px 0 4px}
+.aime-share .btn{flex:0 1 auto}
+.aime-share .armed{border-color:rgba(228,89,79,.7)!important;color:#F0A79F!important}
+.aime-type .fc-name{font-size:clamp(20px,3.4vw,28px);line-height:1.42}
+.aime-saju{background:linear-gradient(158deg,rgba(212,175,55,.07),rgba(255,255,255,.02) 60%),var(--glass)}
+@media(max-width:520px){
+  .aime-mods{grid-template-columns:1fr 1fr;gap:8px}
+  .aime-mod{padding:12px}
+  .aime-mod h3{font-size:14px}
+  .am-sub{font-size:10.5px}
+  .am-act{flex-direction:column}
+  .aime-actions .btn{flex:1 1 100%}
+  .aim-opt{padding:11px 12px;font-size:13.4px}
+  .aime-share .btn{flex:1 1 100%}
+  .af-row{grid-template-columns:66px 1fr}
+}
+
 /* toast */
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:rgba(20,26,51,.96);border:1px solid var(--gold-dim);color:var(--ivory);font-size:13px;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;z-index:200;box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -634,6 +721,7 @@ footer ul{padding-left:16px;margin:0}
       <button class="tab" role="tab" aria-selected="false" data-tab="compat"><i>💞</i><b>궁합</b></button>
       <button class="tab" role="tab" aria-selected="false" data-tab="physio"><i>🖐️</i><b>손금·관상</b></button>
       <button class="tab" role="tab" aria-selected="false" data-tab="world"><i>🌍</i><b>세계 점술</b></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="aime"><i>🧠</i><b>AI 성향</b></button>
     </nav>
   </div>
 </header>
@@ -927,6 +1015,23 @@ footer ul{padding-left:16px;margin:0}
       <div class="report" id="numOut"></div>
     </div>
   </section>
+
+  <!-- ============ 7. AI 성향 (AI ME) ============ -->
+  <section class="panel" id="panel-aime" role="tabpanel" aria-label="AI 성향 분석">
+    <div class="panel-head">
+      <div class="eyebrow">AI ME · 6 Modules</div>
+      <h1>사주 다음은, <span class="em">지금의 나</span></h1>
+      <p class="lead">성격·에너지부터 관계 성향까지 6개 모듈로 답하면 16유형과 다른 <b>조합형 AI 성향 유형</b>, 6축 막대, 사주와의 조화·보완점까지 한 장으로 만들어 드립니다. 고르신 답에 따라 꼬리 질문이 달라집니다.</p>
+      <div class="badges">
+        <span class="badge gold">MBTI식 4글자 아님 · 조합형 유형</span>
+        <span class="badge privacy">🔒 응답은 내 브라우저에만 저장</span>
+        <span class="badge">꼬리 질문 1:1 맞춤</span>
+        <span class="badge">사주 × AI 성향 비교</span>
+        <span class="badge">결과 카드 이미지 저장</span>
+      </div>
+    </div>
+    <div id="aimeRoot"></div>
+  </section>
 </main>
 
 <footer>
@@ -951,16 +1056,17 @@ footer ul{padding-left:16px;margin:0}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./lunar.min.js?v=20261130ZE"></script>
-<script src="./js/content.js?v=20261201PH7"></script>
-<script src="./js/ilju.js?v=20261201PH7"></script>
-<script src="./js/saju-core.js?v=20261201PH7"></script>
-<script src="./js/tarot.js?v=20261201PH7"></script>
-<script src="./js/deep.js?v=20261201PH7"></script>
-<script src="./js/world.js?v=20261201PH7"></script>
-<script src="./js/physio.js?v=20261201PH7"></script>
-<script src="./js/insight.js?v=20261201PH7"></script>
-<script src="./js/six.js?v=20261201PH7"></script>
-<script src="./js/app.js?v=20261201PH7"></script>
+<script src="./lunar.min.js?v=20261201AIME"></script>
+<script src="./js/content.js?v=20261201AIME"></script>
+<script src="./js/ilju.js?v=20261201AIME"></script>
+<script src="./js/saju-core.js?v=20261201AIME"></script>
+<script src="./js/tarot.js?v=20261201AIME"></script>
+<script src="./js/deep.js?v=20261201AIME"></script>
+<script src="./js/world.js?v=20261201AIME"></script>
+<script src="./js/physio.js?v=20261201AIME"></script>
+<script src="./js/insight.js?v=20261201AIME"></script>
+<script src="./js/six.js?v=20261201AIME"></script>
+<script src="./js/aime.js?v=20261201AIME"></script>
+<script src="./js/app.js?v=20261201AIME"></script>
 </body>
 </html>
