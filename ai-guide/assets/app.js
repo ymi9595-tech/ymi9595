@@ -709,7 +709,7 @@
           '<small>' + esc(f.note[state.lang]) + '</small></a></th>' +
         '<td><span class="lv ' + freeClass(f) + '">' + esc(L(f.free)) + '</span></td>' +
         levelCell(f.ko) + levelCell(f.img) + levelCell(f.vid) + levelCell(f.doc) + levelCell(f.code) +
-        '<td class="csites">' + siteLinks(f) + '<small class="cdate">2026-11</small></td>' +
+        '<td class="csites">' + siteLinks(f) + '<small class="cdate">2026-12</small></td>' +
         '</tr>';
     }).join('');
 
@@ -732,7 +732,7 @@
         row(t.compareDoc, L(f.doc), levelClass(L(f.doc))) +
         row(t.compareCode, L(f.code), levelClass(L(f.code))) +
         '<div class="cc-sites"><span class="cc-k">' + esc(t.compareSite) + '</span>' + siteLinks(f) +
-        '<small class="cdate">2026-11</small></div></article>';
+        '<small class="cdate">2026-12</small></div></article>';
     }).join('');
 
     return '<article class="detail cmp-page">' +
