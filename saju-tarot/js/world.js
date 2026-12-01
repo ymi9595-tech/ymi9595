@@ -624,8 +624,14 @@
       work: '서로 간섭하지 않아 담백하게 진행됩니다. 속도보다 순서를 챙기세요.',
       money: '큰 변동 없이 지나갑니다. 저축에 집중하기 좋습니다.',
       love: '잔잔한 사이입니다. 표현을 아끼면 무심해 보입니다.',
-      change: '작은 습관 하나를 바꾸면 다음 달 흐름이 달라집니다.' }
+      change: '작은 습관 하나를 바꾸면 다음 달 흐름이 달라집니다.' },
+    blocked: {
+      work: '일은 지금 막혀 있는 자리입니다. 밀어붙이면 더 굳으니 안을 다지고 때를 기다리세요.',
+      money: '돈의 흐름이 막혀 있습니다. 새 지출보다 새는 곳을 막는 데 집중하세요.',
+      love: '사람 사이에 벽이 있습니다. 설명을 더하기보다 시간을 두세요.',
+      change: '지금은 바꾸는 때가 아니라 버티는 때입니다. 버틸 것만 남기고 나머지는 놓으세요.' }
   };
+  var BLOCKED_HEX = [12, 23, 29, 33, 36, 39, 44, 47, 52, 54];
 
   function hexReading(h) {
     var a = TRIG_RANK[h.upper.name], b = TRIG_RANK[h.lower.name];
@@ -634,7 +640,7 @@
       : (mmod(a + 2, 5) === b || mmod(b + 2, 5) === a) ? 'geuk' : 'plain';
     var U = TRIG_DOMAIN[h.upper.name] || TRIG_DOMAIN['건'];
     var L = TRIG_DOMAIN[h.lower.name] || TRIG_DOMAIN['곤'];
-    var band = HEX_BAND[rel];
+    var band = BLOCKED_HEX.indexOf(h.no) >= 0 ? HEX_BAND.blocked : HEX_BAND[rel];
     return {
       rel: rel,
       overview: h.verdict + ' 상괘 ' + h.upper.name + '(' + h.upper.hanja + ')의 ' + h.upper.line +
