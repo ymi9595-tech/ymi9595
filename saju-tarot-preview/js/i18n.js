@@ -14,7 +14,7 @@
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
   var NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
   var PACK = { en: './js/i18n/en.js', ja: './js/i18n/ja.js', zh: './js/i18n/zh.js' };
-  var VER = '20261201I18N6';
+  var VER = '20261201I18N7';
   var HANGUL = /[\uac00-\ud7a3\u3131-\u318e]/;
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
 
@@ -63,6 +63,13 @@
   var UNUM = /^(\d{1,4})\s*(년생|시간|개월|년|월|일|세|시|분|개|명|점|주|번|배|위|살|가지|장|종)$/;
 
   function unitFix(key) {
+    var r = URANGE.exec(key);
+    if (r) {
+      var uu = UNIT[r[3]];
+      if (uu && lang !== 'en') return r[1] + '–' + r[2] + uu[lang === 'ja' ? 1 : 2];
+      if (uu) return r[1] + '–' + r[2] + (r[3] === '세' ? '' : '');
+      return null;
+    }
     var m = UNUM.exec(key);
     if (!m) return null;
     var u = UNIT[m[2]];

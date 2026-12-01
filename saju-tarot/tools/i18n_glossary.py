@@ -428,3 +428,31 @@ SHELL_AND_OVERRIDES.update({
     '각자의 기질': ('Each person’s nature', 'それぞれの気質', '各自的性格'),
     '결과 복사하기': ('📋 Copy result', '📋 結果をコピー', '📋 复制结果'),
 })
+
+# 기계번역이 특히 어색하게 옮긴 조합 문장 — 손으로 고친 번역을 그대로 씁니다.
+PAT_OVERRIDES = {
+    '사주라 {0} 기운이 지금 필요합니다. {1} 같은 습관으로 그 힘을 채워 보세요. {2}(참고용 제안입니다)': (
+        'This is a {0} chart, so {1} energy is what you need now. Build that strength with habits like {2}. {3} (for reference only)',
+        '{0}の四柱なので、今は{1}の気が必要です。{2}のような習慣でその力を満たしてください。{3}（参考のための提案です）',
+        '这是{0}四柱,现在需要{1}的能量。用{2}这样的习惯来补充这份力量。{3}(仅供参考)'),
+    '사주라 {0} 기운이 지금 필요합니다.': (
+        'This is a {0} chart, so {1} energy is what you need now.',
+        '{0}の四柱なので、今は{1}の気が必要です。',
+        '这是{0}四柱,现在需要{1}的能量。'),
+    '사주라 {0} 기운이 필요합니다. 사무실·작업대에 {1} 계열 소품을 두거나, 그 기운이 있는 사람과 일을 같이하면 막힘이 풀립니다.': (
+        'Because this is a {0} chart, you need {1} energy. Keep {2}-series items on your desk, or work alongside someone who carries that energy, and blockages clear.',
+        '{0}の四柱なので{1}の気が必要です。机や作業台に{2}系の小物を置くか、その気を持つ人と一緒に仕事をすると詰まりが解けます。',
+        '这是{0}四柱,需要{1}的能量。在办公桌放{2}系小物,或与带有这种能量的人共事,阻塞就会打开。'),
+    '사주라 {0} 기운이 필요합니다.': (
+        'Because this is a {0} chart, you need {1} energy.',
+        '{0}の四柱なので{1}の気が必要です。',
+        '这是{0}四柱,需要{1}的能量。'),
+    '균형 용신 · {0} 사주라 {1} 기운이 필요해요': (
+        'Balanced useful element · a {0} chart needs {1} energy',
+        'バランス用神 · {0}の四柱には{1}の気が必要です',
+        '平衡用神·{0}四柱需要{1}的能量'),
+    '% — 모자란 기운.{0} {1} {2} 사주라': (
+        '% — a lacking element.{0} {1} {2} chart needs',
+        '% — 不足する気。{0} {1} {2}の四柱なので',
+        '% — 不足的能量。{0} {1} {2}四柱需要'),
+}

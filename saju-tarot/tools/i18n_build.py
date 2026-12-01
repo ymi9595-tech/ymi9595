@@ -118,6 +118,8 @@ def write_pattern_pack(lang):
     pats = json.load(open(os.path.join(OUT, 'patterns.json'), encoding='utf-8'))['patterns']
     cache = load_cache('pat-' + lang)
     table = {p: cache[p] for p in pats if p in cache}
+    for k, v in getattr(G, 'PAT_OVERRIDES', {}).items():
+        table[k] = v[{'en': 0, 'ja': 1, 'zh': 2}[lang]]
     dest = os.path.join(ROOT, 'js', 'i18n', 'pat-%s.js' % lang)
     with open(dest, 'w', encoding='utf-8') as fp:
         fp.write('/* 단비 사주·타로 — %s 조합 문장 사전 (생성 파일: tools/i18n_build.py) */\n' % lang)

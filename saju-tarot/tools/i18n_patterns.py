@@ -90,11 +90,8 @@ def windows(seq):
                 j += 1
         if not gaps_used:
             continue
-        # 마지막 조각이 비었으면 잘라낸다
-        while lits and lits[-1] == '':
-            lits.pop()
-            gaps.pop()
-        if not lits or len(lits) < 2:
+        # 값으로 끝나는 템플릿도 쓸 수 있다(마지막 조각이 비면 자리표시자로 끝난다)
+        if not lits or (len(lits) < 2 and not (gaps and gaps_used)):
             continue
         text = ''.join(lits)
         if len(HANGUL.findall(text)) < 4:
@@ -113,7 +110,9 @@ def windows(seq):
         if re.search(r'[<>]|=\s*"|\bclass=|\brole=|\bstyle=|data-', pat):
             continue
         # 값 자리가 문장 맨 앞/뒤에 붙은 것은 조각 번역과 다를 바 없다
-        if pat.startswith('{0}') or pat.endswith('{3}') or pat.endswith('{2}') or pat.endswith('{1}'):
+        if pat.startswith('{0}'):
+            continue
+        if re.match(r'^[가-힣]{0,2}(라|로|서|면|고|며|나|도)\s', pat):
             continue
         out.add(pat)
     return out
