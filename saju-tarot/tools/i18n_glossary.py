@@ -468,3 +468,34 @@ PAT_OVERRIDES = {
         '{0}のような習慣でその力を満たしてください。{1}',
         '用{0}这样的习惯来补充这份力量。{1}'),
 }
+
+SHELL_AND_OVERRIDES.update({
+    '안내': ('Notes', 'ご案内', '说明'),
+    '단비랩 스마트스토어': ('DanbiLab Smart Store', 'DanbiLab スマートストア', 'DanbiLab 智能商店'),
+    '감성 필사 에세이 · 단비랩 스마트스토어 →': (
+        'Handwritten-style essay · DanbiLab Smart Store →',
+        '手書き風エッセイ・DanbiLab スマートストア →',
+        '手写风格随笔·DanbiLab 智能商店 →'),
+    '본 서비스는 재미와 참고용이며, 의학·법률·투자 판단의 근거가 아닙니다.': (
+        'This service is for fun and reference only and is not a basis for medical, legal, or investment decisions.',
+        '本サービスは娯楽と参考のためのもので、医学・法律・投資の判断の根拠ではありません。',
+        '本服务仅供娱乐和参考,不能作为医疗、法律、投资判断的依据。'),
+    '이름·생년월일·사진은 서버로 전송되지 않고 브라우저 안에서만 계산됩니다. 어떤 값도 저장하지 않습니다.': (
+        'Your name, birth date, and photos are never sent to a server — everything is calculated inside your browser, and nothing is stored.',
+        '名前・生年月日・写真はサーバーに送信されず、ブラウザ内だけで計算されます。どの値も保存しません。',
+        '姓名、出生日期和照片不会发送到服务器,只在浏览器内计算,不保存任何数值。'),
+    '사진 분석은 기기 안(FileReader + Canvas)에서만 이뤄지며, 새로고침하면 사라집니다.': (
+        'Photo analysis runs only on your device (FileReader + Canvas) and disappears when you reload.',
+        '写真の分析は端末内（FileReader + Canvas）でのみ行われ、再読み込みすると消えます。',
+        '照片分析只在设备内(FileReader + Canvas)进行,刷新后即消失。'),
+    '만세력 계산은 절입 시각을 한국 표준시(KST)로 보정해 계산합니다.': (
+        'The Myeongri calendar calculation corrects solar-term entry times to Korea Standard Time (KST).',
+        '万年暦の計算は節入り時刻を韓国標準時（KST）に補正して行います。',
+        '万年历计算会将节气交接时刻校正为韩国标准时间(KST)。'),
+    '무료': ('Free', '無料', '免费'),
+    '© 2026 Danbi Lab · 무료 ·': ('© 2026 Danbi Lab · Free ·', '© 2026 Danbi Lab · 無料 ·', '© 2026 Danbi Lab · 免费 ·'),
+    'AI와 글을 쓰는 단비랩입니다. 이 사이트는 회원가입도, 개인정보 수집도 없이 누구나 오늘의 기운을 가볍게 확인하도록 만든 무료 도구입니다.': (
+        'DanbiLab writes with AI. This is a free tool made so anyone can check today’s energy lightly — no sign-up, no personal data collection.',
+        'AIと文章を書くDanbiLabです。このサイトは登録も個人情報の収集もなく、誰でも今日の気を気軽に確かめられる無料ツールです。',
+        'DanbiLab 与 AI 一起写作。本网站是免费工具,无需注册、不收集个人信息,任何人都能轻松查看今日的气运。'),
+})
