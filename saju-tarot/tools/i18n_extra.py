@@ -85,9 +85,33 @@ def runes():
     return out
 
 
+ZHI = [('子', '자', 'Zi'), ('丑', '축', 'Chou'), ('寅', '인', 'Yin'), ('卯', '묘', 'Mao'),
+       ('辰', '진', 'Chen'), ('巳', '사', 'Si'), ('午', '오', 'Wu'), ('未', '미', 'Wei'),
+       ('申', '신', 'Shen'), ('酉', '유', 'You'), ('戌', '술', 'Xu'), ('亥', '해', 'Hai')]
+
+HANJA = {'자': '子', '축': '丑', '인': '寅', '묘': '卯', '진': '辰', '사': '巳',
+         '오': '午', '미': '未', '신': '申', '유': '酉', '술': '戌', '해': '亥'}
+
+
+def hours():
+    src = read('js/saju-core.js')
+    rng = re.search(r"var HOUR_RANGE = \[([^\]]+)\]", src)
+    ranges = re.findall(r"'([^']+)'", rng.group(1)) if rng else []
+    out = {'en': {}, 'ja': {}, 'zh': {}}
+    for i, (hanja, ko, rom) in enumerate(ZHI):
+        r = ranges[i] if i < len(ranges) else ''
+        out['en']['%s시 %s시 · %s' % (hanja, ko, r)] = '%s hour (%s) · %s' % (rom, ko, r)
+        out['ja']['%s시 %s시 · %s' % (hanja, ko, r)] = '%sの刻 · %s' % (hanja, r)
+        out['zh']['%s시 %s시 · %s' % (hanja, ko, r)] = '%s时（%s）· %s' % (hanja, ko, r)
+        out['en']['%s시' % ko] = '%s hour' % rom
+        out['ja']['%s시' % ko] = '%sの刻' % hanja
+        out['zh']['%s시' % ko] = '%s时' % hanja
+    return out
+
+
 def main():
     data = {'en': {}, 'ja': {}, 'zh': {}}
-    for part in (hexagrams(), tarot(), runes()):
+    for part in (hexagrams(), tarot(), runes(), hours()):
         for lang in data:
             data[lang].update(part[lang])
     for lang, d in data.items():

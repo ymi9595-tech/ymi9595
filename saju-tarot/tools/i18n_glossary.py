@@ -311,3 +311,86 @@ SHELL_AND_OVERRIDES = {
     '모름': ('Unknown', '不明', '未知'),
     '시간 모름': ('Unknown time', '時刻不明', '时辰未知'),
 }
+
+SHELL_AND_OVERRIDES.update({
+    # 제목·설명
+    '단비 사주·타로 — 전통 사주 × 별자리 × 타로 × AI 성향 분석, 무료·회원가입 없음': (
+        'Danbi Saju & Tarot — traditional saju × zodiac × tarot × AI personality, free, no sign-up',
+        'Danbi 四柱・タロット — 伝統四柱 × 星座 × タロット × AI性格分析、無料・登録不要',
+        'Danbi 四柱·塔罗 — 传统四柱 × 星座 × 塔罗 × AI性格分析,免费·无需注册'),
+    '단비 사주·타로 — 전통 사주 × 별자리 × 타로': (
+        'Danbi Saju & Tarot — traditional saju × zodiac × tarot',
+        'Danbi 四柱・タロット — 伝統四柱 × 星座 × タロット',
+        'Danbi 四柱·塔罗 — 传统四柱 × 星座 × 塔罗'),
+    '단비 사주·타로 — 무료 사주·별자리·타로·손금관상': (
+        'Danbi Saju & Tarot — free saju, zodiac, tarot, palm reading',
+        'Danbi 四柱・タロット — 無料の四柱・星座・タロット・手相顔相',
+        'Danbi 四柱·塔罗 — 免费四柱、星座、塔罗、手相面相'),
+    '단비 사주·타로 — 무료 사주·타로·손금관상': (
+        'Danbi Saju & Tarot — free saju, tarot, palm reading',
+        'Danbi 四柱・タロット — 無料の四柱・タロット・手相顔相',
+        'Danbi 四柱·塔罗 — 免费四柱、塔罗、手相面相'),
+    '단비 사주·타로 — 무료 사주·타로': (
+        'Danbi Saju & Tarot — free saju & tarot',
+        'Danbi 四柱・タロット — 無料の四柱・タロット',
+        'Danbi 四柱·塔罗 — 免费四柱与塔罗'),
+    '단비 사주·타로': ('Danbi Saju & Tarot', 'Danbi 四柱・タロット', 'Danbi 四柱·塔罗'),
+    '단비 사주·타로 홈': ('Danbi Saju & Tarot home', 'Danbi 四柱・タロット ホーム', 'Danbi 四柱·塔罗 首页'),
+    '단비 사주·타로 앱 아이콘': ('Danbi Saju & Tarot app icon', 'Danbi 四柱・タロット アプリアイコン', 'Danbi 四柱·塔罗 应用图标'),
+    '홈 화면에 추가 — 단비 사주·타로': ('Add to home screen — Danbi Saju & Tarot', 'ホーム画面に追加 — Danbi 四柱・タロット', '添加到主屏幕 — Danbi 四柱·塔罗'),
+    '단비 사주·타로 결과': ('Danbi Saju & Tarot result', 'Danbi 四柱・タロットの結果', 'Danbi 四柱·塔罗结果'),
+    '[단비 사주·타로]': ('[Danbi Saju & Tarot]', '[Danbi 四柱・タロット]', '[Danbi 四柱·塔罗]'),
+    '단비 사주·타로  ·  DanbiLab': ('Danbi Saju & Tarot  ·  DanbiLab', 'Danbi 四柱・タロット  ·  DanbiLab', 'Danbi 四柱·塔罗  ·  DanbiLab'),
+    '단비 사주·타로Danbi Fortune': ('Danbi Saju & Tarot — Danbi Fortune', 'Danbi 四柱・タロット — Danbi Fortune', 'Danbi 四柱·塔罗 — Danbi Fortune'),
+    '단비': ('Danbi', 'Danbi', 'Danbi'),
+    '사주·타로': ('Saju & Tarot', '四柱・タロット', '四柱·塔罗'),
+    # 폼 라벨
+    '성별 대운 방향에만 사용': ('Gender (used only for the luck cycle direction)', '性別（大運の向きのみに使用）', '性别（仅用于大运方向）'),
+    '태어난 시간 모르면 선택': ('Birth time — choose if unknown', '出生時刻（不明なら選択）', '出生时间（不知道可选）'),
+    '시간을 모르면 시주를 뺀 3주 6자로 풉니다.': (
+        'If you do not know the time, we read three pillars and six characters without the hour pillar.',
+        '時刻が不明なら、時柱を除いた三柱六字で読みます。',
+        '如果不知道时辰,就以去掉时柱的三柱六字来推算。'),
+    '시간 모름 (모름으로 풀기)': (
+        'Unknown time (read without the hour pillar)',
+        '時刻不明（時柱を除いて読む）',
+        '时辰未知（去掉时柱推算）'),
+    '모름으로 풀기': ('read without it', '不明として読む', '按未知推算'),
+    '양력': ('Solar', '新暦', '阳历'),
+    '음력': ('Lunar', '旧暦', '农历'),
+    '윤달입니다': ('Leap month', '閏月です', '闰月'),
+    '닉네임·가명': ('Nickname or alias', 'ニックネーム・仮名', '昵称·化名'),
+    '생년월일': ('Date of birth', '生年月日', '出生日期'),
+    '태어난 시간': ('Birth time', '出生時刻', '出生时间'),
+    '달력 기준': ('Calendar', '暦の基準', '历法'),
+    '내 생년월일': ('My birth date', '私の生年月日', '我的出生日期'),
+    '성별': ('Gender', '性別', '性别'),
+    '여성': ('Female', '女性', '女性'),
+    '남성': ('Male', '男性', '男性'),
+    '회원가입 없음': ('No sign-up', '登録不要', '无需注册'),
+    # 결과 카드/공유
+    '친구에게 공유': ('Share with a friend', '友だちにシェア', '分享给朋友'),
+    '이미지 저장': ('Save image', '画像を保存', '保存图片'),
+    '결과와 링크가 복사되었어요!': (
+        'Result and link copied — paste it into KakaoTalk or Instagram!',
+        '結果とリンクをコピーしました。カカオトークやInstagramに貼り付けてください。',
+        '已复制结果和链接,可粘贴到 KakaoTalk 或 Instagram。'),
+    '이미지를 저장했어요. 카톡·인스타에 사진으로 붙여넣기 하세요.': (
+        'Image saved — attach it as a photo in KakaoTalk or Instagram.',
+        '画像を保存しました。カカオトークやInstagramに写真として添付してください。',
+        '图片已保存,可作为照片发送到 KakaoTalk 或 Instagram。'),
+    '결과와 링크가 복사되었어요! 카톡·인스타에 붙여넣기 하세요.': (
+        'Result and link copied — paste it into KakaoTalk or Instagram!',
+        '結果とリンクをコピーしました。カカオトークやInstagramに貼り付けてください。',
+        '已复制结果和链接,可粘贴到KakaoTalk或Instagram。'),
+    '이미지를 만들지 못했어요. 잠시 뒤 다시 시도해 주세요.': (
+        'The image could not be made. Please try again in a moment.',
+        '画像を作れませんでした。少しあとで再度お試しください。',
+        '无法生成图片,请稍后再试。'),
+    '재미와 참고로 보는 무료 운세입니다. 입력한 정보는 서버로 전송되지 않습니다.': (
+        'A free fortune for fun and reference. Your input is never sent to a server.',
+        '楽しみと参考のための無料占いです。入力内容はサーバーに送信されません。',
+        '供娱乐与参考的免费占卜。您输入的内容不会发送到服务器。'),
+    '결과': ('Result', '結果', '结果'),
+    '사주·별자리': ('Saju & zodiac', '四柱・星座', '四柱·星座'),
+})
