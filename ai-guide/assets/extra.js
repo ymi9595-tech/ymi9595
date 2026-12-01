@@ -58,7 +58,7 @@ const UITEXT = {
     labQ: "같은 질문",
     labTone: "답의 결",
     labVerdict: "이런 일에는 이 AI",
-    labNote: "아래 답은 세 AI가 흔히 보이는 결을 단비랩이 정리한 예시입니다. 실제 화면 캡처가 아니며, 같은 질문에도 답은 매번 달라집니다. 기능과 요금은 2026년 11월 기준입니다.",
+    labNote: "아래 답은 세 AI가 흔히 보이는 결을 단비랩이 정리한 예시입니다. 실제 화면 캡처가 아니며, 같은 질문에도 답은 매번 달라집니다. 기능과 요금은 2026년 12월 기준입니다.",
     labNotBest: "어느 AI도 모든 일에 최고는 아닙니다. 중요한 문서는 두 곳에 넣어 답을 비교해 보세요.",
     fixNav: "AI 오류 해결실",
     fixSub: "막혔을 때 9가지",
@@ -73,7 +73,7 @@ const UITEXT = {
     specFree: "무료 범위",
     specSteps: "처음 4단계",
     specPrivacy: "개인정보 주의",
-    specNote: "2026년 11월 기준입니다. 무료 범위와 가격은 각 서비스 정책에 따라 바뀌니, 시작 전에 공식 요금 페이지에서 한 번 더 확인하세요.",
+    specNote: "2026년 12월 기준입니다. 무료 범위와 가격은 각 서비스 정책에 따라 바뀌니, 시작 전에 공식 요금 페이지에서 한 번 더 확인하세요.",
     searchGroupPrompt: "프롬프트",
     searchGroupFix: "오류 해결",
     searchGroupCourse: "학습 코스",
@@ -129,7 +129,7 @@ const UITEXT = {
     labQ: "The question",
     labTone: "Shape of the answer",
     labVerdict: "For this job, start here",
-    labNote: "These answers are DanbiLab's summary of the shape each AI usually gives. They are not screen captures, and the same question will answer differently each time. Features and pricing as of November 2026.",
+    labNote: "These answers are DanbiLab's summary of the shape each AI usually gives. They are not screen captures, and the same question will answer differently each time. Features and pricing as of December 2026.",
     labNotBest: "No AI is best at everything. For anything that matters, put the question to two of them and compare.",
     fixNav: "Troubleshooting",
     fixSub: "Nine places people stop",
@@ -144,7 +144,7 @@ const UITEXT = {
     specFree: "Free range",
     specSteps: "First four steps",
     specPrivacy: "Personal data",
-    specNote: "As of November 2026. Free limits and prices follow each service's own policy — check the official pricing page once before you start.",
+    specNote: "As of December 2026. Free limits and prices follow each service's own policy — check the official pricing page once before you start.",
     searchGroupPrompt: "Prompts",
     searchGroupFix: "Troubleshooting",
     searchGroupCourse: "Course",
@@ -237,7 +237,7 @@ const PURPOSES = [
   }
 ];
 
-/* ───────── 도구 상세 표준 항목 (2026-11 기준) ───────── */
+/* ───────── 도구 상세 표준 항목 (2026-12 기준) ───────── */
 const TOOLSPEC = {
   chatgpt: {
     signup: { ko: "이메일 하나로 가입. 구글·애플 계정으로 바로 시작할 수도 있습니다.", en: "One email address. You can also start with a Google or Apple account." },
@@ -252,7 +252,7 @@ const TOOLSPEC = {
   },
   claude: {
     signup: { ko: "이메일로 가입. 구글 계정 로그인도 됩니다.", en: "Sign up with email, or use a Google account." },
-    free: { ko: "무료 플랜 있음. 하루 대화량과 파일 업로드 횟수에 제한이 있습니다.", en: "Free plan, with daily limits on messages and file uploads." },
+    free: { ko: "무료 플랜 있음. 5시간·주 단위 사용량과 파일 업로드에 제한이 있습니다.", en: "Free plan, with usage limits every five hours and every week, plus limits on file uploads." },
     steps: [
       { ko: "claude.ai 를 엽니다.", en: "Open claude.ai." },
       { ko: "로그인 후 새 대화를 시작합니다.", en: "Sign in and start a new chat." },
@@ -285,7 +285,7 @@ const TOOLSPEC = {
   },
   "image-ai": {
     signup: { ko: "도구마다 다릅니다. Adobe Firefly는 어도비 계정, Midjourney는 디스코드나 웹 계정이 필요합니다.", en: "It depends: Firefly needs an Adobe account, Midjourney a Discord or web account." },
-    free: { ko: "Firefly는 월 무료 크레딧이 있고, Midjourney는 유료입니다. ChatGPT 안에서도 이미지를 만들 수 있습니다.", en: "Firefly gives monthly free credits; Midjourney is paid. ChatGPT can also make images." },
+    free: { ko: "Firefly는 하루 정해진 횟수만큼 무료로 만들 수 있고(월 크레딧은 유료 플랜부터), Midjourney는 유료입니다. ChatGPT 안에서도 이미지를 만들 수 있습니다.", en: "Firefly gives a limited number of free generations each day (monthly credits start with the paid plans); Midjourney is paid. ChatGPT can also make images." },
     steps: [
       { ko: "쓸 도구의 공식 사이트를 엽니다.", en: "Open the tool's official site." },
       { ko: "로그인하고 남은 크레딧을 확인합니다.", en: "Sign in and check remaining credits." },
@@ -296,7 +296,7 @@ const TOOLSPEC = {
   },
   "video-ai": {
     signup: { ko: "Kling·Runway 모두 이메일 또는 구글 계정으로 가입합니다.", en: "Kling and Runway both sign up with email or Google." },
-    free: { ko: "무료 크레딧이 조금 있고, 무료 결과에는 워터마크가 붙는 경우가 많습니다.", en: "A few free credits, and free output usually carries a watermark." },
+    free: { ko: "Kling은 매달 로그인할 때 무료 크레딧을 주고 31일 안에 써야 합니다. Runway는 한 번 주는 무료 크레딧이 있습니다. 무료 결과에는 워터마크가 붙고, Kling 무료 계정은 상업적 이용이 막혀 있습니다.", en: "Kling gives free credits at login each month, valid for 31 days; Runway gives a one-time free credit pack. Free output carries a watermark, and Kling's free tier bars commercial use." },
     steps: [
       { ko: "도구 사이트에 로그인하고 크레딧을 봅니다.", en: "Sign in and check credits." },
       { ko: "5초 클립 하나부터 만듭니다.", en: "Start with one five-second clip." },
@@ -307,7 +307,7 @@ const TOOLSPEC = {
   },
   "music-ai": {
     signup: { ko: "Suno는 이메일 또는 구글 계정으로 가입합니다.", en: "Suno signs up with email or Google." },
-    free: { ko: "무료로 하루 몇 곡까지 만들 수 있지만, 무료 결과의 상업적 사용이 막혀 있는 경우가 많습니다.", en: "A few songs a day free, but free output is often barred from commercial use." },
+    free: { ko: "무료 플랜은 하루 정해진 곡 수까지 만들 수 있고, 상업적 이용 권리는 들어 있지 않습니다(유료 플랜부터 포함). 매장 BGM처럼 돈과 연결되는 곳에는 무료 곡을 쓰지 마세요.", en: "The free plan makes a set number of songs a day and carries no commercial rights — those come with a paid plan. Do not use free songs where money is involved, such as shop BGM." },
     steps: [
       { ko: "suno.com 에 로그인합니다.", en: "Sign in at suno.com." },
       { ko: "가사 없이(instrumental)로 설정합니다.", en: "Set it to instrumental." },

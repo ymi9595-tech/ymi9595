@@ -28,7 +28,7 @@ I18N.jp.ui = {
   sideHint: '左の項目を押すと、その場で開きます。',
   home: '最初のページへ',
   back: '一覧へ戻る',
-  kicker: 'DanbiLab の無料ガイド · 2026年11月時点',
+  kicker: 'DanbiLab の無料ガイド · 2026年12月時点',
   title: 'AI別に、目的別に<br>すぐ使う方法',
   lead: '8つのAIと6つの目的を、AIと文章を書くDanbiLabが使う順番のままにまとめました。各項目の終わりには、DanbiLabの電子書籍から抜き出した要点と、本に載っているプロンプトも少しずつ入れています。',
   chipTools: 'AIツール8種',
@@ -130,7 +130,7 @@ I18N.jp.ui = {
   glsSub: '難しい言葉18個を1文で',
   favSub: 'このブラウザに保存',
   compareTitle: '🤖 AIツール比較表',
-  compareLead: '無料でどこまで使えるか、韓国語で使えるか、何が強いかを1つの表にまとめました。2026年11月時点で、機能と料金は各サービスの方針で変わります。',
+  compareLead: '無料でどこまで使えるか、韓国語で使えるか、何が強いかを1つの表にまとめました。2026年12月時点で、機能と料金は各サービスの方針で変わります。',
   compareTool: 'ツール',
   compareFree: '無料プラン',
   compareKorean: '韓国語',
@@ -148,7 +148,7 @@ I18N.jp.ui = {
   glossaryCount: (n) => `用語${n}個`,
   glossaryJump: 'この用語が出てくるガイド',
   officialTitle: '公式サイトと基準日',
-  officialNote: '基準日 2026年11月 · 料金プランと機能は各サービスの方針で変わります。登録・支払いは公式サイトで行ってください。',
+  officialNote: '基準日 2026年12月 · 料金プランと機能は各サービスの方針で変わります。登録・支払いは公式サイトで行ってください。',
   officialForTools: 'このレシピで使うツール',
   reportTitle: 'まちがいを見つけましたか？',
   reportLead: 'ログインなしで、メールでお知らせください。確認して直します。どのページだったかも一緒に送られます。',
@@ -203,7 +203,7 @@ I18N.jp.ui = {
   labQ: '同じ質問',
   labTone: '答えの持ち味',
   labVerdict: 'この仕事にはこのAI',
-  labNote: '下の答えは、3つのAIによく出る持ち味を DanbiLab がまとめた例です。実際の画面のキャプチャではなく、同じ質問でも答えは毎回変わります。機能と料金は2026年11月時点です。',
+  labNote: '下の答えは、3つのAIによく出る持ち味を DanbiLab がまとめた例です。実際の画面のキャプチャではなく、同じ質問でも答えは毎回変わります。機能と料金は2026年12月時点です。',
   labNotBest: 'どのAIもすべての仕事に最強ではありません。大事な文書は2か所に入れて、答えを見比べてください。',
   fixNav: 'AIトラブル解決室',
   fixSub: '行き詰まったとき9つ',
@@ -218,7 +218,7 @@ I18N.jp.ui = {
   specFree: '無料の範囲',
   specSteps: '最初の4ステップ',
   specPrivacy: '個人情報の注意',
-  specNote: '2026年11月時点です。無料の範囲と価格は各サービスの方針で変わるので、始める前に公式の料金ページでもう一度確かめてください。',
+  specNote: '2026年12月時点です。無料の範囲と価格は各サービスの方針で変わるので、始める前に公式の料金ページでもう一度確かめてください。',
   searchGroupPrompt: 'プロンプト',
   searchGroupFix: 'トラブル解決',
   searchGroupCourse: '学習コース',
@@ -262,7 +262,7 @@ I18N.cn.ui = {
   sideHint: '点按左侧的项目，就能直接打开。',
   home: '回到首页',
   back: '返回列表',
-  kicker: 'DanbiLab 免费指南 · 截至 2026 年 11 月',
+  kicker: 'DanbiLab 免费指南 · 截至 2026 年 12 月',
   title: '按 AI、按用途<br>马上就能用的方法',
   lead: '把八种 AI 和六个用途，按与 AI 一起写作的 DanbiLab 的使用顺序整理好了。每个项目最后还放进了从 DanbiLab 电子书里摘出的要点，以及书里的提示词。',
   chipTools: 'AI 工具 8 种',
@@ -364,7 +364,7 @@ I18N.cn.ui = {
   glsSub: '18 个难懂的词，一句话说明',
   favSub: '保存在这个浏览器',
   compareTitle: '🤖 AI 工具对照表',
-  compareLead: '免费能用到什么程度、韩语好不好用、强在哪里，汇总成一张表。数据截至 2026 年 11 月，功能和资费会随各服务政策变化。',
+  compareLead: '免费能用到什么程度、韩语好不好用、强在哪里，汇总成一张表。数据截至 2026 年 12 月，功能和资费会随各服务政策变化。',
   compareTool: '工具',
   compareFree: '免费方案',
   compareKorean: '韩语',
@@ -382,7 +382,7 @@ I18N.cn.ui = {
   glossaryCount: (n) => `${n} 个术语`,
   glossaryJump: '出现这个术语的指南',
   officialTitle: '官方网站与基准日期',
-  officialNote: '基准日期 2026 年 11 月 · 资费与功能会随各服务政策变动。注册和付款请在官方网站进行。',
+  officialNote: '基准日期 2026 年 12 月 · 资费与功能会随各服务政策变动。注册和付款请在官方网站进行。',
   officialForTools: '这个配方用到的工具',
   reportTitle: '发现了错误吗？',
   reportLead: '不用登录，发邮件告诉我们就好。我们会核对并修正。邮件里会一起写明是哪个页面。',
@@ -437,7 +437,7 @@ I18N.cn.ui = {
   labQ: '同一个问题',
   labTone: '回答的风格',
   labVerdict: '这种事用这个 AI',
-  labNote: '下面的回答是 DanbiLab 按三个 AI 常见的风格整理的例子，不是真实屏幕截图，同一个问题每次的回答也会不同。功能和资费截至 2026 年 11 月。',
+  labNote: '下面的回答是 DanbiLab 按三个 AI 常见的风格整理的例子，不是真实屏幕截图，同一个问题每次的回答也会不同。功能和资费截至 2026 年 12 月。',
   labNotBest: '没有哪个 AI 样样最强。重要文件放进两个地方，比较一下回答。',
   fixNav: 'AI 故障解决室',
   fixSub: '卡住时的 9 个办法',
@@ -452,7 +452,7 @@ I18N.cn.ui = {
   specFree: '免费范围',
   specSteps: '最初 4 步',
   specPrivacy: '个人信息注意',
-  specNote: '截至 2026 年 11 月。免费范围和价格会随各服务政策变动，开始前请到官方资费页面再确认一次。',
+  specNote: '截至 2026 年 12 月。免费范围和价格会随各服务政策变动，开始前请到官方资费页面再确认一次。',
   searchGroupPrompt: '提示词',
   searchGroupFix: '故障解决',
   searchGroupCourse: '学习课程',
@@ -1773,7 +1773,7 @@ I18N.jp.toolfacts = {
     note: '画像生成、ファイルの読み込み、表の整理まで1つの画面でできます。'
   },
   claude: {
-    free: 'あり · 1日の上限あり', ko: '良い', img: 'なし', vid: '—', doc: '強い', code: '強い',
+    free: 'あり · 5時間・週ごとの上限', ko: '良い', img: 'なし', vid: '—', doc: '強い', code: '強い',
     note: '長い文章を最後まで読んで直す仕事、コードの整理が得意です。絵は描けません。'
   },
   gemini: {
@@ -1785,8 +1785,8 @@ I18N.jp.toolfacts = {
     note: '答えごとに出典リンクが付きます。補助金や制度のように根拠が要る調査に使います。'
   },
   'image-ai': {
-    free: '一部', ko: 'ふつう', img: '強い', vid: '—', doc: '—', code: '—',
-    note: '無料で使うなら Firefly の無料クレジットか ChatGPT の画像から。商用利用の条件は必ず確かめてください。',
+    free: '一部', ko: 'ふつう', img: '強い', vid: '一部', doc: '—', code: '—',
+    note: '無料で使うなら Firefly の1日の無料生成か ChatGPT の画像から。Midjourney と Firefly は短い動画も作れます。商用利用の条件は必ず確かめてください。',
     sites: [{ name: 'Midjourney（有料）' }, { name: 'Adobe Firefly' }]
   },
   'video-ai': {
@@ -1795,7 +1795,7 @@ I18N.jp.toolfacts = {
   },
   'music-ai': {
     free: 'あり · 制限', ko: 'ふつう', img: '—', vid: '—', doc: '—', code: '—',
-    note: '店のBGMは歌詞のない曲で。無料プランは商用利用がふさがれていることが多いです。'
+    note: '店のBGMは歌詞のない曲で。Suno の無料プランには商用利用の権利が含まれていません（有料プランから）。'
   },
   automation: {
     free: 'あり', ko: '良い', img: '—', vid: '—', doc: '強い', code: '強い',
@@ -1999,7 +1999,7 @@ I18N.cn.toolfacts = {
     note: '生成图片、读文件、整理表格，一个界面全都能做。'
   },
   claude: {
-    free: '有 · 每日上限', ko: '好', img: '没有', vid: '—', doc: '强', code: '强',
+    free: '有 · 5 小时和每周上限', ko: '好', img: '没有', vid: '—', doc: '强', code: '强',
     note: '擅长把长文读到最后一字再改，也擅长整理代码。不会画图。'
   },
   gemini: {
@@ -2011,8 +2011,8 @@ I18N.cn.toolfacts = {
     note: '每个回答都带来源链接。用于补贴、政策这类需要依据的调查。'
   },
   'image-ai': {
-    free: '部分', ko: '中', img: '强', vid: '—', doc: '—', code: '—',
-    note: '想免费就先用 Firefly 的免费额度或 ChatGPT 出图。商用条件一定要确认。',
+    free: '部分', ko: '中', img: '强', vid: '部分', doc: '—', code: '—',
+    note: '想免费就先用 Firefly 每天的免费生成次数或 ChatGPT 出图。Midjourney 和 Firefly 也能做短视频。商用条件一定要确认。',
     sites: [{ name: 'Midjourney（付费）' }, { name: 'Adobe Firefly' }]
   },
   'video-ai': {
@@ -2021,7 +2021,7 @@ I18N.cn.toolfacts = {
   },
   'music-ai': {
     free: '有 · 受限', ko: '中', img: '—', vid: '—', doc: '—', code: '—',
-    note: '门店 BGM 用没有人声的曲子。免费方案常常禁止商用。'
+    note: '门店 BGM 用没有人声的曲子。Suno 免费方案不含商用权利（付费方案才有）。'
   },
   automation: {
     free: '有', ko: '好', img: '—', vid: '—', doc: '强', code: '强',
@@ -2174,7 +2174,7 @@ I18N.jp.toolspec = {
   },
   claude: {
     signup: 'メールで登録。Google アカウントでのログインもできます。',
-    free: '無料プランあり。1日の会話量とファイルのアップロード回数に上限があります。',
+    free: '無料プランあり。5時間・週ごとの使用量とファイルのアップロードに上限があります。',
     steps: [
       'claude.ai を開きます。',
       'ログインして新しい会話を始めます。',
@@ -2207,7 +2207,7 @@ I18N.jp.toolspec = {
   },
   'image-ai': {
     signup: '道具ごとに違います。Adobe Firefly は Adobe アカウント、Midjourney は Discord か Web のアカウントが要ります。',
-    free: 'Firefly は毎月の無料クレジットがあり、Midjourney は有料です。ChatGPT の中でも画像は作れます。',
+    free: 'Firefly は1日に決まった回数まで無料で作れます（月のクレジットは有料プランから）。Midjourney は有料です。ChatGPT の中でも画像は作れます。',
     steps: [
       '使う道具の公式サイトを開きます。',
       'ログインして、残りのクレジットを確かめます。',
@@ -2218,7 +2218,7 @@ I18N.jp.toolspec = {
   },
   'video-ai': {
     signup: 'Kling・Runway とも、メールまたは Google アカウントで登録します。',
-    free: '無料クレジットが少しあり、無料の結果にはウォーターマークが付くことが多いです。',
+    free: 'Kling は毎月ログイン時に無料クレジットがもらえ、31日間使えます。Runway は一度だけもらえる無料クレジットがあります。無料の結果にはウォーターマークが付き、Kling の無料アカウントは商用利用ができません。',
     steps: [
       '道具のサイトにログインし、クレジットを見ます。',
       '5秒のクリップを1つだけ作ります。',
@@ -2229,7 +2229,7 @@ I18N.jp.toolspec = {
   },
   'music-ai': {
     signup: 'Suno はメールまたは Google アカウントで登録します。',
-    free: '無料で1日数曲まで作れますが、無料の結果は商用利用がふさがれていることが多いです。',
+    free: '無料プランは1日に決まった曲数まで作れ、商用利用の権利は含まれません（有料プランから）。店のBGMのようにお金につながる場所で無料の曲は使わないでください。',
     steps: [
       'suno.com にログインします。',
       '歌詞なし（instrumental）に設定します。',
@@ -2265,7 +2265,7 @@ I18N.cn.toolspec = {
   },
   claude: {
     signup: '用邮箱注册，也可以用 Google 账号登录。',
-    free: '有免费方案。每天的对话量和文件上传次数有上限。',
+    free: '有免费方案。5 小时和每周的使用量、文件上传次数有上限。',
     steps: [
       '打开 claude.ai。',
       '登录后开一个新对话。',
@@ -2298,7 +2298,7 @@ I18N.cn.toolspec = {
   },
   'image-ai': {
     signup: '各家不同。Adobe Firefly 用 Adobe 账号，Midjourney 需要 Discord 或网页账号。',
-    free: 'Firefly 每月有免费额度，Midjourney 要付费。在 ChatGPT 里也能出图。',
+    free: 'Firefly 每天可以免费生成固定次数（每月额度从付费方案开始），Midjourney 要付费。在 ChatGPT 里也能出图。',
     steps: [
       '打开要用那家的官网。',
       '登录后看还剩多少额度。',
@@ -2309,7 +2309,7 @@ I18N.cn.toolspec = {
   },
   'video-ai': {
     signup: 'Kling、Runway 都用邮箱或 Google 账号注册。',
-    free: '有一点免费额度，免费结果多半会带水印。',
+    free: 'Kling 每月登录时送免费额度，31 天内要用完；Runway 送一次免费额度。免费结果会带水印，Kling 免费账号不能商用。',
     steps: [
       '登录工具网站，看一下额度。',
       '先只做一个 5 秒片段。',
@@ -2320,7 +2320,7 @@ I18N.cn.toolspec = {
   },
   'music-ai': {
     signup: 'Suno 用邮箱或 Google 账号注册。',
-    free: '免费每天能做几首，但免费结果多半禁止商用。',
+    free: '免费方案每天能做固定数量的歌，不含商用权利（要从付费方案才有）。门店 BGM 这类和钱有关的地方，请不要用免费歌曲。',
     steps: [
       '登录 suno.com。',
       '设成没有歌词（instrumental）。',

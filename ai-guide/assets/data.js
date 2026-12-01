@@ -21,7 +21,7 @@ const UI = {
     sideHint: '왼쪽에서 궁금한 항목을 누르면 바로 열립니다.',
     home: '처음으로',
     back: '목록으로',
-    kicker: '단비랩 무료 가이드 · 2026년 11월 기준',
+    kicker: '단비랩 무료 가이드 · 2026년 12월 기준',
     title: 'AI별로, 목적별로 <br>바로 쓰는 법',
     lead: 'AI와 글을 쓰는 단비랩이 여덟 가지 AI와 여섯 가지 목적을 실제로 쓰는 순서 그대로 정리했습니다. 각 항목 끝에는 단비랩 전자책에서 뽑은 핵심 노하우와 책 속 프롬프트도 조금씩 담았습니다.',
     chipTools: 'AI 도구 8종',
@@ -129,7 +129,7 @@ const UI = {
     glsSub: '어려운 말 18개를 한 문장으로',
     favSub: '이 브라우저에 저장',
     compareTitle: '🤖 AI 도구 한눈에 비교표',
-    compareLead: '무료로 어디까지 쓸 수 있는지, 한국어로 쓸 만한지, 무엇이 강한지를 한 표에 모았습니다. 2026년 11월 기준이고, 기능과 요금제는 각 서비스 정책에 따라 바뀝니다.',
+    compareLead: '무료로 어디까지 쓸 수 있는지, 한국어로 쓸 만한지, 무엇이 강한지를 한 표에 모았습니다. 2026년 12월 기준이고, 기능과 요금제는 각 서비스 정책에 따라 바뀝니다.',
     compareTool: '도구',
     compareFree: '무료 플랜',
     compareKorean: '한국어',
@@ -149,7 +149,7 @@ const UI = {
 
     /* ── 공식 출처 · 오류 제보 ── */
     officialTitle: '공식 사이트와 기준일',
-    officialNote: '기준일 2026년 11월 · 요금제와 기능은 각 서비스 정책에 따라 바뀝니다. 가입·결제는 공식 사이트에서 하세요.',
+    officialNote: '기준일 2026년 12월 · 요금제와 기능은 각 서비스 정책에 따라 바뀝니다. 가입·결제는 공식 사이트에서 하세요.',
     officialForTools: '이 레시피에 쓰는 도구',
     reportTitle: '틀린 곳을 발견하셨나요?',
     reportLead: '로그인 없이 메일로 알려 주세요. 확인해서 고치겠습니다. 어느 페이지였는지가 함께 적혀서 전송됩니다.',
@@ -171,7 +171,7 @@ const UI = {
     sideHint: 'Pick anything on the left and it opens right here.',
     home: 'Home',
     back: 'Back to list',
-    kicker: 'A free DanbiLab guide · as of November 2026',
+    kicker: 'A free DanbiLab guide · as of December 2026',
     title: 'Which AI, <br>and for what job',
     lead: 'Eight AI tools and six real jobs, written in the order DanbiLab — writing with AI — works through them. Each page ends with know-how and prompts taken from a DanbiLab e-book.',
     chipTools: '8 AI tools',
@@ -279,7 +279,7 @@ const UI = {
     glsSub: 'Eighteen hard words, one sentence each',
     favSub: 'Saved in this browser',
     compareTitle: '🤖 AI tools, side by side',
-    compareLead: 'How far the free plan goes, whether Korean works well, and what each one is best at — one table, as of November 2026. Features and pricing change with each service.',
+    compareLead: 'How far the free plan goes, whether Korean works well, and what each one is best at — one table, as of December 2026. Features and pricing change with each service.',
     compareTool: 'Tool',
     compareFree: 'Free plan',
     compareKorean: 'Korean',
@@ -299,7 +299,7 @@ const UI = {
 
     /* ── sources & corrections ── */
     officialTitle: 'Official site and date',
-    officialNote: 'As of November 2026. Plans and features change; sign up and pay on the official site only.',
+    officialNote: 'As of December 2026. Plans and features change; sign up and pay on the official site only.',
     officialForTools: 'Tools used in this recipe',
     reportTitle: 'Found something wrong?',
     reportLead: 'Tell us by email — no sign-in. We will check and fix it. The page you were reading is filled in for you.',
@@ -310,7 +310,7 @@ const UI = {
   }
 };
 
-/* ───────────── AI 도구 비교표 (2026-11 기준) ─────────────
+/* ───────────── AI 도구 비교표 (2026-12 기준) ─────────────
    free · ko · img · vid · doc · code 는 {ko, en} 두 벌.
    사이트 주소는 공식 사이트만 적습니다. */
 const TOOLFACTS = {
@@ -323,7 +323,7 @@ const TOOLFACTS = {
     note: { ko: '이미지 생성, 파일 읽기, 표 정리까지 한 화면에서 됩니다.', en: 'Images, files and tidy tables all in one window.' }
   },
   claude: {
-    free: { ko: '있음 · 하루 제한', en: 'Yes · daily limit' },
+    free: { ko: '있음 · 5시간·주 단위 제한', en: 'Yes · 5-hourly & weekly limits' },
     ko: { ko: '좋음', en: 'Good' },
     img: { ko: '없음', en: 'No' }, vid: { ko: '—', en: '—' },
     doc: { ko: '강함', en: 'Strong' }, code: { ko: '강함', en: 'Strong' },
@@ -349,13 +349,13 @@ const TOOLFACTS = {
   'image-ai': {
     free: { ko: '일부', en: 'Some' },
     ko: { ko: '보통', en: 'Fair' },
-    img: { ko: '강함', en: 'Strong' }, vid: { ko: '—', en: '—' },
+    img: { ko: '강함', en: 'Strong' }, vid: { ko: '일부', en: 'Some' },
     doc: { ko: '—', en: '—' }, code: { ko: '—', en: '—' },
     sites: [
       { name: 'Midjourney (유료)', url: 'https://www.midjourney.com' },
       { name: 'Adobe Firefly', url: 'https://www.adobe.com/products/firefly.html' }
     ],
-    note: { ko: '무료로 쓰려면 Firefly 무료 크레딧이나 ChatGPT 이미지부터. 상업적 이용 조건은 꼭 확인하세요.', en: 'Start with Firefly credits or ChatGPT images; check commercial terms.' }
+    note: { ko: '무료로 쓰려면 Firefly의 하루 무료 생성 횟수나 ChatGPT 이미지부터. 미드저니·파이어플라이는 짧은 영상도 만듭니다. 상업적 이용 조건은 꼭 확인하세요.', en: 'Start with Firefly\'s free daily generations or ChatGPT images; Midjourney and Firefly also make short video. Check commercial terms.' }
   },
   'video-ai': {
     free: { ko: '일부', en: 'Some' },
@@ -374,7 +374,7 @@ const TOOLFACTS = {
     img: { ko: '—', en: '—' }, vid: { ko: '—', en: '—' },
     doc: { ko: '—', en: '—' }, code: { ko: '—', en: '—' },
     sites: [{ name: 'Suno', url: 'https://suno.com' }],
-    note: { ko: '매장 BGM은 가사 없는 곡으로. 무료 플랜은 상업적 사용이 막혀 있는 경우가 많습니다.', en: 'Shop music: instrumental only. Free plans often block commercial use.' }
+    note: { ko: '매장 BGM은 가사 없는 곡으로. 무료 플랜에는 상업적 이용 권리가 들어 있지 않습니다(유료 플랜부터).', en: 'Shop music: instrumental only. Suno\'s free plan does not include commercial rights — those start with a paid plan.' }
   },
   automation: {
     free: { ko: '있음', en: 'Yes' },
