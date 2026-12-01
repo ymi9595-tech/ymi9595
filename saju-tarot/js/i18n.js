@@ -14,7 +14,7 @@
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
   var NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
   var PACK = { en: './js/i18n/en.js', ja: './js/i18n/ja.js', zh: './js/i18n/zh.js' };
-  var VER = '20261201I18N7';
+  var VER = '20261201I18N8';
   var HANGUL = /[\uac00-\ud7a3\u3131-\u318e]/;
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
 
@@ -61,6 +61,7 @@
     '가지': ['', '種類', '种'], '장': ['', '枚', '张'], '종': ['', '種', '种']
   };
   var UNUM = /^(\d{1,4})\s*(년생|시간|개월|년|월|일|세|시|분|개|명|점|주|번|배|위|살|가지|장|종)$/;
+  var URANGE = /^(\d{1,3})\s*[–~-]\s*(\d{1,3})\s*(년생|년|월|일|세|시|분|개월|가지|장|종)$/;
 
   function unitFix(key) {
     var r = URANGE.exec(key);
@@ -273,6 +274,10 @@
   }
 
   function walkNode(node) {
+    try { walkNodeInner(node); } catch (e) { if (global.console) console.warn('[i18n]', e); }
+  }
+
+  function walkNodeInner(node) {
     if (!node) return;
     if (node.nodeType === 3) { transTextNode(node); return; }
     if (node.nodeType !== 1 && node.nodeType !== 9 && node.nodeType !== 11) return;
@@ -492,6 +497,10 @@
   }
 
   function init() {
+    try { initInner(); } catch (e) { if (global.console) console.warn('[i18n init]', e); startObserver(); }
+  }
+
+  function initInner() {
     initMeta();
     bindSwitch();
     var l = pickLang();
