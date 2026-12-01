@@ -1166,8 +1166,23 @@
       '<div><b>' + score + '</b><span>점</span></div></div>';
   }
 
+  var EL_COLOR = { '목': '#4FA971', '화': '#E4594F', '토': '#C9A227', '금': '#9AA7B8', '수': '#4A7FC1' };
+
+  function elCompareHtml(A, B, n1, n2) {
+    var fs = ['목', '화', '토', '금', '수'];
+    return '<div class="el-table"><div class="el-head"><span></span><span>' + esc(n1) + '</span><span>' + esc(n2) + '</span></div>' +
+      fs.map(function (k) {
+        var a = A.elements.filter(function (x) { return x.key === k; })[0] || { pct: 0 };
+        var b = B.elements.filter(function (x) { return x.key === k; })[0] || { pct: 0 };
+        var c = EL_COLOR[k];
+        return '<div class="el-row"><span class="el-k"><i style="background:' + c + '"></i>' + k + '</span>' +
+          '<span class="el-b"><i style="width:' + Math.min(100, a.pct * 2) + '%;background:' + c + '"></i><b>' + a.pct + '%</b></span>' +
+          '<span class="el-b"><i style="width:' + Math.min(100, b.pct * 2) + '%;background:' + c + '"></i><b>' + b.pct + '%</b></span></div>';
+      }).join('') + '</div>';
+  }
+
   function renderCompat(res) {
-    var A = res.A, B = res.B;
+    var A = res.A, B = res.B, D = res.detail;
     var n1 = (A.input.name || '나').trim(), n2 = (B.input.name || '상대').trim();
     var html = '<div class="fate-card">' +
       '<div class="fc-top"><span class="fc-label">Compatibility</span><span class="fc-date">' + todayStr() + '</span></div>' +
@@ -1175,33 +1190,97 @@
       '<div style="flex:1;min-width:200px"><div class="fc-name" style="margin-bottom:4px">' + esc(n1) + ' × ' + esc(n2) + '</div>' +
       '<div class="fc-line" style="margin-bottom:10px">' + res.headline + '</div>' +
       '<div class="kw"><span>' + A.yearHanja + ' ' + A.yearAnimal + '띠</span><span>' + B.yearHanja + ' ' + B.yearAnimal + '띠</span>' +
-      '<span>' + A.dayEl + ' × ' + B.dayEl + '</span></div></div></div>' +
+      '<span>' + A.dayEl + ' × ' + B.dayEl + '</span><span>' + esc(n1) + '→' + esc(n2) + ' ' + D.tenGod.aToB.name + '</span></div></div></div>' +
       '<div class="fc-foot"><span class="fc-brand">Danbi Lab · Match</span><button class="btn btn-ghost btn-sm" id="copyCompat" type="button">📋 복사하기</button></div></div>';
 
-    html += '<div class="sec"><div class="sec-head"><span class="num">01</span><h3>관계의 세 가지 축</h3></div>' +
-      '<div class="stat-grid">' +
-      '<div class="stat"><div class="k">띠 궁합</div><div class="v">' + res.zodiac.label + ' <b>' + Math.round(res.zodiac.score * 35) + '</b><span class="dim">/35</span></div></div>' +
-      '<div class="stat"><div class="k">일간 오행</div><div class="v">' + res.el.label + ' <b>' + Math.round(res.el.score * 32) + '</b><span class="dim">/32</span></div></div>' +
-      '<div class="stat"><div class="k">일지 관계</div><div class="v">' + res.dayZhi.label + ' <b>' + Math.round(res.dayZhi.score * 22) + '</b><span class="dim">/22</span></div></div>' +
-      '</div></div>';
+    /* 01 세 가지 축 */
+    html += '<div class="sec"><div class="sec-head"><span class="num">01</span><h3>겉궁합 · 속궁합 · 일 호흡</h3></div>' +
+      '<div class="tri-grid">' +
+      '<div class="tri"><div class="tri-k">겉궁합 · 띠(연지)</div><div class="tri-v">' + D.outer.label + '</div><p>' + D.outer.line + '</p></div>' +
+      '<div class="tri"><div class="tri-k">속궁합 · 일지</div><div class="tri-v">' + D.inner.label + '</div><p>' + D.inner.line + '</p></div>' +
+      '<div class="tri"><div class="tri-k">사회·일 호흡 · 월지</div><div class="tri-v">' + D.social.label + '</div><p>' + D.social.line + '</p></div>' +
+      '</div>' +
+      '<p class="note">겉궁합은 처음 만났을 때와 주변에서 보는 모습, 속궁합은 가까이 지낼 때의 생활 리듬, 월지는 같이 일하거나 움직일 때의 템포입니다.</p></div>';
 
-    html += '<div class="sec"><div class="sec-head"><span class="num">02</span><h3>잘 맞는 점</h3></div><div class="prose"><ul>' +
-      res.good.map(function (g) { return '<li>' + g + '</li>'; }).join('') + '</ul></div></div>';
+    /* 02 오행 비교 */
+    html += '<div class="sec"><div class="sec-head"><span class="num">02</span><h3>오행 상호 보완</h3></div>' +
+      elCompareHtml(A, B, n1, n2) +
+      '<div class="prose mt14">' + D.elements.lines.map(function (l) { return '<p>' + l + '</p>'; }).join('') + '</div></div>';
 
-    html += '<div class="sec"><div class="sec-head"><span class="num">03</span><h3>주의할 점</h3></div><div class="prose"><ul>' +
-      res.care.map(function (g) { return '<li>' + g + '</li>'; }).join('') + '</ul>' +
-      '<p class="note">두 사람의 결이 다른 곳은 서로를 보완해 주는 자리이기도 합니다. 오늘 한 가지씩만 맞춰 가면 충분히 오래 가는 인연입니다.</p></div></div>';
+    /* 03 4대 점수 */
+    html += '<div class="sec"><div class="sec-head"><span class="num">03</span><h3>관계 유형별 4대 궁합</h3></div><div class="sc-list">' +
+      D.scores.map(function (s) {
+        return '<div class="sc"><div class="sc-head"><span>' + s.icon + ' ' + s.label + '</span><b>' + s.score + '<em>/100</em></b></div>' +
+          '<div class="bar"><i style="width:' + s.score + '%"></i></div>' +
+          '<ul>' + s.lines.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul></div>';
+      }).join('') + '</div></div>';
 
-    html += '<div class="sec"><div class="sec-head"><span class="num">04</span><h3>각자의 기질</h3></div>' +
+    /* 04 십성 역할 & 화해법 */
+    html += '<div class="sec"><div class="sec-head"><span class="num">04</span><h3>십성으로 본 두 사람의 역할</h3></div>' +
+      '<div class="duo"><div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif)">' + esc(n1) + '이(가) 보는 ' + esc(n2) + '</h4>' +
+      '<p><b style="color:var(--gold-2)">' + D.tenGod.aToB.name + '</b> — ' + esc(n2) + '은 ' + esc(n1) + '에게 <b>' + D.tenGod.aToB.role + '</b>입니다.</p>' +
+      '<p class="note">' + D.tenGod.aToB.look + '</p></div>' +
+      '<div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif)">' + esc(n2) + '이(가) 보는 ' + esc(n1) + '</h4>' +
+      '<p><b style="color:var(--gold-2)">' + D.tenGod.bToA.name + '</b> — ' + esc(n1) + '은 ' + esc(n2) + '에게 <b>' + D.tenGod.bToA.role + '</b>입니다.</p>' +
+      '<p class="note">' + D.tenGod.bToA.look + '</p></div></div>' +
+      '<h4 style="color:var(--gold-2);font-family:var(--serif);margin:18px 0 6px">⚡ 갈등 포인트</h4><div class="prose"><ul>' +
+      D.conflict.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul></div>' +
+      '<h4 style="color:var(--gold-2);font-family:var(--serif);margin:18px 0 6px">🤝 다툴 때 풀리는 화해법</h4><div class="prose"><ol>' +
+      D.conflict.fixes.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol></div></div>';
+
+    /* 05 강점·주의 */
+    html += '<div class="sec"><div class="sec-head"><span class="num">05</span><h3>이 관계의 강점과 조심할 점</h3></div>' +
+      '<div class="duo"><div class="prose"><h4 style="color:#8FD9BB;font-family:var(--serif)">잘 맞는 점</h4><ul>' +
+      res.good.map(function (g) { return '<li>' + g + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="prose"><h4 style="color:#F0A79F;font-family:var(--serif)">주의할 점</h4><ul>' +
+      res.care.map(function (g) { return '<li>' + g + '</li>'; }).join('') + '</ul></div></div></div>';
+
+    /* 06 합운 흐름 + 조언 */
+    html += '<div class="sec"><div class="sec-head"><span class="num">06</span><h3>2026 병오년 · 2027 정미년 합운</h3></div>' +
+      D.years.map(function (y) {
+        return '<div class="yr-block"><h4 style="color:var(--gold-2);font-family:var(--serif);margin:0 0 6px">' + y.label + '</h4>' +
+          '<p><b style="color:var(--ivory)">' + esc(n1) + '</b> · ' + y.a.label + ' — ' + y.a.text + '</p>' +
+          '<p><b style="color:var(--ivory)">' + esc(n2) + '</b> · ' + y.b.label + ' — ' + y.b.text + '</p>' +
+          '<p class="note">' + y.joint + '</p></div>';
+      }).join('') +
+      '<h4 style="color:var(--gold-2);font-family:var(--serif);margin:18px 0 6px">🍀 핵심 조언 3가지</h4><div class="prose"><ol>' +
+      D.advice.map(function (a) { return '<li>' + a + '</li>'; }).join('') + '</ol></div></div>';
+
+    /* 07 각자의 기질 */
+    html += '<div class="sec"><div class="sec-head"><span class="num">07</span><h3>각자의 기질</h3></div>' +
       '<div class="duo"><div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif)">' + esc(n1) + '</h4><p>' + C.DAY_MASTER[A.dayGanHan].nature + '</p></div>' +
       '<div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif)">' + esc(n2) + '</h4><p>' + C.DAY_MASTER[B.dayGanHan].nature + '</p></div></div></div>';
 
     var out = $('#compatOut');
     out.innerHTML = html; out.hidden = false;
     $('#copyCompat').addEventListener('click', function () {
-      copyText('[단비 궁합] ' + n1 + ' × ' + n2 + ' · ' + res.score + '점\n' + res.headline + '\n' +
-        '띠 ' + res.zodiac.label + ' · 오행 ' + res.el.label + '\n' +
-        res.good.join(' / ') + '\n무료로 보기 → https://ymi9595-tech.github.io/ymi9595/saju-tarot/#compat');
+      var lines = ['[단비 궁합] ' + n1 + ' × ' + n2 + ' · ' + res.score + '점', res.headline, ''];
+      lines.push('— 세 가지 축 —');
+      lines.push('겉궁합(띠): ' + D.outer.label + ' / 속궁합(일지): ' + D.inner.label + ' / 일 호흡(월지): ' + D.social.label);
+      lines.push('');
+      lines.push('— 오행 보완 —');
+      D.elements.lines.forEach(function (l) { lines.push('· ' + l); });
+      lines.push('');
+      lines.push('— 4대 궁합 —');
+      D.scores.forEach(function (s) {
+        lines.push('· ' + s.label + ' ' + s.score + '점');
+        s.lines.forEach(function (l) { lines.push('  ' + l); });
+      });
+      lines.push('');
+      lines.push('— 십성 —');
+      lines.push(n1 + '→' + n2 + ': ' + D.tenGod.aToB.name + ' · ' + D.tenGod.aToB.role);
+      lines.push(n2 + '→' + n1 + ': ' + D.tenGod.bToA.name + ' · ' + D.tenGod.bToA.role);
+      lines.push('화해법: ' + D.conflict.fixes.join(' / '));
+      lines.push('');
+      lines.push('— 합운 —');
+      D.years.forEach(function (y) {
+        lines.push(y.label + ' · ' + n1 + ': ' + y.a.god + ' / ' + n2 + ': ' + y.b.god);
+      });
+      lines.push('');
+      lines.push('— 조언 —');
+      D.advice.forEach(function (a) { lines.push('· ' + a); });
+      lines.push('', '무료로 보기 → https://ymi9595-tech.github.io/ymi9595/saju-tarot/#compat');
+      copyText(lines.join('\n'));
     });
     out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -1213,7 +1292,7 @@
   function initPhysio() {
     var wrap = $('#physioParts');
     wrap.innerHTML = PH.PARTS.map(function (part) {
-      physState[part.key] = { mode: 'draw', sel: {}, photo: null };
+      physState[part.key] = { mode: 'draw', sel: {}, photo: null, side: part.sides ? part.sides[1].id : null };
       return '<section class="part-card" id="part-' + part.key + '">' +
         '<button class="part-head" type="button" data-part="' + part.key + '" aria-expanded="false">' +
         '<span class="ic">' + part.icon + '</span>' +
@@ -1221,6 +1300,10 @@
         '<span class="st" id="st-' + part.key + '">대기</span><span class="chev">⌄</span></button>' +
         '<div class="part-body">' +
         '<p class="note">' + part.intro + '</p>' +
+        (part.sides ? '<div class="side-row"><span class="side-ttl">🖐️ 어느 손으로 볼까요?</span><div class="seg" id="side-' + part.key + '">' +
+          part.sides.map(function (s, si) {
+            return '<button type="button" data-side="' + s.id + '" aria-pressed="' + (si === 1 ? 'true' : 'false') + '">' + s.label + ' · ' + s.sub + '</button>';
+          }).join('') + '</div></div>' : '') +
         '<div class="modes"><div class="seg" id="mode-' + part.key + '">' +
         '<button type="button" data-mode="draw" aria-pressed="true">그림 보고 고르기</button>' +
         '<button type="button" data-mode="photo" aria-pressed="false">사진으로 분석</button></div></div>' +
@@ -1256,6 +1339,16 @@
         $$('.opt', grid).forEach(function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
         physState[partKey].sel[traitKey] = btn.getAttribute('data-opt');
         updatePart(partKey);
+      });
+    });
+    $$('[id^="side-"]', wrap).forEach(function (seg) {
+      var partKey = seg.id.replace('side-', '');
+      $$('button', seg).forEach(function (b) {
+        b.addEventListener('click', function () {
+          physState[partKey].side = b.getAttribute('data-side');
+          $$('button', seg).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          updatePart(partKey);
+        });
       });
     });
     PH.PARTS.forEach(function (part) {
@@ -1301,16 +1394,29 @@
         bindFallback(partKey);
         return;
       }
-      var traitKey = TYPE_TO_TRAIT[partKey];
-      if (partKey === 'ear' && (res.typeId === 'thick' || res.typeId === 'thin')) traitKey = 'lobe';
-      var trait = part.traits.filter(function (t) { return t.key === traitKey; })[0];
-      var opt = trait.options.filter(function (o) { return o.id === res.typeId; })[0] || trait.options[0];
-      st.sel[traitKey] = opt.id;
+      var filled = [];
+      Object.keys(res.traits || {}).forEach(function (k) {
+        var tr = part.traits.filter(function (t) { return t.key === k; })[0];
+        if (!tr) return;
+        var op = tr.options.filter(function (o) { return o.id === res.traits[k]; })[0];
+        if (!op) return;
+        st.sel[k] = op.id;
+        filled.push({ name: tr.name, label: op.label });
+      });
+      if (!filled.length) {
+        $('#photoOut-' + partKey).innerHTML = '<p class="note mt8">사진에서 항목을 읽지 못했어요. 그림으로 직접 골라 주세요.</p>' +
+          '<button class="btn btn-ghost btn-sm mt8" type="button" data-fallback="' + partKey + '">그림으로 직접 고르기</button>';
+        bindFallback(partKey);
+        return;
+      }
 
       $('#photoOut-' + partKey).innerHTML =
-        '<div class="result-badge">📷 사진에서 읽은 결과 · 신뢰도 ' + res.confidence + '</div>' +
+        '<div class="result-badge">📷 사진에서 읽은 결과 · ' + filled.length + '개 항목 · 신뢰도 ' + res.confidence + '</div>' +
         '<div class="metrics">' + res.metrics.map(function (m) { return '<span>' + m.k + ' <b style="color:var(--gold-2)">' + m.v + '</b></span>'; }).join('') + '</div>' +
-        '<p class="note">' + part.title + ' 사진에서 <b style="color:var(--gold-2)">' + opt.label + '</b>에 가장 가깝게 측정됐어요.</p>' +
+        '<ul class="photo-list">' + filled.map(function (f) {
+          return '<li>' + f.name + ' → <b style="color:var(--gold-2)">' + f.label + '</b></li>';
+        }).join('') + '</ul>' +
+        '<p class="note">사진 한 장에서 ' + filled.length + '개 항목을 한 번에 판정했습니다. 결과가 내 모양과 살짝 다르면 직접 수정할 수 있어요.</p>' +
         '<button class="btn btn-ghost btn-sm mt8" type="button" data-fallback="' + partKey + '">이 분석이 내 모양과 살짝 다르면 직접 수정하기</button>';
       bindFallback(partKey);
       syncOpts(part);
@@ -1361,45 +1467,82 @@
       renderPhysSummary();
       return;
     }
-    var summary = part.summary(st.sel);
-    var html = '<h4>' + summary.headline + '</h4>';
+    var summary = part.summary(st.sel, st.side);
+    var html = '';
+    if (part.sides && st.side) html += sideNote(part, st.side);
+    html += '<h4>' + summary.headline + '</h4>';
     html += '<ul>' + picked.map(function (t) {
       var o = t.options.filter(function (x) { return x.id === st.sel[t.key]; })[0];
       return '<li><b style="color:var(--ivory)">' + t.name + ' · ' + o.label + '</b> — ' + o.read + '</li>';
     }).join('') + '</ul>';
-    html += '<span class="tagline">' + summary.tags.join(' ') + '</span>';
+    if (summary.blocks) {
+      html += '<div class="rp-blocks">' + summary.blocks.map(function (b) {
+        return '<div class="rp-block"><b>' + b.label + '</b><p>' + b.text + '</p>' +
+          (b.ev ? '<span class="ev">' + b.ev + '</span>' : '') + '</div>';
+      }).join('') + '</div>';
+    }
+    html += '<span class="tagline">' + (summary.tags || []).join(' ') + '</span>';
     if (picked.length < part.traits.length) html += '<p class="note mt8">나머지 ' + (part.traits.length - picked.length) + '가지를 고르면 풀이가 더 정확해집니다.</p>';
     readEl.innerHTML = html;
     stEl.textContent = picked.length + '/' + part.traits.length + ' 완료';
     renderPhysSummary();
   }
 
+  function sideNote(part, side) {
+    var s = part.sides.filter(function (x) { return x.id === side; })[0] || part.sides[0];
+    var txt = side === 'left'
+      ? '왼손은 태어날 때 받은 그릇을 봅니다. 타고난 기질과 초년운이 더 그대로 드러납니다.'
+      : '오른손은 지금 만들어 가는 흐름을 봅니다. 노력과 선택이 쌓여 선이 진해집니다.';
+    return '<p class="side-note">🖐️ ' + s.label + ' (' + s.sub + ') 기준 — ' + txt + '</p>';
+  }
+
   function renderPhysSummary() {
-    var done = [], tags = [];
+    var done = [], tags = [], handD = null;
     PH.PARTS.forEach(function (p) {
       var st = physState[p.key];
       var picked = p.traits.filter(function (t) { return st.sel[t.key]; });
       if (!picked.length) return;
-      var s = p.summary(st.sel);
-      done.push({ part: p, headline: s.headline, count: picked.length });
-      tags = tags.concat(s.tags);
+      var s = p.summary(st.sel, st.side);
+      var item = { part: p, headline: s.headline, count: picked.length, summary: s, side: st.side };
+      done.push(item);
+      if (p.key === 'hand') handD = item;
+      tags = tags.concat(s.tags || []);
     });
     var box = $('#physioSummary');
-    if (done.length < 2) { box.innerHTML = ''; return; }
-    tags = tags.filter(function (t, i, a) { return a.indexOf(t) === i; }).slice(0, 5);
+    if (done.length < 1) { box.innerHTML = ''; return; }
+    tags = tags.filter(function (t, i, a) { return a.indexOf(t) === i; }).slice(0, 6);
+
+    var handBlocks = '';
+    if (handD && handD.summary.blocks) {
+      handBlocks = '<div class="rp-blocks mt14">' + handD.summary.blocks.map(function (b) {
+        return '<div class="rp-block"><b>' + b.label + '</b><p>' + b.text + '</p>' +
+          (b.ev ? '<span class="ev">' + b.ev + '</span>' : '') + '</div>';
+      }).join('') + '</div>';
+    }
+
     var html = '<div class="sec mt20"><div class="sec-head"><span class="num">Total</span><h3>종합 형상 리포트</h3><span class="tagline">' + done.length + '개 부위 분석</span></div>' +
       '<div class="prose"><ul>' + done.map(function (d2) {
-        return '<li><b style="color:var(--gold-2)">' + d2.part.icon + ' ' + d2.part.title + '</b> — ' + d2.headline + '</li>';
+        return '<li><b style="color:var(--gold-2)">' + d2.part.icon + ' ' + d2.part.title + '</b> — ' + d2.headline +
+          (d2.part.sides && d2.side ? ' <span class="note">(' + (d2.side === 'left' ? '왼손' : '오른손') + ' 기준)</span>' : '') + '</li>';
       }).join('') + '</ul>' +
-      '<p>' + totalPhysLine(done) + '</p>' +
+      (handBlocks ? '<h4 style="color:var(--gold-2);font-family:var(--serif);margin:14px 0 6px">손금으로 본 5대 운세</h4>' + handBlocks : '') +
+      '<p class="mt14">' + totalPhysLine(done) + '</p>' +
       '<div class="kw">' + tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>' +
       '<p class="note mt8">사진 분석은 조도와 각도에 따라 오차가 있습니다. 결과가 다르면 "직접 수정"으로 보완해 주세요.</p></div>' +
       '<div class="fc-foot"><span class="fc-brand">Danbi Lab · Physiognomy</span><button class="btn btn-ghost btn-sm" id="copyPhys" type="button">📋 종합 리포트 복사</button></div></div>';
     box.innerHTML = html;
     $('#copyPhys').addEventListener('click', function () {
-      copyText('[단비 손금·관상 종합] ' + todayStr() + '\n' +
-        done.map(function (d2) { return d2.part.title + ': ' + d2.headline; }).join('\n') + '\n' +
-        tags.join(' ') + '\n무료로 보기 → https://ymi9595-tech.github.io/ymi9595/saju-tarot/#physio');
+      var lines = ['[단비 손금·관상 종합] ' + todayStr(), ''];
+      done.forEach(function (d2) {
+        lines.push(d2.part.icon + ' ' + d2.part.title + (d2.part.sides && d2.side ? ' (' + (d2.side === 'left' ? '왼손' : '오른손') + ' 기준)' : '') + ' — ' + d2.headline);
+        if (d2.summary && d2.summary.blocks) {
+          d2.summary.blocks.forEach(function (b) {
+            lines.push('  · ' + b.label + ': ' + b.text + (b.ev ? ' [' + b.ev + ']' : ''));
+          });
+        }
+      });
+      lines.push('', tags.join(' '), '무료로 보기 → https://ymi9595-tech.github.io/ymi9595/saju-tarot/#physio');
+      copyText(lines.join('\n'));
     });
   }
 
@@ -1440,6 +1583,33 @@
     /* iching */
     $('#ichingBtn').addEventListener('click', tossIChing);
     drawHex([]);
+
+    /* numerology */
+    initNumero();
+  }
+
+  function initNumero() {
+    if (!$('#nmy')) return;
+    fillSelect($('#nmy'), 1920, 2030, function (v) { return v + '년'; }, 1979);
+    fillSelect($('#nmm'), 1, 12, function (v) { return v + '월'; }, 1);
+    fillSelect($('#nmd'), 1, 31, function (v) { return v + '일'; }, 24);
+    $('#numBtn').addEventListener('click', function () {
+      var y = +$('#nmy').value, m = +$('#nmm').value, d = +$('#nmd').value;
+      var r = W.numeroReading(y, m, d);
+      $('#numOut').innerHTML =
+        '<div class="fate-card mt14"><div class="fc-top"><span class="fc-label">Life Path ' + r.number + '</span><span class="fc-date">' + y + '.' + pad(m) + '.' + pad(d) + '</span></div>' +
+        '<div class="row-between"><div><div class="eyebrow" style="margin:0 0 4px">Life Path Number</div><h3 style="font-size:21px;color:var(--gold-2);font-family:var(--serif)">' + r.title + '</h3></div>' +
+        (r.master ? '<span class="badge gold">마스터 넘버</span>' : '<span class="badge">' + r.steps.join(' → ') + '</span>') + '</div>' +
+        '<div class="kw mt8">' + r.kw.map(function (k) { return '<span>' + k + '</span>'; }).join('') + '</div>' +
+        '<div class="prose mt14"><p>' + r.text + '</p></div></div>' +
+        '<div class="rp-blocks">' +
+        '<div class="rp-block"><b>일·직업</b><p>' + r.work + '</p></div>' +
+        '<div class="rp-block"><b>재물</b><p>' + r.money + '</p></div>' +
+        '<div class="rp-block"><b>연애·관계</b><p>' + r.love + '</p></div>' +
+        '<div class="rp-block"><b>' + r.year + '년 · 올해의 개인 수 ' + r.personalYear + ' — ' + r.pyTitle + '</b><p>' + r.pyText + ' ' + r.pyMoney + '</p></div>' +
+        '</div>';
+      $('#numOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   }
 
   function resetRunes() {
@@ -1464,26 +1634,43 @@
     if (reversed) btn.style.transform = 'rotate(180deg)';
     runeState.entry.push({ rune: rune, reversed: reversed });
     if (runeState.entry.length >= runeState.spread) {
-      var pos = runeState.entry.length === 3 ? ['과거', '현재', '미래'] : ['메시지'];
+      var pos = runeState.entry.length === 3 ? ['과거', '현재', '미래'] : ['오늘의 메시지'];
       var html = runeState.entry.map(function (e, idx) {
+        var d = W.runeDeep(e.rune, e.reversed);
         return '<article class="rune-card"><div class="sym">' + e.rune.s + '</div>' +
           '<h4>' + e.rune.ko + ' · ' + e.rune.name + '</h4>' +
           '<div class="sub">' + pos[idx] + ' · ' + (e.reversed ? '메르크스타베(역)' : '정방향') + '</div>' +
           '<div class="kw">' + e.rune.kw.map(function (k) { return '<span>' + k + '</span>'; }).join('') + '</div>' +
-          '<p>' + (e.reversed ? e.rune.rev : e.rune.up) + '</p></article>';
+          '<p>' + (e.reversed ? e.rune.rev : e.rune.up) + '</p>' +
+          '<div class="rp-blocks">' +
+          '<div class="rp-block"><b>💼 일·사업</b><p>' + d.work + '</p></div>' +
+          '<div class="rp-block"><b>💰 재물</b><p>' + d.money + '</p></div>' +
+          '<div class="rp-block"><b>💗 연애·관계</b><p>' + d.love + '</p></div>' +
+          '<div class="rp-block act"><b>🌿 오늘의 실천</b><p>' + d.act + '</p></div>' +
+          '</div></article>';
       }).join('');
+      var sum = '<div class="rune-sum"><b>3장 종합 메시지</b><p>' + W.runeSpreadSummary(runeState.entry) + '</p></div>';
       $('#runeOut').className = 'rune-result' + (runeState.entry.length === 3 ? ' three' : '');
-      $('#runeOut').innerHTML = html + '<p class="note">룬은 정답을 주지 않고, 지금 필요한 태도를 비춥니다. 마음에 남는 한 구절만 가져가세요.</p>';
+      $('#runeOut').innerHTML = html + sum + '<p class="note">룬은 정답을 주지 않고, 지금 필요한 태도를 비춥니다. 마음에 남는 한 구절만 가져가세요.</p>';
     }
   }
 
   function showAura() {
     var a = W.AURA[Math.floor(Math.random() * W.AURA.length)];
+    var d = W.auraDeep(a);
     var orb = $('#auraOrb');
     orb.style.background = 'radial-gradient(circle at 36% 32%, rgba(255,255,255,.75), ' + a.hex + ' 46%, rgba(10,12,30,.9) 100%)';
     orb.style.setProperty('--glow', a.hex + 'aa');
     $('#auraName').innerHTML = '<b style="color:var(--gold-2);font-size:16px;font-family:var(--serif)">' + a.color + '</b> <span class="note">· ' + a.kw.join(' / ') + '</span>';
-    $('#auraOut').innerHTML = '<p>' + a.msg + '</p><p class="note">오늘의 징조 · ' + a.sign + '</p>';
+    $('#auraOut').innerHTML = '<p>' + a.msg + '</p>' +
+      '<div class="rp-blocks">' +
+      '<div class="rp-block"><b>오늘의 에너지 상태</b><p>' + d.energy + '</p></div>' +
+      '<div class="rp-block"><b>일·대인운</b><p>' + d.work + '</p></div>' +
+      '<div class="rp-block"><b>재물·컨디션</b><p>' + d.money + '</p></div>' +
+      '<div class="rp-block"><b>피해야 할 점</b><p>' + d.avoid + '</p></div>' +
+      '<div class="rp-block act"><b>어울리는 행동·아이템</b><p>' + d.item + '</p></div>' +
+      '</div>' +
+      '<p class="note">오늘의 징조 · ' + a.sign + '</p>';
   }
 
   var crystalState = { q: null };
@@ -1516,12 +1703,16 @@
     var time = W.CRYSTAL_TIME[Math.floor(Math.random() * W.CRYSTAL_TIME.length)];
     var label = key === 'yes' ? 'YES' : key === 'no' ? 'NO' : 'MAYBE';
     var qHtml = (crystalState.q && IX) ? IX.crystalAnswer(crystalState.q, key) : '';
+    var det = W.crystalReading(crystalState.q || 'direction', key);
     var head = '<p><b style="color:var(--gold-2);font-family:var(--serif);font-size:16px;letter-spacing:.08em">' + label + '</b></p>';
-    $('#crystalOut').innerHTML = qHtml
-      ? head + qHtml + '<p class="note">수정구의 빛 · ' + msg + '</p>' +
-        '<p class="note">오늘의 징조 · ' + omen + '</p><p class="note">행운의 시간 · ' + time + '</p>'
-      : head.replace('</b></p>', '</b><br>' + msg + '</p>') +
-        '<p class="note">오늘의 징조 · ' + omen + '</p><p class="note">행운의 시간 · ' + time + '</p>';
+    var body = qHtml || ('<p>' + msg + '</p>');
+    $('#crystalOut').innerHTML = head + body +
+      '<div class="rp-blocks">' +
+      '<div class="rp-block"><b>왜 이런 흐름인가</b><p>' + det.why + '</p></div>' +
+      '<div class="rp-block"><b>타이밍 · 주의점</b><p>때는 <b style="color:var(--gold-2)">' + det.when + '</b>입니다. ' + det.warning + '</p></div>' +
+      '<div class="rp-block"><b>행운의 징조</b><p>' + omen + ' ' + det.sign + '</p></div>' +
+      '<div class="rp-block act"><b>오늘의 행동 팁</b><p>' + det.action + ' (행운의 시간 ' + time + ')</p></div>' +
+      '</div>';
   }
 
   var hexLines = [];
@@ -1566,13 +1757,21 @@
     var lower = W.trigramFromBits(hexLines.slice(0, 3));
     var upper = W.trigramFromBits(hexLines.slice(3, 6));
     var h = W.hexagram(upper, lower);
+    var R = W.hexReading(h);
     var lines = hexLines.map(function (y, i) { return (i + 1) + '효 ' + (y ? '양(─)' : '음(─ ─)'); }).reverse().join(' · ');
     $('#ichingOut').innerHTML = '<section class="sec"><div class="sec-head"><span class="num">Hexagram ' + h.no + '</span><h3>' + h.name + '괘 · ' + h.hanja + '</h3>' +
       '<span class="tagline">' + h.upper.sym + ' 위 · ' + h.lower.sym + ' 아래</span></div>' +
-      '<div class="prose"><p><b style="color:var(--gold-2)">' + h.verdict + '</b></p>' +
-      '<p>상괘는 ' + h.upper.name + '(' + h.upper.hanja + ') — ' + h.upper.el + '의 ' + h.upper.line + ', 하괘는 ' + h.lower.name + '(' + h.lower.hanja + ') — ' + h.lower.el + '의 ' + h.lower.line + '을 뜻합니다.</p>' +
+      '<div class="prose"><p><b style="color:var(--gold-2);font-size:14.5px">' + R.overview + '</b></p>' +
+      '<p class="note">' + R.pair + '</p>' +
+      '<div class="rp-blocks">' +
+      '<div class="rp-block"><b>전체 괘 풀이</b><p>' + h.verdict + '</p></div>' +
+      '<div class="rp-block"><b>💼 일·사업운</b><p>' + R.work + '</p></div>' +
+      '<div class="rp-block"><b>💰 재물운</b><p>' + R.money + '</p></div>' +
+      '<div class="rp-block"><b>💗 인연·대인운</b><p>' + R.love + '</p></div>' +
+      '<div class="rp-block"><b>🧭 지금 시기의 태도</b><p>' + R.attitude + '</p></div>' +
+      '<div class="rp-block act"><b>✨ 변화 포인트</b><p>' + R.change + '</p></div>' +
+      '</div>' +
       '<p class="note">' + lines + '</p>' +
-      '<p class="note">' + (W.ICHING_ADVICE[upper] === W.ICHING_ADVICE[lower] ? W.ICHING_ADVICE[upper] : (W.ICHING_ADVICE[lower] || '') + ' ' + (W.ICHING_ADVICE[upper] || '')) + '</p>' +
       '<p class="note">괘는 결말이 아니라 지금의 방향을 비추는 거울입니다. 오늘 태도 하나만 바꾸면 흐름은 충분히 좋아집니다.</p></div></section>';
   }
 

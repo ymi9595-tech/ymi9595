@@ -422,6 +422,50 @@ select option{background:#131A33;color:var(--ivory)}
 .part-read .tagline{display:block;margin-top:8px;font-size:12.5px;color:var(--gold-2)}
 .part-read ul{margin:6px 0 0;padding-left:18px}
 .part-read li{margin-bottom:6px}
+.side-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:10px 12px;border:1px solid rgba(212,175,55,.3);border-radius:var(--r-md);background:rgba(212,175,55,.05)}
+.side-ttl{font-size:12px;color:var(--gold-2);white-space:nowrap}
+.side-note{font-size:12.4px;color:var(--gold-2);margin:0 0 10px;line-height:1.65;border-left:2px solid rgba(212,175,55,.45);padding-left:10px}
+.photo-list{margin:8px 0 0;padding-left:16px;font-size:12.6px;line-height:1.7}
+.photo-list li{margin-bottom:4px}
+.rp-blocks{margin-top:12px;display:grid;gap:10px}
+.rp-block{border-left:2px solid rgba(212,175,55,.45);padding-left:11px}
+.rp-block b{display:block;font-size:12.8px;color:var(--gold-2);margin-bottom:3px}
+.rp-block p{margin:0;font-size:13.2px;line-height:1.75;color:#E4DED0}
+.rp-block .ev{display:block;margin-top:4px;font-size:11.4px;color:var(--muted);line-height:1.6}
+.rp-block.act{border-left-color:rgba(139,107,214,.6)}
+.rp-block.act b{color:#C7B4F2}
+.rune-sum{margin-top:14px;border:1px solid rgba(212,175,55,.35);border-radius:var(--r-md);padding:14px 16px;background:rgba(212,175,55,.06)}
+.rune-sum b{color:var(--gold-2);font-size:13px;display:block;margin-bottom:5px}
+.rune-sum p{margin:0;font-size:13px;line-height:1.75;color:#E4DED0}
+.tri-grid{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:700px){.tri-grid{grid-template-columns:repeat(3,1fr)}}
+.tri{border:1px solid var(--line);border-radius:var(--r-md);padding:13px 14px;background:rgba(8,11,26,.42)}
+.tri-k{font-size:11px;color:var(--muted)}
+.tri-v{font-family:var(--serif);font-size:17px;color:var(--gold-2);margin:3px 0 6px}
+.tri p{margin:0;font-size:12.6px;line-height:1.7;color:#E4DED0}
+.el-table{margin-top:10px;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;background:rgba(8,11,26,.42)}
+.el-head,.el-row{display:grid;grid-template-columns:44px 1fr 1fr;gap:9px;align-items:center}
+.el-head{font-size:11px;color:var(--muted);margin-bottom:6px}
+.el-head span:not(:first-child){text-align:center}
+.el-row{margin-bottom:5px}
+.el-k{font-size:12px;color:var(--ivory-2);white-space:nowrap}
+.el-k i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.el-b{position:relative;height:16px;border-radius:8px;background:rgba(255,255,255,.06);overflow:hidden;display:flex;align-items:center}
+.el-b i{position:absolute;left:0;top:0;bottom:0;opacity:.55;border-radius:8px}
+.el-b b{position:relative;font-size:10.5px;font-weight:400;color:var(--ivory);padding-left:6px}
+.sc-list{display:grid;gap:12px}
+.sc{border:1px solid var(--line);border-radius:var(--r-md);padding:13px 15px;background:rgba(8,11,26,.42)}
+.sc-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ivory)}
+.sc-head b{font-family:var(--serif);font-size:19px;color:var(--gold-2)}
+.sc-head b em{font-style:normal;font-size:10.5px;color:var(--muted);margin-left:2px}
+.sc .bar{height:7px;border-radius:6px;background:rgba(255,255,255,.07);margin:7px 0 9px;overflow:hidden}
+.sc .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#F1DEA6,#8B6BD6)}
+.sc ul{margin:0;padding-left:17px;font-size:12.7px;line-height:1.72;color:#E4DED0}
+.sc ul li{margin-bottom:4px}
+.yr-block{border-top:1px dashed rgba(255,255,255,.09);padding-top:12px;margin-top:12px;font-size:13px;line-height:1.75;color:#E4DED0}
+.yr-block p{margin:0 0 6px}
+.date-row select{min-width:0}
+#numOut .fate-card{margin-top:14px}
 
 /* ===== 확장 인사이트 (신살·2027 월별·개운법·질문지) ===== */
 .qna-sec{background:linear-gradient(158deg,rgba(139,107,214,.10),rgba(255,255,255,.02) 60%),var(--glass)}
@@ -799,8 +843,8 @@ footer ul{padding-left:16px;margin:0}
     <div class="panel-head">
       <div class="eyebrow">Face &amp; Palm Reading</div>
       <h1>손금 · 관상 · 귀상 · <span class="em">족상</span></h1>
-      <p class="lead">부위별로 따로 봅니다. 그림을 보고 고르거나, 사진을 올려 분석할 수 있어요. 원하는 부위만 하셔도 됩니다.</p>
-      <div class="badges"><span class="badge privacy">🔒 사진은 서버로 전송·저장되지 않습니다</span><span class="badge">모든 분석은 내 기기 안에서</span></div>
+      <p class="lead">손금은 <b>9가지 선</b>(생명·두뇌·감정·운명·태양·재물·결혼·건강·손바닥 형태), 관상은 <b>7항목</b>을 봅니다. 사진 한 장을 올리면 전 항목을 한 번에 판정하고, 손금만 봐도 5대 운세 종합 보고서가 나옵니다.</p>
+      <div class="badges"><span class="badge privacy">🔒 사진은 서버로 전송·저장되지 않습니다</span><span class="badge">모든 분석은 내 기기 안에서</span><span class="badge">왼손·오른손 구분</span></div>
     </div>
     <div id="physioParts" class="report"></div>
     <div id="physioSummary"></div>
@@ -868,6 +912,18 @@ footer ul{padding-left:16px;margin:0}
       </div>
       <div class="report" id="ichingOut" style="margin-top:16px"></div>
     </div>
+
+    <div class="card">
+      <div class="section-title"><span>04 · Numerology</span><h2>서양 수비학 · 라이프 패스 &amp; 올해의 개인 수</h2></div>
+      <p class="note">생년월일만 넣으면 라이프 패스 넘버(성향·일·재물·연애)와 올해의 개인 수비 운세를 함께 봅니다.</p>
+      <div class="date-row mt8">
+        <select id="nmy" aria-label="수비학 해"></select>
+        <select id="nmm" aria-label="수비학 달"></select>
+        <select id="nmd" aria-label="수비학 일"></select>
+        <button class="btn btn-primary btn-sm" id="numBtn" type="button">🔢 수비학 보기</button>
+      </div>
+      <div class="report" id="numOut"></div>
+    </div>
   </section>
 </main>
 
@@ -894,15 +950,15 @@ footer ul{padding-left:16px;margin:0}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="./lunar.min.js?v=20261130ZE"></script>
-<script src="./js/content.js?v=20261130ZE"></script>
-<script src="./js/ilju.js?v=20261130ZE"></script>
-<script src="./js/saju-core.js?v=20261130ZE"></script>
-<script src="./js/tarot.js?v=20261130ZE"></script>
-<script src="./js/deep.js?v=20261130ZE"></script>
-<script src="./js/world.js?v=20261130ZE"></script>
-<script src="./js/physio.js?v=20261130ZE"></script>
-<script src="./js/insight.js?v=20261130ZE"></script>
-<script src="./js/six.js?v=20261130ZE"></script>
-<script src="./js/app.js?v=20261130ZE"></script>
+<script src="./js/content.js?v=20261201PH"></script>
+<script src="./js/ilju.js?v=20261201PH"></script>
+<script src="./js/saju-core.js?v=20261201PH"></script>
+<script src="./js/tarot.js?v=20261201PH"></script>
+<script src="./js/deep.js?v=20261201PH"></script>
+<script src="./js/world.js?v=20261201PH"></script>
+<script src="./js/physio.js?v=20261201PH"></script>
+<script src="./js/insight.js?v=20261201PH"></script>
+<script src="./js/six.js?v=20261201PH"></script>
+<script src="./js/app.js?v=20261201PH"></script>
 </body>
 </html>

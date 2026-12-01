@@ -487,6 +487,64 @@
     return { type: 'plain', score: 0.6, label: '무난', desc: '서로 간섭하지 않는 담백한 관계입니다.' };
   }
 
+  /* ---- 궁합 상세 데이터 ---- */
+  var TG_ROLE = {
+    '비견': { role: '또 다른 나 같은 사람', look: '친구처럼 편하지만 자존심이 부딪히면 서로 물러서지 않습니다.' },
+    '겁재': { role: '경쟁하며 자극하는 사람', look: '함께 있으면 의욕이 오르지만 비교하는 마음이 먼저 생기기 쉽습니다.' },
+    '식신': { role: '내가 편하게 돌보고 키우는 사람', look: '상대 앞에서 마음이 느슨해지고 표현이 자연스러워집니다.' },
+    '상관': { role: '내가 자꾸 고치고 싶은 사람', look: '애정이 잔소리로 나가기 쉬워 말투를 한 번 더 곱씹어야 합니다.' },
+    '편재': { role: '내가 크게 베풀고 싶은 사람', look: '통 크게 해 주고 싶어지지만 지출이 앞서기 쉽습니다.' },
+    '정재': { role: '내가 책임지고 챙기고 싶은 사람', look: '생활을 함께 꾸리는 감각이 잘 맞습니다.' },
+    '편관': { role: '나를 긴장시키는 사람', look: '상대의 기준이 나를 압박할 수 있어 존중의 언어가 필요합니다.' },
+    '정관': { role: '나를 세워 주는 사람', look: '상대 앞에서 태도가 바르게 되고 신뢰가 쌓입니다.' },
+    '편인': { role: '나를 이해해 주는 사람', look: '말하지 않아도 통하는 부분이 있지만 서로 혼자만의 시간이 필요합니다.' },
+    '정인': { role: '나를 채워 주는 사람', look: '상대가 곁에 있으면 마음이 안정되고 배우는 것이 많습니다.' }
+  };
+  var TG_TALK = { '식신': 20, '상관': 12, '정인': 18, '편인': 11, '정재': 15, '편재': 12, '정관': 15, '편관': 8, '비견': 16, '겁재': 10 };
+  var EL_EFFECT = {
+    '목': '새로운 시작과 기획이 잘 풀립니다', '화': '표현과 추진에 힘이 붙습니다', '토': '생활이 안정되고 중심이 잡힙니다',
+    '금': '정리와 결단이 빨라집니다', '수': '생각이 깊어지고 유연해집니다'
+  };
+  var FIX_BY_TYPE = {
+    chung: '다툰 날에는 결론을 내지 말고 하루 뒤에 다시 이야기하세요. 부딪히는 기운은 시간을 두면 열기가 빠집니다.',
+    hyung: '말투를 한 단계 부드럽게 바꾸는 것만으로 절반이 풀립니다. 지적 대신 부탁의 형태로 말하세요.',
+    wonjin: '서운한 것을 쌓아 두면 애증으로 뒤집힙니다. 그날 안에 한 문장으로 말해 두세요.',
+    hae: '확인하지 않고 넘겨짚는 습관이 오해를 만듭니다. 결정 전에 한 번 물어보세요.',
+    pa: '작은 약속을 지키는 것이 이 관계의 접착제입니다. 약속은 작게 잡고 꼭 지키세요.',
+    geuk: '상대를 바꾸려 하지 말고 역할을 나누세요. 내가 정할 일과 상대가 정할 일을 나누면 눌리는 느낌이 사라집니다.',
+    plain: '다툰 뒤에는 화해의 신호를 먼저 보내세요. 이 관계는 먼저 손 내미는 쪽이 이깁니다.'
+  };
+
+  function clamp100(v) { return Math.max(20, Math.min(98, Math.round(v))); }
+  function bandOf(s) { return s >= 80 ? 'high' : s >= 66 ? 'good' : s >= 50 ? 'mid' : 'low'; }
+  function elPctOf(p, key) {
+    var e = p.elements.filter(function (x) { return x.key === key; })[0];
+    return e ? e.pct : 0;
+  }
+
+  function yearFlowFor(p, year, label) {
+    var gi = yearGanzhiIndex(year);
+    var g = ganOf(gi), z = zhiOf(gi);
+    var god = tenGod(p.pillars[2].gan, g);
+    var grp = TG_GROUP[god];
+    var rel = branchRelation(ZHI[p.pillars[2].zhi], ZHI[z]);
+    var base = {
+      '비겁': '내 힘이 겹치는 해입니다. 밀어붙이는 일은 잘 되지만 사람 사이에 자존심 다툼이 늘 수 있습니다.',
+      '식상': '표현과 결과물이 밖으로 나오는 해입니다. 만들고 내놓는 일 — 발행·전시·판매가 잘 풀립니다.',
+      '재성': '돈과 사람이 함께 움직이는 해입니다. 계약·거래·수입 구조를 손보기에 가장 좋은 때입니다.',
+      '관성': '책임과 자리가 늘어나는 해입니다. 승진·계약·공식 절차에서 결과가 나옵니다.',
+      '인성': '배움과 회복의 해입니다. 공부·자격·정리에 시간을 쓰면 다음 판이 열립니다.'
+    }[grp];
+    var relLine = (rel.type === 'chung')
+      ? '다만 일지와 ' + rel.label + '이 걸려 이사·이직처럼 생활의 틀이 흔들릴 수 있으니 큰 결정은 서두르지 마세요.'
+      : (rel.type === 'yukhap' || rel.type === 'samhap')
+        ? '일지와 ' + rel.label + '이 들어 관계·동거·계약이 자연스럽게 이어집니다.'
+        : (rel.type === 'hyung' || rel.type === 'wonjin')
+          ? '일지와 ' + rel.label + '이 걸려 가까운 사이에서 서운함이 쌓이기 쉬우니 표현을 자주 하세요.'
+          : '일지와는 무난하게 지나가, 큰 변동 없이 쌓아 가는 해입니다.';
+    return { label: label, god: god, group: grp, branch: ZHI_ANIMAL[z] + '띠', text: base + ' ' + relLine, relType: rel.type };
+  }
+
   function compatibility(a, b) {
     var A = compute(a), B = compute(b);
     if (!A.ok) return { ok: false, error: '첫 번째 사람: ' + A.error };
@@ -495,7 +553,8 @@
     var aZhi = ZHI[zhiOf(yearGanzhiIndex(A.sajuYear))];
     var bZhi = ZHI[zhiOf(yearGanzhiIndex(B.sajuYear))];
     var zodiac = branchRelation(aZhi, bZhi);
-    var dayZhiRel = branchRelation(ZHI[zhiOf(A.pillars[2].zhi)], ZHI[zhiOf(B.pillars[2].zhi)]);
+    var dayZhiRel = branchRelation(ZHI[A.pillars[2].zhi], ZHI[B.pillars[2].zhi]);
+    var socialRel = branchRelation(ZHI[A.pillars[1].zhi], ZHI[B.pillars[1].zhi]);
     var el = elRelation(A.dayEl, B.dayEl);
 
     var zodiacScore = zodiac.score * 35;
@@ -504,8 +563,8 @@
     var fillScore = 0;
     var afill = A.minEl.key, bfill = B.minEl.key;
     var fillNotes = [];
-    if (A.elements.filter(function (x) { return x.key === bfill; })[0].pct >= 25) { fillScore += 6; fillNotes.push('내 사주에 많은 ' + bfill + ' 기운이 상대의 부족한 기운을 채워 줍니다.'); }
-    if (B.elements.filter(function (x) { return x.key === afill; })[0].pct >= 25) { fillScore += 6; fillNotes.push('상대 사주에 많은 ' + afill + ' 기운이 내 부족함을 채워 줍니다.'); }
+    if (elPctOf(A, bfill) >= 25) { fillScore += 6; fillNotes.push('내 사주에 많은 ' + bfill + ' 기운이 상대의 부족한 기운을 채워 줍니다.'); }
+    if (elPctOf(B, afill) >= 25) { fillScore += 6; fillNotes.push('상대 사주에 많은 ' + afill + ' 기운이 내 부족함을 채워 줍니다.'); }
 
     var totalScore = Math.round(Math.min(100, zodiacScore + elScore + dzScore + fillScore + 4));
 
@@ -519,12 +578,145 @@
     if (dayZhiRel.type === 'chung') care.push('생활 리듬과 취향이 정반대인 부분이 있습니다. 함께 사는 결정은 속도를 늦추세요.');
     if (!care.length) care.push('특별히 부딪힐 지점은 적지만, 익숙해지면 무심해지기 쉽습니다. 표현을 아끼지 마세요.');
 
+    /* ---- 십성 양방향 ---- */
+    var tgA = tenGod(A.pillars[2].gan, B.pillars[2].gan);
+    var tgB = tenGod(B.pillars[2].gan, A.pillars[2].gan);
+    var roleA = TG_ROLE[tgA], roleB = TG_ROLE[tgB];
+
+    /* ---- 오행 보완 ---- */
+    var fillAB = Math.min(12, Math.round(elPctOf(B, afill) / 3));
+    var fillBA = Math.min(12, Math.round(elPctOf(A, bfill) / 3));
+    var elLines = [];
+    elLines.push('내 사주는 ' + A.minEl.key + ' 기운이 ' + A.minEl.pct + '%로 가장 적고, ' + A.maxEl.key + ' 기운이 ' + A.maxEl.pct + '%로 가장 많습니다. 상대는 ' + B.minEl.key + ' ' + B.minEl.pct + '% · ' + B.maxEl.key + ' ' + B.maxEl.pct + '%입니다.');
+    if (elPctOf(B, afill) >= 20) elLines.push('상대의 ' + afill + ' 기운(' + elPctOf(B, afill) + '%)이 내 부족한 자리를 채워 줍니다. 함께 있으면 ' + EL_EFFECT[afill] + '.');
+    if (elPctOf(A, bfill) >= 20) elLines.push('반대로 나는 상대에게 ' + bfill + ' 기운(' + elPctOf(A, bfill) + '%)을 보태 주는 사람입니다. ' + (B.input.name || '상대') + ' 곁에서 ' + EL_EFFECT[bfill] + '.');
+    if (elPctOf(B, afill) < 20 && elPctOf(A, bfill) < 20) elLines.push('서로의 부족한 기운이 겹치지 않아, 채워 주는 힘은 약한 편입니다. 대신 생활 습관으로 그 자리를 메우면 됩니다.');
+
+    /* ---- 4대 점수 ---- */
+    var ai2 = EL.indexOf(A.dayEl), bi2 = EL.indexOf(B.dayEl);
+    var saengAB = mod(ai2 + 1, 5) === bi2, saengBA = mod(bi2 + 1, 5) === ai2;
+    var geukAB = mod(ai2 + 2, 5) === bi2, geukBA = mod(bi2 + 2, 5) === ai2;
+    var loveScore = clamp100(zodiac.score * 30 + dayZhiRel.score * 45 + el.score * 25);
+    var talkScore = clamp100(15 + el.score * 35 + socialRel.score * 25 + (TG_TALK[tgA] + TG_TALK[tgB]) / 2);
+    var moneyScore = clamp100(20 + (geukAB || geukBA ? 20 : (ai2 === bi2 ? 10 : 15)) + fillAB + fillBA + socialRel.score * 20);
+    var workScore = clamp100(18 + socialRel.score * 35 + el.score * 20 + (saengAB || saengBA ? 15 : 8));
+    /* 종합 점수 = 전통 3축 + 4대 영역 평균을 함께 반영 */
+    var avg4 = (loveScore + talkScore + moneyScore + workScore) / 4;
+    totalScore = Math.round(Math.min(100, totalScore * 0.55 + avg4 * 0.45));
+
+    var LOVE_TIP = {
+      high: '끌림이 오래가는 조합입니다. 서로의 자리를 인정하면 관계가 삶의 중심이 됩니다.',
+      good: '좋아하는 마음이 생활로 이어지는 사이입니다. 표현을 아끼지 않으면 훨씬 편안해집니다.',
+      mid: '끌림과 서운함이 번갈아 오는 사이입니다. 중요한 대화는 감정이 가라앉았을 때 하세요.',
+      low: '지금은 끌림보다 이해가 먼저 필요한 사이입니다. 서두르지 말고 천천히 쌓으세요.'
+    };
+    var TALK_TIP = {
+      high: '말이 통하는 게 이 관계의 가장 큰 자산입니다. 고민이 생기면 대화로 바로 풀립니다.',
+      good: '대화의 온도가 비슷합니다. 다만 한쪽이 말을 독점하지 않도록 순서를 정해 두세요.',
+      mid: '전하는 방식이 다릅니다. 말로 할지, 글로 할지 한 번 맞춰 보세요.',
+      low: '같은 말도 다르게 들리는 사이입니다. 요점을 세 문장으로 줄여 말하면 오해가 줄어듭니다.'
+    };
+    var MONEY_TIP = {
+      high: '돈을 보는 관점이 잘 맞습니다. 함께 계획을 세우면 재산이 빨리 늘어납니다.',
+      good: '한 사람은 벌고 한 사람은 지키는 구조가 맞습니다. 통장과 역할을 나누세요.',
+      mid: '쓰는 속도와 기준이 다릅니다. 큰 지출은 정해진 날에 함께 결정하세요.',
+      low: '금전 기준이 서로 달라 부딪히기 쉽습니다. 공동 지출은 금액과 한도를 먼저 정하세요.'
+    };
+    var WORK_TIP = {
+      high: '함께 일하면 시너지가 큽니다. 동업이나 공동 작업을 고려해도 좋습니다.',
+      good: '일의 템포가 비슷합니다. 역할만 나누면 오래 함께 일할 수 있습니다.',
+      mid: '속도가 다른 편입니다. 마감과 확인 시점을 미리 정해 두세요.',
+      low: '작업 방식이 정반대입니다. 동업보다 각자 맡아 결과만 맞추는 쪽이 낫습니다.'
+    };
+    var scores = [
+      { key: 'love', label: '애정·인연운', icon: '💗', score: loveScore,
+        lines: ['겉궁합 ' + zodiac.label + ' — ' + zodiac.desc, '속궁합 ' + dayZhiRel.label + ' — ' + dayZhiRel.desc, LOVE_TIP[bandOf(loveScore)]] },
+      { key: 'talk', label: '대화·소통 호흡', icon: '💬', score: talkScore,
+        lines: ['일간 오행 ' + el.label + ' — ' + el.desc, '월지 관계 ' + socialRel.label + ' — ' + socialRel.desc, TALK_TIP[bandOf(talkScore)]] },
+      { key: 'money', label: '금전·재물 합', icon: '💰', score: moneyScore,
+        lines: ['일간의 재성 흐름이 ' + (geukAB || geukBA ? '서로의 돈을 키우는 방향으로 놓여 있습니다.' : ai2 === bi2 ? '같은 자리에 있어 기준이 비슷합니다.' : '간섭하지 않는 담백한 자리입니다.'), '오행 보완은 ' + (fillAB + fillBA) + '점 수준 — ' + (fillAB + fillBA >= 14 ? '생활에서 빈 곳을 잘 메웁니다.' : '생활 습관으로 메워야 하는 자리가 있습니다.'), MONEY_TIP[bandOf(moneyScore)]] },
+      { key: 'work', label: '일·동업 호흡', icon: '🤝', score: workScore,
+        lines: ['월지 관계 ' + socialRel.label + ' — ' + socialRel.desc, '일간 오행은 ' + (saengAB || saengBA ? '서로를 살려 주는 상생 관계입니다.' : '서로 간섭하지 않는 관계입니다.'), WORK_TIP[bandOf(workScore)]] }
+    ];
+
+    /* ---- 갈등 포인트와 화해법 ---- */
+    var conflictPoints = [];
+    if (zodiac.type !== 'plain' && zodiac.type !== 'same') conflictPoints.push('첫인상 자리(띠)에서 ' + zodiac.label + ' — ' + zodiac.desc);
+    if (dayZhiRel.type !== 'plain' && dayZhiRel.type !== 'same') conflictPoints.push('가까이 지낼 때(일지) ' + dayZhiRel.label + ' — ' + dayZhiRel.desc);
+    if (el.type === 'geuk') conflictPoints.push('일간 오행 ' + el.label + ' — ' + el.desc);
+    if (tgA === '상관' || tgA === '편관') conflictPoints.push('내가 상대를 볼 때 ' + tgA + ' — ' + roleA.look);
+    if (tgB === '상관' || tgB === '편관') conflictPoints.push('상대가 나를 볼 때 ' + tgB + ' — ' + roleB.look);
+    if (!conflictPoints.length) conflictPoints.push('크게 부딪히는 자리는 없습니다. 대신 익숙해지면 무심해지는 것이 이 관계의 유일한 위험입니다.');
+
+    var fixes = [];
+    var fixTypes = [zodiac.type, dayZhiRel.type, el.type === 'geuk' ? 'geuk' : ''];
+    fixTypes.forEach(function (t) {
+      if (!t) return;
+      var f = FIX_BY_TYPE[t];
+      if (f && fixes.indexOf(f) < 0) fixes.push(f);
+    });
+    if (fixes.length < 2) fixes.push(FIX_BY_TYPE.plain);
+    fixes = fixes.slice(0, 3);
+
+    /* ---- 2026 병오년 · 2027 정미년 ---- */
+    var years = [
+      { year: 2026, label: '2026 병오년', a: yearFlowFor(A, 2026, '2026 병오년'), b: yearFlowFor(B, 2026, '2026 병오년') },
+      { year: 2027, label: '2027 정미년', a: yearFlowFor(A, 2027, '2027 정미년'), b: yearFlowFor(B, 2027, '2027 정미년') }
+    ];
+    years.forEach(function (y) {
+      if (y.a.group === y.b.group) {
+        y.joint = '두 사람 모두 ' + y.a.group + '의 해라 같은 방향으로 움직입니다. 함께 결정하면 속도가 붙습니다.';
+      } else {
+        y.joint = '한 사람은 ' + y.a.group + ', 다른 사람은 ' + y.b.group + '의 해입니다. 서로의 속도를 맞추는 것이 이 해의 관건입니다.';
+      }
+    });
+
+    /* ---- 핵심 조언 3가지 ---- */
+    var bestScore = scores.slice().sort(function (x1, x2) { return x2.score - x1.score; })[0];
+    var weakScore = scores.slice().sort(function (x1, x2) { return x1.score - x2.score; })[0];
+    var BEST_ACT = {
+      love: '두 사람만의 시간을 정기적으로 잡으세요. 이 관계는 함께 있는 시간이 곧 연료입니다.',
+      talk: '중요한 이야기는 대화로 먼저 꺼내세요. 이 관계는 말이 트일 때 가장 강합니다.',
+      money: '돈에 대한 계획을 함께 세우세요. 이 관계는 같이 계산할 때 재산이 늘어납니다.',
+      work: '함께 하는 일을 하나 만드세요. 이 관계는 같이 움직일 때 가장 빛납니다.'
+    };
+    var WEAK_FIX = {
+      love: '애정은 표현으로 확인하세요. 마음에 있다고 전해지지 않습니다.',
+      talk: '말투를 한 번 더 부드럽게. 같은 내용도 어떻게 말하느냐가 이 관계의 온도를 바꿉니다.',
+      money: '큰 지출은 정해진 날 함께 결정하고, 각자 쓸 돈은 따로 두세요.',
+      work: '일은 역할을 나눠 맡기세요. 같이 하려다 서로의 방식을 고치려 들면 상처가 남습니다.'
+    };
+    var advice = [
+      BEST_ACT[bestScore.key],
+      WEAK_FIX[weakScore.key],
+      (elPctOf(B, afill) >= 20 || elPctOf(A, bfill) >= 20)
+        ? '서로의 부족한 기운을 채워 주는 사이입니다. 힘들 때 혼자 견디지 말고 상대에게 먼저 말하세요.'
+        : '서로의 빈자리가 겹치는 사이입니다. 기대하기보다 각자 채우고, 채운 것을 나누는 쪽이 오래갑니다.'
+    ];
+
     return {
       ok: true, A: A, B: B, score: totalScore,
-      zodiac: zodiac, el: el, dayZhi: dayZhiRel,
+      zodiac: zodiac, el: el, dayZhi: dayZhiRel, social: socialRel,
       zodiacLabel: ZODIAC_LABEL(aZhi) + ' × ' + ZODIAC_LABEL(bZhi),
       good: good, care: care,
-      headline: totalScore >= 85 ? '천생연분, 손발이 척척' : totalScore >= 70 ? '노력하면 오래 가는 인연' : totalScore >= 55 ? '서로 다른 점이 매력인 사이' : '부딪히지만 배울 것이 많은 사이'
+      headline: totalScore >= 85 ? '천생연분, 손발이 척척' : totalScore >= 70 ? '노력하면 오래 가는 인연' : totalScore >= 55 ? '서로 다른 점이 매력인 사이' : '부딪히지만 배울 것이 많은 사이',
+      detail: {
+        outer: { label: zodiac.label, desc: zodiac.desc, score: Math.round(zodiac.score * 100),
+          line: '처음 만났을 때의 인상과 주변에서 보는 모습입니다. ' + zodiac.desc },
+        inner: { label: dayZhiRel.label, desc: dayZhiRel.desc, score: Math.round(dayZhiRel.score * 100),
+          line: '가까이 지내며 생활 리듬과 동거·결혼의 호흡을 봅니다. ' + dayZhiRel.desc },
+        social: { label: socialRel.label, desc: socialRel.desc, score: Math.round(socialRel.score * 100),
+          line: '같이 일하거나 함께 움직일 때의 템포입니다. ' + socialRel.desc },
+        elements: { aMin: A.minEl.key, bMin: B.minEl.key, fillAB: fillAB, fillBA: fillBA, lines: elLines },
+        scores: scores,
+        tenGod: {
+          aToB: { name: tgA, role: roleA.role, look: roleA.look },
+          bToA: { name: tgB, role: roleB.role, look: roleB.look }
+        },
+        conflict: { points: conflictPoints, fixes: fixes },
+        years: years,
+        advice: advice
+      }
     };
   }
 

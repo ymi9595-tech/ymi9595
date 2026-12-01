@@ -1,6 +1,7 @@
 /* 단비 사주·타로 — 통과형 서비스 워커 (캐시 없음)
    "홈 화면에 추가"를 위해 존재하며, 아무것도 저장하지 않습니다.
-   scope: ./ 로 좁혀 기존 상위 서비스워커와 간섭하지 않습니다. */
+   scope: ./ 로 좁혀 기존 상위 서비스워커와 간섭하지 않습니다.
+   v20261201PH — 손금 9선·관상 7항목·궁합 확장·세계 점술 심화 배포 */
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (event) { event.waitUntil(self.clients.claim()); });
 self.addEventListener('fetch', function () {
