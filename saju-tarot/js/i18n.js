@@ -14,7 +14,7 @@
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
   var NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
   var PACK = { en: './js/i18n/en.js', ja: './js/i18n/ja.js', zh: './js/i18n/zh.js' };
-  var VER = '20261201I18N15';
+  var VER = '20261201I18N16';
   var HANGUL = /[\uac00-\ud7a3\u3131-\u318e]/;
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
 
@@ -266,6 +266,7 @@
   function shellize(el) {
     var d = DICT[lang];
     if (!d) return false;
+    if (el.classList && (el.classList.contains('brand') || el.classList.contains('lang-switch') || el.classList.contains('fc-foot'))) return false;
     var kids = el.children;
     if (!kids || !kids.length) return false;
     if (el.getElementsByTagName('*').length > 8) return false;
