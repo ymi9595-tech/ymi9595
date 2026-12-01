@@ -1525,10 +1525,13 @@
 
     var handBlocks = '';
     if (handD && handD.summary.blocks) {
-      handBlocks = '<div class="rp-blocks mt14">' + handD.summary.blocks.map(function (b) {
-        return '<div class="rp-block"><b>' + b.label + '</b><p>' + b.text + '</p>' +
-          (b.ev ? '<span class="ev">' + b.ev + '</span>' : '') + '</div>';
-      }).join('') + '</div>';
+      var allB = handD.summary.blocks;
+      var areaB = allB.slice(0, Math.max(0, allB.length - 2));
+      var tailB = allB.slice(-2);
+      handBlocks = '<div class="rp-mini">' + areaB.map(function (b) { return '<span>' + b.label + '</span>'; }).join('') + '</div>' +
+        '<div class="rp-blocks">' + tailB.map(function (b) {
+          return '<div class="rp-block"><b>' + b.label + '</b><p>' + b.text + '</p></div>';
+        }).join('') + '</div>';
     }
 
     var html = '<div class="sec mt20"><div class="sec-head"><span class="num">Total</span><h3>종합 형상 리포트</h3><span class="tagline">' + done.length + '개 부위 분석</span></div>' +
@@ -1561,7 +1564,7 @@
     var keys = done.map(function (d2) { return d2.part.key; });
     var has = function (k) { return keys.indexOf(k) >= 0; };
     if (done.length === 1) {
-      if (has('hand')) return '손 하나로도 다섯 영역을 다 봤습니다. 손금은 정해진 운명이 아니라 지금의 습관이 새겨진 지도라, 오늘 하나를 바꾸면 선이 따라 바뀍니다. 얼굴·귀·발까지 올리면 부위끼리 맞춰 보는 종합 리포트가 더 깊어집니다.';
+      if (has('hand')) return '손 하나로도 다섯 영역을 다 봤습니다. 손금은 정해진 운명이 아니라 지금의 습관이 새겨진 지도라, 오늘 하나를 바꾸면 선이 따라 바뀝니다. 얼굴·귀·발까지 올리면 부위끼리 맞춰 보는 종합 리포트가 더 깊어집니다.';
       return '한 부위만으로도 충분히 읽었습니다. 다른 부위까지 보태면 같은 결을 두 번 확인하는 셈이라 해석이 단단해집니다.';
     }
     if (has('hand') && has('face')) return '손과 얼굴이 함께 말하는 것은 "겉으로 드러나는 인상과 실제 성향이 크게 다르지 않다"는 점입니다. 사람을 대할 때 첫인상과 진심이 일치하니, 굳이 꾸미지 않아도 신뢰가 쌓입니다.';
