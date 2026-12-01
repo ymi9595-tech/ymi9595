@@ -10,9 +10,9 @@
     { slug: 'hanok-tea', title: 'Hanok tea table', en: 'A tea table in a hanok room', img: 'img/hanok-tea.webp', book: true },
     { slug: 'ricefield', title: 'Golden rice field', en: 'A golden rice field at harvest', img: 'img/ricefield.webp', book: true },
     /* 2026-12-01: 겨울 · 설날 테마 세 장 (단비랩이 직접 그린 선화 SVG) */
-    { slug: 'seollal', title: 'Seollal tteokguk', en: 'A bowl of rice-cake soup and a lucky pouch for Seollal', img: 'img/seollal.svg?v=2', winter: true },
-    { slug: 'snow-hanok', title: 'Snow on the eaves', en: 'Snow falling past a hanok roof and its lattice window', img: 'img/snow-hanok.svg?v=2', winter: true },
-    { slug: 'winter-snacks', title: 'Bungeoppang & hotteok', en: 'Fish bread and sweet pancakes on a winter tray', img: 'img/winter-snacks.svg?v=2', winter: true }
+    { slug: 'seollal', title: 'Seollal tteokguk', en: 'A bowl of rice-cake soup and a lucky pouch for Seollal', img: 'img/seollal.svg?v=3', winter: true },
+    { slug: 'snow-hanok', title: 'Snow on the eaves', en: 'Snow falling past a hanok roof and its lattice window', img: 'img/snow-hanok.svg?v=3', winter: true },
+    { slug: 'winter-snacks', title: 'Bungeoppang & hotteok', en: 'Fish bread and sweet pancakes on a winter tray', img: 'img/winter-snacks.svg?v=3', winter: true }
   ];
 
   var THEMES = [

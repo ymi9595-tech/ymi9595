@@ -477,7 +477,7 @@ h1 .h1-em{color:var(--clay);font-family:var(--serif);font-style:italic;font-weig
   .dbn-bar,.dbn-toast,.dbn-welcome,.dbn-sheet{display:none !important}
   #printSheet{display:block}
   .print-page{page-break-after:always;text-align:center;padding:0}
-  .print-page img{display:block;margin:0 auto;width:auto;height:246mm;max-width:100%}
+  .print-page img{display:block;margin:0 auto;width:auto;height:224mm;max-width:100%}
   .print-credit{font-size:8pt;color:#777;margin:2mm 0 0;font-family:var(--sans)}
   .print-page:last-child{page-break-after:auto}
 }
