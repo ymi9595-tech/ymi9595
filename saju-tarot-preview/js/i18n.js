@@ -14,11 +14,13 @@
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
   var NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
   var PACK = { en: './js/i18n/en.js', ja: './js/i18n/ja.js', zh: './js/i18n/zh.js' };
-  var VER = '20261201I18N4';
+  var VER = '20261201I18N5';
   var HANGUL = /[\uac00-\ud7a3\u3131-\u318e]/;
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
 
   var DICT = {};                 // lang -> {원문: 번역}
+  var PAT = {};                  // lang -> {템플릿: 번역}
+  var PATIDX = {};               // lang -> {'첫3글자': [{re, tpl, lit}]}
   var trie = null;               // 원문 사전 트라이(최장 일치 분절용)
   var lang = 'ko';
   var miss = {};                 // 번역하지 못한 조각(검증용: window.__danbiMiss)
@@ -49,24 +51,6 @@
     return root;
   }
 
-  /* ---------------- 문장 분절 번역 ---------------- */
-  function segment(text) {
-    if (!trie) return null;
-    var out = '', i = 0, n = text.length, matched = false;
-    while (i < n) {
-      var node = trie, j = i, best = -1, bestV = null;
-      while (j < n) {
-        var next = node.k[text.charAt(j)];
-        if (!next) break;
-        node = next; j++;
-        if (node.$) { best = j; bestV = node.$; }
-      }
-      if (best > i && best - i >= 2) { out += bestV; matched = true; i = best; }
-      else { out += text.charAt(i); i++; }
-    }
-    return matched ? out : null;
-  }
-
   var UNIT = {
     '년': ['', '年', '年'], '월': ['', '月', '月'], '일': ['', '日', '日'],
     '세': ['', '歳', '岁'], '시': ['', '時', '时'], '분': [' min', '分', '分'],
@@ -89,7 +73,69 @@
     return tail === '' ? m[1] : m[1] + tail;
   }
 
-  function trCore(text) {
+  function hangulCount(s) {
+    var m = s.match(/[\uac00-\ud7a3]/g);
+    return m ? m.length : 0;
+  }
+
+  function fillTemplate(tpl, caps) {
+    return tpl.replace(/\{(\d+)\}/g, function (m, i) {
+      var v = caps[+i];
+      if (v == null) return '';
+      var t = trCore(v);
+      return t == null ? v : t;
+    });
+  }
+
+  function scanText(text) {
+    var idx = PATIDX[lang];
+    var out = '', i = 0, n = text.length, covered = 0;
+    while (i < n) {
+      var bestEnd = i, bestOut = null;
+      /* 1) 조합 문장 템플릿 (값 사이에 낀 글) */
+      if (idx) {
+        var bucket = idx[text.slice(i, i + 3)];
+        if (bucket) {
+          for (var b = 0; b < bucket.length; b++) {
+            var item = bucket[b];
+            item.re.lastIndex = i;
+            var m = item.re.exec(text);
+            if (!m) continue;
+            var end = i + m[0].length;
+            if (end - i <= bestEnd - i) continue;
+            if (end - i < item.lit + 1) continue;
+            bestEnd = end;
+            bestOut = fillTemplate(item.tpl, m.slice(1));
+          }
+        }
+      }
+      /* 2) 낱말 사전 (최장 일치) */
+      if (trie) {
+        var node = trie, j = i, atomEnd = -1, atomVal = null;
+        while (j < n) {
+          var nx = node.k[text.charAt(j)];
+          if (!nx) break;
+          node = nx; j++;
+          if (node.$) { atomEnd = j; atomVal = node.$; }
+        }
+        if (atomEnd > i && atomEnd - i >= 2 && atomEnd > bestEnd) { bestEnd = atomEnd; bestOut = atomVal; }
+      }
+      if (bestOut != null) {
+        out += bestOut;
+        covered += hangulCount(text.slice(i, bestEnd));
+        i = bestEnd;
+      } else {
+        out += text.charAt(i);
+        i++;
+      }
+    }
+    var total = hangulCount(text);
+    if (!total) return out;
+    if (covered / total < 0.62 && text.length > 16) return { partial: out, ratio: covered / total };
+    return out;
+  }
+
+  function trCore(text, depth) {
     var d = DICT[lang];
     if (!d) return null;
     var key = norm(text);
@@ -97,8 +143,10 @@
     if (d[key] != null) return d[key];
     var u = unitFix(key);
     if (u != null) return u;
-    var seg = segment(key);
-    if (seg != null) return seg;
+    if ((depth || 0) > 2) return null;
+    var res = scanText(key);
+    if (res == null) return null;
+    if (typeof res === 'string') return res;
     return null;
   }
 
@@ -143,7 +191,10 @@
     }
     var core = norm(rec.src);
     var hit = trCore(core);
-    if (hit == null) { rec.out = val; return; }
+    if (hit == null) {
+      if (core.length > 12) miss[core] = 1;
+      rec.out = val; return;
+    }
     var out = keepSpace(rec.src, core, hit);
     rec.out = out;
     if (node.nodeValue !== out) node.nodeValue = out;
@@ -307,31 +358,76 @@
 
   /* ---------------- 언어팩 로딩 ---------------- */
   var waiting = [];
-  function ensure(l, cb) {
-    if (l === 'ko' || DICT[l]) { if (cb) cb(); return; }
-    if (l === lang && DICT[l]) { if (cb) cb(); return; }
-    waiting.push(cb);
-    if (ensure['x' + l]) return;
-    ensure['x' + l] = true;
-    var s = document.createElement('script');
-    s.src = PACK[l] + '?v=' + VER;
-    s.async = true;
-    s.onload = s.onerror = function () {
-      var packs = loadPacks();
-      DICT[l] = packs[l] || DICT[l] || {};
-      if (l === (pendingLang || 'ko')) trie = DICT[l] ? buildTrie(DICT[l]) : trie;
-      if (l !== 'ko') buildTrieFor(l);
-      var q = waiting; waiting = [];
-      q.forEach(function (f) { if (typeof f === 'function') f(); });
+  var loading = {};
+
+  function ready(l) { return l === 'ko' || (DICT[l] && PAT[l]); }
+
+  function flush(l) {
+    if (!ready(l)) return;
+    buildTrieFor(l);
+    if (l === lang) useTrie(l);
+    var q = waiting; waiting = [];
+    q.forEach(function (f) { if (typeof f === 'function') f(); });
+  }
+
+  function loadPart(l, part) {
+    var key = part + l;
+    if (loading[key]) return;
+    loading[key] = true;
+    var sc = document.createElement('script');
+    sc.async = true;
+    sc.src = part === 'dict'
+      ? PACK[l] + '?v=' + VER
+      : './js/i18n/pat-' + l + '.js?v=' + VER;
+    sc.onload = sc.onerror = function () {
+      if (part === 'dict') {
+        DICT[l] = (loadPacks())[l] || DICT[l] || {};
+      } else {
+        PAT[l] = (global.DANBI_I18N_PAT || {})[l] || {};
+        if (!PATIDX[l]) PATIDX[l] = buildPatIndex(l);
+      }
+      flush(l);
     };
-    document.head.appendChild(s);
+    document.head.appendChild(sc);
+  }
+
+  function ensure(l, cb) {
+    if (ready(l)) { if (cb) cb(); return; }
+    if (typeof cb === 'function') waiting.push(cb);
+    if (l === 'ko') { flush(l); return; }
+    if (!loading['dict' + l]) loadPart(l, 'dict');
+    if (!loading['pat' + l]) loadPart(l, 'pat');
   }
 
   var tries = {};
   function buildTrieFor(l) { if (DICT[l]) tries[l] = buildTrie(DICT[l]); }
-  function useTrie(l) { trie = tries[l] || (DICT[l] ? (tries[l] = buildTrie(DICT[l])) : null); }
+  function useTrie(l) {
+    trie = tries[l] || (DICT[l] ? (tries[l] = buildTrie(DICT[l])) : null);
+    if (!PATIDX[l] && PAT[l]) PATIDX[l] = buildPatIndex(l);
+  }
 
   var pendingLang = null;
+
+  function buildPatIndex(l) {
+    var d = PAT[l];
+    var idx = {};
+    if (!d) return idx;
+    for (var key in d) {
+      if (!d.hasOwnProperty(key)) continue;
+      var parts = key.split(/\{\d+\}/);
+      if (parts.length < 2) continue;
+      var first = parts[0];
+      if (first.length < 3) continue;
+      var src = parts.map(function (p) {
+        return p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }).join('([\\s\\S]{0,90}?)');
+      var re;
+      try { re = new RegExp(src, 'y'); } catch (e) { continue; }
+      var k3 = first.slice(0, 3);
+      (idx[k3] || (idx[k3] = [])).push({ re: re, tpl: d[key], lit: first.length });
+    }
+    return idx;
+  }
 
   /* ---------------- 관찰자 ---------------- */
   function startObserver() {

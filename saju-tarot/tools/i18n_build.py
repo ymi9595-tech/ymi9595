@@ -85,6 +85,46 @@ def run_mt(langs):
                       ensure_ascii=False, indent=0)
 
 
+def run_mt_patterns(langs):
+    pats = json.load(open(os.path.join(OUT, 'patterns.json'), encoding='utf-8'))['patterns']
+    for lang in langs:
+        cache = load_cache('pat-' + lang)
+        todo = [p for p in pats if p not in cache]
+        sys.stderr.write('pat-%s: %d todo / %d\n' % (lang, len(todo), len(pats)))
+        for i in range(0, len(todo), 40):
+            batch = todo[i:i + 40]
+            marks = [mark(p) for p in batch]
+            src = [re.sub(r'\{(\d+)\}', '\u27e6\\1\u27e7', m[0]) for m in marks]
+            try:
+                res = translate(src, lang)
+            except Exception as e:
+                sys.stderr.write('pat batch failed %d: %s\n' % (i, e))
+                continue
+            li = LANG_IDX[lang]
+            for p, m, t in zip(batch, marks, res):
+                if t and not needs(t):
+                    t = unmark(t, m[1], li)
+                    cache[p] = re.sub(r'\u27e6\s*(\d+)\s*\u27e7', r'{\1}', t)
+            save_cache('pat-' + lang, cache)
+            sys.stderr.write('  %d/%d\n' % (min(i + 40, len(todo)), len(todo)))
+        miss = [p for p in pats if p not in cache]
+        sys.stderr.write('pat-%s missing %d\n' % (lang, len(miss)))
+        if miss:
+            json.dump(miss, open(os.path.join(OUT, 'missing-pat-%s.json' % lang), 'w', encoding='utf-8'),
+                      ensure_ascii=False, indent=0)
+
+
+def write_pattern_pack(lang):
+    pats = json.load(open(os.path.join(OUT, 'patterns.json'), encoding='utf-8'))['patterns']
+    cache = load_cache('pat-' + lang)
+    table = {p: cache[p] for p in pats if p in cache}
+    dest = os.path.join(ROOT, 'js', 'i18n', 'pat-%s.js' % lang)
+    with open(dest, 'w', encoding='utf-8') as fp:
+        fp.write('/* 단비 사주·타로 — %s 조합 문장 사전 (생성 파일: tools/i18n_build.py) */\n' % lang)
+        fp.write('window.DANBI_I18N_PAT=window.DANBI_I18N_PAT||{};window.DANBI_I18N_PAT["%s"]={%s};\n' % (lang, jsexport(table)))
+    sys.stderr.write('pat-%s: %d entries\n' % (lang, len(table)))
+
+
 def jsexport(pairs):
     body = ','.join(json.dumps(k, ensure_ascii=False) + ':' + json.dumps(v, ensure_ascii=False)
                     for k, v in sorted(pairs.items()))
@@ -135,8 +175,13 @@ def write_pack(lang):
 if __name__ == '__main__':
     mode = sys.argv[1] if len(sys.argv) > 1 else 'all'
     langs = sys.argv[2:] or ['en', 'ja', 'zh']
-    if mode in ('mt', 'all'):
+    if mode == 'mt':
         run_mt(langs)
+    if mode == 'patmt':
+        run_mt_patterns(langs)
     if mode in ('pack', 'all'):
         for lang in langs:
             write_pack(lang)
+            write_pattern_pack(lang)
+    if mode == 'all':
+        run_mt(langs)
