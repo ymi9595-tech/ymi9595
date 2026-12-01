@@ -531,3 +531,9 @@ SHELL_AND_OVERRIDES.update({
     'tarot 카드 {0}': ('Tarot card {0}', 'タロットカード {0}', '塔罗牌 {0}'),
     '고민 주제': ('Topic of concern', '悩みのテーマ', '咨询主题'),
 })
+
+PAT_OVERRIDES.update({
+    'tarot 카드 {0}번째': ('Tarot card {0}', 'タロットカード {0}枚目', '塔罗牌第{0}张'),
+    'tarot 카드 {0}': ('Tarot card {0}', 'タロットカード {0}', '塔罗牌 {0}'),
+    'tarot 카드': ('Tarot card', 'タロットカード', '塔罗牌'),
+})
