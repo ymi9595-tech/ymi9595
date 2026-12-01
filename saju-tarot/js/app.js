@@ -79,7 +79,7 @@
 
   /* ---------------- 홈 화면 추가 · 공유 ---------------- */
   var INSTALL_STEPS = {
-    android: { t: '안드로이드 · 크롬', d: '오른쪽 위 ⋮ 메뉴 → “홈 화면에 추가’ (또는 ‘앱 설치’)를 눌러 주세요.' },
+    android: { t: '안드로이드 · 크롬', d: '오른쪽 위 ⋮ 메뉴 → ‘홈 화면에 추가’ (또는 ‘앱 설치’)를 눌러 주세요.' },
     samsung: { t: '안드로이드 · 삼성 인터넷', d: '아래 ≡ 메뉴 → ‘현재 페이지 추가’ → ‘홈 화면’을 눌러 주세요.' },
     ios: { t: '아이폰 · 사파리', d: '아래 공유 버튼 → ‘홈 화면에 추가’를 눌러 주세요.' },
     desktop: { t: 'PC · 크롬 · 엣지', d: '주소창 오른쪽의 설치 아이콘을 누르거나, 브라우저 메뉴 → ‘앱 설치’를 선택하세요.' },
@@ -248,7 +248,7 @@
         navigator.share(payload).then(function () {
           track('share', { method: 'sheet' });
         }).catch(function (err) {
-          if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return; /* 사용자가 닫음 */
+          if (err && err.name === 'AbortError') return; /* 사용자가 공유 창을 닫음 */
           copyLink(payload.url);
         });
         return;
