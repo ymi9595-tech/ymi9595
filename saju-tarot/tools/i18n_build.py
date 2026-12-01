@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""단비 사주·타로 — 언어팩 빌더.
+
+1) atoms.json 의 한글 문자열에 용어집(INLINE)을 감싼 표식을 심어 기계번역
+2) 번역 결과의 표식을 각 언어의 전문용어로 되돌림
+3) OVERRIDES·생성 조합(주역 괘·타로 카드·룬)을 덮어쓰고 js/i18n/*.js 로 출력
+"""
+import hashlib, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import i18n_glossary as G
+from i18n_translate import translate
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.environ.get('I18N_OUT', '/workspace/i18n-work')
+LANG_IDX = {'en': 0, 'ja': 1, 'zh': 2}
+SENT = '\u27e6T%d\u27e7'  # ⟦T0⟧
+
+INLINE = sorted(G.INLINE, key=lambda t: -len(t[0]))
+
+
+def mark(text):
+    """INLINE 용어를 표식으로 바꾼다. 표식→용어 표를 함께 돌려준다."""
+    terms = []
+    out = text
+    for ko, en, ja, zh in INLINE:
+        if ko in out:
+            idx = len(terms)
+            terms.append((ko, en, ja, zh))
+            out = out.replace(ko, SENT % idx)
+    return out, terms
+
+
+def unmark(text, terms, li):
+    for i, t in enumerate(terms):
+        text = text.replace(SENT % i, t[li + 1])
+    return text
+
+
+def load_cache(lang):
+    p = os.path.join(OUT, 'mt-%s.json' % lang)
+    if os.path.exists(p):
+        return json.load(open(p, encoding='utf-8'))
+    return {}
+
+
+def save_cache(lang, cache):
+    p = os.path.join(OUT, 'mt-%s.json' % lang)
+    json.dump(cache, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+
+
+def needs(text):
+    # 한글 음절만 남아 있으면 아직 번역이 필요하다. (한자·가나는 통과)
+    return bool(re.search(r'[\uac00-\ud7a3]', text))
+
+
+def run_mt(langs):
+    atoms = json.load(open(os.path.join(OUT, 'atoms.json'), encoding='utf-8'))['atoms']
+    marked = {}
+    for a in atoms:
+        marked[a] = mark(a)[0]
+    for lang in langs:
+        cache = load_cache(lang)
+        todo = [a for a in atoms if marked[a] not in cache]
+        sys.stderr.write('%s: %d todo / %d\n' % (lang, len(todo), len(atoms)))
+        li = LANG_IDX[lang]
+        for i in range(0, len(todo), 50):
+            batch = todo[i:i + 50]
+            src = [marked[a] for a in batch]
+            try:
+                res = translate(src, lang)
+            except Exception as e:
+                sys.stderr.write('batch failed at %d: %s\n' % (i, e))
+                continue
+            for a, s, t in zip(batch, src, res):
+                if t and not needs(t):
+                    cache[s] = t
+            save_cache(lang, cache)
+            sys.stderr.write('  %d/%d\n' % (min(i + 50, len(todo)), len(todo)))
+        miss = [a for a in atoms if marked[a] not in cache]
+        sys.stderr.write('%s missing %d\n' % (lang, len(miss)))
+        if miss:
+            json.dump(miss, open(os.path.join(OUT, 'missing-%s.json' % lang), 'w', encoding='utf-8'),
+                      ensure_ascii=False, indent=0)
+
+
+def jsexport(pairs):
+    body = ','.join(json.dumps(k, ensure_ascii=False) + ':' + json.dumps(v, ensure_ascii=False)
+                    for k, v in sorted(pairs.items()))
+    return body
+
+
+def write_pack(lang):
+    atoms = json.load(open(os.path.join(OUT, 'atoms.json'), encoding='utf-8'))['atoms']
+    cache = load_cache(lang)
+    li = LANG_IDX[lang]
+    table = {}
+    untranslated = []
+    for a in atoms:
+        if a in G.OVERRIDES:
+            table[a] = G.OVERRIDES[a][li]
+            continue
+        s, terms = mark(a)
+        t = cache.get(s)
+        if not t:
+            untranslated.append(a)
+            continue
+        t = unmark(t, terms, li)
+        table[a] = t
+    # 생성 조합(주역 괘·타로 카드·룬)은 별도 파일에서 병합
+    extra = os.path.join(OUT, 'extra-%s.json' % lang)
+    if os.path.exists(extra):
+        table.update(json.load(open(extra, encoding='utf-8')))
+    dest = os.path.join(ROOT, 'js', 'i18n', '%s.js' % lang)
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    with open(dest, 'w', encoding='utf-8') as fp:
+        fp.write('/* 단비 사주·타로 — %s 언어팩 (기계 번역 + 용어 보정). 생성 파일: tools/i18n_build.py */\n' % lang)
+        fp.write('window.DANBI_I18N=window.DANBI_I18N||{};window.DANBI_I18N["%s"]={%s};\n' % (lang, jsexport(table)))
+    sys.stderr.write('%s: %d entries, %d untranslated\n' % (lang, len(table), len(untranslated)))
+    if untranslated:
+        json.dump(untranslated, open(os.path.join(OUT, 'untranslated-%s.json' % lang), 'w', encoding='utf-8'),
+                  ensure_ascii=False, indent=0)
+
+
+if __name__ == '__main__':
+    mode = sys.argv[1] if len(sys.argv) > 1 else 'all'
+    langs = sys.argv[2:] or ['en', 'ja', 'zh']
+    if mode in ('mt', 'all'):
+        run_mt(langs)
+    if mode in ('pack', 'all'):
+        for lang in langs:
+            write_pack(lang)

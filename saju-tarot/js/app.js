@@ -607,6 +607,10 @@
     var box = $('#sajuResult');
     box.innerHTML = html;
     box.hidden = false;
+    if (window.DanbiShare) window.DanbiShare.mount(box, {
+      tab: 'saju', eyebrow: '단비 사주·별자리 리포트', tabName: '통합 사주·별자리', fallbackTitle: '사주·별자리 리포트',
+      head: ['.fate-card .fc-name'], lines: ['.fate-card .fc-line', '.fc-row .fc-el', '.fc-tags span', '.badge', '.stat .v'], maxLines: 7
+    });
     if (IX && IX.mountQna) IX.mountQna($('#qnaMount'), r);
     if (IX && IX.mountNaming) IX.mountNaming($('#nameMount'), r);
 
@@ -898,6 +902,10 @@
       '<div class="prose"><p>' + adviceText + '</p></div>' +
       '<div class="fc-foot"><span class="fc-brand">Danbi Lab · Tarot</span><button class="btn btn-ghost btn-sm" id="copyTarot" type="button">📋 결과 복사하기</button></div></div>' +
       deepCtaHtml(entries) + (deepReady ? renderDeepSection() : '');
+    if (window.DanbiShare) window.DanbiShare.mount(out, {
+      tab: 'tarot', eyebrow: '단비 타로 리포트', tabName: '타로', fallbackTitle: '타로 리딩',
+      head: ['.tcard-big h4', '.sec-head h3'], lines: ['.tcard-big .kw span', '.tcard-big .ori', '.sec .prose p'], maxLines: 7
+    });
 
     var deepBtn = $('#tarotDeep');
     if (deepBtn) deepBtn.addEventListener('click', startDeepPick);
@@ -1146,6 +1154,10 @@
 
     var box = $('#dailyOut');
     box.innerHTML = html;
+    if (window.DanbiShare) window.DanbiShare.mount(box, {
+      tab: 'daily', eyebrow: '단비 오늘의 운세', tabName: '오늘의 띠·별자리', fallbackTitle: '오늘의 운세',
+      head: ['.fate-card .fc-name'], lines: ['.fate-card .fc-line', '.fc-row .fc-el', '.fc-tags span', '.sec .prose p'], maxLines: 6
+    });
     $('#copyDaily').addEventListener('click', function () {
       copyText('[단비 오늘의 운세] ' + ds + ' (' + wk + ')\n' + title + '\n총운 ' + total + '/5 · 재물 ' + money + '/5 · 연애 ' + love + '/5 · 건강 ' + health + '/5 · 일·학업 ' + work + '/5\n행운 ' + color + ' · ' + num + ' · ' + dir + ' · ' + luckyTime + '\n' + oneLine + '\n무료로 보기 → https://ymi9595-tech.github.io/ymi9595/saju-tarot/#daily');
     });
@@ -1429,6 +1441,10 @@
 
     var out = $('#compatOut');
     out.innerHTML = html; out.hidden = false;
+    if (window.DanbiShare) window.DanbiShare.mount(out, {
+      tab: 'compat', eyebrow: '단비 궁합 리포트', tabName: '사주 궁합', fallbackTitle: '궁합 리포트',
+      head: ['.fate-card .fc-name'], lines: ['.fate-card .fc-line', '.stat .v', '.rp-block p'], maxLines: 7
+    });
     $('#copyCompat').addEventListener('click', function () {
       var lines = ['[단비 궁합] ' + n1 + ' × ' + n2 + ' · ' + res.score + '점', res.headline, ''];
       lines.push('— 세 가지 축 —');
@@ -1710,6 +1726,10 @@
       '<p class="note mt8">사진 분석은 조도와 각도에 따라 오차가 있습니다. 결과가 다르면 "직접 수정"으로 보완해 주세요.</p></div>' +
       '<div class="fc-foot"><span class="fc-brand">Danbi Lab · Physiognomy</span><button class="btn btn-ghost btn-sm" id="copyPhys" type="button">📋 종합 리포트 복사</button></div></div>';
     box.innerHTML = html;
+    if (window.DanbiShare) window.DanbiShare.mount(box, {
+      tab: 'physio', eyebrow: '단비 손금·관상 리포트', tabName: '손금·관상', fallbackTitle: '손금·관상 종합 리포트',
+      head: ['.sec-head h3'], lines: ['.prose li', '.prose p', '.kw span'], maxLines: 7
+    });
     $('#copyPhys').addEventListener('click', function () {
       var lines = ['[단비 손금·관상 종합] ' + todayStr(), ''];
       done.forEach(function (d2) {
@@ -1791,6 +1811,10 @@
         '<div class="rp-block"><b>연애·관계</b><p>' + r.love + '</p></div>' +
         '<div class="rp-block"><b>' + r.year + '년 · 올해의 개인 수 ' + r.personalYear + ' — ' + r.pyTitle + '</b><p>' + r.pyText + ' ' + r.pyMoney + '</p></div>' +
         '</div>';
+      if (window.DanbiShare) window.DanbiShare.mount($('#numOut'), {
+        tab: 'world', eyebrow: '단비 세계 점술', tabName: '수비학', fallbackTitle: '라이프 패스 리포트',
+        head: ['.fate-card h3'], lines: ['.fate-card .prose p', '.fate-card .kw span', '.rp-block p'], maxLines: 6
+      });
       $('#numOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
@@ -1835,6 +1859,10 @@
       var sum = '<div class="rune-sum"><b>3장 종합 메시지</b><p>' + W.runeSpreadSummary(runeState.entry) + '</p></div>';
       $('#runeOut').className = 'rune-result' + (runeState.entry.length === 3 ? ' three' : '');
       $('#runeOut').innerHTML = html + sum + '<p class="note">룬은 정답을 주지 않고, 지금 필요한 태도를 비춥니다. 마음에 남는 한 구절만 가져가세요.</p>';
+      if (window.DanbiShare) window.DanbiShare.mount($('#runeOut'), {
+        tab: 'world', eyebrow: '단비 세계 점술', tabName: '북유럽 룬', fallbackTitle: '룬 리딩',
+        head: ['.rune-card h4'], lines: ['.rune-card p', '.rune-card .kw span', '.rune-sum p'], maxLines: 6
+      });
     }
   }
 
@@ -1854,6 +1882,10 @@
       '<div class="rp-block act"><b>어울리는 행동·아이템</b><p>' + d.item + '</p></div>' +
       '</div>' +
       '<p class="note">오늘의 징조 · ' + a.sign + '</p>';
+    if (window.DanbiShare) window.DanbiShare.mount($('#auraOut'), {
+      tab: 'world', eyebrow: '단비 세계 점술', tabName: '오라 컬러', fallbackTitle: '오늘의 오라',
+      head: ['#auraName b'], lines: ['.rp-block p', '.rp-block b'], maxLines: 6
+    });
   }
 
   var crystalState = { q: null };
@@ -1896,6 +1928,10 @@
       '<div class="rp-block"><b>행운의 징조</b><p>' + omen + ' ' + det.sign + '</p></div>' +
       '<div class="rp-block act"><b>오늘의 행동 팁</b><p>' + det.action + ' (행운의 시간 ' + time + ')</p></div>' +
       '</div>';
+    if (window.DanbiShare) window.DanbiShare.mount($('#crystalOut'), {
+      tab: 'world', eyebrow: '단비 세계 점술', tabName: '수정구', fallbackTitle: '수정구의 답',
+      head: ['.rp-block b'], lines: ['.rp-block p'], maxLines: 5
+    });
   }
 
   var hexLines = [];
@@ -1956,6 +1992,10 @@
       '</div>' +
       '<p class="note">' + lines + '</p>' +
       '<p class="note">괘는 결말이 아니라 지금의 방향을 비추는 거울입니다. 오늘 태도 하나만 바꾸면 흐름은 충분히 좋아집니다.</p></div></section>';
+    if (window.DanbiShare) window.DanbiShare.mount($('#ichingOut'), {
+      tab: 'world', eyebrow: '단비 세계 점술', tabName: '주역 64괘', fallbackTitle: '주역 괘 풀이',
+      head: ['.sec-head h3'], lines: ['.sec .prose p', '.rp-block p'], maxLines: 6
+    });
   }
 
   /* ---------------- boot ---------------- */

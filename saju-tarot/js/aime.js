@@ -1553,6 +1553,10 @@
     var type = typeOf(an);
     lastAn = an; lastType = type;
     els.report.innerHTML = reportHtml(an, type, global.SajuLast || null);
+    if (global.DanbiShare) global.DanbiShare.mount(els.report, {
+      tab: 'aime', eyebrow: '단비 AI 성향 리포트', tabName: 'AI 성향', fallbackTitle: 'AI 성향 리포트', onlyShare: true,
+      head: ['.fc-name', '.aime-top-l h2'], lines: ['.aime-axes .ax-nm', '.aime-note', '.prose p'], maxLines: 6
+    });
     if (scroll && els.report.scrollIntoView) els.report.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
