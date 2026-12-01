@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>1-Minute Korean Fortune Card — draw one, save the picture · Danbi Playground</title>
+<meta name="description" content="Draw one Korean fortune card in a minute. A kind Korean line with its pronunciation, a plain-language reading in English, Korean, Japanese or Chinese, and a lucky thing for the day — then save the whole card as a 9:16 picture or share it. Free, no sign-up.">
+<link rel="canonical" href="https://ymi9595-tech.github.io/ymi9595/fortune-card/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Danbi Playground">
+<meta property="og:title" content="1-Minute Korean Fortune Card — Danbi Playground">
+<meta property="og:description" content="One draw, one kind Korean line, one card to keep. Read it in KR · EN · JP · CN and save it as a picture.">
+<meta property="og:url" content="https://ymi9595-tech.github.io/ymi9595/fortune-card/">
+<meta property="og:image" content="https://ymi9595-tech.github.io/ymi9595/playground/og-playground.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFF6F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFF1E6'/%3E%3Crect x='16' y='12' width='32' height='40' rx='6' fill='%23FFFFFF' stroke='%23E2A38A' stroke-width='3'/%3E%3Cpath d='M32 24c-4-3-8-1-8 3 0 3 4 6 8 9 4-3 8-6 8-9 0-4-4-6-8-3z' fill='%23FF9E7D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- 익명 방문 집계 (GA4) — 로그인 없이, 누가 왔는지는 알 수 없습니다 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2LRGRLEWFW"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2LRGRLEWFW');</script>
+<style>
+  :root{
+    --cream:#FFF8F2; --paper:#FFFDF9; --ink:#3B2F35; --ink2:#6C5C64; --ink3:#9A8A92;
+    --coral:#E4776B; --coral-d:#B4512C; --blush:#FFE7DA; --line:#F0DED2; --mint:#CFE7DD;
+    --r:22px; --sh:0 18px 40px -30px rgba(120,72,44,.55);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:"Plus Jakarta Sans","Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(1100px 520px at 12% -8%, #FFEFE3 0%, rgba(255,239,227,0) 60%),
+      radial-gradient(900px 480px at 92% 4%, #EAF3EE 0%, rgba(234,243,238,0) 55%),
+      var(--cream);
+    color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:96px;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 clamp(16px,4vw,28px)}
+  a{color:inherit}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:8px;top:8px;background:#fff;padding:8px 12px;border-radius:10px;z-index:50}
+
+  /* top bar */
+  .top{display:flex;align-items:center;gap:12px;padding:16px 0 10px;flex-wrap:wrap}
+  .back{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;font-size:13.5px;
+    color:var(--coral-d);background:#FFF1E9;border:1px solid #F6DCCB;border-radius:999px;padding:8px 14px}
+  .back:hover{background:#FFE5D6}
+  .spacer{flex:1 1 auto}
+  .langs{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+  .langs button{border:0;background:none;font:inherit;font-size:12.5px;font-weight:800;color:var(--ink3);
+    padding:6px 11px;border-radius:999px;cursor:pointer;letter-spacing:.02em}
+  .langs button[aria-pressed="true"]{background:var(--coral);color:#fff}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(20px,4vw,40px);align-items:center;padding:8px 0 6px}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--coral-d);margin:0 0 10px}
+  h1{font-family:"Gowun Batang",'Noto Serif KR',serif;font-size:clamp(30px,4.6vw,46px);line-height:1.18;margin:0 0 14px;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--coral-d)}
+  .lede{margin:0 0 18px;font-size:15.5px;color:var(--ink2);max-width:44ch}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .btn{border:0;font:inherit;font-weight:800;cursor:pointer;border-radius:999px;padding:14px 24px;font-size:15px;
+    display:inline-flex;align-items:center;gap:9px;transition:transform .15s ease, box-shadow .2s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-main{background:linear-gradient(180deg,#F08A7B,#E4776B);color:#fff;box-shadow:0 16px 28px -18px rgba(196,86,66,.9)}
+  .btn-main:hover{box-shadow:0 20px 34px -18px rgba(196,86,66,.95)}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn-ghost:hover{background:#FFF6EF}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .hint{margin:14px 0 0;font-size:12.5px;color:var(--ink3)}
+
+  /* card stage */
+  .stage{display:flex;justify-content:center}
+  .cardwrap{position:relative;width:min(420px,88vw);border-radius:26px;overflow:hidden;
+    box-shadow:0 30px 60px -34px rgba(120,72,44,.6);background:#fff}
+  #card{display:block;width:100%;height:auto;aspect-ratio:9/16}
+  .empty-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
+    padding:28px;font-family:"Gowun Batang",serif;font-size:18px;color:#B49A8C;background:#FFFBF6}
+  .empty-hint[hidden]{display:none}
+
+  /* actions under the card */
+  .card-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 0}
+  .card-actions .btn{padding:11px 16px;font-size:13.5px}
+
+  /* sections */
+  section.block{margin:clamp(28px,5vw,48px) 0 0}
+  .block h2{font-family:"Gowun Batang",serif;font-size:clamp(21px,2.6vw,26px);margin:0 0 8px}
+  .block p.sub{margin:0 0 16px;color:var(--ink2);font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .mini{text-align:left;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 15px;cursor:pointer;
+    font:inherit;color:inherit;box-shadow:var(--sh);transition:transform .15s ease,border-color .2s}
+  .mini:hover{transform:translateY(-2px);border-color:#EFC8B4}
+  .mini b{display:block;font-size:14px;letter-spacing:-.01em;margin-bottom:4px}
+  .mini small{display:block;font-size:12px;color:var(--ink3);line-height:1.5}
+  .mini .kw{display:inline-block;margin-bottom:7px;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--coral-d);
+    background:#FFF1E9;border-radius:999px;padding:3px 9px}
+
+  .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .how div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px 16px;box-shadow:var(--sh)}
+  .how b{display:block;font-size:13.5px;margin-bottom:4px}
+  .how span{font-size:13px;color:var(--ink2)}
+
+  footer{margin:44px 0 0;padding:22px 0 8px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--ink3)}
+
+  /* toast */
+  #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(12px);opacity:0;pointer-events:none;
+    background:#3B2F35;color:#fff;font-size:13px;font-weight:700;padding:11px 18px;border-radius:999px;
+    transition:opacity .2s, transform .2s;z-index:60}
+  #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;gap:20px}
+    .stage{order:-1}
+    h1{font-size:clamp(27px,7.4vw,34px)}
+  }
+  @media print{ .top,.cta,.card-actions,.block,footer,#toast{display:none} }
+</style>
+</head>
+<body>
+<a class="skip" href="#draw">Skip to the card</a>
+
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="../playground/">← Danbi Playground</a>
+    <span class="spacer"></span>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ko" aria-pressed="false">KR</button>
+      <button type="button" data-lang="ja" aria-pressed="false" lang="ja">JP</button>
+      <button type="button" data-lang="zh" aria-pressed="false" lang="zh-CN">CN</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="hero">
+      <div>
+        <p class="kicker" data-t="kicker">1-minute Korean fortune</p>
+        <h1 data-t-html="h1">Draw one card,<br><em>keep the picture.</em></h1>
+        <p class="lede" data-t="lede">One tap draws a Korean fortune line for today. You get the Korean words, how to say them, a plain reading in your language, and one small lucky thing — then the whole card saves as a 9:16 picture you can send to someone.</p>
+        <div class="cta">
+          <button class="btn btn-main" id="drawBtn" type="button"><span aria-hidden="true">🎴</span><span data-t="draw">Draw today's card</span></button>
+          <button class="btn btn-ghost" id="againBtn" type="button" hidden><span aria-hidden="true">↻</span><span data-t="again">Draw another</span></button>
+        </div>
+        <p class="hint" data-t="hint">Free, no sign-up. Nothing you do here is stored on a server — the card is drawn in your browser.</p>
+      </div>
+
+      <div class="stage" id="draw">
+        <div>
+          <div class="cardwrap">
+            <canvas id="card" width="1080" height="1920" role="img" aria-label="Korean fortune card"></canvas>
+            <div class="empty-hint" id="emptyHint" data-t="empty">Tap “Draw today’s card” and one Korean line will arrive here.</div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-ghost" id="saveBtn" type="button" disabled><span aria-hidden="true">⬇</span><span data-t="save">Save picture</span></button>
+            <button class="btn btn-ghost" id="shareBtn" type="button" disabled><span aria-hidden="true">↗</span><span data-t="share">Share</span></button>
+            <button class="btn btn-ghost" id="copyBtn" type="button" disabled><span aria-hidden="true">📋</span><span data-t="copy">Copy the line</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="block" aria-labelledby="howT">
+      <h2 id="howT" data-t="howT">How it works</h2>
+      <div class="how">
+        <div><b data-t="how1t">1. Draw</b><span data-t="how1">One press picks today’s card. Draw again as often as you like — it is not a prediction, it is a sentence to carry.</span></div>
+        <div><b data-t="how2t">2. Read</b><span data-t="how2">The Korean line, its romanisation, and a plain reading in the language you chose. Switch language and the card redraws with it.</span></div>
+        <div><b data-t="how3t">3. Keep it</b><span data-t="how3">Save the card as a picture, or share it straight to a chat. The card carries the date and where it came from.</span></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="allT">
+      <h2 id="allT" data-t="allT">The twelve cards</h2>
+      <p class="sub" data-t="allSub">Press any card to bring it up — then save or share it.</p>
+      <div class="grid" id="allCards"></div>
+    </section>
+
+    <section class="block">
+      <h2 data-t="aboutT">A note on Korean fortune</h2>
+      <p class="sub" data-t="about">In Korea a fortune is usually a small wish rather than a forecast: a full table, a quiet day, someone to call. These twelve lines were written in that spirit. They are for cheering you on, not for deciding anything — for money, health or anything legal, please ask a person.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p data-t="foot">DanbiLab · a free K-culture corner. Anonymous visit counts only, no accounts, no ads. <a href="../playground/">Back to the playground</a></p>
+  </footer>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="/ymi9595/playground/danbi-nav.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ─────────────────────────── 카드 12장 (KR · EN · JP · CN) ─────────────────────────── */
+  var CARDS = [
+    { id:'snow', ko:'눈이 와서 길이 조금 멀어져도 괜찮습니다', ro:'nun-i wa-seo gil-i jogeum meoreo-jyeo-do gwaenchan-seumnida',
+      en:'If snow makes the road a little longer, that is all right.', ja:'雪で道が少し遠くなっても、大丈夫です。', zh:'就算下雪让路远了一点，也没关系。',
+      tip:{en:'A day that does not hurry stays with you longer.', ko:'서두르지 않은 하루가 더 오래 남습니다.', ja:'急がない一日のほうが、長く残ります。', zh:'不赶的一天，会留下得更久。'},
+      lucky:{en:'one warm bungeoppang', ko:'따뜻한 붕어빵 하나', ja:'温かいパンパン一個', zh:'一个热乎的鲫鱼饼'},
+      kw:{ko:'눈', ro:'nun', en:'snow', ja:'雪', zh:'雪'} },
+
+    { id:'seollal', ko:'설날 아침에는 웃음이 먼저 옵니다', ro:'seollal achim-e-neun useum-i meonjeo omnida',
+      en:'On New Year’s morning, laughter arrives first.', ja:'旧正月の朝は、笑いが先に来ます。', zh:'春节的早晨，笑声先到。',
+      tip:{en:'Say hello before you say anything else today.', ko:'오늘은 다른 말보다 인사부터 건네 보세요.', ja:'今日は何より先に、あいさつを。', zh:'今天先打招呼，再说别的。'},
+      lucky:{en:'a bowl of rice-cake soup', ko:'떡국 한 그릇', ja:'トックク一杯', zh:'一碗年糕汤'},
+      kw:{ko:'설날', ro:'seollal', en:'lunar new year', ja:'旧正月', zh:'春节'} },
+
+    { id:'one', ko:'오늘은 한 사람에게만 다정해도 충분합니다', ro:'oneul-eun han saram-e-ge-man dajeong-hae-do chungbun-hamnida',
+      en:'Being kind to one person today is enough.', ja:'今日は一人に優しければ、それで十分です。', zh:'今天只对一个人温柔，也就够了。',
+      tip:{en:'Kindness that spreads thin warms nobody; pick one person.', ko:'넓게 흩뿌린 다정함보다 한 사람이 낫습니다.', ja:'広く薄くより、一人に深く。', zh:'比起广而浅，不如对一个人深一点。'},
+      lucky:{en:'a message you have been meaning to send', ko:'미뤄 둔 안부 문자 하나', ja:'先延ばしにしていた連絡', zh:'一条一直想发的问候'},
+      kw:{ko:'다정함', ro:'dajeongham', en:'tenderness', ja:'優しさ', zh:'温柔'} },
+
+    { id:'tree', ko:'겨울나무는 잎을 버리고도 서 있습니다', ro:'gyeoul-namu-neun ip-eul beorigo-do seo it-seumnida',
+      en:'A winter tree stands even after it lets the leaves go.', ja:'冬の木は葉を落としても、立っています。', zh:'冬天的树落了叶，也还站着。',
+      tip:{en:'Letting something go is not the same as losing it.', ko:'무언가를 놓는 일은 잃는 일과 다릅니다.', ja:'手放すことと、失うことは違います。', zh:'放手和失去，并不是一回事。'},
+      lucky:{en:'ten quiet minutes by a window', ko:'창가에서의 조용한 십 분', ja:'窓辺の静かな十分', zh:'窗边安静的十分钟'},
+      kw:{ko:'겨울나무', ro:'gyeoul-namu', en:'winter tree', ja:'冬の木', zh:'冬树'} },
+
+    { id:'soup', ko:'뜨거운 국물 한 그릇이 하루를 데웁니다', ro:'tteugeo-un guk-mul han geureut-i haru-reul dewimnida',
+      en:'One bowl of hot soup warms the whole day.', ja:'熱いスープ一杯が、一日を温めます。', zh:'一碗热汤，能把一天焐暖。',
+      tip:{en:'Eat sitting down today, even if it is only ten minutes.', ko:'오늘은 십 분이라도 앉아서 드세요.', ja:'今日は十分でも、座って食べてください。', zh:'今天哪怕十分钟，也坐下来吃。'},
+      lucky:{en:'a spoonful of clear broth', ko:'맑은 국물 한 숟가락', ja:'澄んだスープひと匙', zh:'一勺清汤'},
+      kw:{ko:'국물', ro:'gukmul', en:'broth', ja:'スープ', zh:'汤'} },
+
+    { id:'slow', ko:'천천히 걷는 사람이 눈길을 먼저 봅니다', ro:'cheoncheonhi geot-neun saram-i nun-gil-eul meonjeo bomnida',
+      en:'The one who walks slowly is the first to see the snowy road.', ja:'ゆっくり歩く人が、雪道を先に見ます。', zh:'慢慢走的人，先看见雪路。',
+      tip:{en:'Go out without a destination for twenty minutes.', ko:'목적 없이 이십 분만 걸어 보세요.', ja:'行き先を決めずに二十分だけ歩いてみて。', zh:'不带目的地走二十分钟。'},
+      lucky:{en:'a path nobody has stepped on yet', ko:'아직 아무도 밟지 않은 길', ja:'まだ誰も踏んでいない道', zh:'一条还没有人踩过的路'},
+      kw:{ko:'천천히', ro:'cheoncheonhi', en:'slowly', ja:'ゆっくり', zh:'慢慢地'} },
+
+    { id:'hello', ko:'미뤄 둔 인사 하나가 오늘의 운입니다', ro:'mirwo dun insa hana-ga oneul-ui un-imnida',
+      en:'One postponed hello is today’s luck.', ja:'先延ばしにしたあいさつ一つが、今日の運です。', zh:'一句拖了很久的问候，就是今天的好运。',
+      tip:{en:'Send it before you think of a better wording.', ko:'더 좋은 말을 고민하기 전에 먼저 보내세요.', ja:'もっといい言葉を考える前に、送ってしまいましょう。', zh:'别等想出更好的说法，先发出去。'},
+      lucky:{en:'a phone call that lasts three minutes', ko:'삼 분짜리 통화 한 통', ja:'三分の電話一本', zh:'一通三分钟的电话'},
+      kw:{ko:'인사', ro:'insa', en:'a greeting', ja:'あいさつ', zh:'问候'} },
+
+    { id:'evening', ko:'조용한 저녁은 외로움이 아니라 쉼입니다', ro:'joyong-han jeonyeok-eun oeroum-i anira swim-imnida',
+      en:'A quiet evening is rest, not loneliness.', ja:'静かな夜は、寂しさではなく休みです。', zh:'安静的夜晚不是孤单，是休息。',
+      tip:{en:'Leave one thing unfinished tonight and go to bed.', ko:'오늘은 하나를 남겨 두고 자도 됩니다.', ja:'今夜は一つ残したまま眠っても大丈夫。', zh:'今晚留一件事没做完，也可以睡。'},
+      lucky:{en:'a lamp left on in the kitchen', ko:'부엌에 켜 둔 작은 불', ja:'台所につけた小さな明かり', zh:'厨房里留着的一盏小灯'},
+      kw:{ko:'쉼', ro:'swim', en:'rest', ja:'休み', zh:'休息'} },
+
+    { id:'promise', ko:'새해에는 작은 약속 하나면 충분합니다', ro:'saehae-e-neun jageun yaksok hana-myeon chungbun-hamnida',
+      en:'For the new year, one small promise is enough.', ja:'新年は、小さな約束一つで十分です。', zh:'新的一年，一个小小的约定就够了。',
+      tip:{en:'Make it small enough to keep on a bad day.', ko:'힘든 날에도 지킬 수 있을 만큼 작게 잡으세요.', ja:'つらい日にも守れるくらい小さく。', zh:'小到难过的那天也能做到。'},
+      lucky:{en:'a note stuck to the fridge', ko:'냉장고에 붙인 쪽지', ja:'冷蔵庫に貼ったメモ', zh:'贴在冰箱上的便条'},
+      kw:{ko:'약속', ro:'yaksok', en:'a promise', ja:'約束', zh:'约定'} },
+
+    { id:'hands', ko:'손이 시리면 주머니에, 마음이 시리면 누군가를 부르세요', ro:'son-i shiri-myeon jumeoni-e, ma-eum-i shiri-myeon nugun-ga-reul bureuseyo',
+      en:'Cold hands go in your pockets; a cold heart calls someone.', ja:'手が冷たければポケットへ、心が冷たければ誰かを呼んで。', zh:'手冷了放进兜里，心冷了就叫个人。',
+      tip:{en:'Calling someone is not a bother. It is the whole point.', ko:'누군가를 부르는 일은 폐가 아니라 원래 그런 것입니다.', ja:'誰かを呼ぶのは迷惑ではなく、本来そういうものです。', zh:'叫上一个人不是麻烦，本来就是这样的。'},
+      lucky:{en:'gloves you forgot you had', ko:'있던 줄 몰랐던 장갑', ja:'しまって忘れていた手袋', zh:'忘了自己有的手套'},
+      kw:{ko:'주머니', ro:'jumeoni', en:'pocket', ja:'ポケット', zh:'口袋'} },
+
+    { id:'rice', ko:'복은 큰일이 아니라 밥 한 끼 나눠 먹는 데 있습니다', ro:'bok-eun keun-il-i anira bap han kki nanwo meok-neun de it-seumnida',
+      en:'Luck is not a grand event; it is one meal shared.', ja:'福は大きな出来事ではなく、ごはんを分けて食べることにあります。', zh:'福不是大事，而是一起分一顿饭。',
+      tip:{en:'Ask one person to eat with you this week.', ko:'이번 주에 한 사람에게 같이 먹자고 해 보세요.', ja:'今週、一人を食事に誘ってみてください。', zh:'这周约一个人一起吃饭。'},
+      lucky:{en:'an extra bowl on the table', ko:'상에 하나 더 놓인 그릇', ja:'食卓にもう一つの器', zh:'桌上多出来的一只碗'},
+      kw:{ko:'복', ro:'bok', en:'fortune', ja:'福', zh:'福'} },
+
+    { id:'door', ko:'오늘 문을 닫아도 내일 다시 열면 됩니다', ro:'oneul mun-eul dada-do naeil dasi yeol-myeon doemnida',
+      en:'Closing the door today is fine; open it again tomorrow.', ja:'今日閉めても、明日また開ければ大丈夫。', zh:'今天关门也没关系，明天再开就好。',
+      tip:{en:'Rest is part of the work, not a break from it.', ko:'쉬는 것도 일의 한 부분입니다.', ja:'休むことも仕事のうちです。', zh:'休息也是工作的一部分。'},
+      lucky:{en:'a slow morning with no alarm', ko:'알람 없는 느린 아침', ja:'目覚ましのない朝', zh:'没有闹钟的早晨'},
+      kw:{ko:'문', ro:'mun', en:'door', ja:'扉', zh:'门'} }
+  ];
+
+  var STR = {
+    en:{ kicker:'1-minute Korean fortune', h1:'Draw one card,<br><em>keep the picture.</em>',
+      lede:'One tap draws a Korean fortune line for today. You get the Korean words, how to say them, a plain reading in your language, and one small lucky thing — then the whole card saves as a 9:16 picture you can send to someone.',
+      draw:'Draw today’s card', again:'Draw another', hint:'Free, no sign-up. Nothing you do here is stored on a server — the card is drawn in your browser.',
+      empty:'Tap “Draw today’s card” and one Korean line will arrive here.',
+      save:'Save picture', share:'Share', copy:'Copy the line',
+      howT:'How it works', how1t:'1. Draw', how1:'One press picks today’s card. Draw again as often as you like — it is not a prediction, it is a sentence to carry.',
+      how2t:'2. Read', how2:'The Korean line, its romanisation, and a plain reading in the language you chose. Switch language and the card redraws with it.',
+      how3t:'3. Keep it', how3:'Save the card as a picture, or share it straight to a chat. The card carries the date and where it came from.',
+      allT:'The twelve cards', allSub:'Press any card to bring it up — then save or share it.',
+      aboutT:'A note on Korean fortune', about:'In Korea a fortune is usually a small wish rather than a forecast: a full table, a quiet day, someone to call. These twelve lines were written in that spirit. They are for cheering you on, not for deciding anything — for money, health or anything legal, please ask a person.',
+      foot:'DanbiLab · a free K-culture corner. Anonymous visit counts only, no accounts, no ads.',
+      labelTop:'today’s fortune', labelLine:'오늘의 문장', saved:'Picture saved', copied:'Line copied', copyFail:'Could not copy — press and hold the text instead.',
+      shared:'Shared', shareFail:'Sharing is not available here — the picture was saved instead.', shareText:'A Korean fortune card from Danbi Playground',
+      cardFoot:'1-minute Korean fortune · Danbi Playground', wordLabel:'today’s word', luckyLabel:'lucky today', dateLabel:'' },
+    ko:{ kicker:'1분 한국 운세', h1:'한 장 뽑고,<br><em>그림으로 간직하세요.</em>',
+      lede:'한 번 누르면 오늘의 한국어 운세 문장이 나옵니다. 한국어 문장과 발음, 내 언어로 된 해석, 그리고 작은 행운 하나까지 — 카드 전체를 9:16 그림으로 저장해 누군가에게 보낼 수 있습니다.',
+      draw:'오늘의 카드 뽑기', again:'다른 카드 뽑기', hint:'무료, 가입 없음. 어디에도 저장되지 않고 이 브라우저 안에서만 그려집니다.',
+      empty:'‘오늘의 카드 뽑기’를 누르면 한국어 문장 한 줄이 여기 도착합니다.',
+      save:'그림으로 저장', share:'공유하기', copy:'문장 복사',
+      howT:'이렇게 씁니다', how1t:'1. 뽑기', how1:'한 번 누르면 오늘의 카드가 정해집니다. 마음에 들 때까지 다시 뽑아도 됩니다. 점이 아니라 오늘 지닐 문장입니다.',
+      how2t:'2. 읽기', how2:'한국어 문장과 발음, 고른 언어로 된 해석이 함께 나옵니다. 언어를 바꾸면 카드도 그 언어로 다시 그려집니다.',
+      how3t:'3. 간직하기', how3:'그림으로 저장하거나 바로 공유하세요. 카드에는 날짜와 출처가 함께 찍힙니다.',
+      allT:'카드 열두 장', allSub:'카드를 누르면 바로 꺼내 볼 수 있습니다. 저장하거나 공유해 보세요.',
+      aboutT:'한국 운세에 대하여', about:'한국에서 운세는 예측이라기보다 작은 소망입니다. 밥상이 가득한 것, 조용한 하루, 부를 사람이 있는 것. 이 열두 문장도 그 마음으로 썼습니다. 힘을 내라고 건네는 말이지, 무언가를 정하는 데 쓰는 말은 아닙니다. 돈·건강·법적인 일은 꼭 사람에게 물어보세요.',
+      foot:'단비랩 · 무료 K-문화 코너. 익명 방문 집계만 하고, 계정도 광고도 없습니다.',
+      labelTop:'오늘의 운세', labelLine:'오늘의 문장', saved:'그림으로 저장했어요', copied:'문장을 복사했어요', copyFail:'복사하지 못했어요. 문장을 길게 눌러 복사해 주세요.',
+      shared:'공유했어요', shareFail:'여기서는 공유가 안 되어 그림으로 저장했어요.', shareText:'단비 놀이터에서 뽑은 한국 운세 카드',
+      cardFoot:'1분 한국 운세 · 단비 놀이터', wordLabel:'오늘의 단어', luckyLabel:'오늘의 행운', dateLabel:'' },
+    ja:{ kicker:'1分韓国おみくじ', h1:'一枚引いて、<br><em>絵として残す。</em>',
+      lede:'一回押すと、今日の韓国語のおみくじが一枚出ます。韓国語の文と読み方、選んだ言語での解説、小さな幸運まで。カード全体を9:16の画像で保存して、誰かに送れます。',
+      draw:'今日のカードを引く', again:'もう一枚引く', hint:'無料・登録なし。どこにも保存されず、このブラウザの中で描かれます。',
+      empty:'「今日のカードを引く」を押すと、韓国語の一文がここに届きます。',
+      save:'画像で保存', share:'共有', copy:'文をコピー',
+      howT:'使い方', how1t:'1. 引く', how1:'一度押すと今日のカードが決まります。気が済むまで引き直して大丈夫。予言ではなく、今日持ち歩く一文です。',
+      how2t:'2. 読む', how2:'韓国語の文と読み方、選んだ言語の解説が出ます。言語を変えるとカードも描き直されます。',
+      how3t:'3. 残す', how3:'画像で保存するか、そのまま共有してください。カードには日付と出どころが入ります。',
+      allT:'カード十二枚', allSub:'カードを押すとその場で出せます。保存も共有もどうぞ。',
+      aboutT:'韓国のおみくじについて', about:'韓国でおみくじは予測というより小さな願いです。食卓がいっぱいであること、静かな一日、呼べる人がいること。この十二の文もその気持ちで書きました。背中を押す言葉であって、何かを決めるためのものではありません。お金・健康・法律のことは、必ず人に相談してください。',
+      foot:'DanbiLab · 無料のK-カルチャーコーナー。匿名の訪問数のみ、アカウントも広告もありません。',
+      labelTop:'今日のおみくじ', labelLine:'今日の一文', saved:'画像で保存しました', copied:'文をコピーしました', copyFail:'コピーできませんでした。文を長押ししてコピーしてください。',
+      shared:'共有しました', shareFail:'ここでは共有できないため、画像で保存しました。', shareText:'Danbi Playground で引いた韓国のおみくじ',
+      cardFoot:'1分韓国おみくじ · Danbi Playground', wordLabel:'今日の単語', luckyLabel:'今日の幸運', dateLabel:'' },
+    zh:{ kicker:'一分钟韩国运势', h1:'抽一张，<br><em>把画留下来。</em>',
+      lede:'按一下就抽到今天的韩语运势句。有韩语原文、读音、你选择的语言写成的解释，还有一个当天的小幸运——整张卡片可以存成 9:16 的图片，发给别人。',
+      draw:'抽今天的卡', again:'再抽一张', hint:'免费、无需注册。不会存到任何服务器，卡片就在你的浏览器里画出来。',
+      empty:'按「抽今天的卡」，一句韩语就会来到这里。',
+      save:'存成图片', share:'分享', copy:'复制这句话',
+      howT:'怎么用', how1t:'1. 抽', how1:'按一次就定下今天的卡。想换就再抽。它不是预言，是今天带走的一句话。',
+      how2t:'2. 读', how2:'韩语原文、读音，加上你所选语言的解释。换语言，卡片就重新画一遍。',
+      how3t:'3. 留下', how3:'存成图片，或直接分享。卡片上带着日期和出处。',
+      allT:'十二张卡片', allSub:'按任意一张就能取出来，然后存下或分享。',
+      aboutT:'关于韩国运势', about:'在韩国，运势更像一个小小的心愿，而不是预测：桌上饭菜够、一天安静、有个人可以打电话。这十二句话也是这样写的。它是给你打气的话，不是用来做决定的。钱、健康、法律的事，请一定问人。',
+      foot:'DanbiLab · 免费的 K-文化角落。只做匿名访问统计，没有账号也没有广告。',
+      labelTop:'今天的运势', labelLine:'今天的句子', saved:'已存成图片', copied:'已复制', copyFail:'没能复制，请长按文字复制。',
+      shared:'已分享', shareFail:'这里不能分享，已改为存成图片。', shareText:'在 Danbi Playground 抽到的韩国运势卡',
+      cardFoot:'一分钟韩国运势 · Danbi Playground', wordLabel:'今天的词', luckyLabel:'今天的幸运', dateLabel:'' }
+  };
+
+  var state = { lang:'en', card:null };
+  var STORE = 'danbi-fortune-card';
+
+  function t(k){ return (STR[state.lang] && STR[state.lang][k]) || STR.en[k] || ''; }
+  function pick(o){ return (o && (o[state.lang] || o.en || o.ko)) || ''; }
+  function $(s){ return document.querySelector(s); }
+
+  /* ─────────────────────────── 언어 ─────────────────────────── */
+  function readLang(){
+    try { var v = localStorage.getItem('danbi-lang'); if (STR[v]) return v; } catch(e){}
+    var n = (navigator.language || 'en').toLowerCase();
+    if (n.indexOf('ko') === 0) return 'ko';
+    if (n.indexOf('ja') === 0) return 'ja';
+    if (n.indexOf('zh') === 0) return 'zh';
+    return 'en';
+  }
+  function setLang(l, keep){
+    state.lang = STR[l] ? l : 'en';
+    document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : state.lang;
+    try { localStorage.setItem('danbi-lang', state.lang); } catch(e){}
+    document.querySelectorAll('[data-lang]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === state.lang));
+    });
+    document.querySelectorAll('[data-t]').forEach(function(el){
+      var k = el.getAttribute('data-t'); if (STR[state.lang][k] != null) el.textContent = t(k);
+    });
+    document.querySelectorAll('[data-t-html]').forEach(function(el){
+      el.innerHTML = t(el.getAttribute('data-t-html'));
+    });
+    document.querySelector('#emptyHint').hidden = !!state.card;
+    buildAllList();
+    if (state.card) drawCard(state.card);
+  }
+
+  /* ─────────────────────────── 카드 그리기 ─────────────────────────── */
+  var cv = document.getElementById('card');
+  var ctx = cv.getContext('2d');
+  var W = 1080, H = 1920;
+  var PALETTES = [
+    ['#FFF7F0','#FFE6D8','#B4512C'],
+    ['#F3F7F2','#DCEBE1','#2F6E58'],
+    ['#FBF5FF','#EBDFF7','#6A4B8A'],
+    ['#FFF9EC','#F7E6C2','#8A6A2F'],
+    ['#F2F7FB','#D9E7F2','#3F6B8C']
+  ];
+  function rnd(seed){ var x = Math.sin(seed * 12.9898) * 43758.5453; return x - Math.floor(x); }
+
+  function wrap(text, maxWidth, font){
+    ctx.font = font;
+    var words = String(text).split(' '), lines = [], line = '';
+    for (var i = 0; i < words.length; i++){
+      var test = line ? line + ' ' + words[i] : words[i];
+      if (ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = words[i]; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+  /* 한국어처럼 띄어쓰기 단위가 넓은 문장은 글자 단위로도 나눌 수 있게 */
+  function wrapAny(text, maxWidth, font, maxLines){
+    ctx.font = font;
+    var chars = String(text).split(''), lines = [], line = '';
+    for (var i = 0; i < chars.length; i++){
+      var test = line + chars[i];
+      if (ctx.measureText(test).width > maxWidth && line){ lines.push(line); line = chars[i]; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    if (maxLines && lines.length > maxLines){
+      lines = lines.slice(0, maxLines);
+      lines[maxLines - 1] = lines[maxLines - 1].replace(/.$/, '…');
+    }
+    return lines;
+  }
+
+  function drawCard(card){
+    var pal = PALETTES[Math.abs(card.id.length + card.ko.length) % PALETTES.length];
+    var bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, pal[0]); bg.addColorStop(1, pal[1]);
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+    /* paper grain */
+    for (var i = 0; i < 900; i++){
+      var x = rnd(i + 1) * W, y = rnd(i + 99) * H;
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.05 + rnd(i + 7) * 0.12).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(x, y, 1 + rnd(i + 3) * 2.4, 0, Math.PI * 2); ctx.fill();
+    }
+
+    /* frame */
+    ctx.strokeStyle = 'rgba(180,81,44,.28)'; ctx.lineWidth = 3;
+    roundRect(64, 64, W - 128, H - 128, 42); ctx.stroke();
+    ctx.strokeStyle = 'rgba(180,81,44,.14)'; ctx.lineWidth = 2;
+    roundRect(84, 84, W - 168, H - 168, 32); ctx.stroke();
+
+    /* top label */
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(120,72,44,.7)';
+    ctx.font = '700 26px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(spaced(t('labelTop').toUpperCase()), W / 2, 178);
+
+    /* date */
+    var d = new Date();
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var ds = state.lang === 'ko' ? (d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate())
+           : state.lang === 'ja' ? (d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日')
+           : state.lang === 'zh' ? (d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日')
+           : (months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear());
+    ctx.fillStyle = 'rgba(120,72,44,.45)';
+    ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(ds, W / 2, 224);
+
+    /* decorative divider */
+    ctx.strokeStyle = 'rgba(180,81,44,.3)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(W / 2 - 70, 268); ctx.lineTo(W / 2 + 70, 268); ctx.stroke();
+    ctx.fillStyle = 'rgba(180,81,44,.55)';
+    ctx.beginPath(); ctx.arc(W / 2, 268, 6, 0, Math.PI * 2); ctx.fill();
+
+    /* the Korean line */
+    var kfont = '700 70px "Gowun Batang", "Noto Serif KR", serif';
+    var klines = wrapAny(card.ko, W - 250, kfont, 3);
+    ctx.fillStyle = '#3B2F35';
+    ctx.font = kfont;
+    var y = 402;
+    klines.forEach(function (ln){ ctx.fillText(ln, W / 2, y); y += 94; });
+
+    /* romanisation */
+    var rfont = 'italic 500 28px "Plus Jakarta Sans", sans-serif';
+    var rlines = wrap(card.ro, W - 300, rfont).slice(0, 2);
+    ctx.fillStyle = 'rgba(90,70,64,.62)';
+    ctx.font = rfont;
+    y += 6;
+    rlines.forEach(function (ln){ ctx.fillText(ln, W / 2, y); y += 40; });
+
+    /* divider */
+    y += 34;
+    ctx.strokeStyle = 'rgba(180,81,44,.22)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(220, y); ctx.lineTo(W - 220, y); ctx.stroke();
+    y += 72;
+
+    /* reading in the chosen language */
+    var line = (state.lang === 'ko' ? card.ko : card[state.lang] || card.en);
+    var lfont = '500 40px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+    var ll = wrapAny(line, W - 230, lfont, 3);
+    ctx.fillStyle = '#4A3C42'; ctx.font = lfont;
+    ll.forEach(function (l){ ctx.fillText(l, W / 2, y); y += 54; });
+
+    /* interpretation */
+    var tfont = '400 32px "Plus Jakarta Sans", "Noto Sans JP", sans-serif';
+    var tl = wrapAny(pick(card.tip), W - 280, tfont, 4);
+    y = Math.min(y + 34, 1240);
+    ctx.fillStyle = 'rgba(80,64,70,.82)'; ctx.font = tfont;
+    tl.forEach(function (l){ ctx.fillText(l, W / 2, y); y += 44; });
+
+    /* word pill */
+    pill(pick(card.kw), W / 2, 1372, '#FFFFFF', 'rgba(120,72,44,.5)');
+
+    /* lucky */
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(90,70,64,.55)';
+    ctx.font = '600 23px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(spaced(t('luckyLabel').toUpperCase()), W / 2, 1476);
+    ctx.fillStyle = '#3B2F35';
+    var lkfont = '600 32px "Gowun Batang", "Plus Jakarta Sans", serif';
+    var lk = wrapAny(pick(card.lucky), W - 320, lkfont, 2);
+    ctx.font = lkfont;
+    var ly = 1528;
+    lk.forEach(function (l){ ctx.fillText(l, W / 2, ly); ly += 42; });
+
+    /* seal */
+    ctx.save();
+    ctx.translate(W / 2, H - 250);
+    ctx.fillStyle = 'rgba(180,81,44,.9)';
+    ctx.beginPath(); ctx.arc(0, 0, 46, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#FFF6EC';
+    ctx.font = '700 34px "Gowun Batang", "Noto Serif KR", serif';
+    ctx.fillText('福', 0, 13);
+    ctx.restore();
+
+    /* footer line */
+    ctx.fillStyle = 'rgba(120,72,44,.6)';
+    ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(t('cardFoot'), W / 2, H - 150);
+    ctx.fillStyle = 'rgba(120,72,44,.4)';
+    ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('ymi9595-tech.github.io/ymi9595/playground/', W / 2, H - 108);
+  }
+
+  function spaced(s){ return String(s).split('').join(' '); }
+  function roundRect(x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function pill(text, cx, cy, fill, stroke){
+    ctx.font = '700 32px "Gowun Batang", "Plus Jakarta Sans", serif';
+    var w = ctx.measureText(text).width + 76, h = 74;
+    ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = 2;
+    roundRect(cx - w / 2, cy - h / 2, w, h, h / 2);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#7A4A34'; ctx.textAlign = 'center';
+    ctx.fillText(text, cx, cy + 12);
+  }
+
+  /* ─────────────────────────── 동작 ─────────────────────────── */
+  function todayKey(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function saveState(){
+    try { localStorage.setItem(STORE, JSON.stringify({ date: todayKey(), id: state.card ? state.card.id : null })); } catch(e){}
+  }
+  function restoreState(){
+    try {
+      var s = JSON.parse(localStorage.getItem(STORE) || 'null');
+      if (!s || s.date !== todayKey()) return null;
+      return CARDS.filter(function (c){ return c.id === s.id; })[0] || null;
+    } catch(e){ return null; }
+  }
+
+  function reveal(card, scroll){
+    state.card = card;
+    document.getElementById('emptyHint').hidden = true;
+    ['saveBtn','shareBtn','copyBtn'].forEach(function (id){ document.getElementById(id).disabled = false; });
+    document.getElementById('drawBtn').hidden = true;
+    document.getElementById('againBtn').hidden = false;
+    drawCard(card);
+    saveState();
+    if (scroll && window.innerWidth < 820) document.getElementById('draw').scrollIntoView({ behavior:'smooth', block:'center' });
+    try { if (window.gtag) gtag('event', 'fortune_draw', { lang: state.lang, card: card.id }); } catch(e){}
+  }
+  function drawRandom(){
+    var pool = CARDS.filter(function (c){ return !state.card || c.id !== state.card.id; });
+    reveal(pool[Math.floor(Math.random() * pool.length)], true);
+  }
+
+  function toast(msg){
+    var el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ el.classList.remove('on'); }, 2200);
+  }
+
+  function cardBlob(){
+    return new Promise(function (res){ cv.toBlob(function (b){ res(b); }, 'image/png'); });
+  }
+  function fileName(){
+    return 'danbi-fortune-' + (state.card ? state.card.id : 'card') + '-' + todayKey() + '.png';
+  }
+  function savePicture(){
+    cardBlob().then(function (b){
+      if (!b){ toast(t('copyFail')); return; }
+      var url = URL.createObjectURL(b);
+      var a = document.createElement('a');
+      a.href = url; a.download = fileName();
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      toast(t('saved'));
+    });
+  }
+  function shareCard(){
+    var text = state.card.ko + '\n' + pick(state.card[state.lang] || state.card.en);
+    cardBlob().then(function (b){
+      var file = null;
+      try { file = new File([b], fileName(), { type:'image/png' }); } catch(e){}
+      if (file && navigator.canShare && navigator.canShare({ files:[file] })){
+        navigator.share({ files:[file], title:'Danbi Playground', text:text }).then(function(){
+          toast(t('shared'));
+        }).catch(function(){});
+      } else if (navigator.share){
+        navigator.share({ title:'Danbi Playground', text: text, url: location.href }).then(function(){
+          toast(t('shared'));
+        }).catch(function(){});
+      } else {
+        savePicture();
+        toast(t('shareFail'));
+      }
+    });
+  }
+  function copyLine(){
+    if (!state.card) return;
+    var text = state.card.ko + '\n' + state.card.ro + '\n' + pick(state.card[state.lang] || state.card.en);
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(t('copied')); }, function(){ toast(t('copyFail')); });
+    } else {
+      toast(t('copyFail'));
+    }
+  }
+
+  function buildAllList(){
+    var box = document.getElementById('allCards');
+    box.innerHTML = '';
+    CARDS.forEach(function (c){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'mini';
+      var kw = document.createElement('span'); kw.className = 'kw'; kw.textContent = c.kw.ko + ' · ' + pick(c.kw);
+      var ttl = document.createElement('b'); ttl.textContent = c.ko;
+      var sm = document.createElement('small'); sm.textContent = pick(c.en);
+      b.appendChild(kw); b.appendChild(ttl); b.appendChild(sm);
+      b.addEventListener('click', function(){ reveal(c, true); });
+      box.appendChild(b);
+    });
+  }
+
+  function boot(){
+    state.lang = readLang();
+    document.querySelectorAll('[data-lang]').forEach(function (b){
+      b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
+    });
+    document.getElementById('drawBtn').addEventListener('click', drawRandom);
+    document.getElementById('againBtn').addEventListener('click', drawRandom);
+    document.getElementById('saveBtn').addEventListener('click', savePicture);
+    document.getElementById('shareBtn').addEventListener('click', shareCard);
+    document.getElementById('copyBtn').addEventListener('click', copyLine);
+
+    var start = function(){
+      setLang(state.lang);
+      var kept = restoreState();
+      if (kept) reveal(kept, false);
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+    else setTimeout(start, 300);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
