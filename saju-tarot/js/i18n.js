@@ -14,7 +14,7 @@
   var HTML_LANG = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN' };
   var NAME = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' };
   var PACK = { en: './js/i18n/en.js', ja: './js/i18n/ja.js', zh: './js/i18n/zh.js' };
-  var VER = '20261201I18N20';
+  var VER = '20261201I18N21';
   var HANGUL = /[\uac00-\ud7a3\u3131-\u318e]/;
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
 

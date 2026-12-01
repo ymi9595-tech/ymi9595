@@ -193,6 +193,7 @@
     var y = 268;
     x.fillStyle = '#F5EEDC'; x.font = '600 56px ' + SERIF;
     var title = clip(pack.title || T(cfg.fallbackTitle || '단비 사주·타로 결과'), 48);
+    if (title) title = title.charAt(0).toUpperCase() + title.slice(1);
     wrap(x, title, 860).slice(0, 2).forEach(function (ln) {
       x.fillText(ln, W / 2, y); y += 74;
     });
@@ -221,7 +222,7 @@
     x.fillStyle = 'rgba(207,201,188,.7)'; x.font = '300 21px ' + SANS;
     x.fillText(todayLabel() + ' · ' + 'danbilab', W / 2, 1160);
     x.fillStyle = '#D4AF37'; x.font = '500 24px ' + LAT;
-    x.fillText('단비 사주·타로  ·  DanbiLab', W / 2, 1200);
+    x.fillText(T('단비 사주·타로') + '  ·  DanbiLab', W / 2, 1200);
     x.fillStyle = 'rgba(156,153,172,.86)'; x.font = '300 18px ' + SANS;
     var dy = 1246;
     wrap(x, T('재미와 참고로 보는 무료 운세입니다. 입력한 정보는 서버로 전송되지 않습니다.'), 820).forEach(function (ln) {
