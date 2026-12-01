@@ -102,7 +102,7 @@ def hours():
         r = ranges[i] if i < len(ranges) else ''
         out['en']['%s시 %s시 · %s' % (hanja, ko, r)] = '%s hour (%s) · %s' % (rom, ko, r)
         out['ja']['%s시 %s시 · %s' % (hanja, ko, r)] = '%sの刻 · %s' % (hanja, r)
-        out['zh']['%s시 %s시 · %s' % (hanja, ko, r)] = '%s时（%s）· %s' % (hanja, ko, r)
+        out['zh']['%s시 %s시 · %s' % (hanja, ko, r)] = '%s时（%s）· %s' % (hanja, rom, r)
         out['en']['%s시' % ko] = '%s hour' % rom
         out['ja']['%s시' % ko] = '%sの刻' % hanja
         out['zh']['%s시' % ko] = '%s时' % hanja
