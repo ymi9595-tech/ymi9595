@@ -2125,7 +2125,7 @@ const THEMES = [
 },
 /* ------------------------------------------------- 23 지방 공항 입국 · 1박 2일 */
 {
-  id: 'airport', emoji: '✈️', tint: '#A8C9E8', cover: 'seoul-p3',
+  id: 'airport', emoji: '✈️', tint: '#A8C9E8', cover: 'seoul-p3', overnight: true,
   name: { ko: '지방 공항으로 입국', ja: '地方空港から入国', zh: '从地方机场入境', en: 'Arriving at a regional airport' },
   sub: { ko: '청주 · 김해 · 양양에서 서울과 경기로, 1박 2일', ja: '清州・金海・襄陽からソウルと京畿へ、1泊2日', zh: '从清州、金海、襄阳到首尔与京畿，两天一夜', en: 'Cheongju, Gimhae or Yangyang into Seoul and Gyeonggi — one night, two days' },
   tag: { ko: '공항에서 바로 서울로, 다음 날은 경기까지', ja: '空港からすぐソウルへ、翌日は京畿まで', zh: '从机场直奔首尔，第二天走到京畿', en: 'Straight from the gate to Seoul, then Gyeonggi the next day' },

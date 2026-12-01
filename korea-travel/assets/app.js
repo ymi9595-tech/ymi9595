@@ -337,7 +337,7 @@
     const t = T();
     const P = (typeof PRACTICAL !== 'undefined' && PRACTICAL[key]) || null;
     const stops = course ? course.steps.length : 0;
-    const moveLine = data.transport[state.lang] + ' · ' + data.duration[state.lang] + (stops ? ' · ' + t.pracStops(stops) : '');
+    const moveLine = data.transport[state.lang] + ' · ' + data.duration[state.lang] + (stops ? ' · ' + ((data.overnight ? t.pracStopsNight : t.pracStops)(stops)) : '');
     const row = (em, label, body) => body
       ? `<div class="prac-row"><span class="prac-ico" aria-hidden="true">${em}</span><span class="prac-k">${esc(label)}</span><p class="prac-v">${esc(body)}</p></div>`
       : '';
