@@ -569,8 +569,8 @@
     var totalScore = Math.round(Math.min(100, zodiacScore + elScore + dzScore + fillScore + 4));
 
     var good = [], care = [];
-    good.push(zodiac.desc);
-    good.push(el.desc);
+    if (zodiac.score >= 0.7) good.push(zodiac.desc); else care.push(zodiac.desc);
+    if (el.score >= 0.7) good.push(el.desc); else care.push(el.desc);
     if (dayZhiRel.type === 'samhap' || dayZhiRel.type === 'yukhap') good.push('태어난 날의 지지가 ' + dayZhiRel.label + '으로 맞아, 가까이 지낼수록 편안합니다.');
     fillNotes.forEach(function (n) { good.push(n); });
     if (zodiac.type === 'chung' || zodiac.type === 'wonjin' || zodiac.type === 'hyung') care.push(zodiac.desc);
@@ -634,7 +634,7 @@
       { key: 'talk', label: '대화·소통 호흡', icon: '💬', score: talkScore,
         lines: ['일간 오행 ' + el.label + ' — ' + el.desc, '월지 관계 ' + socialRel.label + ' — ' + socialRel.desc, TALK_TIP[bandOf(talkScore)]] },
       { key: 'money', label: '금전·재물 합', icon: '💰', score: moneyScore,
-        lines: ['일간의 재성 흐름이 ' + (geukAB || geukBA ? '서로의 돈을 키우는 방향으로 놓여 있습니다.' : ai2 === bi2 ? '같은 자리에 있어 기준이 비슷합니다.' : '간섭하지 않는 담백한 자리입니다.'), '오행 보완은 ' + (fillAB + fillBA) + '점 수준 — ' + (fillAB + fillBA >= 14 ? '생활에서 빈 곳을 잘 메웁니다.' : '생활 습관으로 메워야 하는 자리가 있습니다.'), MONEY_TIP[bandOf(moneyScore)]] },
+        lines: ['일간의 재성 흐름이 ' + (geukAB || geukBA ? '서로의 돈을 키우는 방향으로 놓여 있습니다.' : ai2 === bi2 ? '같은 자리에 있어 기준이 비슷합니다.' : '간섭하지 않는 담백한 자리입니다.'), '오행 보완 — 상대에게서 내 부족한 ' + afill + ' 기운을 ' + elPctOf(B, afill) + '%, 내가 상대의 ' + bfill + ' 기운을 ' + elPctOf(A, bfill) + '% 채워 줍니다. ' + (fillAB + fillBA >= 14 ? '생활에서 빈 곳을 잘 메우는 사이입니다.' : '빈 자리는 생활 습관으로 메워야 합니다.'), MONEY_TIP[bandOf(moneyScore)]] },
       { key: 'work', label: '일·동업 호흡', icon: '🤝', score: workScore,
         lines: ['월지 관계 ' + socialRel.label + ' — ' + socialRel.desc, '일간 오행은 ' + (saengAB || saengBA ? '서로를 살려 주는 상생 관계입니다.' : '서로 간섭하지 않는 관계입니다.'), WORK_TIP[bandOf(workScore)]] }
     ];

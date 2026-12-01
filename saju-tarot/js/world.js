@@ -496,7 +496,7 @@
     }
     var a = entries[0], b = entries[1], c = entries[2];
     var revCount = entries.filter(function (x) { return x.reversed; }).length;
-    var line = '세 장을 이으면 — 과거의 ' + a.rune.kw[0] + '이 ' + b.rune.kw[0] + '(으)로 이어지고, 그 흐름이 ' + c.rune.kw[0] + '의 자리로 갑니다. ';
+    var line = '과거는 ' + a.rune.kw.join('·') + ', 현재는 ' + b.rune.kw.join('·') + ', 미래는 ' + c.rune.kw.join('·') + '의 자리로 흐릅니다. ';
     var tone = revCount === 0
       ? '세 장이 모두 정방향이라 흐름이 곧게 서 있습니다. 지금 방향을 그대로 밀고 나가세요.'
       : revCount === 3
@@ -616,9 +616,9 @@
       love: '서로를 채워 주는 사이입니다. 함께 있을수록 편안해집니다.',
       change: '한 가지를 접고 하나를 더하면 흐름이 크게 열립니다.' },
     geuk: {
-      work: '위아래가 서로 누르는 자리라 힘을 빼고 순서를 조정해야 풀립니다.',
-      money: '쓰는 곳과 버는 곳이 어긋납니다. 큰 지출은 하루 미루세요.',
-      love: '끌리지만 부딪히는 사이입니다. 말투 하나가 관계를 바꿉니다.',
+      work: '위아래 기운이 서로 누르는 자리입니다. 힘으로 밀면 부딪히고, 순서와 역할을 나누면 오히려 추진력이 됩니다.',
+      money: '버는 곳과 쓰는 곳이 엇갈립니다. 큰 지출은 하루 미루고 들어오는 길을 먼저 확인하세요.',
+      love: '끌리면서도 부딪히는 사이입니다. 말투 하나가 관계를 바꿉니다.',
       change: '지금 붙잡고 있는 것 하나를 놓으면 반대편에서 길이 나옵니다.' },
     plain: {
       work: '서로 간섭하지 않아 담백하게 진행됩니다. 속도보다 순서를 챙기세요.',
@@ -644,7 +644,7 @@
       love: U.love + ' ' + L.love + ' ' + band.love,
       attitude: U.mood + ' 태도가 지금의 답입니다. ' +
         (ICHING_ADVICE[TRIGRAM.indexOf(h.upper)] || '') + ' ' +
-        (ICHING_ADVICE[TRIGRAM.indexOf(h.lower)] || '') + ' ' + band.change,
+        (ICHING_ADVICE[TRIGRAM.indexOf(h.lower)] || ''),
       change: band.change + ' 변화의 신호는 ' + (h.no % 2 === 1 ? '바깥에서 먼저 옵니다 — 사람·소식·제안을 살피세요.' : '안에서 먼저 옵니다 — 내 습관과 태도를 점검하세요.'),
       pair: h.upper.name === h.lower.name ? '같은 괘가 겹친 팔괘(重卦)입니다. 그 기운이 두 배로 강하게 작동합니다.' : '서로 다른 두 괘가 만나 한쪽은 밀고 한쪽은 받치는 구조입니다.'
     };

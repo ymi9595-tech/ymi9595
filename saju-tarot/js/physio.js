@@ -304,18 +304,20 @@
       var sideLine = side === 'left'
         ? '왼손 기준으로 태어날 때 받은 그릇을 그대로 읽었습니다. 지금의 모습이 이 그릇과 다르다면 후천의 선택이 기질을 바꾸고 있다는 뜻입니다.'
         : '오른손 기준으로 지금 만들어 가는 흐름을 읽었습니다. 타고난 기질이 궁금하면 왼손으로 한 번 더 보세요.';
-      var overall = '다섯 영역 중 ' + best.label + '이 가장 앞서고, ' + weak.label + '이 뒤에서 보완을 기다립니다. ' +
+      var overall = (weak.score >= 0.72
+        ? '다섯 영역이 모두 단단합니다. 굳이 고르면 ' + weak.label + '이 가장 조금 뒤에 있을 뿐, 약한 자리가 거의 없습니다. '
+        : '다섯 영역 중 ' + best.label + '이 가장 앞서고, ' + weak.label + '이 뒤에서 보완을 기다립니다. ') +
         '손금은 정해진 운명이 아니라 지금의 습관이 새겨진 지도입니다. ' + sideLine;
 
       var blocks = rows.map(function (r) {
         return { label: r.label + ' · ' + r.grade, text: r.text, ev: r.ev };
       });
       blocks.push({ label: '총평', text: overall });
-      blocks.push({ label: '지금 시기 핵심 조언', text: '가장 강한 자리는 ' + best.label + '입니다. ' + ADVICE[weak.key] });
+      blocks.push({ label: '지금 시기 핵심 조언', text: '가장 강한 자리는 ' + best.label + '입니다. ' + ADVICE[weak.score >= 0.72 ? best.key : weak.key] });
 
       return {
         headline: headline,
-        tags: ['#손금', side === 'left' ? '#타고난기질' : '#후천운', best.label.replace('·', '·'), '#' + worstTag(byKey)],
+        tags: ['#손금', side === 'left' ? '#타고난기질' : '#후천운', '#' + SHORT[best.key], weak.score >= 0.72 ? '#균형오각형' : '#' + SHORT[weak.key] + '보완'],
         blocks: blocks,
         areas: rows,
         side: side
@@ -323,8 +325,10 @@
     }
   };
 
+  var SHORT = { success: '성공사업운', money: '재물운', career: '직업운', love: '인연운', health: '건강운' };
+
   function worstTag(byKey) {
-    var m = [['success', '성공운'], ['money', '재물운'], ['career', '직업운'], ['love', '인연운'], ['health', '건강운']];
+    var m = [['success', '성공사업운'], ['money', '재물운'], ['career', '직업운'], ['love', '인연운'], ['health', '건강운']];
     var best = null, bestV = 9;
     m.forEach(function (x) { if (byKey[x[0]] < bestV) { bestV = byKey[x[0]]; best = x[1]; } });
     return best + '보완';

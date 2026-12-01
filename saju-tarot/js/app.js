@@ -1166,6 +1166,17 @@
       '<div><b>' + score + '</b><span>점</span></div></div>';
   }
 
+  function josa(name, type) {
+    var s = String(name == null ? '' : name).trim();
+    if (!s) return type === 'i' ? '이' : type === 'un' ? '은' : type === 'eul' ? '을' : '';
+    var code = s.charCodeAt(s.length - 1);
+    var hasJong = (code - 0xAC00) % 28 !== 0;
+    if (type === 'i') return hasJong ? '이' : '가';
+    if (type === 'un') return hasJong ? '은' : '는';
+    if (type === 'eul') return hasJong ? '을' : '를';
+    return '';
+  }
+
   var EL_COLOR = { '목': '#4FA971', '화': '#E4594F', '토': '#C9A227', '금': '#9AA7B8', '수': '#4A7FC1' };
 
   function elCompareHtml(A, B, n1, n2) {
@@ -1217,11 +1228,11 @@
 
     /* 04 십성 역할 & 화해법 */
     html += '<div class="sec"><div class="sec-head"><span class="num">04</span><h3>십성으로 본 두 사람의 역할</h3></div>' +
-      '<div class="duo"><div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif)">' + esc(n1) + '이(가) 보는 ' + esc(n2) + '</h4>' +
-      '<p><b style="color:var(--gold-2)">' + D.tenGod.aToB.name + '</b> — ' + esc(n2) + '은 ' + esc(n1) + '에게 <b>' + D.tenGod.aToB.role + '</b>입니다.</p>' +
+      '<div class="duo"><div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif)">' + esc(n1) + josa(n1, 'i') + ' 보는 ' + esc(n2) + '</h4>' +
+      '<p><b style="color:var(--gold-2)">' + D.tenGod.aToB.name + '</b> — ' + esc(n2) + josa(n2, 'un') + ' ' + esc(n1) + '에게 <b>' + D.tenGod.aToB.role + '</b>입니다.</p>' +
       '<p class="note">' + D.tenGod.aToB.look + '</p></div>' +
-      '<div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif)">' + esc(n2) + '이(가) 보는 ' + esc(n1) + '</h4>' +
-      '<p><b style="color:var(--gold-2)">' + D.tenGod.bToA.name + '</b> — ' + esc(n1) + '은 ' + esc(n2) + '에게 <b>' + D.tenGod.bToA.role + '</b>입니다.</p>' +
+      '<div class="prose"><h4 style="color:var(--gold-2);font-family:var(--serif)">' + esc(n2) + josa(n2, 'i') + ' 보는 ' + esc(n1) + '</h4>' +
+      '<p><b style="color:var(--gold-2)">' + D.tenGod.bToA.name + '</b> — ' + esc(n1) + josa(n1, 'un') + ' ' + esc(n2) + '에게 <b>' + D.tenGod.bToA.role + '</b>입니다.</p>' +
       '<p class="note">' + D.tenGod.bToA.look + '</p></div></div>' +
       '<h4 style="color:var(--gold-2);font-family:var(--serif);margin:18px 0 6px">⚡ 갈등 포인트</h4><div class="prose"><ul>' +
       D.conflict.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul></div>' +
@@ -1549,6 +1560,10 @@
   function totalPhysLine(done) {
     var keys = done.map(function (d2) { return d2.part.key; });
     var has = function (k) { return keys.indexOf(k) >= 0; };
+    if (done.length === 1) {
+      if (has('hand')) return '손 하나로도 다섯 영역을 다 봤습니다. 손금은 정해진 운명이 아니라 지금의 습관이 새겨진 지도라, 오늘 하나를 바꾸면 선이 따라 바뀍니다. 얼굴·귀·발까지 올리면 부위끼리 맞춰 보는 종합 리포트가 더 깊어집니다.';
+      return '한 부위만으로도 충분히 읽었습니다. 다른 부위까지 보태면 같은 결을 두 번 확인하는 셈이라 해석이 단단해집니다.';
+    }
     if (has('hand') && has('face')) return '손과 얼굴이 함께 말하는 것은 "겉으로 드러나는 인상과 실제 성향이 크게 다르지 않다"는 점입니다. 사람을 대할 때 첫인상과 진심이 일치하니, 굳이 꾸미지 않아도 신뢰가 쌓입니다.';
     if (has('hand') && has('foot')) return '손은 하는 일을, 발은 가는 길을 봅니다. 두 부위를 함께 보면 계획과 실행의 간격이 좁은 편입니다. 생각한 것을 비교적 빨리 행동으로 옮기는 사람입니다.';
     if (has('face') && has('ear')) return '관상과 귀상이 함께 좋은 흐름을 보입니다. 사람을 끌어들이는 인상과 소식을 듣는 감각이 맞물려, 인간관계에서 정보와 기회가 자연스럽게 들어옵니다.';
