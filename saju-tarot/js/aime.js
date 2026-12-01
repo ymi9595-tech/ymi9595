@@ -1373,7 +1373,7 @@
     x.fillStyle = '#E7E1D3'; x.font = '300 28px ' + SANS;
     wrapText(x, type.line, 800).forEach(function (ln) { x.fillText(ln, W / 2, y); y += 42; });
 
-    var ay = Math.max(y + 36, 600);
+    var ay = Math.max(y + 40, 592);
     AX.forEach(function (a) {
       var pct = an.axes[a.key], right = pct >= 50;
       x.textAlign = 'left';
@@ -1383,15 +1383,15 @@
       x.fillStyle = '#F5EEDC'; x.font = '600 26px ' + SANS;
       x.fillText(pct + '%', 962, ay);
       x.fillStyle = 'rgba(255,255,255,.10)';
-      roundRect(x, 118, ay + 14, 844, 12, 6); x.fill();
+      roundRect(x, 118, ay + 11, 844, 11, 6); x.fill();
       var fg = x.createLinearGradient(118, 0, 962, 0);
       fg.addColorStop(0, a.dark); fg.addColorStop(1, a.color);
       x.fillStyle = fg;
-      roundRect(x, 118, ay + 14, Math.max(14, 844 * pct / 100), 12, 6); x.fill();
-      x.fillStyle = 'rgba(207,201,188,.60)'; x.font = '300 16px ' + SANS;
-      x.textAlign = 'left'; x.fillText(a.left, 118, ay + 48);
-      x.textAlign = 'right'; x.fillText(a.right, 962, ay + 48);
-      ay += 84;
+      roundRect(x, 118, ay + 11, Math.max(14, 844 * pct / 100), 11, 6); x.fill();
+      x.fillStyle = 'rgba(207,201,188,.58)'; x.font = '300 15px ' + SANS;
+      x.textAlign = 'left'; x.fillText(a.left, 118, ay + 42);
+      x.textAlign = 'right'; x.fillText(a.right, 962, ay + 42);
+      ay += 88;
     });
 
     x.textAlign = 'center';
