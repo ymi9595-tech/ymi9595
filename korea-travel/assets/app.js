@@ -81,10 +81,10 @@
   }[state.lang] || {})[id] || '';
 
   const HOME_TITLE = () => ({
-    ko: '당장 가볼까? · 한국 여행 코스 — 열 곳의 도시, 스물두 가지 테마',
-    en: 'Go Now? · Korea Day-Trip Courses — ten cities, twenty-two themes',
-    ja: '今すぐ行ってみる？ · 韓国日帰りコース — 10の都市、22のテーマ',
-    zh: '现在就去？ · 韩国一日游路线 — 十座城市，二十二个主题'
+    ko: '당장 가볼까? · 한국 여행 코스 — 열 곳의 도시, 스물세 가지 테마',
+    en: 'Go Now? · Korea Day-Trip Courses — ten cities, twenty-three themes',
+    ja: '今すぐ行ってみる？ · 韓国日帰りコース — 10の都市、23のテーマ',
+    zh: '现在就去？ · 韩国一日游路线 — 十座城市，二十三个主题'
   })[state.lang];
 
   /* ---------------------------------------------------------- static copy */

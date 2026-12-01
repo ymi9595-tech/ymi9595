@@ -547,7 +547,7 @@
   var DEST = {
     kr: {
       label: S4('한국 · 서울', 'Korea · Seoul', '韓国・ソウル', '韩国 · 首尔'),
-      guide: { href: '../korea-travel/', t: S4('방방곡곡 대한민국 — 도시 10곳, 테마 22가지', 'Korea travel guide — 10 cities, 22 themes', '韓国旅行ガイド — 10都市・22テーマ', '韩国旅行指南——十座城市、二十二个主题') },
+      guide: { href: '../korea-travel/', t: S4('방방곡곡 대한민국 — 도시 10곳, 테마 23가지', 'Korea travel guide — 10 cities, 23 themes', '韓国旅行ガイド — 10都市・23テーマ', '韩国旅行指南——十座城市、二十三个主题') },
       spots: [
         { n: S4('경복궁', 'Gyeongbokgung Palace', '景福宮', '景福宫'), s: 'am', tags: 'p m' },
         { n: S4('북촌한옥마을', 'Bukchon Hanok Village', '北村韓屋村', '北村韩屋村'), s: 'am', tags: 'p' },
