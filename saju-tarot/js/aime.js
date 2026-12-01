@@ -31,6 +31,13 @@
     return arr[hash(salt) % arr.length];
   }
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  /* 받침에 따라 조사를 고른다: josa('기획','과','와') → '기획과' */
+  function josa(word, withB, without) {
+    var s = String(word || ''), c = s.charCodeAt(s.length - 1);
+    var hangul = c >= 0xAC00 && c <= 0xD7A3;
+    var has = hangul ? ((c - 0xAC00) % 28) !== 0 : false;
+    return s + (has ? withB : without);
+  }
   function todayLabel() {
     var d = new Date();
     return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
@@ -1210,7 +1217,7 @@
       '<p class="note">함정은 성격의 결점이 아니라, 강점을 너무 세게 쓸 때 생기는 그림자입니다.</p></section>');
 
     out.push('<section class="sec"><div class="sec-head"><span class="num">Detail 07</span><h3>잘 맞는 환경·일</h3></div>' +
-      '<div class="prose"><p>' + esc(ta.kw[0]) + '과 ' + esc(th.kw[0]) + '이 함께 쓰이는 자리에서 가장 오래 갑니다. 남이 시키는 일을 받아 처리하는 것보다, 스스로 기준을 세워 굴리는 일에서 결과가 큽니다.</p></div>' +
+      '<div class="prose"><p>' + esc(josa(ta.name, '과', '와')) + ' ' + esc(josa(th.name, '이', '가')) + ' 함께 쓰이는 자리에서 가장 오래 갑니다. 남이 시키는 일을 받아 처리하는 것보다, 스스로 기준을 세워 굴리는 일에서 결과가 큽니다.</p></div>' +
       '<div class="rp-blocks"><div class="rp-block"><b>환경</b><p>' + esc(env) + '에서 가장 오래 갑니다.</p></div></div></section>');
 
     out.push('<section class="sec"><div class="sec-head"><span class="num">Today</span><h3>오늘의 실천 조언</h3></div>' +
