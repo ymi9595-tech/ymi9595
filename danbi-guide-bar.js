@@ -32,7 +32,7 @@
     {
       key: 'korea-travel', folder: 'korea-travel/', emoji: '🧭',
       ko: '당장 가볼까? 여행', en: 'Day-trip Korea',
-      koSub: '한국 하루 코스 22가지', enSub: '22 one-day courses'
+      koSub: '한국 하루 코스 23가지', enSub: '23 one-day courses'
     },
     {
       key: 'japan-travel', folder: 'japan-travel/', emoji: '🗾',
