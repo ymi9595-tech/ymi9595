@@ -316,3 +316,26 @@ p{margin:0 0 14px}
 @media (min-width:760px){.hip-buy .sb-note{flex-basis:auto;margin-left:auto}}
 .hipband .card .sheet{aspect-ratio:2/3;background:#fff}
 .hipband .card .sheet img{object-fit:contain;object-position:center}
+
+/* ------------------------------------- launch gift: LAUNCHFREE (first 15 free) */
+.freebie{display:flex;align-items:center;gap:12px 14px;flex-wrap:wrap;
+  margin-top:18px;padding:13px 15px;border-radius:14px;
+  border:1.5px dashed rgba(231,205,166,.46);
+  background:linear-gradient(112deg,rgba(231,205,166,.14) 0%,rgba(231,205,166,.06) 60%,rgba(231,205,166,.12) 100%);
+  color:#F6ECDB}
+.fb-em{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px;line-height:1;
+  background:rgba(246,236,219,.1);border:1px solid rgba(231,205,166,.28)}
+.fb-txt{flex:1 1 240px;min-width:0}
+.fb-kicker{margin:0 0 3px;font-size:8.8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#E7CDA6}
+.fb-text{margin:0;font-size:12px;line-height:1.6;color:rgba(246,236,219,.82)}
+.fb-text b{color:#F6ECDB;font-weight:600}
+.fb-text a{color:#E7CDA6;text-underline-offset:2px;text-decoration-color:rgba(231,205,166,.45)}
+.fb-text a:hover{color:#FBEFD8}
+.fb-copy{flex:none;appearance:none;cursor:pointer;font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.02em;
+  padding:9px 14px;border-radius:999px;color:#0d1a2e;background:#E7CDA6;border:0;
+  box-shadow:0 12px 22px -16px rgba(0,0,0,.9);
+  transition:transform .16s,background .16s,color .16s}
+.fb-copy:hover{transform:translateY(-1px);background:#F3DFBC}
+.fb-copy:focus-visible{outline:2px solid rgba(231,205,166,.7);outline-offset:2px}
+.fb-copy.is-copied{background:#BFE3C9;color:#123524}
+@media (max-width:560px){.fb-copy{width:100%}}

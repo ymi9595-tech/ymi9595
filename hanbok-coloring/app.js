@@ -24,6 +24,11 @@
       hipBtn: 'Get K-Hip Seoul \u2014 $9.99',
       hipAlt: 'Also on',
       hipNote: 'Instant PDF download \u00b7 40 single-sided pages \u00b7 the pages above stay free.',
+      fbKicker: 'Launch gift \u00b7 first 15',
+      fbText: '<b>Free for the first fifteen readers.</b> Use code <b>LAUNCHFREE</b> at checkout and K-Hip Seoul costs $0 \u2014 Hanbok, <a href="https://3511470888771.gumroad.com/l/hanbok-wearing-today?code=LAUNCHFREE" target="_blank" rel="noopener">Wearing Today</a> and <a href="https://3511470888771.gumroad.com/l/hanbok-writing-today?code=LAUNCHFREE" target="_blank" rel="noopener">Writing Today</a> too.',
+      fbCopy: 'Copy code LAUNCHFREE',
+      fbCopied: 'Copied',
+      fbToast: 'LAUNCHFREE copied \u2014 paste it at checkout',
       shopEyebrow: 'The printed collection',
       shopTitle: 'All forty hanbok, in one printable book',
       shopLede: 'Eighty-eight pages: every look as a finished colour plate beside a clean page to colour, ready to print at home on A4 or US Letter.',
@@ -86,6 +91,11 @@
       hipBtn: '책 보기 \u2014 $9.99',
       hipAlt: '다른 판매처',
       hipNote: 'PDF 즉시 다운로드 \u00b7 단면 40장 \u00b7 위 도안은 계속 무료입니다.',
+      fbKicker: '런칭 선물 \u00b7 선착순 15명',
+      fbText: '<b>선착순 15명에게 무료.</b> 결제 화면에 <b>LAUNCHFREE</b>를 넣으면 K-Hip Seoul이 $0이 됩니다 \u2014 「한복, 오늘을 입다」·<a href="https://3511470888771.gumroad.com/l/hanbok-writing-today?code=LAUNCHFREE" target="_blank" rel="noopener">「한복, 오늘을 쓰다」</a>도 함께요.',
+      fbCopy: 'LAUNCHFREE 복사',
+      fbCopied: '복사됨',
+      fbToast: 'LAUNCHFREE 복사됨 \u2014 결제 화면에 붙여 넣으세요',
       shopEyebrow: '인쇄용 책',
       shopTitle: '한복 마흔 벌을 한 권에 담았습니다',
       shopLede: '88쪽: 마흔 벌 모두를 컬러 도판과 흑백 도안으로 나란히 담아, 집에서 A4·US Letter로 바로 인쇄할 수 있습니다.',
@@ -939,6 +949,41 @@
     });
 
     window.addEventListener('beforeunload', function () { if (engine && engine.hasPaint()) persist(); });
+
+    /* 런칭 선물 — LAUNCHFREE 복사 */
+    var fbBtn = $('#fbCopy');
+    if (fbBtn) {
+      fbBtn.addEventListener('click', function () {
+        var code = fbBtn.getAttribute('data-code') || 'LAUNCHFREE';
+        function done() {
+          toast(t('fbToast'));
+          fbBtn.textContent = t('fbCopied');
+          fbBtn.classList.add('is-copied');
+          setTimeout(function () {
+            fbBtn.textContent = t('fbCopy');
+            fbBtn.classList.remove('is-copied');
+          }, 2400);
+        }
+        function legacy() {
+          var ta = document.createElement('textarea');
+          ta.value = code;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-1000px';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done, function () { if (legacy()) done(); });
+        } else if (legacy()) {
+          done();
+        }
+      });
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);

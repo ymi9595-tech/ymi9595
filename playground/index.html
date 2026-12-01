@@ -169,6 +169,69 @@ a{color:inherit}
 .top-nav a.today-link{color:var(--coral-deep);background:rgba(255,220,203,.6)}
 .top-nav a.today-link:hover{background:#FFDCCB}
 
+/* ---------------- launch gift ribbon (Gumroad · first 15 free) ---------------- */
+.gift{max-width:var(--max);margin:12px auto 0;padding:0 var(--pad)}
+.gift-in{
+  position:relative;display:flex;align-items:center;gap:clamp(11px,1.6vw,18px);flex-wrap:wrap;
+  padding:clamp(13px,1.7vw,18px) clamp(15px,2.2vw,22px);border-radius:22px;
+  border:1.5px dashed rgba(239,105,72,.42);
+  background:
+    radial-gradient(130% 170% at 0% -10%,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 58%),
+    linear-gradient(112deg,#FFF1E7 0%,#FFE9F0 58%,#F1EBFF 100%);
+  box-shadow:0 20px 38px -32px rgba(150,100,130,.95),inset 0 2px 0 rgba(255,255,255,.9);
+}
+.gift-em{
+  flex:none;width:42px;height:42px;border-radius:15px;display:grid;place-items:center;font-size:20px;line-height:1;
+  background:#fff;box-shadow:0 14px 22px -18px rgba(150,100,130,.9),inset 0 -3px 0 rgba(150,110,140,.06);
+  animation:bob 6.4s ease-in-out infinite;
+}
+.gift-txt{flex:1 1 250px;min-width:0}
+.gift-kicker{
+  display:flex;align-items:center;gap:8px;margin:0 0 3px;font-weight:800;
+  font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--coral-deep);
+}
+.gift-kicker .ko{font-family:var(--ko);font-weight:500;letter-spacing:.02em;text-transform:none;font-size:10.5px;color:var(--ink-3)}
+.gift-title{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(14.5px,1.7vw,18px);line-height:1.28;letter-spacing:-.026em;color:var(--ink)}
+.gift-sub{margin:4px 0 0;font-size:11.8px;line-height:1.55;color:var(--ink-2)}
+.gift-books{margin:6px 0 0;font-size:11px;line-height:1.5;color:var(--ink-3);display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px}
+.gift-books span[data-i18n]{font-size:8.8px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--ink-3)}
+.gift-books a{color:var(--coral-deep);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(239,105,72,.28)}
+.gift-books a:hover{border-bottom-color:rgba(239,105,72,.7)}
+.gift-acts{display:flex;align-items:center;gap:9px;flex-wrap:wrap;flex:none}
+.gift-code{
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;appearance:none;
+  padding:9px 12px;border-radius:12px;border:1.5px solid rgba(239,105,72,.3);background:#fff;
+  font-family:var(--sans);color:var(--ink);
+  box-shadow:0 10px 18px -16px rgba(150,100,130,.9);
+  transition:transform .3s var(--spring),border-color .2s,background .2s;
+}
+.gift-code:hover{transform:translateY(-1px);border-color:rgba(239,105,72,.55);background:#FFFBF8}
+.gift-code:focus-visible{outline:2px solid rgba(255,126,95,.5);outline-offset:2px}
+.gift-code-lbl{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+.gift-code b{font-family:var(--display);font-weight:800;font-size:12.5px;letter-spacing:.085em;color:var(--coral-deep)}
+.gift-code-tx{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);border-left:1px solid rgba(94,64,96,.14);padding-left:8px}
+.gift-code.is-copied{background:#FFF1E6;border-color:rgba(239,105,72,.62)}
+.gift-code.is-copied .gift-code-tx{color:var(--coral-deep)}
+.gift-go{
+  display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:999px;text-decoration:none;
+  color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.02em;
+  background:linear-gradient(150deg,#FFA98A,#F4704C);
+  box-shadow:0 16px 24px -16px rgba(240,105,72,.95),inset 0 2px 0 rgba(255,255,255,.3);
+  transition:transform .3s var(--spring),filter .2s;
+}
+.gift-go:hover{transform:translateY(-1px);filter:saturate(108%)}
+.gift-go .ar{transition:transform .3s var(--spring)}
+.gift-go:hover .ar{transform:translateX(3px)}
+@media (max-width:560px){
+  .gift-in{gap:10px 11px;padding:13px 14px}
+  .gift-em{width:36px;height:36px;font-size:17px;border-radius:12px}
+  .gift-txt{flex-basis:190px}
+  .gift-acts{width:100%;gap:8px}
+  .gift-go{flex:1 1 auto;justify-content:center}
+  .gift-code{padding:8px 10px;gap:6px}
+  .gift-code b{font-size:11.5px}
+}
+
 /* ---------------- hero ---------------- */
 .hero{max-width:var(--max);margin:0 auto;padding:clamp(26px,4.4vw,52px) var(--pad) 0;position:relative}
 .hero-in{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(26px,4vw,58px);align-items:center}
@@ -817,7 +880,7 @@ html[lang="ko"] #todayKo{display:none}
   gtag('js', new Date());
   gtag('config', 'G-2LRGRLEWFW');
 </script>
-<script src="assets/i18n.js?v=20261201"></script>
+<script src="assets/i18n.js?v=20261201b"></script>
 </head>
 <body>
 <a class="skip" href="#play" data-i18n="ui.skip">Skip to the corners</a>
@@ -864,6 +927,35 @@ html[lang="ko"] #todayKo{display:none}
     </button>
   </div>
 </header>
+
+<!-- 런칭 선물 — Gumroad 선착순 15명 100% 무료 코드(LAUNCHFREE) 안내 -->
+<section class="gift" id="gift" aria-labelledby="giftTitle">
+  <div class="gift-in">
+    <span class="gift-em" aria-hidden="true">🎁</span>
+    <div class="gift-txt">
+      <p class="gift-kicker"><span class="ko">선착순 15명</span><span data-i18n="gift.kicker">Launch gift · free books</span></p>
+      <h2 class="gift-title" id="giftTitle" data-i18n="gift.title">Three hanbok &amp; hangul books — free for the first fifteen</h2>
+      <p class="gift-sub" data-i18n="gift.sub">Use the code at checkout and one of them costs $0. If you enjoy it, an honest review helps us far more than the price would.</p>
+      <p class="gift-books"><span data-i18n="gift.pick">Pick one</span>
+        <a href="https://3511470888771.gumroad.com/l/hanbok-writing-today?code=LAUNCHFREE" target="_blank" rel="noopener noreferrer">Hanbok, Writing Today</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://3511470888771.gumroad.com/l/hanbok-wearing-today?code=LAUNCHFREE" target="_blank" rel="noopener noreferrer">Hanbok, Wearing Today</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://3511470888771.gumroad.com/l/k-hip-seoul-coloring-book?code=LAUNCHFREE" target="_blank" rel="noopener noreferrer">K-Hip Seoul</a>
+      </p>
+    </div>
+    <div class="gift-acts">
+      <button class="gift-code" id="giftCopy" type="button" data-code="LAUNCHFREE" aria-label="Copy the code LAUNCHFREE" data-i18n-aria="gift.copyAria">
+        <span class="gift-code-lbl" data-i18n="gift.codeLbl">code</span>
+        <b>LAUNCHFREE</b>
+        <span class="gift-code-tx" id="giftCopyTx" data-i18n="gift.copy">Copy</span>
+      </button>
+      <a class="gift-go" href="https://3511470888771.gumroad.com/l/hanbok-writing-today?code=LAUNCHFREE" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="gift.cta">Get it free</span><span class="ar" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
 
 <main>
 
@@ -2255,6 +2347,57 @@ a.corner.dbk-today{box-shadow:0 0 0 3px rgba(255,158,125,.45),0 16px 32px -26px 
 })();
 </script>
 <div class="pwa-modal" id="pwaModal" role="dialog" aria-modal="true" aria-labelledby="pwaTitle" hidden></div>
+<script>
+/* ---- the launch gift: copy LAUNCHFREE in one tap ---- */
+(function () {
+  'use strict';
+  var btn = document.getElementById('giftCopy');
+  if (!btn) return;
+  var tx = document.getElementById('giftCopyTx');
+  var code = btn.getAttribute('data-code') || 'LAUNCHFREE';
+  var fallback = tx ? tx.textContent : 'Copy';
+  var timer = 0;
+  function label(key, def) {
+    return window.DanbiI18n ? DanbiI18n.t(key, def) : def;
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try { ta.select(); ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function show(text) {
+    if (!tx) return;
+    tx.textContent = text;
+    btn.classList.add('is-copied');
+    window.clearTimeout(timer);
+    timer = window.setTimeout(function () {
+      tx.textContent = label('gift.copy', fallback);
+      btn.classList.remove('is-copied');
+    }, 2400);
+  }
+
+  btn.addEventListener('click', function () {
+    var done = label('gift.copied', 'Copied');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function () { show(done); }, function () {
+        show(legacyCopy(code) ? done : code);
+      });
+    } else {
+      show(legacyCopy(code) ? done : code);
+    }
+  });
+})();
+</script>
 <script src="pwa.js?v=1" defer></script>
 <script src="../danbi-guide-bar.js?v=6" defer></script>
 <script src="../amazon-picks.js?v=2" defer></script>

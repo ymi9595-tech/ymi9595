@@ -825,6 +825,39 @@
   const drawerOpen = () => document.body.classList.contains('side-open');
 
   /* ---------------------------------------------------------------- misc */
+  function copyTripCode(btn) {
+    const code = btn.getAttribute('data-code') || 'TRIPFREE15';
+    const t = T();
+    const done = () => {
+      toast(t.fbToast, '🎁');
+      btn.textContent = t.fbCopied;
+      btn.classList.add('is-copied');
+      clearTimeout(copyTripCode._t);
+      copyTripCode._t = setTimeout(() => {
+        btn.textContent = t.fbCopy;
+        btn.classList.remove('is-copied');
+      }, 2400);
+    };
+    const legacy = () => {
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, () => { if (legacy()) done(); });
+    } else if (legacy()) {
+      done();
+    }
+  }
+
   function toast(msg, emoji) {
     const el = $('#toast');
     el.innerHTML = `<span aria-hidden="true">${emoji || '✅'}</span><span>${esc(msg)}</span>`;
@@ -983,6 +1016,8 @@
       }
 
       if (e.target.closest('[data-share]')) { doShare(e.target.closest('[data-share]')); return; }
+      const fbCopy = e.target.closest('#fbCopy');
+      if (fbCopy) { copyTripCode(fbCopy); return; }
       if (e.target.closest('[data-back]')) { goBack(); return; }
 
       const nextBtn = e.target.closest('[data-next]');
