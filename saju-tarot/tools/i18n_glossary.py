@@ -87,6 +87,8 @@ INLINE = [
     ('오른손', 'right hand', '右手', '右手'),
     # 서양
     ('별자리', 'zodiac sign', '星座', '星座'),
+    ('띠별', 'by zodiac animal', '干支別', '按生肖'),
+    ('띠', 'zodiac animal', '干支', '生肖'),
     ('수비학', 'numerology', '数秘術', '数字命理'),
     ('라이프 패스', 'Life Path', 'ライフパス', '生命灵数'),
     ('전생', 'past life', '前世', '前世'),
@@ -469,6 +471,7 @@ PAT_OVERRIDES = {
 }
 
 SHELL_AND_OVERRIDES.update({
+    '🛍️ 감성 필사 에세이 · 단비랩 스마트스토어 →': ('🛍️ Handwritten-style essay · DanbiLab Smart Store →', '🛍️ 手書き風エッセイ・DanbiLab スマートストア →', '🛍️ 手写风格随笔·DanbiLab 智能商店 →'),
     '안내': ('Notes', 'ご案内', '说明'),
     '단비랩 스마트스토어': ('DanbiLab Smart Store', 'DanbiLab スマートストア', 'DanbiLab 智能商店'),
     '감성 필사 에세이 · 단비랩 스마트스토어 →': (
