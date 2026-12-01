@@ -1,295 +1,32 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
-<meta name="color-scheme" content="light">
-<title>Slow Seoul Sketch &amp; Hangul Studio · Danbi Lab</title>
-<meta name="description" content="Draw a piece of Korea in your browser: a sumi-e calligraphy brush that thins with speed, watercolour, pencil, gold ink, hanji and wongoji paper, six tracing plates, brush-lettering guides and four-way symmetry. No sign-up, nothing uploaded.">
-<meta name="theme-color" content="#f7f2e6">
-<meta name="author" content="Danbi Lab">
-<link rel="canonical" href="https://ymi9595-tech.github.io/ymi9595/sketch-studio/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Danbi Lab">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ko_KR">
-<meta property="og:title" content="Slow Seoul Sketch &amp; Hangul Studio · Danbi Lab">
-<meta property="og:description" content="A free drawing studio with Korean brushes, hanji paper, tracing plates and brush-lettering guides — and a hangul sentence to copy by hand.">
-<meta property="og:url" content="https://ymi9595-tech.github.io/ymi9595/sketch-studio/">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:image" content="https://ymi9595-tech.github.io/ymi9595/sketch-studio/og-sketch-studio.jpg">
-<meta name="twitter:image" content="https://ymi9595-tech.github.io/ymi9595/sketch-studio/og-sketch-studio.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f7f2e6'/%3E%3Cpath d='M42 14a6 6 0 0 1 8 8L26 46l-11 3 3-11z' fill='none' stroke='%23A6472F' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Gowun+Dodum&family=Nanum+Brush+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261129d">
-<script>window.__skErrors=[];window.addEventListener('error',function(e){window.__skErrors.push(String(e.message||e));});</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주소가 옮겨졌습니다 · 단비랩</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://danbilab.github.io/sketch-studio/">
+<meta http-equiv="refresh" content="0; url=https://danbilab.github.io/sketch-studio/">
+<style>
+  html,body{height:100%;margin:0}
+  body{display:flex;align-items:center;justify-content:center;background:#FBF7F0;color:#2C2A27;
+       font-family:"Noto Serif KR","Apple SD Gothic Neo","Malgun Gothic",serif;text-align:center;padding:32px}
+  p{font-size:15px;line-height:1.9;margin:0 0 14px;color:#6C6459}
+  a{color:#2C2A27;text-decoration:none;border-bottom:1px solid rgba(44,42,39,.25);padding-bottom:2px}
+  .k{font-size:12px;letter-spacing:.32em;text-indent:.32em;color:#A2988A;display:block;margin-bottom:18px}
+</style>
+<script>
+  (function () {
+    var to = 'https://danbilab.github.io/sketch-studio/' + location.search + location.hash;
+    location.replace(to);
+  })();
+</script>
 </head>
-<body class="en">
-
-<header class="topbar">
-  <div class="topbar-in">
-    <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40"><path d="M27 8a5 5 0 0 1 7 7L15 34l-9 2.4 2.4-9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7 36c4-1 8-1.4 12-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
-      </span>
-      <span class="brand-text"><b>danbi&nbsp;lab</b><small data-i18n="brandSub">Slow Seoul Sketch &amp; Hangul Studio</small></span>
-    </a>
-    <a class="danbi-back" href="../playground/" aria-label="Back to Danbi K-Culture Playground"><span class="danbi-back-ar" aria-hidden="true">←</span><span class="danbi-back-tx">Danbi Playground</span></a>
-    <div class="topbar-actions">
-      <button class="pill-btn" id="helpBtn" type="button" aria-label="How it works">?</button>
-      <div class="lang" role="group" aria-label="Language / 언어">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="ko" aria-pressed="false">KO</button>
-      </div>
-    </div>
-  </div>
-</header>
-
-<main class="wrap" id="top">
-
-  <section class="hero">
-    <p class="kicker" data-i18n="kick">Slow Seoul Sketch &amp; Hangul Studio · by Danbi Lab</p>
-    <h1 data-i18n-html="heroTitle">Draw a piece of Korea.<br><em>Trace the sentence.</em></h1>
-    <p class="lede" data-i18n="heroLede">Six scenes from the book, open here for free. Trace a pencil plate with a finger or a stylus, or start on a blank hanji sheet with a sumi brush that thins as it moves. Then copy a Korean line by hand and hear how it sounds. No sign-up, nothing uploaded.</p>
-    <div class="meta-row">
-      <span><b>01</b> <em data-i18n="metaTrace">Draw</em></span>
-      <span><b>02</b> <em data-i18n="metaWrite">Letter</em></span>
-      <span><b>03</b> <em data-i18n="metaKeep">Keep</em></span>
-    </div>
-  </section>
-
-  <!-- ------------------------------------------------------- sketch -->
-  <section class="panel-card" id="studio">
-    <div class="card-head">
-      <div>
-        <p class="eyebrow"><span class="dot"></span> <span data-i18n="sketchEyebrow">The sketch table</span></p>
-        <h2 data-i18n="studioTitle">Sketch Studio</h2>
-        <p class="sub" data-i18n="studioSub">A sumi brush that thins with speed, watercolour that pools, pencil grain, gold ink — on hanji, hwasunji, wongoji or dark paper.</p>
-      </div>
-      <span class="step">01</span>
-    </div>
-
-    <div class="daybar" id="daybar" role="tablist" aria-label="Scenes"></div>
-
-    <div class="studio-body">
-      <div class="stagecol">
-        <div class="stage" id="sketchStage">
-          <canvas id="pad" aria-label="Sketch canvas"></canvas>
-          <div class="brush-cursor" id="brushCursor" hidden></div>
-          <span class="stage-badge" id="guideBadge">Hanok Cafe</span>
-          <div class="zoombar" role="group" aria-label="Zoom">
-            <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
-            <button type="button" data-zoom="100" class="zoom-level" id="zoomLevel">Fit</button>
-            <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
-            <span class="zsep"></span>
-            <button type="button" data-zoom="hand" id="handBtn" aria-label="Move the canvas" aria-pressed="false">
-              <svg viewBox="0 0 24 24"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10.5V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 10.5V7a1.5 1.5 0 0 1 3 0v6.5"/><path d="M8 12V9.5a1.5 1.5 0 0 0-3 0V15a6 6 0 0 0 6 6h2a6 6 0 0 0 6-6v-3"/></svg>
-            </button>
-          </div>
-          <p class="stage-hint" id="stageHint" data-i18n="stageHint">Trace the plate, or turn the guide off and draw freely.</p>
-        </div>
-        <div class="caption">
-          <span class="cap-main"><b id="capTitle">Day 01 · Hanok Cafe</b><span id="capPlace"> — Bukchon, Seoul</span></span>
-          <span class="cap-side" data-i18n="capTrace">Trace · 다이어리</span>
-        </div>
-        <div class="quickbar">
-          <button class="qbtn" id="undoBtn" type="button" disabled>
-            <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h9a6 6 0 1 1 0 12H8"/></svg><span data-i18n="undo">Undo</span>
-          </button>
-          <button class="qbtn" id="redoBtn" type="button" disabled>
-            <svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9h-9a6 6 0 1 0 0 12h5"/></svg><span data-i18n="redo">Redo</span>
-          </button>
-          <button class="qbtn" id="clearBtn" type="button">
-            <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/></svg><span data-i18n="clear">Clear</span>
-          </button>
-          <button class="qbtn" id="replayBtn" type="button">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="m10 8.6 6 3.4-6 3.4z"/></svg><span data-i18n="replay">Replay</span>
-          </button>
-          <button class="qbtn accent" id="saveBtn" type="button">
-            <svg viewBox="0 0 24 24"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg><span data-i18n="save">Save</span>
-          </button>
-        </div>
-      </div>
-
-      <aside class="panel">
-        <div class="ctrl">
-          <div class="ctrl-head"><h3 data-i18n="brushLabel">Brush</h3><em id="brushName">Sumi brush</em></div>
-          <div class="brushes" id="brushGrid">
-            <button class="brush on" data-brush="sumi" type="button"><svg viewBox="0 0 24 24"><path d="M16 3.5c2.3 0 4.5 2 4.5 4.6 0 3.6-4.2 5.4-6.4 8.2-1.2 1.5-2 3-3.6 4.2l-2.4-2.4c1.2-1.6 2.7-2.4 4.2-3.6C15 12.3 16.6 8.2 16 3.5Z"/><path d="M7.8 17.8c-1.6 1.2-2.6 2-2.6 2.7 0 .7.6 1.1 1.3 1.1.8 0 1.6-.9 2.7-2.5"/></svg><span data-i18n="sumi">Sumi</span></button>
-            <button class="brush" data-brush="watercolor" type="button"><svg viewBox="0 0 24 24"><path d="M12 3.5c3.4 4 5.4 6.6 5.4 9.3a5.4 5.4 0 1 1-10.8 0C6.6 10.1 8.6 7.5 12 3.5Z"/><path d="M9.3 14.2a2.9 2.9 0 0 0 2.7 2.9"/></svg><span data-i18n="watercolour">Water</span></button>
-            <button class="brush" data-brush="pencil" type="button"><svg viewBox="0 0 24 24"><path d="M15.5 3.8 20.2 8.5 8.7 20H4v-4.7Z"/><path d="M13.4 5.9 18.1 10.6"/></svg><span data-i18n="pencil">Pencil</span></button>
-            <button class="brush" data-brush="gold" type="button"><svg viewBox="0 0 24 24"><path d="M12 3.2l1.6 4.1 4.2 1.6-4.2 1.6L12 14.6l-1.6-4.1L6.2 8.9l4.2-1.6Z"/><path d="M18 15.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7Z"/><path d="M5.6 14.4l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6Z"/></svg><span data-i18n="gold">Gold</span></button>
-            <button class="brush" data-brush="pen" type="button"><svg viewBox="0 0 24 24"><path d="M12 3.5 18.5 14 12 20.5 5.5 14Z"/><path d="M12 12.4v6.6"/><circle cx="12" cy="10.4" r="1.3"/></svg><span data-i18n="pen">Pen</span></button>
-            <button class="brush" data-brush="eraser" type="button"><svg viewBox="0 0 24 24"><path d="M8 20h11"/><path d="M15.5 4.5l4 4a1.5 1.5 0 0 1 0 2L11 19H7l-3-3 9.5-11.5a1.5 1.5 0 0 1 2 0z"/></svg><span data-i18n="eraser">Eraser</span></button>
-          </div>
-          <div class="inks" id="inkRow" role="group" aria-label="Ink colour"></div>
-          <label class="slider"><span data-i18n="size">Size</span><input type="range" id="sizeRange" min="2" max="90" value="34"></label>
-          <label class="slider"><span data-i18n="strength">Strength</span><input type="range" id="opacityRange" min="15" max="100" value="100"></label>
-        </div>
-
-        <div class="ctrl">
-          <div class="ctrl-head"><h3 data-i18n="paperLabel">Paper</h3><em id="paperName">Hanji</em></div>
-          <div class="chips" id="paperRow"></div>
-        </div>
-
-        <div class="ctrl">
-          <div class="ctrl-head"><h3 data-i18n="guideLabel">Guide</h3><em id="guideName">Hanok Cafe</em></div>
-          <div class="chips" id="guideTabs"></div>
-          <div class="chips words" id="wordRow"></div>
-          <label class="slider"><span data-i18n="guideOpacity">Faint</span><input type="range" id="guideRange" min="0" max="100" value="45"></label>
-        </div>
-
-        <div class="ctrl">
-          <div class="ctrl-head"><h3 data-i18n="symmetryLabel">Symmetry</h3><em id="symName">Off</em></div>
-          <div class="chips" id="symRow" role="group" aria-label="Symmetry">
-            <button class="chip-s on" data-sym="1" type="button">Off</button>
-            <button class="chip-s" data-sym="2" type="button">2-way</button>
-            <button class="chip-s" data-sym="4" type="button">4-way</button>
-            <button class="chip-s" data-sym="8" type="button">8-way</button>
-          </div>
-        </div>
-
-        <p class="tip"><b data-i18n="tipLabel">Tip</b><span id="tipText"></span></p>
-      </aside>
-    </div>
-  </section>
-
-  <!-- ---------------------------------------------------- lettering -->
-  <section class="panel-card" id="lettering">
-    <div class="card-head">
-      <div>
-        <p class="eyebrow"><span class="dot"></span> <span data-i18n="letterEyebrow">Hand-lettering</span></p>
-        <h2 data-i18n="letterTitle">Hangul Hand-Lettering</h2>
-        <p class="sub" data-i18n="letterSub">Copy the line by hand, then hear how it sounds.</p>
-      </div>
-      <span class="step">02</span>
-    </div>
-
-    <div class="letter-grid">
-      <div class="sentence">
-        <div class="sent-top">
-          <span class="day-pill" id="sentDay">Day 01</span>
-          <span class="place" id="sentPlace">Bukchon, Seoul</span>
-        </div>
-        <p class="kr-line" id="sentKr" lang="ko"></p>
-        <p class="roman" id="sentRoman"></p>
-        <p class="en-line" id="sentEn"></p>
-        <button type="button" class="listen" id="listenBtn">
-          <span class="ico" aria-hidden="true">🔊</span>
-          <span data-i18n="listen">Listen</span>
-          <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
-        </button>
-        <p class="speech-note" id="speechNote"></p>
-        <div class="note">
-          <b data-i18n="noteLabel">K-culture note</b>
-          <p id="sentNote"></p>
-        </div>
-        <div class="line-switch">
-          <span class="tool-label" data-i18n="lineLabel">Practice line</span>
-          <button type="button" data-line="0" class="on">1</button>
-          <button type="button" data-line="1">2</button>
-        </div>
-      </div>
-
-      <div class="letter-stage-col">
-        <div class="stage letter-stage" id="letterStage">
-          <canvas id="letterPad" aria-label="Hand-lettering practice canvas"></canvas>
-        </div>
-        <div class="letter-tools">
-          <div class="tool"><span class="tool-label" data-i18n="nibLabel">Nib</span>
-            <div class="nibs" id="nibRow">
-              <button type="button" data-nib="3">S</button>
-              <button type="button" data-nib="6" class="on">M</button>
-              <button type="button" data-nib="10">L</button>
-            </div>
-          </div>
-          <div class="tool"><span class="tool-label" data-i18n="guideLabel">Guide</span>
-            <button type="button" class="tgl on" id="letterGuideToggle" aria-pressed="true">On</button>
-          </div>
-          <div class="btn-row">
-            <button type="button" class="qbtn" id="letterUndo" disabled><span data-i18n="undo">Undo</span></button>
-            <button type="button" class="qbtn" id="letterClear"><span data-i18n="clear">Clear</span></button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ------------------------------------------------------- from book -->
-  <section class="frombook">
-    <div class="fb-in">
-      <p class="eyebrow"><span class="dot"></span> <span data-i18n="fromBookKicker">From the book</span></p>
-      <h2 data-i18n="fromBookTitle">100 Days of Drawing &amp; Hand-Lettering Korea</h2>
-      <p class="fb-sub" data-i18n="fromBookSub">212 pages · 100 scenes · printable A4 PDF · every scene here comes from it</p>
-      <div class="fb-links">
-        <a href="https://payhip.com/b/OSck5" target="_blank" rel="noopener noreferrer">Payhip <span aria-hidden="true">↗</span></a>
-        <a href="https://ko-fi.com/s/b9d356ebea" target="_blank" rel="noopener noreferrer">Ko-fi <span aria-hidden="true">↗</span></a>
-        <a href="https://payhip.com/b/cL6Ou" target="_blank" rel="noopener noreferrer">Vol. 1 <span aria-hidden="true">↗</span></a>
-        <a href="https://payhip.com/b/x2qoR" target="_blank" rel="noopener noreferrer">Vol. 4 <span aria-hidden="true">↗</span></a>
-      </div>
-      <p class="fb-note" data-i18n="fromBookNote">DanbiLab — writing with AI. More books, and the full 100 days, live here.</p>
-    </div>
-  </section>
-</main>
-
-<!-- ------------------------------------------------------- save modal -->
-<div class="modal" id="saveModal" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
-    <button class="modal-x" data-close aria-label="Close">×</button>
-    <p class="eyebrow"><span class="dot"></span> <span data-i18n="keepEyebrow">Keep it</span></p>
-    <h3 id="saveTitle" data-i18n="saveTitle">Save your page</h3>
-    <p class="hint" data-i18n="saveHint">A high-resolution PNG with your paper and a little red seal. Add a name for the seal if you like.</p>
-    <div class="save-grid">
-      <div class="save-preview"><canvas id="savePreview"></canvas></div>
-      <div class="save-form">
-        <label class="field"><span data-i18n="sealLabel">Name on the seal</span><input id="sealName" type="text" maxlength="12" placeholder="Danbi Lab"></label>
-        <label class="field"><span data-i18n="formatLabel">Format</span>
-          <span class="seg">
-            <button type="button" class="seg-btn on" data-fmt="page">Sketch page</button>
-            <button type="button" class="seg-btn" data-fmt="postcard">Danbi postcard</button>
-          </span>
-        </label>
-        <label class="check"><input type="checkbox" id="keepGuide" checked><span data-i18n="keepGuide">Keep the faint guide lines</span></label>
-        <div class="row">
-          <button class="act" data-close type="button"><span data-i18n="close">Close</span></button>
-          <button class="act primary" id="downloadBtn" type="button"><span data-i18n="download">Download PNG</span></button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ----------------------------------------------------- replay modal -->
-<div class="modal" id="replayModal" hidden>
-  <div class="sheet narrow" role="dialog" aria-modal="true" aria-labelledby="repTitle">
-    <button class="modal-x" data-close aria-label="Close">×</button>
-    <p class="eyebrow"><span class="dot"></span> <span data-i18n="timelapse">Time-lapse</span></p>
-    <h3 id="repTitle" data-i18n="repTitle">Watch your drawing come back</h3>
-    <div class="replay-stage"><canvas id="replayCanvas"></canvas></div>
-    <div class="row replay-row">
-      <button class="act primary" id="playBtn" type="button"><span data-i18n="replay">Replay</span></button>
-      <div class="replay-progress"><i id="replayBar"></i></div>
-    </div>
-  </div>
-</div>
-
-<!-- ------------------------------------------------------- help sheet -->
-<div class="help-sheet" id="helpSheet" hidden>
-  <div class="help-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
-    <button class="modal-x" data-help-close aria-label="Close">×</button>
-    <h3 id="helpTitle" data-i18n="helpTitle">How the studio works</h3>
-    <ul class="help-list" id="helpList"></ul>
-    <div class="row"><button class="act primary" data-help-close type="button"><span data-i18n="gotIt">Got it</span></button></div>
-  </div>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="data.js?v=20261129d"></script>
-<script src="engine.js?v=20261129d"></script>
-<script src="app.js?v=20261129d"></script>
-<script src="/ymi9595/playground/danbi-nav.js"></script>
+<body>
+  <main>
+    <span class="k">DANBI LAB</span>
+    <p>단비랩 사이트의 주소가 <strong>https://danbilab.github.io/</strong> 로 옮겨졌습니다.<br>잠시 후 새 주소로 이동합니다.</p>
+    <p><a href="https://danbilab.github.io/sketch-studio/">바로 이동하기 →</a></p>
+  </main>
 </body>
 </html>
