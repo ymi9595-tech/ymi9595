@@ -153,17 +153,19 @@
     }
 
     function runPrompt() {
-      if (!deferred || typeof deferred.prompt !== 'function') { openSheet(); return; }
       var ev = deferred;
+      if (!ev || typeof ev.prompt !== 'function') { openSheet(); return; }
+      /* beforeinstallprompt 이벤트는 한 번만 쓸 수 있으므로 즉시 버린다 */
+      deferred = window.__danbiInstall = null;
       try {
         ev.prompt();
         var choice = ev.userChoice;
         if (choice && choice.then) {
           choice.then(function (c) {
             if (c && c.outcome === 'accepted') { closeSheet(); toast('홈 화면에 추가했어요! 다음부터 아이콘으로 바로 열립니다.'); }
-            else { deferred = window.__danbiInstall = null; paintSteps(); }
+            else { openSheet(); }   /* 설치 창을 닫았다면 직접 추가하는 방법을 보여준다 */
             track('install_prompt', { result: c ? c.outcome : 'unknown' });
-          }, function () { deferred = null; paintSteps(); });
+          }, function () { openSheet(); });
         }
       } catch (e) { openSheet(); }
     }
