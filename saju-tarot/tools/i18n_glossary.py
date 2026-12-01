@@ -342,7 +342,6 @@ SHELL_AND_OVERRIDES.update({
     '단비 사주·타로 결과': ('Danbi Saju & Tarot result', 'Danbi 四柱・タロットの結果', 'Danbi 四柱·塔罗结果'),
     '[단비 사주·타로]': ('[Danbi Saju & Tarot]', '[Danbi 四柱・タロット]', '[Danbi 四柱·塔罗]'),
     '단비 사주·타로  ·  DanbiLab': ('Danbi Saju & Tarot  ·  DanbiLab', 'Danbi 四柱・タロット  ·  DanbiLab', 'Danbi 四柱·塔罗  ·  DanbiLab'),
-    '단비 사주·타로Danbi Fortune': ('Danbi Saju & Tarot — Danbi Fortune', 'Danbi 四柱・タロット — Danbi Fortune', 'Danbi 四柱·塔罗 — Danbi Fortune'),
     '단비': ('Danbi', 'Danbi', 'Danbi'),
     '사주·타로': ('Saju & Tarot', '四柱・タロット', '四柱·塔罗'),
     # 폼 라벨
