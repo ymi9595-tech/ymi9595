@@ -419,9 +419,7 @@ document.documentElement.classList.add('pl-locked');})();
     INPUT.value=''; MSG.textContent='';
     ROOT.classList.remove('pl-locked');
     try{sessionStorage.setItem(KEY,HEX);}catch(e){}
-    setTimeout(function(){
-      var s=document.getElementById('pl-style'); if(s){s.parentNode.removeChild(s);}
-    },400);
+    setTimeout(function(){ OVERLAY.style.display='none'; },420);
   }
   function check(){
     var v=INPUT.value.replace(/\D/g,'').slice(0,4);
