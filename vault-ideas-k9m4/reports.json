@@ -1,7 +1,94 @@
 {
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "note": "매일 밤 10시 결산 스케줄이 오늘 기록을 이 파일에 추가합니다. days 배열에 날짜별로 쌓입니다.",
   "days": [
+    {
+      "date": "2026-12-01",
+      "summary": "사이트 전체 176회 조회(활성 사용자 23명) · 판매 0건 · 유튜브 4채널 구독자 136명",
+      "sites": {
+        "users": 23,
+        "views": 176,
+        "items": [
+          {
+            "name": "사주·타로(saju-tarot)",
+            "users": null,
+            "views": 91
+          },
+          {
+            "name": "당장 가볼까?(korea-travel)",
+            "users": null,
+            "views": 13
+          },
+          {
+            "name": "단비 놀이터(playground)",
+            "users": null,
+            "views": 9
+          },
+          {
+            "name": "한국어 색칠하기(korean-coloring)",
+            "users": 1,
+            "views": 8
+          },
+          {
+            "name": "일본 여행(japan-travel)",
+            "users": null,
+            "views": 5
+          },
+          {
+            "name": "AI 가이드(ai-guide)",
+            "users": null,
+            "views": 4
+          },
+          {
+            "name": "포춘 카드(fortune-card)",
+            "users": 1,
+            "views": 4
+          },
+          {
+            "name": "K푸드 농장(kfood-farm)",
+            "users": 2,
+            "views": 3
+          },
+          {
+            "name": "스케치 스튜디오(sketch-studio)",
+            "users": 1,
+            "views": 3
+          }
+        ],
+        "note": "GA4 2026-12-01 00:00~21:53 합계 — 조회수 176회·활성 사용자 23명·이벤트 458건·평균 참여시간 9분 56초. 오늘 danbilab.github.io로 이전하면서 구(/ymi9595/...)·신(/...) 경로가 함께 집계돼 사이트별로 합산함. 핵심 4곳(사주·타로 91·당장 가볼까 13·단비 놀이터 9·AI 가이드 4) 합계 117회(미리보기 saju-tarot-preview 23회·기타 6개 경로 10회 별도)."
+      },
+      "sales": {
+        "count": 0,
+        "amount": 0,
+        "items": [],
+        "note": "오늘 판매 없음. 스마트스토어 신규주문 0건(판매중 30종·오늘정산 0원·미답변 문의 0건, 11-30 방문 3건), 톡스토어 입금대기/당월 누적 주문 0건(판매중 30종·정산예상 0원·문의 0건), ymi9595@gmail.com 오늘(newer_than:1d) 주문·결제 알림 0건(KDP 전자책·페이퍼백 출판 안내 2건만 수신). 20:57 기준 유페이퍼·크몽·아마존 KDP·Gumroad·Payhip·Ko-fi 대시보드도 모두 판매 0건 확인."
+      },
+      "youtube": {
+        "items": [
+          {
+            "name": "K푸드농장레시피",
+            "subscribers": 124,
+            "views": null
+          },
+          {
+            "name": "그때, 그 우리",
+            "subscribers": 5,
+            "views": null
+          },
+          {
+            "name": "K-Food Farm Kitchen",
+            "subscribers": 5,
+            "views": null
+          },
+          {
+            "name": "Seoul Study Cafe Ambience",
+            "subscribers": 2,
+            "views": null
+          }
+        ],
+        "note": "YouTube Studio 기준(4채널 구독자 합계 136명, 11-30 123명보다 +13명). 채널별 당일 전체 조회수는 Studio 대시보드에서 집계되지 않아 —로 둠. 최근 28일 조회수: K푸드농장레시피 19.9만·K-Food Farm Kitchen 5.2천·그때, 그 우리 1.2천·Seoul Study Cafe 86회. 오늘 업로드: K푸드농장레시피 2편(기사식당 제육볶음 1천·어묵볶음 1.2천, 평균 조회율 111.0%), K-Food Farm Kitchen 1편(Sweet Potatoes 3회), Seoul Study Cafe Ambience 2편(Rain on Hanok Eaves Part 1·2), 그때, 그 우리 0편(최신 삐삐편 125회)."
+      }
+    },
     {
       "date": "2026-11-30",
       "summary": "사이트 전체 51회 조회(활성 사용자 10명) · 판매 0건 · 유튜브 4채널 구독자 123명",
