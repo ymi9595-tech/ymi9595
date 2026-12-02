@@ -3,7 +3,7 @@
 import json, sys, urllib.parse, urllib.request
 
 API = "https://commons.wikimedia.org/w/api.php"
-UA = "DanbiLabKoreaTravelGuide/1.0 (educational travel guide; contact ymi9595@gmail.com)"
+UA = "DanbiLabKoreaTravelGuide/1.0 (educational travel guide)"
 
 def api(params):
     params = dict(params, format="json")
