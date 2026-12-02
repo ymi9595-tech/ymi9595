@@ -321,7 +321,7 @@
 /* ── 4자리 PIN 잠금 ─────────────────────────────────────────── */
 html.pl-locked,html.pl-locked body{overflow:hidden!important;height:100%!important}
 html.pl-locked body>*:not(#plLock){visibility:hidden!important}
-#plLock{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;
+#plLock{position:fixed;inset:0;z-index:2147483000;display:flex;overflow:auto;-webkit-overflow-scrolling:touch;
   padding:22px;padding-bottom:calc(22px + env(safe-area-inset-bottom));
   opacity:0;visibility:hidden;transition:opacity .26s ease,visibility .26s ease;
   background:radial-gradient(120% 70% at 50% -10%,#FFFDF8 0%,rgba(255,253,248,0) 62%),
@@ -329,7 +329,7 @@ html.pl-locked body>*:not(#plLock){visibility:hidden!important}
       radial-gradient(70% 50% at -6% 82%,#F8EEDF 0%,rgba(248,238,223,0) 60%),
       #FBF4E8;}
 html.pl-locked #plLock{opacity:1;visibility:visible}
-#plLock .pl-card{width:100%;max-width:352px;padding:28px 22px 24px;text-align:center;
+#plLock .pl-card{width:100%;max-width:352px;margin:auto;padding:28px 22px 24px;text-align:center;
   background:#FFFCF7;border:1px solid #EADBC6;border-radius:26px;
   box-shadow:0 26px 60px -34px rgba(94,63,32,.6),inset 0 1px 0 #fff}
 #plLock .pl-mark{width:56px;height:56px;margin:0 auto 13px;border-radius:50%;
