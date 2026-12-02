@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# 개인용·비공개 페이지
+Disallow: /queen-office-q9m2
+Disallow: /vault-ideas-k9m4
+Disallow: /store-remote
+
+# 매장 · 농장 · 생활 도구 (개인용 — 검색 노출 금지)
+Disallow: /studycafe-og/
+Disallow: /kfood-farm/
+Disallow: /garden-calendar/
+Disallow: /lake-and-sky/
+Disallow: /receipt-ai/
+Disallow: /og-help/
+Disallow: /cafe-og-help/
+Disallow: /kfood-pdf/
