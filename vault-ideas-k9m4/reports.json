@@ -1,7 +1,99 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "note": "매일 밤 10시 결산 스케줄이 오늘 기록을 이 파일에 추가합니다. days 배열에 날짜별로 쌓입니다.",
   "days": [
+    {
+      "date": "2026-12-02",
+      "summary": "사이트 전체 149회 조회(활성 사용자 24명) · 판매 0건 · 유튜브 4채널 구독자 153명",
+      "sites": {
+        "users": 24,
+        "views": 149,
+        "items": [
+          {
+            "name": "사주·타로(saju-tarot)",
+            "users": null,
+            "views": 81
+          },
+          {
+            "name": "당장 가볼까?(korea-travel)",
+            "users": 5,
+            "views": 30
+          },
+          {
+            "name": "AI 가이드(ai-guide)",
+            "users": 5,
+            "views": 18
+          },
+          {
+            "name": "단비 놀이터(playground)",
+            "users": 4,
+            "views": 7
+          },
+          {
+            "name": "세계 놀이터(world-playground)",
+            "users": 2,
+            "views": 3
+          },
+          {
+            "name": "소원 카드(wish-card)",
+            "users": 1,
+            "views": 3
+          },
+          {
+            "name": "일본 여행(japan-travel)",
+            "users": 1,
+            "views": 2
+          },
+          {
+            "name": "K-푸드 PDF(kfood-pdf)",
+            "users": 1,
+            "views": 2
+          },
+          {
+            "name": "한국 부적(korean-talisman)",
+            "users": 1,
+            "views": 2
+          },
+          {
+            "name": "한복 컬러링(hanbok-coloring)",
+            "users": 1,
+            "views": 1
+          }
+        ],
+        "note": "GA4 2026-12-02 00:00~22:06 합계 — 조회수 149회·활성 사용자 24명·이벤트 444건·사용자당 평균 참여시간 4분 38초. 오늘은 구(/ymi9595/...) 경로 유입 없이 전부 새 경로(/...)로 집계됨. 사주·타로 81회는 /saju-tarot/ 68회(17명) + /saju-tarot-new/ 10회 + light-redesign 미리보기 3회 합산. 핵심 4곳(사주·타로 81·당장 가볼까 30·AI 가이드 18·단비 놀이터 7) 합계 136회. 오늘 새로 개편한 재회 연구소(/reunion/)·농촌·텃밭 도우미(/garden-calendar/)는 오늘 조회 기록 없음."
+      },
+      "sales": {
+        "count": 0,
+        "amount": 0,
+        "items": [],
+        "note": "오늘 판매 없음. 스마트스토어 신규주문 0건(판매중 30종·오늘정산 0원·정산예정 0원·미답변 문의 0건·12-01 방문 0건 결제 0건), 톡스토어 당월 누적 주문 0건(판매중 30종·정산예상 0원·오늘 출고 0건·취소/반품/교환 0건·문의 0건), Gumroad 누적 판매 0건($0). ymi9595@gmail.com 오늘(newer_than:1d) 판매·주문 알림 0건 — 받은 메일은 KDP 출간 알림 3건(03:48 Kindle판·05:02 페이퍼백·13:46 'Cozy Korean Countryside Coloring Book' 표지 블리드 수정 요청)과 Adobe Stock 제출물 안내 1건뿐. 크몽·유페이퍼·Payhip·Ko-fi·KDP 판매 대시보드는 오늘 메일 알림 기준 확인(별도 접속 확인 없음)."
+      },
+      "youtube": {
+        "items": [
+          {
+            "name": "K푸드농장레시피",
+            "subscribers": 141,
+            "views": null
+          },
+          {
+            "name": "그때, 그 우리",
+            "subscribers": 5,
+            "views": null
+          },
+          {
+            "name": "K-Food Farm Kitchen",
+            "subscribers": 5,
+            "views": null
+          },
+          {
+            "name": "Seoul Study Cafe Ambience",
+            "subscribers": 2,
+            "views": null
+          }
+        ],
+        "note": "YouTube Studio 기준(4채널 구독자 합계 153명, 12-01 136명보다 +17명 — K푸드농장레시피 124→141, 나머지 3채널 변동 없음). 채널별 당일 조회수는 Studio 고급 모드에서 오늘 날짜가 아직 선택되지 않아 —로 두고, 대신 48시간 조회수를 기록: K푸드농장레시피 32,338회·Seoul Study Cafe Ambience 65회·K-Food Farm Kitchen 61회·그때, 그 우리 31회. 최근 28일 조회수: K푸드농장레시피 21.1만(시청시간 553.6시간·구독자 +136)·K-Food Farm Kitchen 5.3천·그때, 그 우리 1.2천·Seoul Study Cafe Ambience 120. 오늘 업로드: K푸드농장레시피 Shorts 3편(감자 싹·초록빛 없이 두 달 보관법 575회, 진미채볶음 300g 1,027회, 진미채볶음 마요네즈 883회), Seoul Study Cafe Ambience 3편(한복 컬러링 ASMR Part 1/4·비 내리는 한옥 처마 Part 3/4·Part 4/4 — 12-03·12-04 예약분도 등록됨), K-Food Farm Kitchen 1편(Tteokbokki 4회), 그때, 그 우리 0편(최신 11-26 삐삐편 123회)."
+      }
+    },
     {
       "date": "2026-12-01",
       "summary": "사이트 전체 176회 조회(활성 사용자 23명) · 판매 0건 · 유튜브 4채널 구독자 136명",
