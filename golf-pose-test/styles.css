@@ -290,6 +290,29 @@ button{cursor:pointer;border:0;background:none}
   .coach{min-height:52px}
 }
 /* ---------- 좁은 폰 ---------- */
+@media (max-width:520px){
+  .app{padding:calc(7px + env(safe-area-inset-top)) 10px calc(5px + env(safe-area-inset-bottom));gap:7px}
+  .brand h1{font-size:17px}
+  .layout{gap:7px}
+  .panel{gap:7px}
+  .coach{padding:8px 10px;min-height:0;gap:8px;border-radius:12px}
+  .coach #coachText{font-size:12.5px;line-height:1.35}
+  .coach #coachSub{font-size:9.5px;margin-top:2px}
+  .coach .cc{font-size:17px}
+  .cards{gap:6px}
+  .card{padding:6px 9px 7px;border-radius:12px}
+  .card .cv{font-size:23px}
+  .card .cn{font-size:10px}
+  .card .ct{font-size:9px}
+  .card .cf{font-size:9.5px;margin-top:2px}
+  .strip{padding:6px 9px;font-size:10px;border-radius:10px}
+  .strip .val{font-size:10.5px}
+  .btn{height:44px;font-size:12.5px;border-radius:12px}
+  .btnrow.small .btn{height:36px;font-size:10.5px;border-radius:10px}
+  .help summary{padding:7px 10px;font-size:10.5px}
+  .privacy{font-size:9.5px;line-height:1.35}
+}
+
 @media (max-width:440px){
   .stagebar{gap:6px;padding:7px 7px 0}
   .seg{padding:3px;gap:2px;border-radius:12px}
