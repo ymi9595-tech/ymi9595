@@ -1,7 +1,74 @@
 {
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "note": "매일 밤 10시 결산 스케줄이 오늘 기록을 이 파일에 추가합니다. days 배열에 날짜별로 쌓입니다.",
   "days": [
+    {
+      "date": "2026-12-03",
+      "summary": "사이트 전체 25회 조회(활성 사용자 3명) · 판매 0건 · 유튜브 4채널 구독자 168명",
+      "sites": {
+        "users": 3,
+        "views": 25,
+        "items": [
+          {
+            "name": "사주·타로(saju-tarot)",
+            "users": 3,
+            "views": 15
+          },
+          {
+            "name": "일본 여행(japan-travel)",
+            "users": 1,
+            "views": 4
+          },
+          {
+            "name": "세계 놀이터(world-playground)",
+            "users": 1,
+            "views": 3
+          },
+          {
+            "name": "당장 가볼까?(korea-travel)",
+            "users": 1,
+            "views": 2
+          },
+          {
+            "name": "단비 놀이터(playground)",
+            "users": 1,
+            "views": 1
+          }
+        ],
+        "note": "GA4 2026-12-03 00:00~22:00 조회 시점 — 조회수 25회·활성 사용자 3명·이벤트 95건·사용자당 평균 참여시간 10분 16초(사주·타로 5분 52초). 어제(149회·24명)보다 크게 줄어 GA4 홈도 '조회수 84.7% 감소'로 표시. 유입은 모두 새 경로(/saju-tarot/ 15, /japan-travel/ 4, /world-playground/ 3, /korea-travel/ 2, /playground/ 1)이며 AI 가이드(/ai-guide/)·/stretch/·소원 카드 등은 오늘 조회 0건. 조회 시점 최근 30분 실시간 활성 사용자 0명. 당일 데이터는 마감 전이라 22시 이후 소폭 더 늘 수 있음."
+      },
+      "sales": {
+        "count": 0,
+        "amount": 0,
+        "items": [],
+        "note": "오늘 판매 없음. 스마트스토어 판매자센터(22:00): 신규주문 0건·배송준비/배송중/배송완료/구매확정 0건·오늘정산 0원·정산예정 0원·취소·반품·교환 요청 0건·미답변 문의 0건(톡톡·주문고객·상품Q&A·고객센터 모두 0)·판매중 30개(12-02 방문 3건·상품결제 0건). 톡스토어 판매자센터(22:00): 당월 누적 주문 0건·판매금액 0원·정산예상 0원·오늘 출고 필요 0건·입금대기/배송요청/배송준비/배송중 0건·취소·반품·교환 0건·미답변 상품문의 0건·판매중 30개. ymi9595@gmail.com 오늘(newer_than:1d) 메일 14건 중 판매·주문 알림 0건 — KDP 페이퍼백 출간 알림(20:08)·Google Play 영수증·Temu 배송 알림·Substack/Medium 뉴스레터뿐. 크몽·유페이퍼·Payhip·Ko-fi·Gumroad·Adobe Stock은 오늘 메일 알림 기준으로만 확인(대시보드 별도 접속 없음)."
+      },
+      "youtube": {
+        "items": [
+          {
+            "name": "K푸드농장레시피",
+            "subscribers": 154,
+            "views": null
+          },
+          {
+            "name": "그때, 그 우리",
+            "subscribers": 5,
+            "views": null
+          },
+          {
+            "name": "K-Food Farm Kitchen",
+            "subscribers": 5,
+            "views": null
+          },
+          {
+            "name": "Seoul Study Cafe Ambience",
+            "subscribers": 4,
+            "views": null
+          }
+        ],
+        "note": "YouTube Studio 기준(4채널 구독자 합계 168명, 12-02 153명보다 +15명 — K푸드농장레시피 141→154(+13, '구독자 100명 달성' 업적), Seoul Study Cafe Ambience 2→4(+2), 그때, 그 우리 5·K-Food Farm Kitchen 5는 변동 없음). 채널별 당일 조회수는 Studio 고급 모드에서 오늘 날짜가 아직 잡히지 않아 —로 두고, 대신 48시간 조회수를 기록: K푸드농장레시피 22,832회·Seoul Study Cafe Ambience 1,170회·K-Food Farm Kitchen 37회·그때, 그 우리 28회. 최근 28일 조회수: K푸드농장레시피 22.2만(시청시간 593.6시간·구독자 +146)·K-Food Farm Kitchen 약 5.3천(시청시간 11.5시간)·그때, 그 우리 1.2천(4.7시간)·Seoul Study Cafe Ambience 1.2천(2.2시간). 오늘 업로드: K푸드농장레시피 Shorts 2편(브로콜리 열흘 싱싱 보관법 471회·기사식당 계란말이 1,070회), Seoul Study Cafe Ambience 2편(Hanbok Coloring ASMR Part 2/4·Part 3/4 — 각 1회, Part 4/4는 12-04 예약), K-Food Farm Kitchen 0편(최신 Tteokbokki 12-02), 그때, 그 우리 0편(최신 11-26 삐삐편). 같은 계정으로 관리하는 한량고고(@한량샤샤) 구독자 215명은 결산 4채널에 넣지 않음."
+      }
+    },
     {
       "date": "2026-12-02",
       "summary": "사이트 전체 149회 조회(활성 사용자 24명) · 판매 0건 · 유튜브 4채널 구독자 153명",
