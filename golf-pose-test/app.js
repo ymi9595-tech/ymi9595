@@ -1019,6 +1019,7 @@ function setText(id, v) { const el = $(id); if (el && el.textContent !== v) el.t
 
 function updateUI() {
   if (!EV || !M) return;
+  if (S.mode === 'idle') return;      // 시작 전에는 카드 값을 비워 둔다
   const cfg = CLUBS[S.club];
 
   $('v-spine').innerHTML = Math.round(M.spine) + '<span>°</span>';
@@ -1461,6 +1462,7 @@ $('resetBtn').addEventListener('click', () => {
   headAnchor = null;
   stopCamera();
   S.mode = 'idle';
+  resetCards();
   $('demoBtn').setAttribute('aria-pressed', 'false');
   $('idleCard').classList.remove('hide');
   setModeChip();
@@ -1473,6 +1475,20 @@ if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && 'speechSynthesis' in window) window.speechSynthesis.cancel();
 });
+
+function resetCards() {
+  for (const k of ['spine', 'knee', 'shoulder', 'head']) {
+    const card = document.querySelector(`.card[data-metric="${k}"]`);
+    if (card) card.dataset.s = 'na';
+    const unit = k === 'head' ? '%' : '°';
+    const v = $('v-' + k); if (v) v.innerHTML = `–<span>${unit}</span>`;
+    const f = $('f-' + k); if (f) f.textContent = '측정 전';
+  }
+  $('coach').dataset.s = 'ok';
+  setText('coachText', '준비되면 카메라를 켜 주세요.');
+  setText('coachSub', '측면에 폰을 세우면 척추 각도를 가장 정확하게 볼 수 있어요.');
+  setText('coachIcon', '🏌️');
+}
 
 function showIdleIfIdle() { if (S.mode === 'idle') $('idleCard').classList.remove('hide'); }
 
