@@ -1000,7 +1000,7 @@ function drawReadouts() {
   for (const i of items) {
     if (withBadge.has(i.k)) {
       badge(i.ax, i.ay, i.title, i.sub, i.st, topSafe);
-    } else {
+    } else if (!(i.k === 'spine' && S.view === 'side')) {   // 측면은 호에 각도가 이미 찍힘
       const c = i.st === 0 ? 'rgba(34,227,154,.93)' : i.st === 1 ? 'rgba(255,176,58,.95)' : 'rgba(255,77,109,.95)';
       tag(i.pillAt[0], i.pillAt[1], i.pill, c,
         { align: 'center', fs: clamp(Math.min(VW / 44, VH / 34), 9.5, 12.5) });
