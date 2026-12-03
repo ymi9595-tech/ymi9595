@@ -896,7 +896,7 @@ function drawReadouts() {
   /* ---- 척추 각도 호 + 벗어난 부채꼴 ---- */
   if (S.view === 'side') {
     const st = EV.spine.state, col = stateColor(st);
-    const R = Math.max(40, PPM * 0.24);
+    const R = Math.max(40, PPM * 0.20);
     const a = screenAngle * DEG;
 
     ctx.beginPath();
@@ -908,9 +908,11 @@ function drawReadouts() {
     if (st !== 0) {
       const target = clamp(M.spine, cfg.spine[0], cfg.spine[1]);
       const aT = target * DEG;
+      const a1 = -Math.PI / 2 + dirSign * aT;
+      const a2 = -Math.PI / 2 + dirSign * a;
       ctx.beginPath();
       ctx.moveTo(hip.x, hip.y);
-      ctx.arc(hip.x, hip.y, R, -Math.PI / 2 + dirSign * aT, -Math.PI / 2 + dirSign * a, dirSign < 0);
+      ctx.arc(hip.x, hip.y, R, Math.min(a1, a2), Math.max(a1, a2), false);
       ctx.closePath();
       ctx.fillStyle = 'rgba(255,77,109,.40)';
       ctx.fill();

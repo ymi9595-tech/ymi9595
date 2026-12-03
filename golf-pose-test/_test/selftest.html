@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>selftest</title>
+<style>body{margin:0;background:#111;color:#eee;font:14px/1.5 sans-serif}
+#log{padding:8px;font:12px/1.45 monospace;white-space:pre-wrap}
+iframe{width:900px;height:620px;border:1px solid #333}</style></head>
+<body>
+<div id="log">loading…</div>
+<iframe id="f" src="../index.html?selftest=1"></iframe>
+<script type="module">
+const out = [];
+const log = s => { out.push(s); document.getElementById('log').textContent = out.join('\n'); };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const f = document.getElementById('f');
+await new Promise(r => f.addEventListener('load', r, { once: true }));
+await sleep(1200);
+
+const w = f.contentWindow;
+const d = w.document;
+log('app loaded, errors=' + JSON.stringify(w.__errors || []));
+
+// 엔진 준비 (데모 시작이 엔진을 미리 불러옵니다)
+d.getElementById('demoBtn2').click();
+for (let i = 0; i < 60; i++) { if (w.__golf.engine === 'ready') break; await sleep(500); }
+log('engine=' + w.__golf.engine);
+
+// 실제 골퍼 사진을 비디오 소스로 주입 → 앱의 실제 detect() 경로를 그대로 통과
+const img = new Image();
+img.src = 'golfer.jpg';
+await img.decode();
+const c = document.createElement('canvas');
+c.width = img.naturalWidth; c.height = img.naturalHeight;
+c.getContext('2d').drawImage(img, 0, 0);
+const stream = c.captureStream(20);
+const v = d.getElementById('video');
+v.srcObject = stream;
+await v.play();
+w.__golf.S.mode = 'camera';
+d.getElementById('stage').classList.add('live');
+d.getElementById('idleCard').classList.add('hide');
+
+await sleep(2500);
+const M = w.__golf.M, EV = w.__golf.EV, PX = w.__golf.PX;
+if (!M) { log('no pose'); }
+else {
+  log('img ' + c.width + 'x' + c.height);
+  log('spine=' + M.spine.toFixed(1) + ' (state ' + EV.spine.state + ')');
+  log('knee=' + M.knee.toFixed(1) + ' (state ' + EV.knee.state + ')');
+  log('shoulderTilt=' + M.shoulderTilt.toFixed(1) + ' (state ' + EV.shoulder.state + ')');
+  log('stanceRatio=' + M.stanceRatio.toFixed(2) + ' / ' + Math.round(M.stanceM * 100) + 'cm');
+  log('torsoLen=' + M.torsoLen.toFixed(3) + 'm  bodyH=' + M.bodyH.toFixed(2) + 'm');
+  log('phase=' + M.phase + '  headPct=' + M.headPct.toFixed(2));
+  log('neck px=' + Math.round(PX.sh.x) + ',' + Math.round(PX.sh.y) +
+      '  hip px=' + Math.round(PX.hip.x) + ',' + Math.round(PX.hip.y) +
+      '  nose px=' + Math.round(PX.nose.x) + ',' + Math.round(PX.nose.y));
+}
+log('errors=' + JSON.stringify(w.__errors));
+window.__done = true;
+</script>
+</body></html>
