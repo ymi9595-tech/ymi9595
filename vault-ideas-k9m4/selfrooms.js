@@ -505,6 +505,10 @@
   load();
   buildGrid();
 
+  /* 이 탭이 처음부터 보이는 경우(주소로 바로 열기 등)에도 이미지를 받아 둡니다. */
+  var viewEl = document.getElementById('selfroomsView');
+  if (viewEl && !viewEl.hidden) loadImages();
+
   window.__selfroomsShown = function () {
     loadImages();
     paintProgress();
