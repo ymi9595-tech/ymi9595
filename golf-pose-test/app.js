@@ -109,8 +109,16 @@ function makeMetrics(kp) {
   const torsoLen = len(torso) || 0.5;
 
   const spine = angleDeg(torso, { x: 0, y: 1, z: 0 });
-  const knee = ((180 - interior(kp.lHip, kp.lKnee, kp.lAnkle)) +
-    (180 - interior(kp.rHip, kp.rKnee, kp.rAnkle))) / 2;
+
+  /* 무릎: 발 간격(스탠스 축) 방향 성분을 빼고 시상면에서 잰다 */
+  const axLen = Math.hypot(kp.rAnkle.x - kp.lAnkle.x, kp.rAnkle.z - kp.lAnkle.z) || 1;
+  const ax = { x: (kp.rAnkle.x - kp.lAnkle.x) / axLen, z: (kp.rAnkle.z - kp.lAnkle.z) / axLen };
+  const strip = v => {
+    const d = v.x * ax.x + (v.z || 0) * ax.z;
+    return { x: v.x - d * ax.x, y: v.y, z: (v.z || 0) - d * ax.z };
+  };
+  const kneeOf = (h, k, a) => 180 - angleDeg(strip(sub(h, k)), strip(sub(a, k)));
+  const knee = (kneeOf(kp.lHip, kp.lKnee, kp.lAnkle) + kneeOf(kp.rHip, kp.rKnee, kp.rAnkle)) / 2;
 
   const sv = sub(kp.rSh, kp.lSh);
   const shoulderTilt = Math.atan2(sv.y, Math.hypot(sv.x, sv.z) || 1e-6) * RAD;
@@ -319,13 +327,13 @@ function makeDemoBody(p) {
 
   const stanceW = 0.38 * p.stance;
   const leg = s => {
-    const ankle = { f: 0.02, l: s * stanceW / 2, u: ankleH };
+    const ankle = { f: 0, l: s * stanceW / 2, u: ankleH };
     const kneeP = {
-      f: ankle.f + Math.sin(kneeR / 2) * thigh,
-      l: s * stanceW / 2 * 0.86,
+      f: Math.sin(kneeR / 2) * thigh,
+      l: s * stanceW / 2 * 0.94,
       u: ankleH + Math.cos(kneeR / 2) * shin
     };
-    return { ankle, knee: kneeP, hip: { f: hipMid.f, l: s * hipHalf, u: hipMid.u } };
+    return { ankle, knee: kneeP, hip: { f: 0, l: s * hipHalf, u: hipMid.u } };
   };
   const L = leg(1), R = leg(-1);
 
@@ -577,7 +585,7 @@ function draw(ts) {
   if (!M || !EV || !PX.sh) return;
 
   const idle = S.mode === 'idle';
-  ctx.globalAlpha = idle ? 0.62 : 1;
+  ctx.globalAlpha = idle ? 0.82 : 1;
 
   drawGround();
   drawSpineTarget();
@@ -812,8 +820,8 @@ function drawBody() {
   }
 
   for (const [s, e, w] of [[PX.lSh, PX.lEl, PX.lWr], [PX.rSh, PX.rEl, PX.rWr]]) {
-    bone(s, e, 'rgba(190,214,202,.6)', 5, 0);
-    bone(e, w, 'rgba(190,214,202,.6)', 5, 0);
+    bone(s, e, 'rgba(214,236,226,.78)', 5.5, 0);
+    bone(e, w, 'rgba(214,236,226,.78)', 5.5, 0);
   }
 
   const spCol = stateColor(spineSt);
@@ -851,7 +859,9 @@ function drawBody() {
     let dx = w.x - e.x, dy = w.y - e.y;
     const dl = Math.hypot(dx, dy) || 1;
     dx /= dl; dy /= dl;
-    const tip = { x: w.x + dx * PPM * 1.02, y: w.y + dy * PPM * 1.02 };
+    let L = PPM * 1.04;
+    if (dy > 0.25 && PX.__ground) L = Math.min(L, Math.max(PPM * 0.35, (PX.__ground - 2 - w.y) / dy));
+    const tip = { x: w.x + dx * L, y: w.y + dy * L };
     ctx.strokeStyle = 'rgba(240,230,200,.92)';
     ctx.lineWidth = 3.4; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(w.x, w.y); ctx.lineTo(tip.x, tip.y); ctx.stroke();
@@ -1172,9 +1182,15 @@ async function startCamera(deviceId) {
     const track = stream.getVideoTracks()[0];
     const st = track && track.getSettings ? track.getSettings() : {};
     await refreshCameraSelect(st.deviceId || deviceId || '');
+    savePrefs();
     ensureEngine();
   } catch (err) {
     const name = err && err.name;
+    if (name === 'OverconstrainedError' && (deviceId || S.deviceId)) {
+      S.deviceId = '';
+      toast('저장해 둔 카메라를 찾지 못해 기본 카메라로 켜요.');
+      return startCamera('');
+    }
     const msg = name === 'NotAllowedError' ? '카메라 권한이 필요해요. 주소창 왼쪽 카메라 아이콘에서 "허용"을 눌러 주세요.'
       : name === 'NotFoundError' ? '카메라를 찾지 못했어요. USB 웹캠이 꽂혀 있는지 확인해 주세요.'
         : name === 'NotReadableError' ? '다른 앱이 카메라를 쓰고 있어요. 줌·화상회의를 끄고 다시 시도해 주세요.'
@@ -1305,7 +1321,7 @@ async function requestWakeLock() {
 }
 
 function savePrefs() {
-  try { localStorage.setItem('golf.prefs.v1', JSON.stringify({ voice: S.voice, club: S.club })); } catch (e) { }
+  try { localStorage.setItem('golf.prefs.v1', JSON.stringify({ voice: S.voice, club: S.club, deviceId: S.deviceId })); } catch (e) { }
 }
 function loadPrefs() {
   try {
@@ -1318,6 +1334,7 @@ function loadPrefs() {
       S.club = p.club;
       [...$('clubTabs').querySelectorAll('button')].forEach(x => x.setAttribute('aria-pressed', String(x.dataset.club === S.club)));
     }
+    if (p.deviceId) S.deviceId = p.deviceId;
     const b = JSON.parse(localStorage.getItem('golf.baseline.v1') || 'null');
     if (b && typeof b.spine === 'number' && b.headLocal) { S.baseline = b; headAnchor = b.headLocal; }
   } catch (e) { }
@@ -1396,7 +1413,6 @@ $('demoBtn2').addEventListener('click', () => startDemo());
 
 $('camSelect').addEventListener('change', async e => {
   const id = e.target.value;
-  if (!id) return;
   await startCamera(id);
   requestWakeLock();
 });
