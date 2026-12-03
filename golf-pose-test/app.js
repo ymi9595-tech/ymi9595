@@ -496,8 +496,8 @@ function updateHead(raw) {
 function baselineHead() {
   const b = S.baseline;
   if (!b) return null;
-  if (b.headByView && b.headByView[S.view]) return b.headByView[S.view];
-  return b.headLocal || null;
+  if (b.headByView) return b.headByView[S.view] || null;  // 이 시점에서 잰 기준만 사용
+  return b.headLocal || null;                              // 예전 저장값 호환
 }
 
 /* ============================================================
