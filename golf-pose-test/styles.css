@@ -94,7 +94,7 @@ button{cursor:pointer;border:0;background:none}
 }
 .seg button{
   border-radius:11px;padding:8px 11px;font-size:12.5px;font-weight:700;
-  color:#B9CEC4;line-height:1;white-space:nowrap;transition:.16s;
+  color:#D8E8E0;line-height:1;white-space:nowrap;transition:.16s;
 }
 .seg button[aria-pressed="true"]{background:#F1F7F3;color:#08150F;box-shadow:0 4px 12px -4px #000}
 .seg button small{display:block;font-size:8.5px;letter-spacing:.1em;opacity:.6;margin-top:2px;font-weight:800}
@@ -130,7 +130,7 @@ button{cursor:pointer;border:0;background:none}
   background:radial-gradient(ellipse 70% 58% at 50% 52%, rgba(3,14,9,.94) 0%, rgba(3,14,9,.80) 52%, rgba(3,14,9,0) 100%);
   transition:.3s;
 }
-.idle.hide{opacity:0;pointer-events:none}
+.idle.hide{opacity:0;visibility:hidden;pointer-events:none}
 .idle h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em}
 .idle p{margin:0;font-size:12.5px;line-height:1.65;color:#A9C0B6;max-width:330px}
 .idle .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:2px}

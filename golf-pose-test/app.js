@@ -174,7 +174,8 @@ function smoothMetrics(raw) {
    ============================================================ */
 function rangeEval(v, range, tolFrac = 0.35) {
   const [lo, hi] = range;
-  if (v >= lo && v <= hi) return 0;
+  const e = 0.6;                       // 반올림 오차 허용
+  if (v >= lo - e && v <= hi + e) return 0;
   const over = v < lo ? lo - v : v - hi;
   return over <= Math.max(hi - lo, 1) * tolFrac ? 1 : 2;
 }
@@ -1447,4 +1448,9 @@ resize();
 requestAnimationFrame(frame);
 
 // 진단용 (콘솔 확인용, 동작에 영향 없음)
-window.__golf = { S, get M() { return M; }, get EV() { return EV; }, get engine() { return S.engine; } };
+window.__golf = {
+  S,
+  get M() { return M; }, get EV() { return EV; }, get engine() { return S.engine; },
+  get PX() { return PX; }, get kp() { return latest && latest.kp3; },
+  get view() { return { VW, VH, PPM }; }
+};
