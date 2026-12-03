@@ -701,7 +701,7 @@ function drawSpineTarget() {
     ctx.lineWidth = 1.8;
     ctx.beginPath(); ctx.moveTo(hip.x, hip.y); ctx.lineTo(p.x, p.y); ctx.stroke();
     ctx.setLineDash([]);
-    tag(hip.x + (p.x - hip.x) * 0.45, hip.y + (p.y - hip.y) * 0.45,
+    tag(hip.x + (p.x - hip.x) * 0.26, hip.y + (p.y - hip.y) * 0.26,
       `내 기준 ${S.baseline.spine.toFixed(0)}°`, 'rgba(60,48,14,.7)',
       { fg: '#F2DEA8', fs: clamp(VW / 58, 8.5, 11), align: 'center', stack: false });
   }
@@ -846,8 +846,8 @@ function drawBody() {
   }
 
   for (const [s, e, w] of [[PX.lSh, PX.lEl, PX.lWr], [PX.rSh, PX.rEl, PX.rWr]]) {
-    bone(s, e, 'rgba(214,236,226,.78)', 5.5, 0);
-    bone(e, w, 'rgba(214,236,226,.78)', 5.5, 0);
+    bone(s, e, 'rgba(206,232,219,.85)', 6, 0);
+    bone(e, w, 'rgba(206,232,219,.85)', 6, 0);
   }
 
   const spCol = stateColor(spineSt);
@@ -878,6 +878,10 @@ function drawBody() {
   joint(PX.rSh, stateColor(shSt), 5);
   joint(PX.lEl, 'rgba(190,214,202,.75)', 4);
   joint(PX.rEl, 'rgba(190,214,202,.75)', 4);
+  joint(PX.lWr, 'rgba(214,236,226,.9)', 4);
+  joint(PX.rWr, 'rgba(214,236,226,.9)', 4);
+  joint(PX.lAnkle, '#9FE7C8', 4.5);
+  joint(PX.rAnkle, '#9FE7C8', 4.5);
 
   if (latest && latest.demo) {
     const w = mid(PX.lWr, PX.rWr);
@@ -888,14 +892,23 @@ function drawBody() {
     let L = PPM * 1.04;
     if (dy > 0.25 && PX.__ground) L = Math.min(L, Math.max(PPM * 0.35, (PX.__ground - 2 - w.y) / dy));
     const tip = { x: w.x + dx * L, y: w.y + dy * L };
-    ctx.strokeStyle = 'rgba(240,230,200,.92)';
-    ctx.lineWidth = 3.4; ctx.lineCap = 'round';
+    ctx.save();
+    ctx.shadowColor = 'rgba(233,208,138,.55)'; ctx.shadowBlur = 10;
+    ctx.strokeStyle = '#EAD9A6';
+    ctx.lineWidth = 4.2; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(w.x, w.y); ctx.lineTo(tip.x, tip.y); ctx.stroke();
+    ctx.restore();
+    // 그립
+    ctx.strokeStyle = 'rgba(60,50,30,.9)'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(w.x, w.y); ctx.lineTo(w.x + dx * PPM * 0.10, w.y + dy * PPM * 0.10); ctx.stroke();
+    // 헤드
     ctx.save();
     ctx.translate(tip.x, tip.y);
     ctx.rotate(Math.atan2(dy, dx));
     ctx.fillStyle = '#E9D08A';
-    rr(-5, -6, 16, 12, 4); ctx.fill();
+    rr(-4, -8, 20, 16, 5); ctx.fill();
+    ctx.fillStyle = 'rgba(20,30,24,.55)';
+    rr(-1, -5, 14, 10, 3); ctx.fill();
     ctx.restore();
   }
 }
