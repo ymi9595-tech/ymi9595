@@ -133,8 +133,9 @@ function makeMetrics(kp) {
   const headLocal = mul(sub(kp.nose, sh), 1 / torsoLen);
 
   const wrist = mid(kp.lWr, kp.rWr);
+  const facing = Math.sign(sh.x - hip.x) || 1;
   let phase = '어드레스';
-  if (wrist.y - sh.y > -0.04) phase = '백스윙';
+  if (wrist.y - sh.y > -0.05) phase = (wrist.x - sh.x) * facing > 0 ? '팔로우스루' : '백스윙';
   else if (wrist.y - hip.y > -0.06) phase = '임팩트';
 
   return {
@@ -271,19 +272,19 @@ function demoPose(ts) {
 
   if (t > 3.0 && t < 4.25) {
     const u = easeInOut(seg(t, 3.0, 4.25));
-    phi = lerp(14, 168, u);
+    phi = lerp(14, -148, u);
     spine = 34 + 2.4 * Math.sin(u * Math.PI);
     knee = 17 - 2 * Math.sin(u * Math.PI);
   } else if (t >= 4.25 && t < 4.62) {
     const u = seg(t, 4.25, 4.62);
-    phi = lerp(168, 4, u * u);
+    phi = lerp(-148, 6, u * u);
     spine = 34 + 1.6 * Math.sin(u * Math.PI);
   } else if (t >= 4.62 && t < 5.35) {
     const u = easeInOut(seg(t, 4.62, 5.35));
-    phi = lerp(4, -64, u);
+    phi = lerp(6, 128, u);
     spine = 34 - 3 * Math.sin(u * Math.PI);
   } else if (t >= 5.35 && t < 5.95) {
-    phi = lerp(-64, 14, easeInOut(seg(t, 5.35, 5.95)));
+    phi = lerp(128, 14, easeInOut(seg(t, 5.35, 5.95)));
   }
 
   /* 일부러 틀린 자세 → 교정 (데모 확인용) */
@@ -631,9 +632,10 @@ function drawGround() {
 
 function spineGeom() {
   const hip = PX.hip, sh = PX.sh;
-  let dirSign = Math.sign(sh.x - hip.x);
-  if (Math.abs(PX.wrist.x - hip.x) > PPM * 0.06) dirSign = Math.sign(PX.wrist.x - hip.x);
-  if (!dirSign) dirSign = 1;
+  let d = sh.x - hip.x;
+  if (Math.abs(d) < 12) d = PX.nose.x - hip.x;
+  if (Math.abs(d) < 12) d = PX.wrist.x - hip.x;
+  const dirSign = Math.sign(d) || 1;
   const screenAngle = Math.atan2(Math.abs(sh.x - hip.x), Math.max(1, hip.y - sh.y)) * RAD;
   return { hip, sh, dirSign, screenAngle };
 }
@@ -673,9 +675,9 @@ function drawSpineTarget() {
 
   // 목표 라벨
   const midP = pt((cfg.spine[0] + cfg.spine[1]) / 2);
-  const far = 0.72;
+  const far = 0.44;
   tag(hip.x + (midP.x - hip.x) * far, hip.y + (midP.y - hip.y) * far,
-    `목표 ${cfg.spine[0]}~${cfg.spine[1]}°`, 'rgba(6,40,26,.72)',
+    `목표 ${cfg.spine[0]}~${cfg.spine[1]}°`, 'rgba(6,40,26,.82)',
     { fg: '#79F0C0', fs: clamp(VW / 54, 9, 11.5), align: 'center' });
 
   // 내 기준 척추선
@@ -710,6 +712,16 @@ function drawHeadGuide() {
   ctx.beginPath(); ctx.arc(ax, ay, tolPx, 0, Math.PI * 2); ctx.stroke();
   ctx.shadowBlur = 0;
   ctx.setLineDash([]);
+
+  // 조준선(상하좌우 틱)
+  ctx.strokeStyle = st === 0 ? 'rgba(34,227,154,.75)' : col;
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  for (const [ux, uy] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) {
+    ctx.moveTo(ax + ux * (tolPx + 2), ay + uy * (tolPx + 2));
+    ctx.lineTo(ax + ux * (tolPx + 7), ay + uy * (tolPx + 7));
+  }
+  ctx.stroke();
 
   ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 1;
   ctx.beginPath();
