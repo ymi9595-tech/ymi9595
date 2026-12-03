@@ -486,10 +486,18 @@ function updateHead(raw) {
   if (!headAnchor) headAnchor = { ...raw.headLocal };
   const speed = prevHeadLocal ? len(sub(raw.headLocal, prevHeadLocal)) * 30 : 0;
   prevHeadLocal = raw.headLocal;
-  if (!S.baseline && raw.phase === '어드레스' && speed < 0.30) {
+  if (!baselineHead() && raw.phase === '어드레스' && speed < 0.30) {
     headAnchor = lerp3(headAnchor, raw.headLocal, 0.05);
   }
-  if (S.baseline) headAnchor = S.baseline.headLocal;
+  const bh = baselineHead();
+  if (bh) headAnchor = bh;
+}
+
+function baselineHead() {
+  const b = S.baseline;
+  if (!b) return null;
+  if (b.headByView && b.headByView[S.view]) return b.headByView[S.view];
+  return b.headLocal || null;
 }
 
 /* ============================================================
@@ -646,7 +654,7 @@ function drawSpineTarget() {
   if (S.view === 'front') return;
   const cfg = CLUBS[S.club];
   const { hip, dirSign } = spineGeom();
-  const R = Math.min(VH * 1.3, PPM * 1.25);
+  const R = Math.min(VH * 1.05, PPM * 0.98);
 
   const pt = d => {
     const th = -Math.PI / 2 + dirSign * d * DEG;
@@ -662,7 +670,7 @@ function drawSpineTarget() {
     ctx.lineTo(p.x, p.y);
   }
   ctx.closePath();
-  ctx.fillStyle = 'rgba(34,227,154,.11)';
+  ctx.fillStyle = 'rgba(34,227,154,.09)';
   ctx.fill();
 
   // 목표 경계선
@@ -1238,8 +1246,7 @@ function stopCamera() {
 function resetPose() {
   latest = null; M = null; EV = null; ema = null; PX = {};
   prevHeadLocal = null; headTrail.length = 0; lastVideoTime = -1;
-  if (!S.baseline) headAnchor = null;
-  else headAnchor = S.baseline.headLocal;
+  headAnchor = baselineHead();
 }
 
 function setModeChip() {
@@ -1292,10 +1299,13 @@ async function captureBaseline() {
     toast('자세를 충분히 읽지 못했어요. 다시 시도해 주세요.', true);
     return;
   }
+  const headNow = med3(cal.head);
   const base = {
     spine: med(cal.spine), knee: med(cal.knee),
     stance: med(cal.stance), tilt: med(cal.tilt),
-    headLocal: med3(cal.head), at: Date.now()
+    headLocal: headNow,
+    headByView: Object.assign({}, (S.baseline && S.baseline.headByView) || {}, { [S.view]: headNow }),
+    at: Date.now()
   };
   S.baseline = base;
   headAnchor = base.headLocal;
@@ -1356,7 +1366,7 @@ function loadPrefs() {
     }
     if (p.deviceId) S.deviceId = p.deviceId;
     const b = JSON.parse(localStorage.getItem('golf.baseline.v1') || 'null');
-    if (b && typeof b.spine === 'number' && b.headLocal) { S.baseline = b; headAnchor = b.headLocal; }
+    if (b && typeof b.spine === 'number' && (b.headLocal || b.headByView)) { S.baseline = b; headAnchor = baselineHead(); }
   } catch (e) { }
 }
 
