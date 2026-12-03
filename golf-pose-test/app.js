@@ -892,7 +892,7 @@ function drawBody() {
 function drawReadouts() {
   const cfg = CLUBS[S.club];
   const { hip, dirSign, screenAngle } = spineGeom();
-  const topSafe = Math.min(52, VH * 0.16);
+  const topSafe = S.topSafe || 0;
 
   /* ---- 척추 각도 호 + 벗어난 부채꼴 ---- */
   if (S.view === 'side') {
@@ -938,10 +938,11 @@ function drawReadouts() {
       ctx.closePath(); ctx.fill();
     }
 
+    const showArcLabel = !(VW < 520 && EV.spine.state > 0);
     const midA = a * 0.5;
     const lx = hip.x + dirSign * Math.sin(midA) * (R + 18);
     const ly = hip.y - Math.cos(midA) * (R + 18);
-    tag(lx, ly - 9, `${Math.round(M.spine)}°`,
+    if (showArcLabel) tag(lx, ly - 9, `${Math.round(M.spine)}°`,
       st === 0 ? 'rgba(34,227,154,.96)' : st === 1 ? 'rgba(255,176,58,.97)' : 'rgba(255,77,109,.97)',
       { align: 'center', fs: clamp(Math.min(VW / 38, VH / 30), 11, 15) });
   }
@@ -1368,6 +1369,12 @@ function resize() {
   cv.width = Math.round(VW * dpr);
   cv.height = Math.round(VH * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const bar = $('stagebar');
+  if (bar) {
+    const br = bar.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    S.topSafe = Math.max(0, br.bottom - sr.top) + 6;
+  } else S.topSafe = 0;
 }
 window.addEventListener('resize', resize);
 if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
