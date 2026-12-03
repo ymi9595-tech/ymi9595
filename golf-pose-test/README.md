@@ -1,4 +1,4 @@
-# ⛳ 골프 자세 교정 (영미님 전용 · 비공개)
+# ⛳ 골프 자세 교정 (개인 전용 · 비공개)
 
 `https://ymi9595-tech.github.io/ymi9595/golf-pose-test/`
 
