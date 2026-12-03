@@ -676,11 +676,13 @@ function drawSpineTarget() {
   ctx.setLineDash([]);
 
   // 목표 라벨
-  const midP = pt((cfg.spine[0] + cfg.spine[1]) / 2);
-  const far = 0.60;
-  tag(hip.x + (midP.x - hip.x) * far, hip.y + (midP.y - hip.y) * far,
-    `목표 ${cfg.spine[0]}~${cfg.spine[1]}°`, 'rgba(6,40,26,.82)',
-    { fg: '#79F0C0', fs: clamp(VW / 54, 9, 11.5), align: 'center' });
+  if (!EV || EV.spine.state === 0) {
+    const midP = pt((cfg.spine[0] + cfg.spine[1]) / 2);
+    const far = 0.60;
+    tag(hip.x + (midP.x - hip.x) * far, hip.y + (midP.y - hip.y) * far,
+      `목표 ${cfg.spine[0]}~${cfg.spine[1]}°`, 'rgba(6,40,26,.82)',
+      { fg: '#79F0C0', fs: clamp(VW / 54, 9, 11.5), align: 'center' });
+  }
 
   // 내 기준 척추선
   if (S.baseline && typeof S.baseline.spine === 'number') {
@@ -1373,7 +1375,7 @@ function resize() {
   const bar = $('stagebar');
   if (bar) {
     const br = bar.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-    S.topSafe = Math.max(0, br.bottom - sr.top) + 6;
+    S.topSafe = Math.max(0, br.bottom - sr.top) + 10;
   } else S.topSafe = 0;
 }
 window.addEventListener('resize', resize);
