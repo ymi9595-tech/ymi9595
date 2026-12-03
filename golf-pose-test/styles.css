@@ -288,6 +288,20 @@ button{cursor:pointer;border:0;background:none}
   .help{display:none}
   .coach{min-height:52px}
 }
+/* ---------- 좁은 폰 ---------- */
+@media (max-width:440px){
+  .stagebar{gap:6px;padding:7px 7px 0}
+  .seg{padding:3px;gap:2px;border-radius:12px}
+  .seg button{padding:7px 7px;font-size:11px;border-radius:9px}
+  .seg button small{display:none}
+  .tool{width:34px;height:34px;border-radius:10px}
+  .tool svg{width:16px;height:16px}
+  .tool.wide{padding:0 8px;font-size:10.5px;gap:4px}
+  .toolcol{max-width:56%;gap:4px}
+  .brand h1{font-size:17px}
+  .kicker{font-size:8.5px}
+}
+
 /* landscape phone */
 @media (max-height:520px) and (orientation:landscape){
   .app{padding:6px 8px 5px;gap:6px}
