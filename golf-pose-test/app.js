@@ -267,7 +267,8 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 const CYCLE = 11.0;
 
 function demoPose(ts) {
-  const t = ts / 1000 % CYCLE;
+  let t = ts / 1000 % CYCLE;
+  if (S.freeze != null) t = S.freeze;
   S._t = t;
   let spine = 34, knee = 17, tilt = 1.2, stance = 1.22, headLift = 0, headFwd = 0, phi = 14;
 
