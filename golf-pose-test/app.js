@@ -134,9 +134,10 @@ function makeMetrics(kp) {
 
   const wrist = mid(kp.lWr, kp.rWr);
   const facing = Math.sign(sh.x - hip.x) || 1;
+  const below = sh.y - wrist.y;                       // 어깨 아래로 손이 내려간 거리
   let phase = '어드레스';
-  if (wrist.y - sh.y > -0.05) phase = (wrist.x - sh.x) * facing > 0 ? '팔로우스루' : '백스윙';
-  else if (wrist.y - hip.y > -0.06) phase = '임팩트';
+  if (below < 0.05) phase = (wrist.x - sh.x) * facing > 0 ? '팔로우스루' : '백스윙';
+  else if (below < 0.34) phase = '임팩트';
 
   return {
     spine, knee, shoulderTilt, hipTilt, stanceRatio, stanceM, shoulderW,
