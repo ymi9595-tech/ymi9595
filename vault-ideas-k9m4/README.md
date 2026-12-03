@@ -1,10 +1,10 @@
 # 나만의 아이디어 창고 (숨은 경로)
 
-- 라이브: `https://ymi9595-tech.github.io/ymi9595/vault-ideas-k9m4/`
+- 라이브: `https://danbilab.github.io/vault-ideas-k9m4/`
 - 비공개 원칙: `noindex, nofollow, noarchive` — 이 주소는 공개 사이트(`ai-guide`, `korea-travel`, `playground`)와 `danbi-guide-bar.js` 어디에도 링크하지 않는다.
 - 개인정보(비밀번호·계좌·주민번호·연락처)는 이 폴더의 어떤 파일에도 넣지 않는다.
 
-## 화면 구성 (탭 8개 + 상단 D-day 보드)
+## 화면 구성 (탭 9개 + 상단 D-day 보드)
 
 | 탭 | 내용 | 저장 위치 |
 | --- | --- | --- |
@@ -16,6 +16,7 @@
 | 🗺️ 내 활동 현황 | 판매처·채널·웹사이트·공모전 일정 한 장 | `activities.json` |
 | 📅 농사달력 | 안성·중부지방 농사달력 — 과수·특용수 11종, 노지 나물 15종, 밭작물 13종 (달·작물군 필터) | `farmcal.js` (화면 안에 내장) |
 | 🌾 농업사이트·AI | 국내 농업 필수 사이트, 안성시 농업기술센터·2026 교육, 농업 AI 3종·도구 8종, 복사용 프롬프트 5개 | `farmcal.js` (화면 안에 내장) |
+| 🪞 나를 알아가는 7개의 방 | 7개 방 × 5개 질문 — 키워드 칩 + 자유 메모, 방별 `3/5 기록됨` 진행 표시, 「내 답변 모아보기 · 복사」 | localStorage (`danbi.selfrooms.v1`) |
 
 - 상단 `📅 중요 마감` 보드는 어느 탭에서나 보이며, 마감일을 넣으면 `D-3`·`D-DAY`·`D+1`로 자동 계산한다. (localStorage)
 - 상단 검색창은 **통합 검색**이다. 입력하면 각 탭 버튼에 일치 건수가 배지로 뜨고(빨간 배지), 해당 탭을 열면 그 탭 안에서 걸러진 결과가 보인다.
@@ -28,10 +29,13 @@
 | `index.html` | 화면 전체(탭 8개·통합 검색·D-day·백업·바탕화면 추가·공유하기). 목록은 JSON을 읽어 그림 |
 | `farmcal.js` | 농사달력·농업사이트·AI 가이드 두 탭의 자료와 화면. 원문은 보내주신 인쇄물 3장과 「농업 관련 필수 사이트 모음과 AI 활용 완전 가이드」 |
 | `farmcal.css` | 두 탭의 스타일(기존 화면 색을 그대로 이어 씀) |
+| `selfrooms.js` | 🪞 나를 알아가는 7개의 방 — 7개 방 35개 질문·키워드 칩·메모·모아보기·복사 |
+| `selfrooms.css` | 7개의 방 탭 스타일 |
+| `assets/room-01.jpg` … `room-07.jpg` | 7개 방의 감성 일러스트(840×840 JPEG, 방마다 60~140KB) |
 | `ideas.json` | 아이디어 데이터. 매일 아침 스케줄이 이 파일만 고친다 |
 | `reports.json` | 일일 결산 기록. 매일 밤 10시 스케줄이 오늘 항목을 추가한다 |
 | `activities.json` | 내 활동 현황(판매처·채널·웹사이트·공모전). 바뀔 때 손으로 고친다 |
-| `manifest.webmanifest` | PWA 설정 (`id: /ymi9595/vault-ideas-k9m4/`, `scope`·`start_url`: `./`) |
+| `manifest.webmanifest` | PWA 설정 (`id: /vault-ideas-k9m4/`, `scope`·`start_url`: `./`) |
 | `sw.js` | 서비스 워커 — 화면 파일을 저장해 오프라인에서도 열리고, 위 3개 JSON은 네트워크 우선(Network-First) |
 | `icon-192.png` `icon-512.png` `icon-maskable-512.png` `apple-touch-icon.png` | 화분에 심은 새싹 + 반짝임 아이콘(단비랩 농사 테마) |
 | `favicon.png` `favicon-32.png` | 탭 아이콘 |
@@ -46,6 +50,7 @@
 | `danbi-idea-vault-drawer-v1` | `{ v:1, items: [ {id, title, content, tags[], uses, createdAt, updatedAt} ] }` |
 | `danbi-idea-vault-ddays-v1` | `{ v:1, items: [ {id, name, date:"YYYY-MM-DD", note} ] }` |
 | `danbi-idea-vault-view` | 마지막으로 보던 탭 |
+| `danbi.selfrooms.v1` | `{ v:1, r:{ "01": { p:{ "0":["키워드"] }, m:{ "0":"메모" } } } }` — 7개 방의 칩 선택·메모. 서버 전송 없음 |
 
 ## ideas.json 형식
 

@@ -15,6 +15,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="./farmcal.css">
+<link rel="stylesheet" href="./selfrooms.css">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1048,6 +1049,9 @@ document.documentElement.classList.add('pl-locked');})();
     <button class="view-tab" type="button" role="tab" id="tabAgro" data-view="agroai" aria-selected="false" aria-controls="agroaiView" tabindex="-1">
       <span class="em" aria-hidden="true">🌾</span>농업사이트·AI
     </button>
+    <button class="view-tab" type="button" role="tab" id="tabSelfrooms" data-view="selfrooms" aria-selected="false" aria-controls="selfroomsView" tabindex="-1">
+      <span class="em" aria-hidden="true">🪞</span>나를 알아가는 7개의 방
+    </button>
   </nav>
 
   <!-- ══ 중요 마감 D-day 보드 (모든 탭에서 보임) ══════════ -->
@@ -1298,10 +1302,57 @@ document.documentElement.classList.add('pl-locked');})();
     <div id="agBody"><div class="loading"><span class="sp" aria-hidden="true"></span>가이드를 펼치는 중…</div></div>
   </div><!-- /agroaiView -->
 
+  <!-- ══ 🪞 나를 알아가는 7개의 방 ═══════════════════════ -->
+  <div class="view" id="selfroomsView" role="tabpanel" aria-labelledby="tabSelfrooms" hidden>
+    <section class="sr-hero">
+      <span class="sr-kicker">🪞 혼자서 천천히 · 나를 기록하는 방</span>
+      <h2>나를 알아가는 7개의 방</h2>
+      <p class="sr-sub">혼자서 천천히 탐색하는 개인 공간</p>
+      <p class="sr-desc">방을 하나씩 열어, 질문마다 가벼운 말 하나를 고르고 하고 싶은 말을 적어 보세요. 지금까지는 몰라서 답하지 못했던 나를, 판정하지 않고 바라보는 시간입니다. 적은 내용은 <b>이 브라우저에만</b> 저장되고 어디로도 보내지 않습니다.</p>
+    </section>
+
+    <div class="sr-tools" aria-label="기록 도구">
+      <span class="sr-progress"><i aria-hidden="true"></i>질문 <b id="srTotal">0</b> / 35 기록</span>
+      <button class="sr-btn sr-primary" type="button" id="srReviewBtn"><span class="em" aria-hidden="true">📋</span>내 답변 모아보기 · 복사</button>
+      <button class="sr-btn sr-quiet" type="button" id="srResetBtn" title="7개 방에 적은 내용을 모두 지웁니다">초기화</button>
+    </div>
+
+    <div class="sr-grid" id="srGrid"></div>
+    <p class="page-foot" style="margin-top:18px">답은 이 기기의 브라우저에만 남습니다 · 서버 저장 없음 · 무료</p>
+  </div><!-- /selfroomsView -->
+
+  <div class="sr-back" id="srBack" role="dialog" aria-modal="true" aria-label="방 탐색" hidden>
+    <div class="sr-sheet">
+      <div class="sr-sheet-head" id="srSheetHead"></div>
+      <div class="sr-sheet-body" id="srSheetBody"></div>
+      <div class="sr-sheet-foot" id="srSheetFoot"></div>
+    </div>
+  </div>
+
+  <div class="sr-back" id="srRvBack" role="dialog" aria-modal="true" aria-label="내 답변 모아보기" hidden>
+    <div class="sr-sheet">
+      <div class="sr-sheet-head">
+        <div class="tx">
+          <span class="step">REVIEW</span>
+          <h3>내 답변 모아보기</h3>
+          <p>적어 둔 답을 7개 방별로 모았습니다. 복사해서 AI 비서에게 붙여넣으면 나를 더 깊이 이해하는 데 쓰입니다.</p>
+        </div>
+        <button class="sr-x" type="button" id="srRvX" aria-label="닫기">✕</button>
+      </div>
+      <div class="sr-review-top">
+        <span class="tx" id="srRvCount">0/35 질문 기록</span>
+        <button class="sr-btn sr-primary" type="button" id="srRvCopy"><span class="em" aria-hidden="true">📋</span>전체 복사</button>
+        <button class="sr-btn sr-quiet" type="button" id="srRvReset">초기화</button>
+      </div>
+      <div class="sr-review-body" id="srRvBody"></div>
+    </div>
+  </div>
+
   <footer class="page-foot" id="pageFoot">단비랩 Idea Vault</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite">메모를 저장했어요</div>
+<div class="sr-toast-fixed" id="srToast" role="status" aria-live="polite"></div>
 <div class="pwa-modal" id="pwaModal" role="dialog" aria-modal="true" aria-labelledby="pwaTitle" hidden></div>
 
 <script>
@@ -3468,6 +3519,7 @@ document.documentElement.classList.add('pl-locked');})();
 </script>
 
 <script src="./farmcal.js"></script>
+<script src="./selfrooms.js"></script>
 
 <script>
 /* ── 보기 전환 (아이디어 창고 ↔ 내 스크랩) ───────────────── */
@@ -3483,12 +3535,13 @@ document.documentElement.classList.add('pl-locked');})();
     reports: document.getElementById('reportsView'),
     activities: document.getElementById('actView'),
     farmcal: document.getElementById('farmcalView'),
-    agroai: document.getElementById('agroaiView')
+    agroai: document.getElementById('agroaiView'),
+    selfrooms: document.getElementById('selfroomsView')
   };
   if (!tabs.length) return;
 
-  /* 주소 끝(#farmcal · #agroai)으로 탭을 바로 열 수 있게 합니다. */
-  var HASH = { farmcal: 'farmcal', agroai: 'agroai', agriai: 'agroai' };
+  /* 주소 끝(#farmcal · #agroai · #selfrooms)으로 탭을 바로 열 수 있게 합니다. */
+  var HASH = { farmcal: 'farmcal', agroai: 'agroai', agriai: 'agroai', selfrooms: 'selfrooms', rooms: 'selfrooms' };
   function nameHash(v) { return v === 'ideas' ? '' : '#' + v; }
 
   function set(v, focusTab) {
@@ -3511,7 +3564,7 @@ document.documentElement.classList.add('pl-locked');})();
         history.replaceState(null, '', location.pathname + location.search + want);
       }
     } catch (e) {}
-    var hook = { scraps: '__scrapsShown', todos: '__todoShown', drawer: '__drawerShown', reports: '__reportShown', activities: '__actsShown', farmcal: '__farmcalShown', agroai: '__agroaiShown' }[v];
+    var hook = { scraps: '__scrapsShown', todos: '__todoShown', drawer: '__drawerShown', reports: '__reportShown', activities: '__actsShown', farmcal: '__farmcalShown', agroai: '__agroaiShown', selfrooms: '__selfroomsShown' }[v];
     if (hook && typeof window[hook] === 'function') window[hook]();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }

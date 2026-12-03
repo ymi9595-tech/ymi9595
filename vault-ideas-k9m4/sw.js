@@ -7,7 +7,7 @@
    화면 파일은 네트워크 우선이라 고친 내용이 바로 반영되고, 끊겼을 때만
    마지막으로 받은 사본을 씁니다. */
 
-var VERSION = 'v6-2026-12-02';
+var VERSION = 'v7-2026-12-03';
 var CACHE = 'danbi-idea-vault-' + VERSION;
 var DATA_RE = /(?:ideas|reports|activities)\.json$/;
 var SHELL = [
@@ -15,6 +15,8 @@ var SHELL = [
   './index.html',
   './farmcal.css',
   './farmcal.js',
+  './selfrooms.css',
+  './selfrooms.js',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
@@ -79,7 +81,7 @@ self.addEventListener('fetch', function (event) {
 
   /* 화면 파일 — 네트워크 우선(고친 내용 바로 반영), 끊겼을 때 사본 */
   var isShell = req.mode === 'navigate' ||
-    /\.(?:html|css|js|webmanifest|png|svg|ico)$/i.test(url.pathname);
+    /\.(?:html|css|js|webmanifest|png|svg|ico|jpe?g|webp)$/i.test(url.pathname);
   if (!isShell) return;
 
   event.respondWith(
