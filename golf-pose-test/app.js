@@ -535,8 +535,8 @@ function tag(x, y, text, bg, opts = {}) {
   return { x: bx, y: by, w, h };
 }
 
-function badge(ax, ay, title, sub, st) {
-  const fs1 = clamp(VW / 30, 13, 17), fs2 = fs1 * 0.76;
+function badge(ax, ay, title, sub, st, topSafe = 0) {
+  const fs1 = clamp(Math.min(VW / 32, VH / 24), 12, 17), fs2 = fs1 * 0.76;
   ctx.font = fontOf(fs1, 900);
   const w1 = ctx.measureText(title).width;
   ctx.font = fontOf(fs2, 800);
@@ -550,10 +550,10 @@ function badge(ax, ay, title, sub, st) {
   let by = ay - h / 2;
   bx = clamp(bx, 6, Math.max(6, VW - w - 6));
   let g = 0;
-  by = clamp(by, 6, Math.max(6, VH - h - 6));
+  by = clamp(by, Math.max(6, topSafe), Math.max(6, VH - h - 6));
   while (placed.some(p => !(bx + w < p.x - 2 || bx > p.x + p.w + 2 || by + h < p.y - 2 || by > p.y + p.h + 2)) && g < 10) {
     by += h * 0.55 + 6; g++;
-    if (by + h > VH - 6) by = Math.max(6, ay - h / 2 - g * 12);
+    if (by + h > VH - 6) by = Math.max(topSafe, ay - h / 2 - g * 12);
   }
 
   const col = st === 2 ? COL.bad : COL.warn;
@@ -677,7 +677,7 @@ function drawSpineTarget() {
 
   // 목표 라벨
   const midP = pt((cfg.spine[0] + cfg.spine[1]) / 2);
-  const far = 0.44;
+  const far = 0.60;
   tag(hip.x + (midP.x - hip.x) * far, hip.y + (midP.y - hip.y) * far,
     `목표 ${cfg.spine[0]}~${cfg.spine[1]}°`, 'rgba(6,40,26,.82)',
     { fg: '#79F0C0', fs: clamp(VW / 54, 9, 11.5), align: 'center' });
@@ -892,11 +892,12 @@ function drawBody() {
 function drawReadouts() {
   const cfg = CLUBS[S.club];
   const { hip, dirSign, screenAngle } = spineGeom();
+  const topSafe = Math.min(52, VH * 0.16);
 
   /* ---- 척추 각도 호 + 벗어난 부채꼴 ---- */
   if (S.view === 'side') {
     const st = EV.spine.state, col = stateColor(st);
-    const R = Math.max(40, PPM * 0.20);
+    const R = Math.max(34, PPM * 0.20);
     const a = screenAngle * DEG;
 
     ctx.beginPath();
@@ -917,7 +918,6 @@ function drawReadouts() {
       ctx.fillStyle = 'rgba(255,77,109,.40)';
       ctx.fill();
 
-      // 목표선
       ctx.setLineDash([4, 4]);
       ctx.strokeStyle = 'rgba(34,227,154,.95)'; ctx.lineWidth = 2;
       ctx.beginPath();
@@ -926,7 +926,6 @@ function drawReadouts() {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // 고칠 방향 화살촉
       const dir = Math.sign(aT - a);
       const endA = -Math.PI / 2 + dirSign * aT;
       const tip = { x: hip.x + Math.cos(endA) * (R * 0.62), y: hip.y + Math.sin(endA) * (R * 0.62) };
@@ -940,14 +939,14 @@ function drawReadouts() {
     }
 
     const midA = a * 0.5;
-    const lx = hip.x + dirSign * Math.sin(midA) * (R + 20);
-    const ly = hip.y - Math.cos(midA) * (R + 20);
-    tag(lx, ly - 10, `${Math.round(M.spine)}°`,
+    const lx = hip.x + dirSign * Math.sin(midA) * (R + 18);
+    const ly = hip.y - Math.cos(midA) * (R + 18);
+    tag(lx, ly - 9, `${Math.round(M.spine)}°`,
       st === 0 ? 'rgba(34,227,154,.96)' : st === 1 ? 'rgba(255,176,58,.97)' : 'rgba(255,77,109,.97)',
-      { align: 'center', fs: clamp(VW / 32, 12.5, 16) });
+      { align: 'center', fs: clamp(Math.min(VW / 38, VH / 30), 11, 15) });
   }
 
-  /* ---- 무릎 ---- */
+  /* ---- 무릎 각도 호 ---- */
   const kSt = EV.knee.state, kcol = stateColor(kSt);
   for (const [h, k, an] of [[PX.lHip, PX.lKnee, PX.lAnkle], [PX.rHip, PX.rKnee, PX.rAnkle]]) {
     const a1 = Math.atan2(h.y - k.y, h.x - k.x);
@@ -955,45 +954,46 @@ function drawReadouts() {
     let d = a2 - a1;
     while (d > Math.PI) d -= Math.PI * 2;
     while (d < -Math.PI) d += Math.PI * 2;
-    const R = Math.max(16, PPM * 0.075);
+    const R = Math.max(14, PPM * 0.07);
     ctx.beginPath();
     ctx.arc(k.x, k.y, R, a1, a1 + d, d < 0);
     ctx.strokeStyle = kcol; ctx.lineWidth = kSt === 0 ? 2.4 : 4.2;
     ctx.stroke();
   }
-  {
-    const kx = (PX.lKnee.x + PX.rKnee.x) / 2;
-    const ky = (PX.lKnee.y + PX.rKnee.y) / 2;
-    if (kSt > 0) badge(kx, ky, `무릎 ${Math.round(M.knee)}°`, `목표 ${EV.knee.target} · ${EV.knee.fix}`, kSt);
-    else tag(kx - PPM * 0.1, ky, `무릎 ${Math.round(M.knee)}°`, 'rgba(34,227,154,.93)',
-      { align: 'center', fs: clamp(VW / 46, 10, 12.5) });
-  }
 
-  /* ---- 어깨 ---- */
-  if (EV.shoulder.state > 0) {
-    const hi = PX.lSh.y < PX.rSh.y ? PX.lSh : PX.rSh;
-    badge(hi.x, hi.y, `어깨 ${Math.abs(M.shoulderTilt).toFixed(1)}°`,
-      `목표 ${EV.shoulder.target} · ${EV.shoulder.fix}`, EV.shoulder.state);
-  } else {
-    tag((PX.lSh.x + PX.rSh.x) / 2, Math.min(PX.lSh.y, PX.rSh.y) - 30,
-      `어깨 ${Math.abs(M.shoulderTilt).toFixed(1)}°`, 'rgba(34,227,154,.93)',
-      { align: 'center', fs: clamp(VW / 46, 10, 12.5) });
-  }
+  /* ---- 우선순위: 나쁜 순서대로 배지, 나머지는 작은 값표 ---- */
+  const kneeX = (PX.lKnee.x + PX.rKnee.x) / 2;
+  const kneeY = (PX.lKnee.y + PX.rKnee.y) / 2;
+  const shX = (PX.lSh.x + PX.rSh.x) / 2;
 
-  /* ---- 머리 ---- */
-  if (EV.head.state > 0) {
-    badge(PX.nose.x, PX.nose.y - Math.max(18, PPM * 0.12),
-      `머리 ${M.headCm.toFixed(1)}cm`, `목표 ${EV.head.target} · ${EV.head.fix}`, EV.head.state);
-  } else {
-    tag(PX.nose.x, PX.nose.y - Math.max(16, PPM * 0.10),
-      `머리 ${M.headPct.toFixed(1)}%`, 'rgba(34,227,154,.93)',
-      { align: 'center', fs: clamp(VW / 46, 10, 12.5) });
-  }
+  const items = [
+    { k: 'spine', st: EV.spine.state, ax: (PX.hip.x + PX.sh.x) / 2, ay: (PX.hip.y + PX.sh.y) / 2,
+      title: `척추 ${Math.round(M.spine)}°`, sub: `목표 ${EV.spine.target} · ${EV.spine.fix}`,
+      pill: `${Math.round(M.spine)}°`, pillAt: [hip.x + dirSign * 46, hip.y - 46] },
+    { k: 'knee', st: kSt, ax: kneeX, ay: kneeY,
+      title: `무릎 ${Math.round(M.knee)}°`, sub: `목표 ${EV.knee.target} · ${EV.knee.fix}`,
+      pill: `무릎 ${Math.round(M.knee)}°`, pillAt: [kneeX - PPM * 0.05, kneeY] },
+    { k: 'shoulder', st: EV.shoulder.state,
+      ax: PX.lSh.y < PX.rSh.y ? PX.lSh.x : PX.rSh.x, ay: Math.min(PX.lSh.y, PX.rSh.y),
+      title: `어깨 ${Math.abs(M.shoulderTilt).toFixed(1)}°`, sub: `목표 ${EV.shoulder.target} · ${EV.shoulder.fix}`,
+      pill: `어깨 ${Math.abs(M.shoulderTilt).toFixed(1)}°`, pillAt: [shX, Math.min(PX.lSh.y, PX.rSh.y) - 28] },
+    { k: 'head', st: EV.head.state, ax: PX.nose.x, ay: PX.nose.y,
+      title: `머리 ${M.headCm.toFixed(1)}cm`, sub: `목표 ${EV.head.target} · ${EV.head.fix}`,
+      pill: `머리 ${M.headPct.toFixed(1)}%`, pillAt: [PX.nose.x, PX.nose.y - Math.max(16, PPM * 0.10)] }
+  ];
 
-  /* ---- 척추 배지 ---- */
-  if (EV.spine.state > 0) {
-    badge((PX.hip.x + PX.sh.x) / 2, (PX.hip.y + PX.sh.y) / 2,
-      `척추 ${Math.round(M.spine)}°`, `목표 ${EV.spine.target} · ${EV.spine.fix}`, EV.spine.state);
+  const bad = items.filter(i => i.st > 0).sort((a, b) => b.st - a.st);
+  const maxBadges = VW < 520 ? 2 : 3;
+  const withBadge = new Set(bad.slice(0, maxBadges).map(i => i.k));
+
+  for (const i of items) {
+    if (withBadge.has(i.k)) {
+      badge(i.ax, i.ay, i.title, i.sub, i.st, topSafe);
+    } else {
+      const c = i.st === 0 ? 'rgba(34,227,154,.93)' : i.st === 1 ? 'rgba(255,176,58,.95)' : 'rgba(255,77,109,.95)';
+      tag(i.pillAt[0], i.pillAt[1], i.pill, c,
+        { align: 'center', fs: clamp(Math.min(VW / 44, VH / 34), 9.5, 12.5) });
+    }
   }
 
   headTrail.push({ x: PX.nose.x, y: PX.nose.y, t: performance.now() });
