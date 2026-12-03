@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#06110D">
+<meta name="format-detection" content="telephone=no">
+<title>골프 자세 교정 · 영미님 전용</title>
+<link rel="stylesheet" href="styles.css">
+<script>window.__errors=[];addEventListener('error',function(e){window.__errors.push(String(e.message||e))});addEventListener('unhandledrejection',function(e){window.__errors.push('unhandled:'+((e.reason&&e.reason.message)||e.reason))});</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%2306110D'/><circle cx='32' cy='32' r='9' fill='%2322E39A'/><path d='M32 41v13' stroke='%23E9D08A' stroke-width='3' stroke-linecap='round'/></svg>">
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <span class="kicker">MY&nbsp;GOLF&nbsp;FORM</span>
+      <h1><span class="flag">⛳</span> 골프 자세 교정 <span style="font-size:10px;color:#7FA893;font-weight:700;letter-spacing:.06em;margin-left:2px">PRIVATE</span></h1>
+    </div>
+    <div class="engine" id="engine" data-s="idle"><span class="dot"></span><span id="engineText">엔진 대기</span></div>
+  </header>
+
+  <div class="layout">
+    <section class="stagewrap">
+      <div class="stage" id="stage">
+        <video id="video" playsinline autoplay muted></video>
+        <canvas id="overlay"></canvas>
+
+        <div class="stagebar">
+          <div class="seg" id="clubTabs" role="group" aria-label="클럽 선택">
+            <button type="button" data-club="driver" aria-pressed="true">드라이버<small>DRIVER</small></button>
+            <button type="button" data-club="iron" aria-pressed="false">피칭·아이언<small>IRON</small></button>
+            <button type="button" data-club="putter" aria-pressed="false">퍼터<small>PUTTER</small></button>
+          </div>
+          <div class="toolcol">
+            <button class="tool wide" id="viewBtn" type="button" aria-pressed="false" title="측면/정면 시점 전환">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+              <span id="viewLabel">측면</span>
+            </button>
+            <button class="tool" id="mirrorBtn" type="button" aria-pressed="false" title="좌우 반전(거울)">
+              <svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M8 7L4 12l4 5z"/><path d="M16 7l4 5-4 5z"/></svg>
+            </button>
+            <button class="tool" id="voiceBtn" type="button" aria-pressed="true" title="음성 안내">
+              <svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M17 9.5a4 4 0 010 5"/><path d="M19.5 7a7 7 0 010 10"/></svg>
+            </button>
+            <button class="tool" id="flipBtn" type="button" title="전면/후면 카메라 전환" hidden>
+              <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 01-13.7 5.7L4 15.5"/><path d="M4 12a8 8 0 0113.7-5.7L20 8.5"/><path d="M4 20v-4.5h4.5"/><path d="M20 4v4.5h-4.5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="chips" id="chips">
+          <span class="chip" id="phaseChip">어드레스</span>
+          <span class="chip good" id="modeChip" hidden>데모</span>
+        </div>
+
+        <div class="count" id="countdown"><div id="cdNum">3</div><small>어드레스 자세로 서 주세요</small></div>
+
+        <div class="idle" id="idleCard">
+          <h2>폰을 세워 두고 스윙해 보세요</h2>
+          <p>AI가 관절을 실시간으로 추적해서<br>척추·무릎·어깨·머리를 화면 위에 바로 채점해 드려요.</p>
+          <div class="row">
+            <button class="btn primary" id="startBtn" type="button">
+              <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="14" height="12" rx="2.5"/><path d="M16.5 10.5l5-3v9l-5-3z"/></svg>
+              카메라로 시작
+            </button>
+            <button class="btn gold" id="demoBtn2" type="button">
+              <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
+              데모 먼저 보기
+            </button>
+          </div>
+          <p style="font-size:10.5px;color:#7E978C;margin-top:2px">카메라를 켜지 않아도 데모로 모든 가이드를 볼 수 있어요</p>
+        </div>
+
+        <div class="toast" id="toast"></div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="coach" id="coach" data-s="ok">
+        <div class="cc" id="coachIcon">🏌️</div>
+        <div>
+          <div id="coachText">준비되면 카메라를 켜 주세요.</div>
+          <div id="coachSub">측면에 폰을 세우면 척추 각도를 가장 정확하게 볼 수 있어요.</div>
+        </div>
+      </div>
+
+      <div class="cards" id="cards">
+        <div class="card" data-metric="spine" data-s="na">
+          <div class="cn"><span class="no">1</span>척추 숙임</div>
+          <div class="cv" id="v-spine">–<span>°</span></div>
+          <div class="ct" id="t-spine">목표 30~38°</div>
+          <div class="cf" id="f-spine">측정 전</div>
+        </div>
+        <div class="card" data-metric="knee" data-s="na">
+          <div class="cn"><span class="no">2</span>무릎 굽힘</div>
+          <div class="cv" id="v-knee">–<span>°</span></div>
+          <div class="ct" id="t-knee">목표 10~20°</div>
+          <div class="cf" id="f-knee">측정 전</div>
+        </div>
+        <div class="card" data-metric="shoulder" data-s="na">
+          <div class="cn"><span class="no">3</span>어깨 수평</div>
+          <div class="cv" id="v-shoulder">–<span>°</span></div>
+          <div class="ct" id="t-shoulder">목표 0~4°</div>
+          <div class="cf" id="f-shoulder">측정 전</div>
+        </div>
+        <div class="card" data-metric="head" data-s="na">
+          <div class="cn"><span class="no">4</span>머리 고정</div>
+          <div class="cv" id="v-head">–<span>%</span></div>
+          <div class="ct" id="t-head">목표 3% 이내</div>
+          <div class="cf" id="f-head">측정 전</div>
+        </div>
+      </div>
+
+      <div class="strip" id="stanceStrip" data-s="na">
+        <span class="lab">스탠스</span>
+        <span class="val" id="stanceVal">–</span>
+        <span class="bar"><i id="stanceBar" style="left:0;width:0"></i></span>
+        <span class="tag" id="stanceTag">–</span>
+      </div>
+
+      <div class="controls">
+        <div class="btnrow">
+          <button class="btn ghost" id="baselineBtn" type="button">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            내 기준 잡기
+          </button>
+          <button class="btn primary" id="startBtn2" type="button">
+            <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="14" height="12" rx="2.5"/><path d="M16.5 10.5l5-3v9l-5-3z"/></svg>
+            <span id="startLabel">카메라 시작</span>
+          </button>
+        </div>
+        <div class="camselect" id="camWrap" hidden>
+          <select id="camSelect" aria-label="카메라 선택">
+            <option value="">카메라를 선택하세요</option>
+          </select>
+        </div>
+        <div class="btnrow small">
+          <button class="btn ghost" id="demoBtn" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>
+            데모
+          </button>
+          <button class="btn ghost" id="voiceBtn2" type="button" aria-pressed="true">
+            <svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M17 9.5a4 4 0 010 5"/></svg>
+            음성
+          </button>
+          <button class="btn ghost" id="resetBtn" type="button">
+            <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1114 5.3"/><path d="M4 20v-5h5"/></svg>
+            초기화
+          </button>
+        </div>
+      </div>
+
+      <details class="help">
+        <summary>측정 기준 · 이렇게 재요</summary>
+        <div class="body">
+          <p><b>① 척추 숙임</b> — 골반 중심에서 어깨 중심으로 이어지는 몸통선이 <b>수직에서 앞으로 기울어진 각도</b>. 클럽별 목표는 드라이버 30~38°, 아이언 35~45°, 퍼터 40~52°.</p>
+          <p><b>② 무릎 굽힘</b> — 엉덩이·무릎·발목이 이루는 각을 180°에서 뺀 값(다리를 완전히 펴면 0°).</p>
+          <p><b>③ 어깨 수평</b> — 양 어깨를 잇는 선이 수평에서 기울어진 각도.</p>
+          <p><b>④ 머리 고정</b> — 어드레스 때 머리 위치에서 벗어난 거리를 몸통 길이로 나눈 비율(%). 같은 자세에서 <b>3% 이내</b>면 머리가 고정된 것으로 봅니다.</p>
+          <p><b>스탠스</b> — 두 발목 사이 거리를 어깨너비로 나눈 배수.</p>
+          <p>폰은 <b>수평</b>으로, 몸 옆(측면)에 세우면 척추 각도가 가장 정확해요. 정면은 어깨·골반 수평과 스탠스 폭을 볼 때 좋아요.</p>
+        </div>
+      </details>
+    </aside>
+  </div>
+
+  <footer class="privacy">
+    <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+    <span>카메라 영상은 이 기기 안에서만 분석돼요 · 서버 전송 0건 · 영상 저장 0건 · 저장되는 건 '내 기준' 수치뿐</span>
+  </footer>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

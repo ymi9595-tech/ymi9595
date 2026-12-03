@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 
 # 개인용·비공개 페이지
+Disallow: /golf-pose-test/
 Disallow: /queen-office-q9m2
 Disallow: /vault-ideas-k9m4
 Disallow: /store-remote
