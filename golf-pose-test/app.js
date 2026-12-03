@@ -268,6 +268,7 @@ const CYCLE = 11.0;
 
 function demoPose(ts) {
   const t = ts / 1000 % CYCLE;
+  S._t = t;
   let spine = 34, knee = 17, tilt = 1.2, stance = 1.22, headLift = 0, headFwd = 0, phi = 14;
 
   if (t > 3.0 && t < 4.25) {
