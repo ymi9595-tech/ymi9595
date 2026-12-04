@@ -361,8 +361,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 
 /* ---------- responsive ---------- */
 @media (max-width:1150px){
-  .home{grid-template-columns:1fr;gap:30px;padding-top:20px}
-  .home-left{max-width:none}
+  .home{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:20px}
+  .home-left{max-width:none;min-width:0}
+  .home-right{min-width:0}
+  .lede{max-width:min(422px,100%)}
   .home-title{font-size:34px}
   .scale-top{grid-template-columns:1fr}
   .mass-layout{grid-template-columns:1fr}
@@ -380,7 +382,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .tab .fs{display:inline}
   .icon-btn{padding:6px 9px;font-size:11px;white-space:nowrap}
   .sitecard-head{flex-wrap:nowrap;gap:6px}
-  .sitecard-head>span:nth-child(2){flex:1 1 auto;min-width:0;white-space:normal;line-height:1.35}
+  .sitecard-head #siteAddrTitle{flex:1 1 auto;min-width:0;white-space:normal;line-height:1.35}
   .sitecard-head .btn{flex:0 0 auto;white-space:nowrap}
   .sitecard-head .tag{flex:0 0 auto}
   .tb-right .chip-line{display:none}
@@ -971,13 +973,13 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 <div id="toast"></div>
 <div id="printRoot"></div>
 
-<script src="js/data.js?v=20261204u"></script>
-<script src="js/calc.js?v=20261204u"></script>
-<script src="js/core.js?v=20261204u"></script>
-<script src="js/scale.js?v=20261204u"></script>
-<script src="vendor/three.min.js?v=20261204u"></script>
-<script src="js/mass3d.js?v=20261204u"></script>
-<script src="js/design.js?v=20261204u"></script>
-<script src="js/boot.js?v=20261204u"></script>
+<script src="js/data.js?v=20261204v"></script>
+<script src="js/calc.js?v=20261204v"></script>
+<script src="js/core.js?v=20261204v"></script>
+<script src="js/scale.js?v=20261204v"></script>
+<script src="vendor/three.min.js?v=20261204v"></script>
+<script src="js/mass3d.js?v=20261204v"></script>
+<script src="js/design.js?v=20261204v"></script>
+<script src="js/boot.js?v=20261204v"></script>
 </body>
 </html>
