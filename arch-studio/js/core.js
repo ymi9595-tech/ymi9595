@@ -223,19 +223,20 @@ function drawSiteMap() {
   const Y = axis(-250, 830, 70);
 
   /* 선택 필지: (470, 250) 근처에서 충분히 큰 칸을 골라 한 필지로 쓴다 */
-  function pickSite(minW, minH) {
+  function pickSite(minW, minH, maxDist) {
     let bi = -1, bj = -1, bd = 1e9;
     X.cells.forEach((c, i) => {
       Y.cells.forEach((d, j) => {
         const cw = c[1] - c[0], ch = d[1] - d[0];
         if (cw < minW || ch < minH) return;
         const dist = Math.hypot((c[0] + c[1]) / 2 - 470, (d[0] + d[1]) / 2 - 250);
+        if (dist > maxDist) return;
         if (dist < bd) { bd = dist; bi = i; bj = j; }
       });
     });
     return bi >= 0 ? [bi, bj] : null;
   }
-  const chosen = pickSite(74, 82) || pickSite(64, 70) || pickSite(46, 50) || [0, 0];
+  const chosen = pickSite(74, 80, 120) || pickSite(62, 66, 130) || pickSite(48, 52, 170) || [0, 0];
   const si = chosen[0], sj = chosen[1];
   const site = { x0: X.cells[si][0] + 2, x1: X.cells[si][1] - 2, y0: Y.cells[sj][0] + 2, y1: Y.cells[sj][1] - 2 };
 
