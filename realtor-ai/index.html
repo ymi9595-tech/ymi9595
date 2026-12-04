@@ -2876,7 +2876,8 @@ async function doLookup() {
       name: b.buildingName || '', use: b.use || '', totArea: b.totArea || '', platArea: b.platArea || '',
       approve: b.approveDate || '', jimok: l.jimok || '', zone: l.zone || '', official: l.officialPrice || '',
       trade: t ? (t.date + ' ' + fmtMan(t.amount / 10000) + ' (' + (t.area || '') + '㎡)') : '',
-      violation: b.violation === 'Y'
+      violation: b.violation === 'Y',
+      pnu: a.pnu || ''
     });
     el('lookupSrc').textContent = '공공데이터';
     el('lookupSrc').className = 'badge b-green';
