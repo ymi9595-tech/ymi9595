@@ -216,7 +216,7 @@ const Design = (function () {
     if (!(plateArea > 0)) { toast('용도지역을 먼저 골라 주세요. (건폐율·용적률 기준이 필요합니다)'); showTab('scale'); return; }
     const floorPlan = [];
     const ratio = 1.25;
-    const w = Math.sqrt(plateArea / ratio), d = plateArea / w;
+    const w = Math.sqrt(plateArea * ratio), d = plateArea / w;
     for (let f = floors; f >= 1; f--) {
       const rooms = roomsForFloor(type, f, floors, plateArea, units);
       const sum0 = rooms.reduce((s, r) => s + r.area, 0);
