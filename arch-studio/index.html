@@ -252,7 +252,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .site-table td>.inp,.site-table td>.sel{width:100%}
 .site-table td>div{display:flex;align-items:center;gap:6px;min-width:0}
 .site-table td>div>.inp{flex:1 1 auto;width:auto;min-width:0}
-.site-table td .unit,.site-table td .help{flex:0 0 auto}
+.site-table td .unit,.site-table td .help{flex:0 0 auto;white-space:nowrap}
+.site-table td>div>.sel{flex:1 1 auto;min-width:0}
 .massbox{position:relative;display:flex;flex-direction:column;background:#F8F9FC;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .massbox svg{display:block;width:100%;height:auto}
 .massbox .caption{padding:0 14px 12px;font-size:11.5px;color:var(--muted)}
@@ -497,15 +498,15 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
         <table class="site-table">
           <tr><th>주소</th><td><input class="inp sm" id="fAddr" placeholder="주소"></td></tr>
           <tr><th>지목</th><td>
-            <select class="sel sm" id="fJimok">
+            <div><select class="sel sm" id="fJimok">
               <option value="대지">대지</option><option value="임야">임야</option>
               <option value="농지">농지(전·답)</option><option value="도로">도로</option><option value="기타">기타</option>
             </select>
-            <span class="help" data-tip="지목이 대지가 아니면 건축 허가 전에 지목 변경이나 농지전용 등 별도 절차가 필요할 수 있습니다. 임야·농지는 특히 확인하세요.">?</span>
+            <span class="help" data-tip="지목이 대지가 아니면 건축 허가 전에 지목 변경이나 농지전용 등 별도 절차가 필요할 수 있습니다. 임야·농지는 특히 확인하세요.">?</span></div>
           </td></tr>
           <tr><th>용도지역</th><td>
-            <select class="sel sm" id="fZone"></select>
-            <span class="help" data-tip="국토계획법이 정한 땅의 성격입니다. 건폐율·용적률·지을 수 있는 용도가 모두 이 값에서 출발합니다.">?</span>
+            <div><select class="sel sm" id="fZone"></select>
+            <span class="help" data-tip="국토계획법이 정한 땅의 성격입니다. 건폐율·용적률·지을 수 있는 용도가 모두 이 값에서 출발합니다.">?</span></div>
           </td></tr>
           <tr><th>대지면적</th><td>
             <div style="display:flex;align-items:center;gap:6px"><input class="inp sm" id="fArea" type="number" step="0.1" min="0" placeholder="0" style="text-align:right"><span class="unit" style="font-size:12px;color:var(--muted)">㎡</span>
@@ -924,6 +925,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 <script src="js/calc.js?v=20261204a"></script>
 <script src="js/core.js?v=20261204a"></script>
 <script src="js/scale.js?v=20261204a"></script>
+<script src="vendor/three.min.js?v=20261204a"></script>
 <script src="js/mass3d.js?v=20261204a"></script>
 <script src="js/design.js?v=20261204a"></script>
 <script src="js/boot.js?v=20261204a"></script>

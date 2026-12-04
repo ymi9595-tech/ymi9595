@@ -22,7 +22,14 @@ const Mass3D = (function () {
   function init() {
     const canvas = $('glcanvas');
     if (!canvas || typeof THREE === 'undefined') {
-      if (canvas) canvas.parentElement.innerHTML = '<div style="padding:30px;text-align:center;color:#68738C">3D 라이브러리를 불러오지 못했습니다. 새로고침해 주세요.</div>';
+      const box = $('massView');
+      if (box && !box.querySelector('.mv-error')) {
+        const m = document.createElement('div');
+        m.className = 'mv-error';
+        m.style.cssText = 'position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:#68738C;font-size:13px;background:#F4F6FB;z-index:1';
+        m.textContent = '3D 라이브러리를 불러오지 못했습니다. 새로고침해 주세요.';
+        box.appendChild(m);
+      }
       return;
     }
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
