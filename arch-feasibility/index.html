@@ -761,7 +761,7 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
         <div>
           <div class="kpi" id="yieldKpi"></div>
           <table class="sens" id="sensTable"></table>
-          <p class="sec-note">민감도는 공사비·수익이 각각 ±10% 변동할 때의 <b>연 순수익</b>(또는 분양 손익)입니다. (단위: 억원)</p>
+          <p class="sec-note" id="sensNote">민감도는 공사비·수익이 각각 ±10% 변동할 때입니다.</p>
         </div>
       </div>
     </section>
@@ -842,7 +842,7 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
         <div class="field"><label>질의 메모 <span class="tip">담당자 의견 · 회신 번호</span></label>
           <textarea id="qMemo" placeholder="예: ○○시청 건축과 000 담당 — 10m 초과분만 후퇴 적용, 회신번호 2AA-0000"></textarea>
         </div>
-        <div class="memo-foot"><span>입력 즉시 이 브러우저에 저장됩니다</span><span id="qMemoState">자동 저장</span></div>
+        <div class="memo-foot"><span>입력 즉시 이 브라우저에 저장됩니다</span><span id="qMemoState">자동 저장</span></div>
       </div>
     </section>
 
@@ -1505,7 +1505,7 @@ function renderCompare() {
   rows.push(["r", "대출이자", `${nf(fA.interest / 10000, 2)}억`, `${nf(fB.interest / 10000, 2)}억`, null]);
   rows.push(["hi", state.incomeMode === "rent" ? "연 순수익" : "분양 손익", `${nf(fA.net / 10000, 2)}억`, `${nf(fB.net / 10000, 2)}억`, (fB.net - fA.net) / 10000, "억", 2]);
   rows.push(["r", state.incomeMode === "rent" ? "임대수익률" : "수익률", `${nf(fA.yieldOnTotal, 2)}%`, `${nf(fB.yieldOnTotal, 2)}%`, fB.yieldOnTotal - fA.yieldOnTotal, "%p", 2]);
-  rows.push(["r", "자기자본수익률(ROE)", `${nf(fA.roe, 2)}%`, `${nf(fB.roe, 2)}%`, fB.roe - fA.roe, "%p", 2]);
+  rows.push(["r", "자기자본수익률(ROE)", state.equity > 0 ? `${nf(fA.roe, 2)}%` : "—", state.equity > 0 ? `${nf(fB.roe, 2)}%` : "—", state.equity > 0 ? fB.roe - fA.roe : null, "%p", 2]);
   rows.push(["r", "회수기간", fA.payback > 0 ? `${nf(fA.payback, 1)}년` : "—", fB.payback > 0 ? `${nf(fB.payback, 1)}년` : "—", null]);
 
   let body = "";
@@ -2004,7 +2004,7 @@ function timelineRows() {
   const p = activePlan(); const r = p.r || calc(p);
   const junk = state.jimok === "farm" || state.jimok === "forest";
   const devPermit = state.jimok !== "daeji" || state.ditch;
-  const review = r.total >= 3000 || p.floors >= 11;
+  const review = r.total >= 10000 || p.floors >= 16;
   const rows = [];
   rows.push({ k: "사전 검토·측량", a: 1, b: 2, note: "경계복원·현황측량" });
   rows.push({ k: "계획설계", a: 2, b: 4, note: "배치·규모·법규 1차 검토" });
@@ -2064,14 +2064,14 @@ function renderYield() {
     kpi.push(kv("월 임대수익", `${nf(f.monthly / 1000, 2)}<small>천만</small>`, `${nf(f.monthly / 10000, 2)}억 / 월 · 보증금 ${nf(f.deposit / 10000, 2)}억`));
     kpi.push(kv("연 순수익 (이자 차감)", `${nf(f.net / 10000, 2)}<small>억</small>`, `연 임대 ${nf(f.annualRent / 10000, 2)}억 − 이자 ${nf(f.interest / 10000, 2)}억`));
     kpi.push(kv("임대수익률", `${nf(f.yieldOnTotal, 2)}<small>%</small>`, "연 임대수익 ÷ 총 투자사업비"));
-    kpi.push(kv("자기자본수익률(ROE)", `${nf(f.roe, 2)}<small>%</small>`, "연 순수익 ÷ 자기자본"));
+    kpi.push(kv("자기자본수익률(ROE)", state.equity > 0 ? `${nf(f.roe, 2)}<small>%</small>` : "—", state.equity > 0 ? "연 순수익 ÷ 자기자본" : "자기자본을 입력하면 계산"));
     kpi.push(kv("회수기간", f.payback > 0 ? `${nf(f.payback, 1)}<small>년</small>` : "—", "자기자본 ÷ 연 순수익"));
     kpi.push(kv("전용면적", `${nf(r.effArea, 1)}<small>㎡</small>`, `${nf(r.effPyeong, 1)}평 (공용 ${nf(state.commonRate, 0)}%)`));
   } else {
     kpi.push(kv("분양수익", `${nf(f.saleTotal / 10000, 2)}<small>억</small>`, `${nf(r.effPyeong, 1)}평 × ${nf(state.salePyeong, 0)}만원`));
     kpi.push(kv("분양 손익", `${nf(f.saleGain / 10000, 2)}<small>억</small>`, `분양수익 − 총 투자사업비`));
     kpi.push(kv("수익률", `${nf(f.saleYield, 2)}<small>%</small>`, "손익 ÷ 총 투자사업비"));
-    kpi.push(kv("자기자본수익률(ROE)", `${nf(f.saleRoe, 2)}<small>%</small>`, "손익 ÷ 자기자본"));
+    kpi.push(kv("자기자본수익률(ROE)", state.equity > 0 ? `${nf(f.saleRoe, 2)}<small>%</small>` : "—", state.equity > 0 ? "손익 ÷ 자기자본" : "자기자본을 입력하면 계산"));
     kpi.push(kv("전용면적", `${nf(r.effArea, 1)}<small>㎡</small>`, `${nf(r.effPyeong, 1)}평 (공용 ${nf(state.commonRate, 0)}%)`));
     kpi.push(kv("대출이자(연)", `${nf(f.interest / 10000, 2)}<small>억</small>`, `${nf(state.loanRate, 1)}% 기준`));
   }
@@ -2086,12 +2086,10 @@ function renderYield() {
     for (let ri = 0; ri < 3; ri++) {
       const cf = 0.9 + ci * 0.1, rf = 0.9 + ri * 0.1;
       let v;
-      if (state.incomeMode === "rent") {
-        const totalNew = f.totalInvest + (costBase * cf - costBase) + (r.costVat * cf - r.costVat);
-        v = revBase * rf - f.interest;
-      } else {
-        v = revBase * rf - (f.totalInvest + (costBase * cf - costBase) + (r.costVat * cf - r.costVat));
-      }
+      const totalNew = f.totalInvest + (costBase * cf - costBase);
+      v = state.incomeMode === "rent"
+        ? (totalNew > 0 ? (revBase * rf) / totalNew * 100 : 0)
+        : (revBase * rf - totalNew);
       cells.push({ ci, ri, v, cf, rf });
     }
   }
@@ -2102,7 +2100,7 @@ function renderYield() {
     [0, 1, 2].forEach((ri) => {
       const v = cellAt(ci, ri);
       const cls = ci === 1 && ri === 1 ? "base" : v >= 0 ? "pos" : "neg";
-      html += `<td class="${cls}">${nf(v / 10000, 2)}</td>`;
+      html += `<td class="${cls}">${state.incomeMode === "rent" ? nf(v, 2) + "%" : nf(v / 10000, 2)}</td>`;
     });
     html += `</tr>`;
   });
@@ -2114,6 +2112,9 @@ function renderYield() {
     + (Math.abs(gap) > f.totalInvest * 0.02 ? ` <span style="color:#B45309;font-weight:800">(차액 ${nf(gap / 10000, 2)}억 확인)</span>` : " (일치)")
     + `<br>보증금은 운용수익에 포함하지 않았습니다. 공실·운영비는 별도로 반영해 주세요.`;
   $("landHint").textContent = `${nf(state.landPrice / 10000, 2)}억`;
+  $("sensNote").innerHTML = state.incomeMode === "rent"
+    ? "민감도는 공사비·수익이 각각 ±10% 변동할 때의 <b>임대수익률</b>(연 임대수익 ÷ 총 투자사업비)입니다. (%)"
+    : "민감도는 공사비·수익이 각각 ±10% 변동할 때의 <b>분양 손익</b>입니다. (단위: 억원)";
 }
 
 /* ---------------- 세금 표 ---------------- */
@@ -2447,7 +2448,7 @@ function buildSheet() {
       <tr><td class="l"><b>총 투자사업비</b></td><td class="b">${nf(fA.totalInvest / 10000, 2)}억</td><td class="b">${nf(fB.totalInvest / 10000, 2)}억</td></tr></tbody></table>
     <h2>${state.incomeMode === "rent" ? "임대 수지" : "분양 수지"}</h2>
     <table class="sheet-table"><thead><tr><th>구분</th><th>A안</th><th>B안</th></tr></thead><tbody>${yieldRows}</tbody></table>
-    <h2>민감도 (공사비 · 수익 ±10%, 연 순수익/손익 · 억원)</h2>
+    <h2>민감도 (공사비 · 수익 ±10% — ${state.incomeMode === "rent" ? "임대수익률 %" : "분양 손익 억원"})</h2>
     <table class="sheet-table"><thead><tr><th>공사비 \\ 수익</th><th>−10%</th><th>기준</th><th>+10%</th></tr></thead><tbody>${sensRows(fA, A)}</tbody></table>
     <h2>법규 · 협의 체크 요약</h2>
     <div class="sheet-badges">${badgeHtml}</div>
@@ -2497,11 +2498,12 @@ function sensRows(f, r) {
     html += `<tr><th>${label}</th>`;
     [0, 1, 2].forEach((ri) => {
       const cf = 0.9 + ci * 0.1, rf = 0.9 + ri * 0.1;
+      const totalNew = f.totalInvest + (baseCost * cf - baseCost);
       const v = state.incomeMode === "rent"
-        ? baseRev * rf - f.interest
-        : baseRev * rf - (f.totalInvest + (baseCost * cf - baseCost));
+        ? (totalNew > 0 ? (baseRev * rf) / totalNew * 100 : 0)
+        : (baseRev * rf - totalNew);
       const cls = ci === 1 && ri === 1 ? "base" : v >= 0 ? "pos" : "neg";
-      html += `<td class="${cls}">${nf(v / 10000, 2)}</td>`;
+      html += `<td class="${cls}">${state.incomeMode === "rent" ? nf(v, 2) + "%" : nf(v / 10000, 2)}</td>`;
     });
     html += `</tr>`;
   });
