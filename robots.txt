@@ -6,6 +6,7 @@ Disallow: /golf-pose-test/
 Disallow: /queen-office-q9m2
 Disallow: /vault-ideas-k9m4
 Disallow: /arch-feasibility/
+Disallow: /arch-studio/
 Disallow: /store-remote
 Disallow: /realtor-ai/
 

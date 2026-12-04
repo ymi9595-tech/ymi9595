@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>건축 스튜디오 · 대지 분석</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1120'/%3E%3Cpath d='M8 23V13l8-5 8 5v10' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 23v-5h6v5' fill='none' stroke='%237C6BFF' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#0B1120; --navy-2:#151D31; --navy-3:#26314D;
+  --bg:#FAFAFC; --card:#FFFFFF; --line:#E6E8EF; --line-2:#D8DCE6;
+  --ink:#0F172A; --ink-2:#34405C; --muted:#68738C;
+  --accent:#4F46E5; --accent-2:#7C6BFF; --accent-soft:#EEECFF;
+  --ok:#0E9F6E; --ok-soft:#E7F7F0; --warn:#B45309; --warn-soft:#FEF4E6;
+  --danger:#DC2626; --danger-soft:#FDEDED;
+  --r-lg:20px; --r-md:14px; --r-sm:10px;
+  --shadow:0 1px 2px rgba(16,24,40,.04), 0 18px 40px -28px rgba(16,24,40,.45);
+  --shadow-soft:0 1px 2px rgba(16,24,40,.05);
+  --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  --mono:"SFMono-Regular",ui-monospace,"D2Coding",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font); color:var(--ink); background-color:var(--bg);
+  background-image:linear-gradient(#EDEFF5 1px,transparent 1px),linear-gradient(90deg,#EDEFF5 1px,transparent 1px);
+  background-size:30px 30px; background-position:-1px -1px;
+  -webkit-font-smoothing:antialiased; font-size:14px; line-height:1.55;
+  padding-bottom:64px;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(1200px 520px at 70% -10%,#fff 0%,rgba(255,255,255,.72) 45%,rgba(255,255,255,0) 75%);}
+main{position:relative;z-index:1}
+.hidden{display:none !important}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.25;letter-spacing:-.02em}
+p{margin:0}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+::selection{background:#DCD8FF}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.06),0 10px 30px -22px rgba(0,0,0,.9)}
+.tb-inner{max-width:1320px;margin:0 auto;height:62px;display:flex;align-items:center;gap:22px;padding:0 24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;letter-spacing:-.01em;text-decoration:none;color:#fff;flex:0 0 auto}
+.brand svg{width:30px;height:30px;border-radius:9px;background:#fff}
+.brand .sub{font-weight:500;font-size:11px;color:#8E9AB8;letter-spacing:.14em;margin-left:2px}
+.tabs{display:flex;align-items:center;gap:2px;margin-left:6px;flex:1 1 auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;border:0;background:transparent;color:#AEB8D1;font-size:14px;font-weight:600;padding:9px 14px;border-radius:9px;white-space:nowrap;transition:.15s;display:flex;align-items:center;gap:6px}
+.tab:hover{color:#fff;background:rgba(255,255,255,.06)}
+.tab.active{color:#fff;background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+.tb-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.chip-line{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.18);color:#C9D2E6;border-radius:99px;padding:5px 11px;font-size:11.5px;font-weight:600;background:rgba(255,255,255,.04)}
+.dot{width:6px;height:6px;border-radius:50%;background:#46D39A;box-shadow:0 0 0 3px rgba(70,211,154,.15)}
+.icon-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#E7ECF7;border-radius:9px;padding:7px 11px;font-size:12px;font-weight:600}
+.icon-btn:hover{background:rgba(255,255,255,.1)}
+.icon-btn .k{color:#8FE3BE}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1320px;margin:0 auto;padding:28px 24px 40px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:6px 0 20px;flex-wrap:wrap}
+.page-head .ttl{display:flex;align-items:center;gap:12px}
+.page-head h1{font-size:25px;font-weight:800}
+.page-head .desc{color:var(--muted);font-size:13.5px;margin-top:4px}
+.page-icon{width:44px;height:44px;border-radius:13px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;box-shadow:var(--shadow-soft);font-size:20px}
+.head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.card-pad{padding:20px}
+.card-head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.card-head h2{font-size:15.5px;font-weight:800}
+.card-head .step{width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;flex:0 0 auto}
+.card-head .right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-body{padding:20px}
+.grid{display:grid;gap:18px}
+.g-2{grid-template-columns:1fr 1fr}
+.g-3{grid-template-columns:repeat(3,1fr)}
+.g-4{grid-template-columns:repeat(4,1fr)}
+.g-52{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+.stack{display:flex;flex-direction:column;gap:18px}
+
+/* ---------- home ---------- */
+.home{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:36px;align-items:start;padding-top:8px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
+.home-left h1{font-size:40px;font-weight:800;letter-spacing:-.035em;margin:10px 0 14px}
+.home-left h1 em{font-style:normal;box-shadow:inset 0 -14px 0 #E4E0FF}
+.lede{color:var(--muted);font-size:14.5px;line-height:1.7;max-width:440px}
+.searchbar{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--navy);border-radius:16px;padding:7px 7px 7px 14px;margin-top:24px;box-shadow:0 12px 30px -24px rgba(11,17,32,.7);transition:.15s}
+.searchbar:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(79,70,229,.10)}
+.searchbar svg{flex:0 0 auto;color:var(--navy)}
+.searchbar input{flex:1;border:0;outline:0;background:transparent;font-size:15px;padding:9px 0;min-width:0}
+.searchbar button{flex:0 0 auto;background:var(--navy);color:#fff;border:0;border-radius:11px;padding:10px 18px;font-weight:700;font-size:13.5px}
+.searchbar button:disabled{opacity:.6;cursor:progress}
+.hint{font-size:12.5px;color:var(--muted);margin-top:9px;display:flex;align-items:center;gap:6px;min-height:19px}
+.hint.warn{color:var(--warn)}
+.hint.ok{color:var(--ok)}
+.recents{margin-top:30px}
+.recents-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.recents-head h2{font-size:14px;font-weight:800}
+.recents-head button{border:0;background:none;color:var(--muted);font-size:12px}
+.recent-row{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 13px;margin-bottom:8px;box-shadow:var(--shadow-soft);cursor:pointer;transition:.15s}
+.recent-row:hover{border-color:#C9CDDB;transform:translateY(-1px)}
+.recent-row .pin{width:30px;height:30px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:13px;flex:0 0 auto}
+.recent-row .txt{min-width:0;flex:1}
+.recent-row .txt b{display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent-row .txt span{font-size:11.5px;color:var(--muted)}
+.recent-row .x{border:0;background:none;color:#B4BBCC;font-size:15px;padding:4px 2px}
+.recent-row .x:hover{color:var(--danger)}
+.empty{background:#fff;border:1px dashed var(--line-2);border-radius:13px;padding:16px;color:var(--muted);font-size:12.5px;text-align:center}
+
+.sitecard{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.sitecard-head{display:flex;align-items:center;gap:9px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700}
+.sitecard-head .pin{color:var(--accent)}
+.sitecard-head .tag{margin-left:auto}
+.sitemap{position:relative;background:#F1F3F8;aspect-ratio:10/7}
+.sitemap svg{display:block;width:100%;height:100%}
+.landinfo{position:absolute;left:18px;bottom:18px;width:min(330px,calc(100% - 36px));background:rgba(255,255,255,.86);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:16px;box-shadow:0 18px 40px -18px rgba(16,24,40,.45);padding:14px 15px}
+.landinfo h3{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.landinfo .li-addr{font-size:12.5px;font-weight:700;margin-top:7px;line-height:1.4}
+.landinfo .li-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.landinfo .li-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px}
+.landinfo .li-grid div{background:rgba(248,249,252,.95);border:1px solid #E9EBF2;border-radius:10px;padding:7px 8px}
+.landinfo .li-grid b{display:block;font-size:10.5px;color:var(--muted);font-weight:600}
+.landinfo .li-grid span{display:block;font-size:13px;font-weight:800;margin-top:1px;letter-spacing:-.01em}
+.landinfo .li-foot{display:flex;gap:6px;margin-top:10px}
+.landinfo .li-foot button{flex:1;border:0;border-radius:9px;padding:8px;font-size:12px;font-weight:700;background:var(--navy);color:#fff}
+.landinfo .li-foot button.ghost{background:#fff;color:var(--navy);border:1px solid var(--line-2)}
+.ask{margin-top:18px;padding:18px}
+.ask-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ask-head h2{font-size:15px;font-weight:800}
+.ask-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.ask-chip{border:1px solid var(--line-2);background:#fff;border-radius:99px;padding:6px 11px;font-size:12px;color:var(--ink-2);font-weight:600}
+.ask-chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.ask-log{margin-top:12px;display:flex;flex-direction:column;gap:9px;max-height:290px;overflow:auto}
+.qa{display:flex;gap:9px;align-items:flex-start}
+.qa .q-av,.qa .a-av{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:12px;flex:0 0 auto}
+.qa.q{align-self:flex-end;flex-direction:row-reverse;max-width:88%}
+.qa.q .q-av{background:var(--navy);color:#fff}
+.qa.q .bub{background:var(--navy);color:#fff;border-radius:12px 12px 4px 12px}
+.qa.a .a-av{background:var(--accent-soft);color:var(--accent)}
+.qa.a .bub{background:#F7F8FC;border:1px solid var(--line);border-radius:12px 12px 12px 4px}
+.bub{padding:10px 13px;font-size:13px;line-height:1.65}
+.bub b{font-weight:800}
+.bub ul{margin:6px 0 0;padding-left:16px}
+.bub li{margin:3px 0}
+.bub .src{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
+.askbar{display:flex;gap:8px;margin-top:12px}
+.askbar input{flex:1;border:1px solid var(--line-2);border-radius:11px;padding:10px 12px;outline:0;background:#fff;min-width:0}
+.askbar input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,70,229,.1)}
+.askbar button{border:0;border-radius:11px;background:var(--accent);color:#fff;font-weight:700;padding:0 16px;font-size:13px}
+
+/* ---------- chips, badges, help ---------- */
+.tag{display:inline-flex;align-items:center;gap:5px;border-radius:8px;padding:3px 8px;font-size:11px;font-weight:700;background:#F2F4F9;color:var(--ink-2);border:1px solid #E7EAF2;white-space:nowrap}
+.tag.accent{background:var(--accent-soft);color:#4A3FD0;border-color:#DCD7FF}
+.tag.ok{background:var(--ok-soft);color:#0A7F59;border-color:#CDEEE0}
+.tag.warn{background:var(--warn-soft);color:#9A4A08;border-color:#F6E3C6}
+.tag.danger{background:var(--danger-soft);color:#B91C1C;border-color:#F7CFCF}
+.tag.line{background:#fff}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;border-radius:99px;padding:3px 9px;background:#F2F4F9;color:var(--muted);border:1px solid #E7EAF2}
+.badge.live{background:#E7F7F0;color:#0A7F59;border-color:#CDEEE0}
+.badge.ai{background:var(--accent-soft);color:#4A3FD0;border-color:#DCD7FF}
+.help{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#EEF0F6;color:#6A7590;font-size:10.5px;font-weight:800;border:1px solid #E1E5EF;cursor:pointer;vertical-align:middle;margin-left:4px;position:relative;user-select:none;flex:0 0 auto}
+.help:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tip{display:none;position:absolute;left:0;top:22px;z-index:60;width:260px;background:#0F172A;color:#E8ECF7;font-size:11.5px;line-height:1.6;padding:10px 12px;border-radius:10px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);font-weight:500;letter-spacing:0;text-align:left}
+.help.open .tip{display:block}
+.tip b{color:#fff}
+.explain{font-size:12px;color:var(--muted);line-height:1.65}
+.explain b{color:var(--ink-2)}
+
+/* ---------- forms ---------- */
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:11.5px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:2px}
+.field label .unit{color:var(--muted);font-weight:600}
+.inp,.sel{width:100%;border:1px solid var(--line-2);border-radius:10px;padding:9px 11px;background:#fff;outline:0;transition:.12s;font-variant-numeric:tabular-nums}
+.inp:focus,.sel:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,70,229,.1)}
+.inp.sm,.sel.sm{padding:6px 8px;font-size:12.5px;border-radius:8px}
+.sel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2368738C' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+textarea.inp{resize:vertical;min-height:74px;line-height:1.6}
+.seg{display:inline-flex;background:#F3F5FA;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.1)}
+.btn{border:1px solid var(--line-2);background:#fff;color:var(--ink);border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:hover{border-color:#C3C8D6;background:#FCFCFE}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary:hover{background:#1B2438}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.accent:hover{background:#4338CA}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.switch input{appearance:none;width:34px;height:20px;border-radius:99px;background:#DCE0EA;position:relative;transition:.15s;cursor:pointer;flex:0 0 auto}
+.switch input:checked{background:var(--accent)}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch input:checked::after{left:16px}
+
+/* ---------- tables ---------- */
+.tbl-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.tbl th{background:#F8F9FC;text-align:left;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0}
+table.tbl td{padding:8px 10px;border-bottom:1px solid #F0F2F7;vertical-align:middle}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td.num,table.tbl th.num{text-align:right}
+table.tbl tr.total td{background:#FAFBFE;font-weight:800}
+table.tbl td .inp,table.tbl td .sel{padding:4px 7px;font-size:12px;border-radius:7px;min-width:64px}
+table.tbl td input.w60{width:64px}
+table.tbl td input.w80{width:82px}
+table.tbl td input.w100{width:104px}
+table.tbl.compact td,table.tbl.compact th{padding:6px 8px}
+.mono{font-family:var(--mono);font-size:11.5px}
+.t-right{text-align:right}
+
+/* ---------- kpi / bars ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.kpi{background:#F8F9FC;border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+.kpi b{display:block;font-size:10.5px;color:var(--muted);font-weight:700}
+.kpi span{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi small{color:var(--muted);font-size:10.5px;font-weight:600}
+.bar-row{margin-top:12px}
+.bar-top{display:flex;align-items:baseline;justify-content:space-between;font-size:12px;font-weight:700}
+.bar-top .v{font-variant-numeric:tabular-nums}
+.bar-track{height:9px;border-radius:99px;background:#EEF0F6;margin-top:5px;position:relative;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#4F46E5,#7C6BFF);transition:width .25s}
+.bar-fill.ok{background:linear-gradient(90deg,#0E9F6E,#3FC79A)}
+.bar-fill.over{background:linear-gradient(90deg,#DC2626,#F87171)}
+.bar-mark{position:absolute;top:-2px;bottom:-2px;width:2px;background:#0B1120;opacity:.55}
+
+/* ---------- sliders ---------- */
+.slider{display:flex;flex-direction:column;gap:6px}
+.slider .s-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--ink-2)}
+.slider .s-top .val{font-variant-numeric:tabular-nums;color:var(--ink)}
+input[type=range]{-webkit-appearance:none;width:100%;height:20px;background:transparent;outline:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:#E4E7EF}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--accent);margin-top:-6px;box-shadow:0 1px 3px rgba(0,0,0,.15);cursor:pointer}
+input[type=range]::-moz-range-track{height:5px;border-radius:99px;background:#E4E7EF}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--accent);cursor:pointer}
+
+/* ---------- scale layout ---------- */
+.scale-top{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:18px;align-items:start}
+.site-table{width:100%;font-size:12.5px;border-collapse:collapse}
+.site-table th{text-align:left;color:var(--muted);font-weight:600;font-size:11.5px;padding:7px 0;width:82px;vertical-align:middle}
+.site-table td{padding:6px 0;font-weight:700;vertical-align:middle}
+.site-table tr+tr th,.site-table tr+tr td{border-top:1px dashed #EDEFF5}
+.massbox{position:relative;background:#F8F9FC;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.massbox svg{display:block;width:100%;height:auto}
+.massbox .caption{position:absolute;left:14px;bottom:12px;font-size:11.5px;color:var(--muted)}
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.judge-row{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700}
+.judge-row .st{margin-left:auto;font-size:11px;font-weight:800}
+.judge-row .st.ok{color:var(--ok)} .judge-row .st.warn{color:var(--warn)} .judge-row .st.no{color:var(--danger)} .judge-row .st.wait{color:#94A0B8}
+
+/* ---------- 3d ---------- */
+.mass-layout{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:18px;align-items:start}
+.massview{position:relative;background:linear-gradient(180deg,#F7F9FD,#EEF1F8);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;height:min(70vh,640px);min-height:420px;box-shadow:var(--shadow)}
+.massview canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.massview canvas:active{cursor:grabbing}
+.mv-toolbar{position:absolute;left:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.mv-toolbar .btn{background:rgba(255,255,255,.9);backdrop-filter:blur(8px);box-shadow:0 4px 14px -8px rgba(16,24,40,.5)}
+.mv-hud{position:absolute;right:14px;bottom:14px;display:flex;gap:8px;z-index:2}
+.mv-hud .chip{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:9px;padding:6px 9px;font-size:11px;font-weight:700;color:var(--ink-2)}
+.mv-hint{position:absolute;left:14px;bottom:14px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:8px;padding:5px 9px;z-index:2}
+.ctl-group{border-top:1px solid var(--line);padding:13px 0 4px}
+.ctl-group:first-child{border-top:0;padding-top:0}
+.ctl-group h4{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:9px}
+.ctl{margin-bottom:11px}
+.ctl:last-child{margin-bottom:0}
+
+/* ---------- ai design ---------- */
+.ai-layout{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:18px;align-items:start}
+.prog-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.prog-item{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:12px;font-weight:600;background:#fff;cursor:pointer}
+.prog-item input{accent-color:var(--accent);margin:0}
+.prog-item.on{border-color:#C9C2FF;background:#F7F5FF}
+.result-block{margin-bottom:22px}
+.result-block h3{font-size:14px;font-weight:800;display:flex;align-items:center;gap:7px;margin-bottom:10px}
+.result-block h3 .n{width:22px;height:22px;border-radius:7px;background:var(--navy);color:#fff;font-size:11px;display:grid;place-items:center}
+.plan-svgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.plan-card .pc-head{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;color:var(--ink-2);margin-bottom:6px}
+.plan-card svg{display:block;width:100%;height:auto;background:#fff}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.ai-note{background:#F7F5FF;border:1px solid #E3DEFF;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.7;color:#3B3570}
+.ai-note b{color:#241E63}
+.checklist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.checklist li{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;line-height:1.55}
+.checklist li .ic{flex:0 0 auto;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;font-size:10px;font-weight:800;background:var(--warn-soft);color:var(--warn)}
+.checklist li.ok .ic{background:var(--ok-soft);color:var(--ok)}
+.empty-state{border:1px dashed var(--line-2);border-radius:14px;padding:34px 20px;text-align:center;color:var(--muted);font-size:13px;background:#FCFCFE}
+.empty-state .big{font-size:26px;margin-bottom:8px}
+
+/* ---------- modal / toast ---------- */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px;background:rgba(9,14,26,.46);backdrop-filter:blur(3px)}
+.modal-box{width:min(460px,100%);background:#fff;border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);overflow:hidden}
+.modal-head{display:flex;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.modal-head h2{font-size:15px;font-weight:800}
+.modal-head .x{margin-left:auto;border:0;background:none;font-size:18px;color:var(--muted)}
+.modal-body{padding:18px}
+.modal-foot{padding:14px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;background:#FBFBFD}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#0B1120;color:#fff;font-size:12.5px;font-weight:600;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.22s;z-index:90;max-width:86vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- print ---------- */
+#printRoot{display:none}
+@media print{
+  @page{size:A4;margin:14mm 13mm}
+  body{background:#fff;padding:0}
+  body::before,#toast,.topbar,main,.modal{display:none !important}
+  #printRoot{display:block;font-size:10.5pt;color:#111}
+  #printRoot h1{font-size:19pt;margin-bottom:2mm}
+  #printRoot h2{font-size:12.5pt;margin:6mm 0 2mm;border-bottom:1px solid #bbb;padding-bottom:1mm}
+  #printRoot table{width:100%;border-collapse:collapse;font-size:9pt}
+  #printRoot th,#printRoot td{border:1px solid #ccc;padding:1.6mm 2mm;text-align:left}
+  #printRoot td.num,#printRoot th.num{text-align:right}
+  #printRoot .pr-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #111;padding-bottom:2mm}
+  #printRoot .pr-meta{font-size:8.5pt;color:#444;text-align:right}
+  #printRoot .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+  #printRoot .pr-plan{page-break-inside:avoid}
+  #printRoot .pr-foot{margin-top:6mm;font-size:8pt;color:#555;border-top:1px solid #ccc;padding-top:2mm}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1150px){
+  .home{grid-template-columns:1fr;gap:26px}
+  .home-left h1{font-size:34px}
+  .scale-top{grid-template-columns:1fr}
+  .mass-layout{grid-template-columns:1fr}
+  .ai-layout{grid-template-columns:1fr}
+  .massview{height:460px}
+}
+@media (max-width:820px){
+  .tb-inner{padding:0 14px;gap:10px;height:58px}
+  .brand .sub{display:none}
+  .tb-right .chip-line{display:none}
+  .wrap{padding:18px 14px 34px}
+  .home-left h1{font-size:29px}
+  .home-left h1 em{box-shadow:inset 0 -10px 0 #E4E0FF}
+  .g-2,.g-52,.g-3,.g-4{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .judge{grid-template-columns:1fr}
+  .plan-svgs{grid-template-columns:1fr}
+  .page-head h1{font-size:21px}
+  .landinfo{position:static;width:auto;margin:12px;border-radius:14px;backdrop-filter:none;background:#fff}
+  .sitemap{aspect-ratio:4/3}
+  .card-pad,.card-body{padding:14px}
+  .card-head{padding:13px 14px}
+  .prog-list{grid-template-columns:1fr}
+  table.tbl{font-size:11.5px}
+  table.tbl th,table.tbl td{padding:7px 8px}
+  .massview{height:360px;min-height:320px}
+  .mv-hud{display:none}
+  .tabs{gap:0}
+  .tab{padding:8px 10px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tb-inner">
+    <a class="brand" href="#" data-tab="home" title="건축 스튜디오 홈">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0B1120"/><path d="M7.5 23.5V13.2L16 8l8.5 5.2v10.3" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><path d="M12.8 23.5v-5.4h6.4v5.4" fill="none" stroke="#7C6BFF" stroke-width="2.1"/></svg>
+      <span>건축 스튜디오</span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="주요 화면">
+      <button class="tab active" data-tab="home">홈 · 땅 조회</button>
+      <button class="tab" data-tab="scale">건축 규모 판정</button>
+      <button class="tab" data-tab="mass">3D 미리보기</button>
+      <button class="tab" data-tab="ai">AI 기획설계</button>
+    </nav>
+    <div class="tb-right">
+      <span class="chip-line" title="건폐율·용적률 기본값이 안성시 도시계획 조례 기준입니다"><i class="dot"></i>안성시 조례</span>
+      <button class="icon-btn" id="btnKey" title="AI(선택) 연결 설정">
+        <span>AI</span><span class="k" id="keyState">미연결</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="view wrap" id="view-home">
+  <div class="home">
+    <div class="home-left">
+      <p class="eyebrow">Site intelligence</p>
+      <h1>이 땅에 무엇을<br><em>지을 수 있을까요?</em></h1>
+      <p class="lede">주소 하나로 대지면적·용도지역·건폐율·용적률을 확인하고, 지을 수 있는 규모와 사업성까지 한 번에 계산합니다. 모든 계산은 이 브라우저 안에서만 이루어집니다.</p>
+
+      <form class="searchbar" id="addrForm" autocomplete="off">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <input id="addrInput" placeholder="도로명 주소 또는 지번을 입력하세요" aria-label="대지 위치" value="">
+        <button type="submit" id="addrBtn">조회</button>
+      </form>
+      <p class="hint" id="addrStatus">예: 경기도 안성시 공도읍 송원길 35</p>
+
+      <div class="recents">
+        <div class="recents-head">
+          <h2>최근 본 땅 <span class="badge" style="margin-left:6px">이 브라우저에만 저장</span></h2>
+          <button id="clearRecents">전체 삭제</button>
+        </div>
+        <div id="recentList"></div>
+      </div>
+    </div>
+
+    <div class="home-right">
+      <div class="sitecard">
+        <div class="sitecard-head">
+          <span class="pin">◉</span>
+          <span id="siteAddrTitle">경기도 안성시 공도읍 송원길 35</span>
+          <span class="tag" id="siteTag">예시</span>
+          <button class="btn sm" id="siteRefresh" style="margin-left:auto;padding:4px 9px;font-size:11.5px">새로 조회</button>
+        </div>
+        <div class="sitemap" id="sitemapWrap">
+          <svg id="sitemap" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="대지 도식"></svg>
+          <div class="landinfo" id="landinfo">
+            <h3>토지 정보 <span class="help" data-tip="공공데이터 중계 서버에서 받은 값 또는 직접 입력한 값입니다. 조회에 실패하면 직접 입력할 수 있습니다.">?</span></h3>
+            <div class="li-addr" id="liAddr">경기도 안성시 공도읍 송원길 35</div>
+            <div class="li-badges" id="liBadges"></div>
+            <div class="li-grid">
+              <div><b>대지면적</b><span id="liArea">–</span></div>
+              <div><b>건폐율</b><span id="liCov">–</span></div>
+              <div><b>용적률</b><span id="liFar">–</span></div>
+            </div>
+            <div class="li-grid" style="grid-template-columns:1fr 1fr;margin-top:7px">
+              <div><b>공시지가</b><span id="liGongsi">–</span></div>
+              <div><b>지목 · 도로</b><span id="liJimok">–</span></div>
+            </div>
+            <div class="li-foot">
+              <button id="liScale" class="ghost">규모 판정</button>
+              <button id="liMass">3D로 세우기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ask card">
+        <div class="ask-head">
+          <h2>이 땅에 대해 물어보세요</h2>
+          <span class="badge" id="aiMode">기본 분석</span>
+          <span class="help" data-tip="AI 키가 없어도 안성시 조례·용도지역·대지면적을 기준으로 계산해 답합니다. 키를 연결하면 같은 근거에 해석과 제안을 더해 심화 답변을 만듭니다.">?</span>
+        </div>
+        <div class="ask-chips" id="askChips"></div>
+        <div class="ask-log" id="askLog"></div>
+        <form class="askbar" id="askForm" autocomplete="off">
+          <input id="askInput" placeholder="예: 3층 근린생활은 몇 평까지 가능해?">
+          <button type="submit">묻기</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCALE ================= -->
+<section class="view wrap hidden" id="view-scale">
+  <div class="page-head">
+    <div class="ttl">
+      <div class="page-icon">📐</div>
+      <div>
+        <h1>건축 규모 판정</h1>
+        <p class="desc">용도지역 한도 안에서 지을 수 있는 최대 규모와 법규 체크, 간이 사업성까지 한 화면에서 판정합니다.</p>
+      </div>
+    </div>
+    <div class="head-actions">
+      <span class="tag accent" id="ordinTag">안성시 도시계획 조례 §55·§60 기준</span>
+      <a class="btn sm" href="https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=2121099" target="_blank" rel="noopener noreferrer">조례 원문 ↗</a>
+      <button class="btn sm" id="btnTune">한도에 자동 맞춤</button>
+    </div>
+  </div>
+
+  <div class="scale-top">
+    <!-- step 1 -->
+    <div class="card">
+      <div class="card-head">
+        <span class="step">1</span><h2>대지</h2>
+        <div class="right"><span class="badge" id="srcBadge">예시 값</span></div>
+      </div>
+      <div class="card-body">
+        <div class="searchbar" style="margin:0 0 6px;padding:5px 5px 5px 12px;border-width:1px;border-color:var(--line-2);box-shadow:none">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <input id="addrInput2" placeholder="도로명 · 지번으로 다시 찾기" style="font-size:13px;padding:7px 0">
+          <button type="button" id="addrBtn2" style="padding:8px 12px;font-size:12px">조회</button>
+        </div>
+        <p class="hint" id="addrStatus2" style="margin-bottom:12px">조회가 안 되면 아래 표에 직접 입력해도 모든 계산이 됩니다.</p>
+
+        <table class="site-table">
+          <tr><th>주소</th><td><input class="inp sm" id="fAddr" placeholder="주소"></td></tr>
+          <tr><th>지목</th><td>
+            <select class="sel sm" id="fJimok">
+              <option value="대지">대지</option><option value="임야">임야</option>
+              <option value="농지">농지(전·답)</option><option value="도로">도로</option><option value="기타">기타</option>
+            </select>
+            <span class="help" data-tip="지목이 대지가 아니면 건축 허가 전에 지목 변경이나 농지전용 등 별도 절차가 필요할 수 있습니다. 임야·농지는 특히 확인하세요.">?</span>
+          </td></tr>
+          <tr><th>용도지역</th><td>
+            <select class="sel sm" id="fZone"></select>
+            <span class="help" data-tip="국토계획법이 정한 땅의 성격입니다. 건폐율·용적률·지을 수 있는 용도가 모두 이 값에서 출발합니다.">?</span>
+          </td></tr>
+          <tr><th>대지면적</th><td>
+            <div style="display:flex;align-items:center;gap:6px"><input class="inp sm" id="fArea" type="number" step="0.1" min="0" placeholder="0" style="text-align:right"><span class="unit" style="font-size:12px;color:var(--muted)">㎡</span>
+            <span class="help" data-tip="건축물대장의 대지면적 또는 토지대장 면적을 넣으세요. 공공데이터 조회에 성공하면 자동으로 채워집니다.">?</span></div>
+          </td></tr>
+          <tr><th>접한 도로</th><td>
+            <div style="display:flex;gap:6px">
+              <select class="sel sm" id="fRoadDir" style="flex:0 0 70px"><option value="S">남측</option><option value="E">동측</option><option value="N">북측</option><option value="W">서측</option></select>
+              <input class="inp sm" id="fRoadW" type="number" step="0.5" min="0" placeholder="도로 폭" style="flex:1;text-align:right"><span class="unit" style="font-size:12px;color:var(--muted);align-self:center">m</span>
+            </div>
+            <span class="explain" style="font-size:11px">건축법상 도로(4m 이상)에 접해야 건축할 수 있습니다.</span>
+          </td></tr>
+          <tr><th>공시지가</th><td>
+            <div style="display:flex;align-items:center;gap:6px"><input class="inp sm" id="fGongsi" type="number" step="1000" min="0" placeholder="0" style="text-align:right"><span class="unit" style="font-size:12px;color:var(--muted)">원/㎡</span></div>
+            <span class="explain" style="font-size:11px">개별공시지가. 토지비 추정의 출발점이고, 실제 거래가는 보통 더 높습니다.</span>
+          </td></tr>
+          <tr><th>기존 건물</th><td><span id="fOldBuilding" style="font-size:12px;font-weight:600;color:var(--muted)">–</span></td></tr>
+        </table>
+
+        <div class="explain" style="margin-top:14px;padding:10px 12px;background:#F8F9FC;border:1px solid var(--line);border-radius:11px">
+          <b>이 카드는 “땅”의 조건만 다룹니다.</b> 여기 값을 고치면 오른쪽 규모 판정, 아래 층별 배분표·주차·사업성이 모두 다시 계산됩니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- step 2 -->
+    <div class="card">
+      <div class="card-head">
+        <span class="step">2</span><h2>규모 · 판정</h2>
+        <div class="right"><span class="badge" id="massBadge">–</span></div>
+      </div>
+      <div class="card-body">
+        <div class="grid g-52" style="gap:14px">
+          <div class="massbox">
+            <svg id="massSvg" viewBox="0 0 420 300" role="img" aria-label="최대 규모 도식"></svg>
+            <div class="caption" id="massCaption">주소를 찾으면 이 땅의 최대 규모가 그려집니다</div>
+          </div>
+          <div>
+            <div class="judge" id="judgeRows"></div>
+            <p class="explain" style="margin-top:9px">각 항목의 상태는 <b>입력값으로 계산해 추정</b>한 것입니다. 실제 인허가는 조례 원문과 담당 부서 확인이 필요합니다.</p>
+          </div>
+        </div>
+
+        <div class="bar-row">
+          <div class="bar-top"><span>건폐율 <span class="help" data-tip="대지면적 중 건물이 차지하는 바닥면적의 비율입니다. 100㎡ 땅에 60㎡ 건물을 앉히면 60%입니다. 이 값이 클수록 1층 면적이 넓어집니다.">?</span></span><span class="v" id="covLabel">0% / 0%</span></div>
+          <div class="bar-track"><div class="bar-fill" id="covBar" style="width:0%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-top"><span>용적률 <span class="help" data-tip="대지면적 대비 지상 연면적의 비율입니다. 층수를 올려 쌓을 수 있는 총량을 정합니다. 지하층·필로티·옥탑 일부는 여기서 빠집니다.">?</span></span><span class="v" id="farLabel">0% / 0%</span></div>
+          <div class="bar-track"><div class="bar-fill" id="farBar" style="width:0%"></div></div>
+        </div>
+
+        <div class="kpis" style="margin-top:14px">
+          <div class="kpi"><b>대지면적</b><span id="kArea">–</span></div>
+          <div class="kpi"><b>최대 건축면적</b><span id="kFoot">–</span><small id="kFootBasis"></small></div>
+          <div class="kpi"><b>최대 연면적(지상)</b><span id="kGfa">–</span><small id="kGfaBasis"></small></div>
+          <div class="kpi"><b>계획 연면적</b><span id="kPlanGfa">–</span><small id="kPlanFar"></small></div>
+        </div>
+
+        <div class="grid g-3" style="margin-top:16px;gap:12px">
+          <div class="slider">
+            <div class="s-top"><span>층별 바닥면적 <span class="help" data-tip="한 층이 차지하는 바닥면적입니다. 건폐율 한도(최대 건축면적)를 넘길 수 없습니다. 자동으로 계산된 값에서 직접 줄일 수 있습니다.">?</span></span><span class="val" id="plateVal">0 ㎡</span></div>
+            <input type="range" id="rPlate" min="0" max="1000" step="1" value="0">
+          </div>
+          <div class="slider">
+            <div class="s-top"><span>지상 층수 <span class="help" data-tip="용적률 한도 안에서 올릴 수 있는 층수입니다. 층고를 곱하면 건물 높이가 되고, 높이는 일조·높이제한 판정에 쓰입니다.">?</span></span><span class="val" id="floorsVal">0 층</span></div>
+            <input type="range" id="rFloors" min="0" max="30" step="1" value="0">
+          </div>
+          <div class="slider">
+            <div class="s-top"><span>지하 층수 <span class="help" data-tip="지하층은 용적률에 포함되지 않습니다. 주차·창고·기계실을 넣는 공간으로, 공사비는 지상보다 조금 낮게 잡습니다.">?</span></span><span class="val" id="bsmVal">0 층</span></div>
+            <input type="range" id="rBasement" min="0" max="6" step="1" value="0">
+          </div>
+        </div>
+        <div class="grid g-2" style="margin-top:12px;gap:12px">
+          <div class="field">
+            <label>주 용도 <span class="help" data-tip="건물의 주된 쓰임입니다. 공사비 단가·임대 단가·주차 기준·전용률 기본값이 이 용도에 맞춰 바뀝니다.">?</span></label>
+            <select class="sel" id="fUse"></select>
+          </div>
+          <div class="field">
+            <label>층고 <span class="unit">(m)</span> <span class="help" data-tip="층 하나의 높이입니다. 1층 근린생활은 4.0~4.5m, 주거는 2.9~3.3m가 흔합니다. 높이·일조 판정에 바로 반영됩니다.">?</span></label>
+            <input class="inp" id="fFloorH" type="number" step="0.1" min="2.4" max="6" value="3.3" style="text-align:right">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- detail: area table -->
+  <div class="stack" style="margin-top:18px">
+    <div class="card">
+      <div class="card-head">
+        <span class="step">3</span><h2>규모 산정 상세</h2>
+        <div class="right"><span class="badge">근거: 국토계획법 §77·§78, 시행령 §84·§85, 건축법 시행령 §119</span></div>
+      </div>
+      <div class="card-body">
+        <div class="grid g-2" style="gap:18px">
+          <div class="tbl-wrap">
+            <table class="tbl compact" id="limitTbl"></table>
+          </div>
+          <div>
+            <div class="explain" id="limitExplain"></div>
+            <div class="tbl-wrap" style="margin-top:12px">
+              <table class="tbl compact" id="areaTbl"></table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="step">4</span><h2>층별 프로그램 · 층고 · 전용률</h2>
+        <div class="right">
+          <span class="badge" id="progSum">–</span>
+          <button class="btn sm" id="btnResetProg">기본 배분으로</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="explain" style="margin-bottom:10px">
+          <b>전용률</b>은 계약면적(임대 면적) 중 실제 전용면적의 비율입니다. 100㎡를 계약하면 전용률 65%일 때 실제 쓰는 면적은 65㎡라는 뜻이고, 복도·계단·화장실 등 공용면적이 나머지입니다.
+          <span class="help" data-tip="전용률이 높을수록 임대 효율이 좋습니다. 근린생활 60~70%, 사무실 55~65%, 주거 70~80%가 일반적입니다.">?</span>
+        </p>
+        <div class="tbl-wrap">
+          <table class="tbl" id="progTbl"></table>
+        </div>
+        <p class="explain" style="margin-top:9px">면적·층고·전용률·임대단가를 직접 고쳐도 됩니다. <b>지하층은 용적률 제외</b>, <b>필로티는 지상 1층 면적에서 제외</b>(건축법 시행령 §119①8호)로 계산합니다.</p>
+      </div>
+    </div>
+
+    <div class="grid g-2" style="gap:18px">
+      <div class="card">
+        <div class="card-head">
+          <span class="step">5</span><h2>부설주차장 법정 대수</h2>
+          <div class="right"><span class="badge" id="parkTotal">–</span></div>
+        </div>
+        <div class="card-body">
+          <p class="explain" style="margin-bottom:10px">용도별로 <b>시설면적 ÷ 기준면적</b>으로 대수를 구해 소수점 첫째 자리까지 합산합니다(주차장법 시행령 §6·별표1). 안성시 조례는 별표4에서 이 기준을 그대로 쓰거나 일부를 강화·완화합니다.</p>
+          <div class="tbl-wrap">
+            <table class="tbl" id="parkTbl"></table>
+          </div>
+          <div class="grid g-3" style="margin-top:10px;gap:8px">
+            <div class="kpi"><b>법정 필요</b><span id="pkNeed">–</span></div>
+            <div class="kpi"><b>계획(지하)</b><span id="pkPlan">–</span></div>
+            <div class="kpi"><b>과부족</b><span id="pkDiff">–</span></div>
+          </div>
+          <div class="field" style="margin-top:10px">
+            <label>계획 주차 대수 <span class="unit">(대)</span> <span class="help" data-tip="지하·옥외에 실제로 넣을 주차 대수입니다. 지하 1층을 층별 바닥면적만큼 쓰면 대략 바닥면적÷33대가 들어갑니다. 기계식은 2배 이상 가능합니다.">?</span></label>
+            <input class="inp sm" id="fParkPlan" type="number" min="0" step="1" style="text-align:right" value="6">
+          </div>
+          <p class="explain" style="margin-top:9px">지하 1대당 약 <b>33㎡</b>(주차구획 2.5×5.0m + 통로)를 잡으면 필요 면적을 가늠할 수 있습니다. 기계식 주차는 같은 면적에 2대 이상을 넣을 수 있지만 높이·피난 기준을 함께 봐야 합니다.
+            <span class="help" data-tip="안성시 주차장 설치 및 관리조례 별표4 확인. 1·2종 근린생활·숙박은 시설면적 200㎡당 1대, 단독주택은 50~150㎡ 1대·150㎡ 초과 100㎡당 1대로 시행령과 같은 기준이 확인됩니다.">?</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span class="step">6</span><h2>법규 체크</h2>
+          <div class="right"><span class="badge" id="legalSum">–</span></div>
+        </div>
+        <div class="card-body">
+          <div id="legalList"></div>
+          <div class="btn-row" style="margin-top:11px">
+            <a class="btn sm" href="https://www.law.go.kr/법령/건축법" target="_blank" rel="noopener noreferrer">건축법 ↗</a>
+            <a class="btn sm" href="https://www.law.go.kr/법령/건축법시행령" target="_blank" rel="noopener noreferrer">건축법 시행령 ↗</a>
+            <a class="btn sm" href="https://www.law.go.kr/법령/주차장법시행령" target="_blank" rel="noopener noreferrer">주차장법 시행령 ↗</a>
+            <a class="btn sm" href="https://www.elis.go.kr/" target="_blank" rel="noopener noreferrer">자치법규(ELIS) ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="step">7</span><h2>간이 사업성</h2>
+        <div class="right">
+          <span class="badge" id="feasBadge">–</span>
+          <span class="help" data-tip="모든 값은 가정값입니다. 토지비·공사비·임대료를 실제 시세로 바꾸면 판단에 쓸 수 있는 수치가 됩니다.">?</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="grid g-2" style="gap:18px">
+          <div>
+            <h4 style="font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">투자 조건</h4>
+            <div class="grid g-2" style="gap:9px">
+              <div class="field"><label>토지비 <span class="help" data-tip="땅값입니다. 공시지가×면적×시세배율로 자동 계산되며 직접 고칠 수 있습니다. 실제 매매가·감정가를 넣는 것이 가장 정확합니다.">?</span></label><input class="inp" id="fLand" type="number" step="1000000" style="text-align:right"></div>
+              <div class="field"><label>공시지가 배율</label><input class="inp" id="fMult" type="number" step="0.1" value="1.8" style="text-align:right"></div>
+              <div class="field"><label>공사비 <span class="unit">(원/㎡)</span> <span class="help" data-tip="연면적 1㎡당 공사비입니다. 용도별 기본값이 들어가고, 실제 견적이 있으면 그 값을 넣으세요. 2026년 안성·평택권 철근콘크리트 기준 대략 240~320만원/㎡입니다.">?</span></label><input class="inp" id="fCost" type="number" step="10000" style="text-align:right"></div>
+              <div class="field"><label>취득세율 <span class="unit">(%)</span> <span class="help" data-tip="토지 취득세입니다. 농지 외 일반 토지는 4%, 지방교육세·농특세를 포함하면 약 4.6%가 됩니다. 법인이면 더 높습니다.">?</span></label><input class="inp" id="fAcq" type="number" step="0.1" value="4.6" style="text-align:right"></div>
+              <div class="field"><label>임대료 <span class="unit">(원/㎡·월)</span> <span class="help" data-tip="전용면적 1㎡당 월 임대료입니다. 1층 상가는 높고 위층은 낮습니다. 층별 표에서 따로 조정할 수 있습니다.">?</span></label><input class="inp" id="fRent" type="number" step="500" style="text-align:right"></div>
+              <div class="field"><label>공실률 <span class="unit">(%)</span></label><input class="inp" id="fVac" type="number" step="1" value="5" style="text-align:right"></div>
+              <div class="field"><label>운영비율 <span class="unit">(%)</span> <span class="help" data-tip="임대수입 중 관리·수선·세금·보험으로 나가는 비율입니다. 보통 10~20%를 잡습니다.">?</span></label><input class="inp" id="fOpex" type="number" step="1" value="15" style="text-align:right"></div>
+              <div class="field"><label>대출 LTV <span class="unit">(%)</span></label><input class="inp" id="fLtv" type="number" step="5" value="60" style="text-align:right"></div>
+              <div class="field"><label>대출금리 <span class="unit">(%)</span></label><input class="inp" id="fRate" type="number" step="0.1" value="4.5" style="text-align:right"></div>
+              <div class="field"><label>매출 형태 <span class="help" data-tip="상가·업무 임대는 부가세 과세, 주거 임대는 면세입니다. 과세 매출이면 공사비 매입세액을 환급받을 수 있지만, 면세면 환급되지 않고 공사비에 포함됩니다.">?</span></label>
+                <select class="sel" id="fVat"><option value="tax">상가·업무 임대(과세)</option><option value="free">주거 임대(면세)</option><option value="sale">분양(과세)</option></select>
+              </div>
+              <div class="field"><label>분양가 <span class="unit">(원/㎡)</span></label><input class="inp" id="fSale" type="number" step="50000" style="text-align:right"></div>
+              <div class="field"><label>예상 월세 <span class="unit">(만원)</span> <span class="help" data-tip="보증금 운용수익을 월세로 환산한 값입니다. 임대수익에 더해집니다.">?</span></label><input class="inp" id="fDeposit" type="number" step="10" value="0" style="text-align:right"></div>
+            </div>
+          </div>
+          <div>
+            <h4 style="font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">수지 요약</h4>
+            <div class="tbl-wrap">
+              <table class="tbl compact" id="feasTbl"></table>
+            </div>
+            <div class="kpis" style="grid-template-columns:1fr 1fr;margin-top:10px">
+              <div class="kpi"><b>자기자본 수익률(ROI)</b><span id="kRoi">–</span><small>세전 현금흐름 ÷ 자기자본</small></div>
+              <div class="kpi"><b>임대수익률(캡레이트)</b><span id="kCap">–</span><small>NOI ÷ 총투자액</small></div>
+              <div class="kpi"><b>회수기간</b><span id="kPayback">–</span><small>총투자액 ÷ 연 NOI</small></div>
+              <div class="kpi"><b>분양 수지</b><span id="kSaleMargin">–</span><small>분양수입 − 총투자액</small></div>
+            </div>
+            <div class="ai-note" style="margin-top:10px" id="feasNote"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3D ================= -->
+<section class="view wrap hidden" id="view-mass">
+  <div class="page-head">
+    <div class="ttl">
+      <div class="page-icon">🏗️</div>
+      <div>
+        <h1>3D 건축 미리보기</h1>
+        <p class="desc">대지 위에 매스를 세우고 층수·건폐율·필로티·코어·옥상 조경·일조를 실시간으로 조절합니다. 끌어서 회전, 휠로 확대됩니다.</p>
+      </div>
+    </div>
+    <div class="head-actions">
+      <span class="badge" id="massMode">실시간</span>
+    </div>
+  </div>
+
+  <div class="mass-layout">
+    <div class="massview" id="massView">
+      <canvas id="glcanvas"></canvas>
+      <div class="mv-toolbar">
+        <button class="btn sm" id="btnViewFill">매스</button>
+        <button class="btn sm" id="btnViewWire">뼈대</button>
+        <button class="btn sm" id="btnViewSection">단면</button>
+        <button class="btn sm" id="btnResetView">시점 초기화</button>
+      </div>
+      <div class="mv-hud">
+        <span class="chip" id="hudFloors">–</span>
+        <span class="chip" id="hudHeight">–</span>
+        <span class="chip" id="hudArea">–</span>
+      </div>
+      <div class="mv-hint">드래그 회전 · 휠 확대 · Shift+드래그 이동</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>형태 조절</h2><div class="right"><span class="badge" id="massPreset">–</span></div></div>
+      <div class="card-body" style="max-height:640px;overflow:auto">
+        <div class="ctl-group">
+          <h4>규모</h4>
+          <div class="ctl slider"><div class="s-top"><span>지상 층수 <span class="help" data-tip="층수를 올리면 용적률이 함께 올라갑니다. 한도를 넘으면 매스가 붉게 표시됩니다.">?</span></span><span class="val" id="m3FloorsV">0</span></div><input type="range" id="m3Floors" min="1" max="20" step="1" value="4"></div>
+          <div class="ctl slider"><div class="s-top"><span>건폐율 <span class="help" data-tip="대지 위에 건물이 차지하는 비율입니다. 슬라이더를 올리면 매스가 넓어지고, 건폐율 한도를 넘으면 경고합니다.">?</span></span><span class="val" id="m3CovV">0%</span></div><input type="range" id="m3Cov" min="10" max="90" step="1" value="60"></div>
+          <div class="ctl slider"><div class="s-top"><span>지하 층수 <span class="help" data-tip="지하 주차·창고 층입니다. 지상 매스에는 보이지 않고, 단면 보기에서 확인할 수 있습니다.">?</span></span><span class="val" id="m3BsmV">0</span></div><input type="range" id="m3Bsm" min="0" max="4" step="1" value="1"></div>
+          <div class="ctl slider"><div class="s-top"><span>층고 <span class="help" data-tip="층 하나의 높이입니다. 3.3m면 4층 건물의 높이가 약 13.2m가 됩니다.">?</span></span><span class="val" id="m3FloorHV">3.3 m</span></div><input type="range" id="m3FloorH" min="2.6" max="5" step="0.1" value="3.3"></div>
+        </div>
+        <div class="ctl-group">
+          <h4>형태</h4>
+          <div class="ctl"><label class="switch"><input type="checkbox" id="m3Pilotti"> 1층 필로티 <span class="help" data-tip="1층을 비워 주차·통행 공간으로 쓰는 방식입니다. 필로티 면적은 용적률에서 제외됩니다(건축법 시행령 §119).">?</span></label></div>
+          <div class="ctl"><label class="switch"><input type="checkbox" id="m3Core" checked> 코어(계단·엘리베이터) <span class="help" data-tip="건물 뒤쪽에 세우는 계단·엘리베이터 덩어리입니다. 층마다 같은 자리에 쌓입니다.">?</span></label></div>
+          <div class="ctl"><label class="switch"><input type="checkbox" id="m3Garden"> 옥상 조경 <span class="help" data-tip="옥상에 흙과 식재를 올려 텃밭·정원으로 씁니다. 방수·배수·구조 하중을 따로 검토해야 합니다.">?</span></label></div>
+          <div class="ctl"><label class="switch"><input type="checkbox" id="m3Attic"> 다락·경사지붕 <span class="help" data-tip="최상층 위에 경사지붕을 얹습니다. 다락은 층고·면적에 따라 용적률에 일부 산입될 수 있습니다.">?</span></label></div>
+          <div class="ctl"><label class="switch"><input type="checkbox" id="m3Parking" checked> 주차장 그리기 <span class="help" data-tip="대지 안 주차·조경·통행 공간을 함께 그립니다. 실제 배치는 인허가 도면에서 다시 맞춰야 합니다.">?</span></label></div>
+        </div>
+        <div class="ctl-group">
+          <h4>대지 · 주변</h4>
+          <div class="field"><label>도로 방향 <span class="help" data-tip="대지가 접한 도로의 방향입니다. 이 방향에서 건물이 후퇴(도로 경계 1m)하고, 정북 일조는 반대쪽에서 확인합니다.">?</span></label>
+            <select class="sel sm" id="m3Road"><option value="S">남측 도로</option><option value="E">동측 도로</option><option value="N">북측 도로</option><option value="W">서측 도로</option></select>
+          </div>
+          <div class="ctl slider" style="margin-top:9px"><div class="s-top"><span>주변 건물 높이 <span class="help" data-tip="옆 대지의 건물 높이입니다. 내 건물과의 이격·일조를 눈으로 비교할 수 있습니다.">?</span></span><span class="val" id="m3CtxV">4층</span></div><input type="range" id="m3Ctx" min="0" max="12" step="1" value="4"></div>
+          <div class="ctl"><label class="switch"><input type="checkbox" id="m3Trees" checked> 가로수 · 조경</label></div>
+        </div>
+        <div class="ctl-group">
+          <h4>일조</h4>
+          <div class="ctl slider"><div class="s-top"><span>태양 고도(시각) <span class="help" data-tip="동지·춘분 무렵을 가정해 태양 위치를 시각으로 옮긴 값입니다. 그림자가 길수록 옆 대지에 불리합니다.">?</span></span><span class="val" id="m3SunV">12시</span></div><input type="range" id="m3Sun" min="8" max="18" step="0.5" value="12"></div>
+          <div class="ctl"><label class="switch"><input type="checkbox" id="m3Shadow" checked> 그림자 표시</label></div>
+          <div class="ctl"><label class="switch"><input type="checkbox" id="m3Grid" checked> 대지 그리드</label></div>
+        </div>
+        <div class="btn-row" style="margin-top:6px">
+          <button class="btn sm" id="btnFromScale">규모 판정 값 가져오기</button>
+          <a class="btn sm" href="#" id="btnGoAI">AI 기획설계로 →</a>
+        </div>
+        <p class="explain" style="margin-top:10px">3D는 <b>매스(덩어리) 검토용</b>입니다. 실제 창·마감·구조는 도면 단계에서 정해집니다. 화면 비율은 대지면적과 도로 폭을 반영해 자동으로 잡습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AI DESIGN ================= -->
+<section class="view wrap hidden" id="view-ai">
+  <div class="page-head">
+    <div class="ttl">
+      <div class="page-icon">✴️</div>
+      <div>
+        <h1>AI 기획설계</h1>
+        <p class="desc">용도·예산·요구사항을 넣으면 층별 프로그램, 개략 평면·배치, 법규 유의사항, 수지 요약까지 초안을 만듭니다. DXF·JSON·A4 보고서로 내보낼 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="head-actions">
+      <span class="badge" id="aiEngine">로컬 엔진</span>
+    </div>
+  </div>
+
+  <div class="ai-layout">
+    <div class="card">
+      <div class="card-head"><span class="step">1</span><h2>설계 조건</h2><div class="right"><button class="btn sm" id="btnSyncSite">대지 값 동기화</button></div></div>
+      <div class="card-body">
+        <div class="field" style="margin-bottom:10px">
+          <label>대지 요약</label>
+          <div id="aiSiteSum" class="explain" style="background:#F8F9FC;border:1px solid var(--line);border-radius:10px;padding:9px 11px">–</div>
+        </div>
+        <div class="field" style="margin-bottom:10px">
+          <label>건물 성격 <span class="help" data-tip="한 대지에 한 용도를 주로 짓는 경우입니다. 복합(상가주택 등)을 고르면 층별로 용도를 나눠 배분합니다.">?</span></label>
+          <select class="sel" id="aiType">
+            <option value="shops">근린생활 중심(상가)</option>
+            <option value="mixed" selected>상가주택(1층 상가 + 위 주거)</option>
+            <option value="house">단독·다가구 주택</option>
+            <option value="villa">다세대·연립(원룸)</option>
+            <option value="office">업무·사무실</option>
+            <option value="studio">오피스텔</option>
+            <option value="stay">숙박·게스트하우스</option>
+            <option value="logistics">창고·물류</option>
+            <option value="factory">공장(소규모)</option>
+          </select>
+        </div>
+        <div class="grid g-2" style="gap:9px;margin-bottom:10px">
+          <div class="field"><label>희망 층수 <span class="unit">(지상)</span></label><input class="inp" id="aiFloors" type="number" min="1" max="20" value="4" style="text-align:right"></div>
+          <div class="field"><label>예산 <span class="unit">(억원)</span> <span class="help" data-tip="토지비를 뺀 순수 공사 예산입니다. 예산이 빠듯하면 마감·설비 수준을 낮추는 제안을 함께 냅니다.">?</span></label><input class="inp" id="aiBudget" type="number" step="0.5" value="12" style="text-align:right"></div>
+          <div class="field"><label>세대·실 수 <span class="unit">(주거)</span></label><input class="inp" id="aiUnits" type="number" min="0" max="40" value="6" style="text-align:right"></div>
+          <div class="field"><label>주차 계획 <span class="unit">(대)</span></label><input class="inp" id="aiPark" type="number" min="0" max="60" value="6" style="text-align:right"></div>
+        </div>
+        <div class="field" style="margin-bottom:10px">
+          <label>필요한 실 <span class="help" data-tip="층별 배분에 반영됩니다. 없는 항목은 빼도 됩니다.">?</span></label>
+          <div class="prog-list" id="aiProgram"></div>
+        </div>
+        <div class="field" style="margin-bottom:10px">
+          <label>특이사항 <span class="unit">(선택)</span></label>
+          <textarea class="inp" id="aiNotes" placeholder="예: 1층은 카페, 2~4층은 원룸 2개씩, 옥상 텃밭, 엘리베이터 필수, 창고 필요"></textarea>
+        </div>
+        <div class="field" style="margin-bottom:12px">
+          <label>설계 요구사항 <span class="unit">(선택)</span></label>
+          <textarea class="inp" id="aiReq" placeholder="예: 채광 좋게, 남향 거실, 주차 동선이 좁지 않게, 공사비를 낮추는 구조"></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="btnGenerate">설계안 만들기</button>
+          <button class="btn" id="btnAIAdvice">AI 심화 의견</button>
+        </div>
+        <p class="explain" style="margin-top:9px">설계안의 수치는 <b>로컬 계산</b>으로 만들고, AI는 해석·제안 문장만 더합니다. AI가 숫자를 만들어내지 않습니다.</p>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card-head">
+          <span class="step">2</span><h2>설계 초안</h2>
+          <div class="right">
+            <button class="btn sm" id="btnDxf">DXF</button>
+            <button class="btn sm" id="btnJson">JSON</button>
+            <button class="btn sm" id="btnPrint">A4 인쇄</button>
+          </div>
+        </div>
+        <div class="card-body" id="aiOut">
+          <div class="empty-state">
+            <div class="big">✴️</div>
+            <b>조건을 넣고 [설계안 만들기]를 눌러 주세요.</b>
+            <p style="margin-top:6px">층별 면적 배분, 개략 평면, 배치도, 법규 유의사항, 예산 배분이 한 번에 나옵니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="modal hidden" id="modalKey">
+  <div class="modal-box">
+    <div class="modal-head"><h2>AI 연결 (선택)</h2><button class="x" id="btnKeyClose">✕</button></div>
+    <div class="modal-body">
+      <p class="explain" style="margin-bottom:12px">AI 키 없이도 모든 계산과 기본 분석이 됩니다. 키를 넣으면 질문 답변과 설계 코멘트가 더 구체해집니다. 키는 <b>이 브라우저(localStorage)</b>에만 저장되고 서버로 보내지 않습니다.</p>
+      <div class="field" style="margin-bottom:12px">
+        <label>Gemini API 키</label>
+        <input class="inp" id="keyInput" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field" style="margin-bottom:12px">
+        <label>모델 <span class="help" data-tip="무료 한도가 있는 모델을 기본으로 둡니다. 실패하면 다른 모델로 한 번 더 시도합니다.">?</span></label>
+        <select class="sel" id="keyModel">
+          <option value="gemini-2.0-flash">gemini-2.0-flash (권장)</option>
+          <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+        </select>
+      </div>
+      <div class="ai-note" id="keyNote">키를 붙여 넣고 저장하면 홈의 질문과 설계 코멘트에 사용됩니다. 대지 주소·면적 같은 입력값만 전송되고, 개인정보는 보내지 않습니다.</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn ghost" id="btnKeyRemove">키 삭제</button>
+      <button class="btn" id="btnKeyCancel">취소</button>
+      <button class="btn primary" id="btnKeySave">저장</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div id="printRoot"></div>
+
+<script src="js/data.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/core.js"></script>
+<script src="js/scale.js"></script>
+<script src="js/mass3d.js"></script>
+<script src="js/design.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>
