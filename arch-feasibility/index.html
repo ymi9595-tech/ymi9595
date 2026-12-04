@@ -19,6 +19,7 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+html,body{max-width:100%; overflow-x:hidden}
 body{
   margin:0; background:var(--bg); color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Segoe UI",sans-serif;
@@ -79,6 +80,7 @@ button{cursor:pointer}
 /* ---------- 레이아웃 ---------- */
 .wrap{max-width:1240px; margin:0 auto; padding:18px 20px 70px; display:flex; flex-direction:column; gap:15px}
 .grid2{display:grid; grid-template-columns:1fr 1fr; gap:15px}
+.grid2 > *,.field-grid > *,.grid3 > *{min-width:0}
 .grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:15px}
 .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:19px 20px; scroll-margin-top:96px}
 .card-head{display:flex; align-items:center; gap:9px; margin-bottom:15px; flex-wrap:wrap}
@@ -485,7 +487,12 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
   .pmt-row{grid-template-columns:1fr 1fr; gap:6px 8px}
   .pmt-row .p-site{grid-column:1 / -1}
 }
-@media (max-width:400px){ .summary{grid-template-columns:1fr} }
+@media (max-width:360px){ .summary{grid-template-columns:1fr} }
+@media (max-width:700px){
+  .lookup-links .site-link{flex:1 1 46%; justify-content:flex-start; font-size:13px; padding:10px}
+  .lookup-links .site-link small{display:none}
+  .qsrc{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
