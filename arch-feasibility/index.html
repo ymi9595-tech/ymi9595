@@ -2880,6 +2880,7 @@ function fitPage() {
 
 /* ---------------- 전체 렌더 ---------------- */
 function renderAll() {
+  state.planA.r = null; state.planB.r = null;   /* 요약 타일이 직전 계산값을 물려받지 않도록 매번 다시 계산 */
   setInput($("areaM2"), Math.round(state.areaM2 * 100) / 100);
   setInput($("areaPyeong"), Math.round(state.areaM2 / PYEONG * 100) / 100);
   $("preset").value = state.preset;
