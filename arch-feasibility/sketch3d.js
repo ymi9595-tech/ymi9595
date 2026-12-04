@@ -2759,9 +2759,24 @@
     _debug: { parsePrompt: parsePrompt, buildDXF: buildDXF, deriveWalls: deriveWalls, metrics: metrics, estRows: estRows, planFromJSON: planFromJSON, S: S, V: V }
   };
 
+  /* ?view=sketch 로 열면 잠금 해제 후 바로 이 탭을 보여 줍니다. */
+  function autoOpenFromUrl() {
+    let want = false;
+    try { want = /(?:^|[?&])view=sketch/.test(location.search) || location.hash === "#sketch3d"; } catch (e) { want = false; }
+    if (!want) return;
+    let tries = 0;
+    const t = setInterval(() => {
+      const app = document.getElementById("app");
+      tries++;
+      if (app && !app.hidden) { clearInterval(t); showView("sketch"); }
+      else if (tries > 40) clearInterval(t);
+    }, 250);
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => { bindTabs(); });
+    document.addEventListener("DOMContentLoaded", () => { bindTabs(); autoOpenFromUrl(); });
   } else {
     bindTabs();
+    autoOpenFromUrl();
   }
 })();
