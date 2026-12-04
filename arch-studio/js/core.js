@@ -205,66 +205,83 @@ function drawSiteMap() {
   const T = MAP_TONE;
   const ANG = -11, CX = 400, CY = 280;
 
-  /* 도로 격자 — 간격이 곧 도로, 셀 안을 다시 필지로 나눈다 */
-  const vx = [], hy = [];
-  for (let x = -320; x <= 1260; x += 224) vx.push(x);
-  for (let y = -240; y <= 820; y += 198) hy.push(y);
+  /* 필지 격자 — 대부분은 좁은 골목(4~8), 가끔 넓은 도로(22~36)로 나뉜다 */
+  function axis(from, to, base) {
+    const cells = [], gaps = [];
+    let p = from;
+    while (p < to) {
+      const w = base * (0.7 + rnd() * 0.66);
+      cells.push([p, p + w]);
+      const wide = rnd() > 0.76;
+      const g = wide ? 22 + rnd() * 15 : 4 + rnd() * 4;
+      if (wide) gaps.push({ c: p + w + g / 2, w: g });
+      p += w + g;
+    }
+    return { cells, gaps };
+  }
+  const X = axis(-330, 1270, 80);
+  const Y = axis(-250, 830, 84);
 
-  /* 선택 필지가 놓일 자리(격자 셀) */
-  const SITE = { x0: 374, y0: 176, x1: 554, y1: 334 };
+  /* 선택 필지: (470, 245) 근처 칸을 골라 한 필지로 쓴다 */
+  let si = 0, sj = 0, best = 1e9;
+  X.cells.forEach((c, i) => {
+    Y.cells.forEach((d, j) => {
+      const cw = c[1] - c[0], ch = d[1] - d[0];
+      if (cw < 46 || ch < 46) return;
+      const dist = Math.hypot((c[0] + c[1]) / 2 - 470, (d[0] + d[1]) / 2 - 245);
+      if (dist < best) { best = dist; si = i; sj = j; }
+    });
+  });
+  const site = { x0: X.cells[si][0] + 2, x1: X.cells[si][1] - 2, y0: Y.cells[sj][0] + 2, y1: Y.cells[sj][1] - 2 };
 
   let blocks = '';
-  for (let i = 0; i < vx.length - 1; i++) {
-    for (let j = 0; j < hy.length - 1; j++) {
-      const bx0 = vx[i] + 22, bx1 = vx[i + 1] - 22;
-      const by0 = hy[j] + 20, by1 = hy[j + 1] - 20;
+  Y.cells.forEach((row, j) => {
+    X.cells.forEach((col, i) => {
+      if (i === si && j === sj) return; /* 선택 필지 자리는 비워 둔다 */
+      const bx0 = col[0] + 1, bx1 = col[1] - 1, by0 = row[0] + 1, by1 = row[1] - 1;
       const cw = bx1 - bx0, ch = by1 - by0;
-      if (cw < 34 || ch < 34) continue;
-      if (bx0 === SITE.x0 && by0 === SITE.y0) continue; /* 선택 필지 자리는 비워 둔다 */
-      const cols = cw > 150 ? (rnd() > .45 ? 3 : 2) : (rnd() > .3 ? 2 : 1);
-      const cuts = [0];
-      for (let k = 1; k < cols; k++) cuts.push((k + (rnd() - .5) * .34) / cols);
-      cuts.push(1);
-      for (let k = 0; k < cols; k++) {
-        const px0 = bx0 + cw * cuts[k], px1 = bx0 + cw * cuts[k + 1];
-        const rows = ch > 130 ? (rnd() > .45 ? 2 : 1) : (rnd() > .72 ? 2 : 1);
-        const rcuts = [0];
-        for (let m = 1; m < rows; m++) rcuts.push((m + (rnd() - .5) * .4) / rows);
-        rcuts.push(1);
-        for (let m = 0; m < rows; m++) {
-          const py0 = by0 + ch * rcuts[m], py1 = by0 + ch * rcuts[m + 1];
-          const w = px1 - px0 - 6, h = py1 - py0 - 6;
-          if (w < 6 || h < 6) continue;
-          const fill = rnd() > .78 ? T.blockAlt : T.block;
-          blocks += '<rect x="' + (px0 + 3).toFixed(1) + '" y="' + (py0 + 3).toFixed(1) +
+      if (cw < 8 || ch < 8) return;
+      /* 큰 필지는 드물게 둘로 나눈다 */
+      const splitV = cw > 74 && rnd() > 0.62;
+      const splitH = ch > 78 && rnd() > 0.7;
+      const xs = splitV ? [bx0, bx0 + cw * (0.35 + rnd() * 0.3), bx1] : [bx0, bx1];
+      const ys = splitH ? [by0, by0 + ch * (0.35 + rnd() * 0.3), by1] : [by0, by1];
+      for (let a = 0; a < xs.length - 1; a++) {
+        for (let b = 0; b < ys.length - 1; b++) {
+          const w = xs[a + 1] - xs[a] - 3, h = ys[b + 1] - ys[b] - 3;
+          if (w < 5 || h < 5) continue;
+          const fill = rnd() > 0.86 ? T.blockAlt : T.block;
+          blocks += '<rect x="' + (xs[a] + 1.5).toFixed(1) + '" y="' + (ys[b] + 1.5).toFixed(1) +
             '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) +
-            '" rx="3" fill="' + fill + '" stroke="' + T.blockLine + '" stroke-width="1"/>';
+            '" rx="2.5" fill="' + fill + '" stroke="' + T.blockLine + '" stroke-width=".9"/>';
         }
       }
-    }
-  }
+    });
+  });
 
   /* 선택 필지 + 파란 핀 */
-  const sx = SITE.x0 + 2, sy = SITE.y0 + 2, sw = SITE.x1 - SITE.x0 - 4, sh = SITE.y1 - SITE.y0 - 4;
-  const pinPt = rotatePt(sx + sw / 2, sy + 12, ANG, CX, CY);
+  const sw = site.x1 - site.x0, sh = site.y1 - site.y0;
+  const pinPt = rotatePt(site.x0 + sw / 2, site.y0 + sh * 0.42, ANG, CX, CY);
   const roadW = APP.site.roadWidth || 8;
   const roadLabel = siteRoadName() + (roadW ? ' ' + roadW + 'm' : '');
+  const widest = Y.gaps.filter(g => g.c > 120 && g.c < 500).sort((a, b) => b.w - a.w)[0];
+  const labelY = widest ? widest.c + 3.5 : 354;
 
   svg.innerHTML =
     '<defs>' +
     '<filter id="pinShadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0B1120" flood-opacity=".26"/></filter>' +
-    '<filter id="parcelGlow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1D4ED8" flood-opacity=".18"/></filter>' +
+    '<filter id="parcelGlow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1D4ED8" flood-opacity=".16"/></filter>' +
     '</defs>' +
     '<rect width="800" height="560" fill="' + T.bg + '"/>' +
     '<g transform="rotate(' + ANG + ' ' + CX + ' ' + CY + ')">' +
       blocks +
-      '<rect x="' + sx + '" y="' + sy + '" width="' + sw + '" height="' + sh + '" rx="5" fill="' + T.site +
-        '" stroke="' + T.siteLine + '" stroke-width="5" stroke-linejoin="round" filter="url(#parcelGlow)"/>' +
-      '<text x="660" y="' + (hy[3] + 4) + '" font-size="10.5" font-weight="700" letter-spacing="3" fill="' + T.label + '" text-anchor="middle">' + esc(roadLabel) + '</text>' +
+      '<rect x="' + site.x0.toFixed(1) + '" y="' + site.y0.toFixed(1) + '" width="' + sw.toFixed(1) + '" height="' + sh.toFixed(1) +
+        '" rx="4" fill="' + T.site + '" stroke="' + T.siteLine + '" stroke-width="4.5" stroke-linejoin="round" filter="url(#parcelGlow)"/>' +
+      '<text x="670" y="' + labelY.toFixed(1) + '" font-size="10.5" font-weight="700" letter-spacing="3" fill="' + T.label + '" text-anchor="middle">' + esc(roadLabel) + '</text>' +
     '</g>' +
     /* 파란 위치 핀 (지도 회전과 무관하게 세워 둔다) */
-    '<g transform="translate(' + pinPt[0].toFixed(1) + ' ' + pinPt[1].toFixed(1) + ')" filter="url(#pinShadow)">' +
-      '<path d="M0 0 C-3.4 -7.5 -16 -18.5 -16 -31 A16 16 0 0 1 16 -31 C16 -18.5 3.4 -7.5 0 0 Z" fill="' + T.siteLine + '" stroke="#fff" stroke-width="2.4"/>' +
+    '<g transform="translate(' + pinPt[0].toFixed(1) + ' ' + pinPt[1].toFixed(1) + ') scale(1.08)" filter="url(#pinShadow)">' +
+      '<path d="M0 0 C-3.4 -7.5 -16 -18.5 -16 -31 A16 16 0 0 1 16 -31 C16 -18.5 3.4 -7.5 0 0 Z" fill="' + T.siteLine + '" stroke="#fff" stroke-width="2.2"/>' +
       '<circle cx="0" cy="-31" r="6.2" fill="#fff"/>' +
     '</g>' +
     /* 방위 */
