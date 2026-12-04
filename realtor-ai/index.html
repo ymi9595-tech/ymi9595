@@ -1624,15 +1624,15 @@ table.tbl .best{color:var(--green);font-weight:800}
     <div class="modal-hd">
       <div>
         <div class="t">API 연결 설정</div>
-        <div class="s">Cloudflare Worker 중계 서버 주소를 넣으면 실시간 공공데이터 모드로 전환됩니다</div>
+        <div class="s">중계 서버 주소가 기본으로 연결되어 있습니다 — 주소를 넣으면 실시간 공공데이터로 조회됩니다</div>
       </div>
       <button class="icon-btn x" data-close="modalSettings">✕</button>
     </div>
     <div class="modal-bd">
       <div class="field">
-        <label>Worker URL</label>
-        <input class="input" id="setWorkerUrl" placeholder="https://realtor-api.내계정.workers.dev">
-        <div class="tiny muted mt4">worker.js를 배포한 주소. 비워두면 데모·수동 모드로 동작합니다. API 키는 Worker 환경변수에만 저장되고 브라우저에는 남지 않습니다.</div>
+        <label>중계 서버 URL</label>
+        <input class="input" id="setWorkerUrl" placeholder="https://script.google.com/macros/s/…/exec">
+        <div class="tiny muted mt4">비워두면 데모·수동 모드로 동작합니다. API 키는 서버(Worker·Apps Script)에만 저장되고 이 페이지에는 남지 않습니다.</div>
       </div>
       <div class="row mt12">
         <button class="btn" id="btnTestApi">연결 테스트</button>
@@ -2537,6 +2537,11 @@ function showCopyFallback(text) {
 
 /* ---------------- 저장소 ---------------- */
 const STORE_KEY = 'realtor_pro_v1';
+/* 중계 서버 기본값 — 설정이 비어 있으면 자동 적용. API 키는 서버에만 있고 이 페이지에는 없다. */
+const DEFAULT_API = {
+  url: 'https://script.google.com/macros/s/AKfycbziFfed683bdXE_GOa6WO7sCgKYInhWirvneH88U7sY7lv0qtlNCR934RrDi3CZukoY_Q/exec',
+  key: 'dbk7q2m4x9'
+};
 const DB = {
   settings: { workerUrl: '', agency: { name: '', no: '', addr: '', tel: '', ceo: '', note: '' } },
   vault: [], compare: [], checks: {},
@@ -2563,6 +2568,7 @@ function loadStore() {
       if (Array.isArray(d.logs)) DB.logs = d.logs;
     }
   } catch (e) { console.warn('저장 데이터를 읽지 못했습니다', e); }
+  if (!DB.settings.workerUrl) DB.settings.workerUrl = DEFAULT_API.url;
 }
 let saveTimer = null;
 function saveStore() {
@@ -2737,11 +2743,10 @@ function saveSettings() {
 async function testApi() {
   const url = v('setWorkerUrl').replace(/\/+$/, '');
   const msg = el('apiTestMsg');
-  if (!url) { msg.textContent = 'Worker URL을 입력하세요'; msg.style.color = 'var(--red)'; return; }
+  if (!url) { msg.textContent = '중계 서버 URL을 입력하세요'; msg.style.color = 'var(--red)'; return; }
   msg.textContent = '확인 중…'; msg.style.color = 'var(--muted)';
   try {
-    const r = await fetch(url + '/api/health', { method: 'GET' });
-    const j = await r.json();
+    const j = await apiJson(url, 'health');
     if (j && j.ok) { msg.textContent = '연결 성공 · ' + (j.mode || 'live'); msg.style.color = 'var(--green)'; }
     else { msg.textContent = '응답 이상: ' + JSON.stringify(j).slice(0, 120); msg.style.color = 'var(--amber)'; }
   } catch (e) {
@@ -2829,19 +2834,41 @@ function loadSample() {
   renderAll(); renderAuction(); saveStore();
 }
 
+/* 중계 서버 호출 — Apps Script(JSONP)와 Cloudflare Worker(fetch) 둘 다 지원 */
+const isAppsScript = (u) => /script\.google\.com|script\.googleusercontent/.test(u);
+let jsonpSeq = 0;
+function apiJson(base, action, params) {
+  const q = new URLSearchParams(params || {});
+  if (isAppsScript(base)) {
+    return new Promise((resolve, reject) => {
+      const fn = 'rpcb' + (++jsonpSeq) + '_' + Date.now();
+      q.set('action', action);
+      if (DEFAULT_API.key) q.set('k', DEFAULT_API.key);
+      q.set('callback', fn);
+      const s = document.createElement('script');
+      const timer = setTimeout(() => { done(); reject(new Error('응답 시간 초과')); }, 25000);
+      function done() { clearTimeout(timer); try { delete window[fn]; } catch (e) { window[fn] = undefined; } s.remove(); }
+      window[fn] = (data) => { done(); resolve(data); };
+      s.onerror = () => { done(); reject(new Error('연결 실패')); };
+      s.src = base + (base.indexOf('?') >= 0 ? '&' : '?') + q.toString();
+      document.body.appendChild(s);
+    });
+  }
+  return fetch(base + '/api/' + action + '?' + q.toString()).then(r => r.json());
+}
+
 async function doLookup() {
   const addr = v('address');
   if (!addr) { toast('주소를 입력하세요', 'err'); el('address').focus(); return; }
   const url = DB.settings.workerUrl;
   if (!url) {
     el('lookupMsg').textContent = 'API 미연결 — 주소만으로는 자동 조회되지 않습니다. 직접 입력하거나 샘플을 불러오세요.';
-    toast('데모 모드입니다. [API 연결 설정]에서 Worker URL을 넣으면 자동 조회됩니다');
+    toast('데모 모드입니다. [API 연결 설정]에서 중계 서버 URL을 넣으면 자동 조회됩니다');
     return;
   }
   el('lookupMsg').textContent = '조회 중…';
   try {
-    const r = await fetch(url + '/api/lookup?address=' + enc(addr) + '&type=' + S.propType + '&deal=' + S.dealType);
-    const j = await r.json();
+    const j = await apiJson(url, 'lookup', { address: addr, type: S.propType, deal: S.dealType });
     if (!j || j.ok === false) throw new Error((j && j.message) || 'lookup 실패');
     const a = j.address || {}, b = j.building || {}, l = j.land || {}, t = (j.trades && j.trades[0]) || null;
     setV('fPnu', a.pnu || '');
@@ -2853,12 +2880,13 @@ async function doLookup() {
     });
     el('lookupSrc').textContent = '공공데이터';
     el('lookupSrc').className = 'badge b-green';
-    el('lookupMsg').textContent = '조회 완료 · 값이 비어 있으면 직접 입력하세요';
+    const note = (j.notes && j.notes.length) ? ' · ' + j.notes[0] : '';
+    el('lookupMsg').textContent = '조회 완료' + note;
     toast('공공데이터 조회 완료', 'ok');
     renderAll(); saveStore();
   } catch (e) {
     el('lookupMsg').textContent = '조회 실패: ' + (e.message || e);
-    toast('조회 실패 — Worker 상태·API 키를 확인하세요', 'err');
+    toast('조회 실패 — 중계 서버 상태·API 키를 확인하세요', 'err');
   }
 }
 
@@ -3800,8 +3828,7 @@ async function doOnbid() {
   });
   el('onbidMsg').textContent = '조회 중…';
   try {
-    const r = await fetch(url + '/api/onbid?' + q.toString());
-    const j = await r.json();
+    const j = await apiJson(url, 'onbid', Object.fromEntries(q.entries()));
     if (!j || j.ok === false) throw new Error((j && j.message) || 'onbid 실패');
     const items = j.items || [];
     renderOnbid(items, false);
