@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fff9ef">
+<title>스터디카페 OG · 원격 안내방송</title>
+<style>
+  * { -webkit-box-sizing: border-box; box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #fff9ef;
+    color: #2f2a24;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "돋움", dotum, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    padding: 14px 12px 30px 12px;
+  }
+  #wrap { max-width: 560px; margin: 0 auto; }
+  #hd { text-align: center; padding: 4px 0 12px 0; }
+  .brand { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; color: #2f2a24; }
+  .sub { font-size: 15px; color: #8b7f70; margin-top: 3px; }
+
+  #armBtn {
+    display: block; width: 100%;
+    border: 0; border-radius: 20px;
+    background: #ff8a3d;
+    color: #ffffff;
+    font-size: 24px; font-weight: 800;
+    font-family: inherit;
+    padding: 26px 10px;
+    -webkit-box-shadow: 0 6px 0 #d96c24;
+    box-shadow: 0 6px 0 #d96c24;
+    cursor: pointer;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.12);
+  }
+  #armBtn.on { background: #35a86b; -webkit-box-shadow: 0 6px 0 #27824f; box-shadow: 0 6px 0 #27824f; }
+  #armBtn:active { margin-top: 3px; -webkit-box-shadow: 0 3px 0 #d96c24; box-shadow: 0 3px 0 #d96c24; }
+  #armHint { font-size: 14px; color: #8b7f70; text-align: center; margin: 12px 4px 18px 4px; line-height: 1.5; }
+
+  #statusBox {
+    background: #ffffff; border: 2px solid #ffe3c4; border-radius: 18px;
+    padding: 16px 16px; margin-bottom: 18px;
+  }
+  #stateLine { font-size: 21px; font-weight: 800; color: #2f2a24; }
+  #stateLine.wait { color: #3a7bd5; }
+  #stateLine.play { color: #d9662a; }
+  #stateLine.err { color: #c0392b; }
+  #detail { font-size: 13px; color: #8b7f70; margin-top: 8px; line-height: 1.6; word-break: break-all; }
+
+  .grid { display: block; }
+  .card {
+    display: block; width: 100%;
+    background: #ffffff; border: 2px solid #efe4d3; border-radius: 18px;
+    padding: 14px 14px; margin-bottom: 10px;
+  }
+  .card.playing { border-color: #ff8a3d; background: #fff4e9; }
+  .c-main { display: table; width: 100%; }
+  .c-txt { display: table-cell; vertical-align: middle; }
+  .c-name { font-size: 19px; font-weight: 800; color: #2f2a24; }
+  .c-desc { font-size: 13px; color: #8b7f70; margin-top: 3px; line-height: 1.45; }
+  .c-btn { display: table-cell; vertical-align: middle; width: 96px; text-align: right; }
+  .playBtn {
+    border: 0; border-radius: 14px; background: #ffb36b; color: #ffffff;
+    font-size: 16px; font-weight: 800; padding: 14px 8px; width: 92px;
+    font-family: inherit; cursor: pointer;
+  }
+  .playBtn:active { background: #ef9a48; }
+
+  #logBox { margin-top: 16px; }
+  .logTitle { font-size: 15px; font-weight: 800; color: #6b6152; margin-bottom: 8px; }
+  #log { list-style: none; margin: 0; padding: 0; }
+  #log li {
+    background: #ffffff; border: 1px solid #f0e8da; border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 6px; font-size: 13px; color: #5d554a; line-height: 1.5;
+  }
+  #log li b { color: #2f2a24; }
+  #foot { margin-top: 22px; font-size: 12px; color: #a99d8c; text-align: center; line-height: 1.7; }
+  #warn { display: none; background: #fdece9; border: 2px solid #f5c2ba; color: #a93a2a;
+          border-radius: 14px; padding: 12px; font-size: 13px; margin-bottom: 14px; line-height: 1.55; }
+</style>
+</head>
+<body>
+<div id="wrap">
+
+  <div id="hd">
+    <div class="brand">스터디카페 OG</div>
+    <div class="sub">원격 안내방송 플레이어</div>
+  </div>
+
+  <div id="warn"></div>
+
+  <button id="armBtn" type="button">🔊 방송 대기 시작</button>
+  <div id="armHint">처음 한 번만 눌러 주세요. 누른 뒤부터 4초마다 새 방송이 있는지 확인합니다.<br>화면은 켜 두고 충전기를 연결해 주세요.</div>
+
+  <div id="statusBox">
+    <div id="stateLine" class="wait">대기 시작 전</div>
+    <div id="detail">아직 확인을 시작하지 않았습니다.</div>
+  </div>
+
+  <div class="grid">
+    <div class="card" id="card_lounge">
+      <div class="c-main">
+        <div class="c-txt">
+          <div class="c-name">라운지</div>
+          <div class="c-desc">대화 소리 줄이기 · 장난 금지</div>
+        </div>
+        <div class="c-btn"><button class="playBtn" type="button" data-track="lounge">▶ 직접</button></div>
+      </div>
+    </div>
+    <div class="card" id="card_laptop">
+      <div class="c-main">
+        <div class="c-txt">
+          <div class="c-name">노트북존 · 2인석</div>
+          <div class="c-desc">다른 자리 가지 않기 · 대화하지 않기</div>
+        </div>
+        <div class="c-btn"><button class="playBtn" type="button" data-track="laptop">▶ 직접</button></div>
+      </div>
+    </div>
+    <div class="card" id="card_hallway">
+      <div class="c-main">
+        <div class="c-txt">
+          <div class="c-name">복도</div>
+          <div class="c-desc">장난 · 대화하지 마세요</div>
+        </div>
+        <div class="c-btn"><button class="playBtn" type="button" data-track="hallway">▶ 직접</button></div>
+      </div>
+    </div>
+    <div class="card" id="card_studyroom">
+      <div class="c-main">
+        <div class="c-txt">
+          <div class="c-name">스터디룸</div>
+          <div class="c-desc">큰소리 · 벽 치기 금지</div>
+        </div>
+        <div class="c-btn"><button class="playBtn" type="button" data-track="studyroom">▶ 직접</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="logBox">
+    <div class="logTitle">최근 재생 이력</div>
+    <ul id="log"><li>아직 재생 기록이 없습니다.</li></ul>
+  </div>
+
+  <div id="foot">
+    이 페이지는 매장 전용입니다.<br>
+    원격 방송은 폰에서 "복도 방송 틀어줘"처럼 요청할 때 여기로 들어옵니다.
+  </div>
+
+</div>
+
+<audio id="a_lounge" src="audio/lounge.mp3" preload="auto"></audio>
+<audio id="a_laptop" src="audio/laptop.mp3" preload="auto"></audio>
+<audio id="a_hallway" src="audio/hallway.mp3" preload="auto"></audio>
+<audio id="a_studyroom" src="audio/studyroom.mp3" preload="auto"></audio>
+
+<script type="text/javascript">
+/* ES5 only — 구형 안드로이드 Browser/인터넷 앱 호환용.
+   var / function / JSONP <script> 폴링만 사용합니다. (const·let·화살표·백틱·fetch 금지) */
+(function () {
+
+  var CONFIG = {
+    api: "https://script.google.com/macros/s/AKfycbwIEH-Alcym_sKMDpK1xDeonXJhNWHbSu5yrGVD8laFLhccou4zwEc9bZOlRIxJePBV/exec",
+    pollMs: 4000,
+    timeoutMs: 10000
+  };
+
+  var TRACKS = [
+    { id: "lounge",    name: "라운지",        file: "audio/lounge.mp3" },
+    { id: "laptop",    name: "노트북존·2인석", file: "audio/laptop.mp3" },
+    { id: "hallway",   name: "복도",          file: "audio/hallway.mp3" },
+    { id: "studyroom", name: "스터디룸",      file: "audio/studyroom.mp3" }
+  ];
+
+  var DEBUG = { errors: [], events: [], plays: [], polls: 0, failures: 0, lastSeq: -1, armedAt: "" };
+  window.OG_DEBUG = DEBUG;
+  window.OG_STATE = { armed: false, seq: -1, playing: "" };
+
+  window.onerror = function (msg, url, line) {
+    DEBUG.errors.push(String(msg) + " @" + String(line));
+    return true;
+  };
+
+  var pollTimer = null;
+  var pollBusy = false;
+  var lastSeq = -1;
+  var armed = false;
+  var playingId = "";
+  var audioMap = {};
+
+  function $(id) { return document.getElementById(id); }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function clock() {
+    var d = new Date();
+    return pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds());
+  }
+  function track(id) {
+    for (var i = 0; i < TRACKS.length; i++) { if (TRACKS[i].id === id) return TRACKS[i]; }
+    return null;
+  }
+  function note(text) {
+    DEBUG.events.push(clock() + " " + text);
+    if (DEBUG.events.length > 60) { DEBUG.events.shift(); }
+  }
+
+  function setState(kind, line, detail) {
+    var el = $("stateLine");
+    el.className = kind;
+    el.innerHTML = line;
+    if (detail !== undefined && detail !== null) { $("detail").innerHTML = detail; }
+  }
+
+  function showWarn(msg) {
+    var w = $("warn");
+    if (!msg) { w.style.display = "none"; w.innerHTML = ""; return; }
+    w.style.display = "block";
+    w.innerHTML = msg;
+  }
+
+  function addLog(html) {
+    var list = $("log");
+    var li = document.createElement("li");
+    li.innerHTML = html;
+    if (list.firstChild && list.firstChild.getAttribute("data-empty") === "1") {
+      list.removeChild(list.firstChild);
+    }
+    list.insertBefore(li, list.firstChild);
+    while (list.childNodes.length > 8) { list.removeChild(list.lastChild); }
+  }
+
+  function detailText(extra) {
+    var s = "확인 " + DEBUG.polls + "회 · 실패 " + DEBUG.failures + "회";
+    if (lastSeq >= 0) { s += " · 방송번호 " + lastSeq; }
+    if (extra) { s += " · " + extra; }
+    return s;
+  }
+
+  /* ── JSONP ─────────────────────────────────────────────── */
+  var jsonpSeq = 0;
+  function jsonp(params, onOk, onFail) {
+    var name = "ogbCb" + (++jsonpSeq) + "_" + (new Date()).getTime();
+    var script = document.createElement("script");
+    var finished = false;
+    var timer = null;
+
+    function cleanup() {
+      if (timer) { clearTimeout(timer); timer = null; }
+      try { window[name] = null; } catch (e) {}
+      if (script && script.parentNode) { script.parentNode.removeChild(script); }
+    }
+
+    window[name] = function (data) {
+      if (finished) { return; }
+      finished = true;
+      cleanup();
+      onOk(data);
+    };
+
+    script.onerror = function () {
+      if (finished) { return; }
+      finished = true;
+      cleanup();
+      onFail("network");
+    };
+
+    var qs = [];
+    for (var k in params) {
+      if (params.hasOwnProperty(k)) {
+        qs.push(encodeURIComponent(k) + "=" + encodeURIComponent(params[k]));
+      }
+    }
+    qs.push("callback=" + encodeURIComponent(name));
+    qs.push("_=" + (new Date()).getTime());
+    script.src = CONFIG.api + (CONFIG.api.indexOf("?") >= 0 ? "&" : "?") + qs.join("&");
+    script.charset = "utf-8";
+
+    timer = setTimeout(function () {
+      if (finished) { return; }
+      finished = true;
+      cleanup();
+      onFail("timeout");
+    }, CONFIG.timeoutMs);
+
+    var head = document.getElementsByTagName("head")[0] || document.documentElement;
+    head.appendChild(script);
+  }
+
+  /* ── 오디오 ────────────────────────────────────────────── */
+  function loadAudio() {
+    for (var i = 0; i < TRACKS.length; i++) {
+      var id = TRACKS[i].id;
+      var a = document.getElementById("a_" + id);
+      if (a) {
+        try { a.setAttribute("preload", "auto"); } catch (e) {}
+        audioMap[id] = a;
+      }
+    }
+  }
+
+  function markCard(id, on) {
+    for (var i = 0; i < TRACKS.length; i++) {
+      var card = $("card_" + TRACKS[i].id);
+      if (!card) { continue; }
+      card.className = (on && TRACKS[i].id === id) ? "card playing" : "card";
+    }
+  }
+
+  function unlockAll() {
+    var okCount = 0;
+    for (var i = 0; i < TRACKS.length; i++) {
+      var a = audioMap[TRACKS[i].id];
+      if (!a) { continue; }
+      try {
+        var oldVol = a.volume;
+        a.volume = 0;
+        var p = a.play();
+        if (p && typeof p.then === "function") {
+          p.then(function () {}, function () {});
+        }
+        try { a.pause(); } catch (e) {}
+        try { a.currentTime = 0; } catch (e2) {}
+        a.volume = (oldVol === 0 ? 1 : oldVol);
+        okCount++;
+      } catch (err) {
+        note("unlock fail " + TRACKS[i].id + ": " + err);
+      }
+    }
+    return okCount;
+  }
+
+  function playTrack(id, reason) {
+    var t = track(id);
+    var a = audioMap[id];
+    if (!t || !a) { return; }
+    note("play " + id + " (" + reason + ")");
+    playingId = id;
+    window.OG_STATE.playing = id;
+    markCard(id, true);
+    setState("play", "🎧 " + t.name + " 방송 재생 중",
+      detailText("재생을 시작했습니다 (" + clock() + ")"));
+
+    try { a.pause(); } catch (e) {}
+    try { a.currentTime = 0; } catch (e2) {}
+
+    var done = function () {
+      DEBUG.plays.push({ id: id, ok: true, at: clock() });
+      addLog("<b>" + clock() + "</b> · " + t.name + " 재생 · " + reason);
+    };
+    var failed = function (err) {
+      var msg = (err && err.name) ? err.name : String(err);
+      DEBUG.plays.push({ id: id, ok: false, at: clock(), error: msg });
+      note("play fail " + id + ": " + msg);
+      setState("err", "⚠️ 재생이 막혔어요",
+        "위의 <b>방송 대기 시작</b> 버튼을 한 번 눌러 주세요. (" + msg + ")");
+      addLog("<b>" + clock() + "</b> · " + t.name + " 재생 실패 · " + msg);
+    };
+
+    try {
+      var p = a.play();
+      if (p && typeof p.then === "function") { p.then(done, failed); } else { done(); }
+    } catch (err2) {
+      failed(err2);
+    }
+
+    a.onended = function () {
+      playingId = "";
+      window.OG_STATE.playing = "";
+      markCard("", false);
+      if (armed) { setState("wait", "✅ 대기 중 · 새 방송을 기다립니다", detailText()); }
+    };
+  }
+
+  /* ── 폴링 ──────────────────────────────────────────────── */
+  function schedulePoll(ms) {
+    if (pollTimer) { clearTimeout(pollTimer); }
+    pollTimer = setTimeout(pollOnce, ms);
+  }
+
+  function pollOnce() {
+    pollTimer = null;
+    if (pollBusy) { schedulePoll(CONFIG.pollMs); return; }
+    pollBusy = true;
+    DEBUG.polls = DEBUG.polls + 1;
+
+    jsonp({ action: "poll" }, function (data) {
+      pollBusy = false;
+      if (!data || data.ok !== true) {
+        DEBUG.failures = DEBUG.failures + 1;
+        note("poll bad: " + (data ? JSON.stringify(data) : "null"));
+        setState("err", "⚠️ 서버 응답이 이상해요", detailText("응답: " + (data ? String(data.error || "?") : "없음")));
+        schedulePoll(CONFIG.pollMs);
+        return;
+      }
+      var seq = Number(data.seq);
+      if (isNaN(seq)) { seq = 0; }
+      if (lastSeq < 0) {
+        lastSeq = seq;
+        DEBUG.lastSeq = seq;
+        window.OG_STATE.seq = seq;
+        note("baseline seq " + seq);
+        setState("wait", "✅ 대기 중 · 새 방송을 기다립니다",
+          detailText("지금부터 들어오는 방송만 재생합니다"));
+        addLog("<b>" + clock() + "</b> · 대기 시작 (현재 방송번호 " + seq + ")");
+      } else if (seq > lastSeq) {
+        lastSeq = seq;
+        DEBUG.lastSeq = seq;
+        window.OG_STATE.seq = seq;
+        var t = track(String(data.track || ""));
+        if (t) {
+          playTrack(t.id, "원격 지시" + (data.ts ? " " + data.ts : ""));
+        } else {
+          note("unknown track " + data.track);
+        }
+      } else {
+        if (!playingId) {
+          setState("wait", "✅ 대기 중 · 새 방송을 기다립니다", detailText());
+        }
+      }
+      schedulePoll(CONFIG.pollMs);
+    }, function (err) {
+      pollBusy = false;
+      DEBUG.failures = DEBUG.failures + 1;
+      note("poll fail: " + err);
+      setState("err", "⚠️ 연결을 확인하는 중",
+        detailText("네트워크 응답 없음 (" + err + ") · 잠시 뒤 다시 시도합니다"));
+      schedulePoll(CONFIG.pollMs);
+    });
+  }
+
+  /* ── 시작 ──────────────────────────────────────────────── */
+  function arm() {
+    var btn = $("armBtn");
+    if (!CONFIG.api || CONFIG.api.indexOf("http") !== 0) {
+      showWarn("서버 주소가 설정되지 않았습니다. 관리자에게 문의해 주세요.");
+      return;
+    }
+    showWarn("");
+    armed = true;
+    window.OG_STATE.armed = true;
+    DEBUG.armedAt = clock();
+    note("armed");
+    var unlocked = unlockAll();
+    btn.className = "on";
+    btn.innerHTML = "✅ 방송 대기 중";
+    setState("wait", "✅ 대기 중 · 새 방송을 기다립니다",
+      "오디오 준비 " + unlocked + "/" + TRACKS.length + " · " + detailText());
+    addLog("<b>" + clock() + "</b> · 방송 대기 시작");
+    schedulePoll(300);
+    try {
+      if (navigator.wakeLock && navigator.wakeLock.request) {
+        navigator.wakeLock.request("screen").then(function () {}, function () {});
+      }
+    } catch (e) {}
+  }
+
+  function bind() {
+    var btn = $("armBtn");
+    if (btn.addEventListener) {
+      btn.addEventListener("click", arm, false);
+    } else {
+      btn.onclick = arm;
+    }
+
+    var buttons = document.getElementsByTagName("button");
+    for (var i = 0; i < buttons.length; i++) {
+      var b = buttons[i];
+      if (!b.getAttribute("data-track")) { continue; }
+      (function (trackId) {
+        var handler = function () {
+          if (!armed) { arm(); }
+          playTrack(trackId, "직접 누름");
+        };
+        if (b.addEventListener) { b.addEventListener("click", handler, false); }
+        else { b.onclick = handler; }
+      })(b.getAttribute("data-track"));
+    }
+  }
+
+  loadAudio();
+  bind();
+
+  if (!CONFIG.api || CONFIG.api.indexOf("http") !== 0) {
+    showWarn("서버 주소가 설정되지 않았습니다. 관리자에게 문의해 주세요.");
+  }
+})();
+</script>
+</body>
+</html>

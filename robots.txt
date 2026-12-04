@@ -9,6 +9,7 @@ Disallow: /arch-feasibility/
 Disallow: /arch-studio/
 Disallow: /store-remote
 Disallow: /realtor-ai/
+Disallow: /og-broadcast/
 
 # 매장 · 농장 · 생활 도구 (개인용 — 검색 노출 금지)
 Disallow: /studycafe-og/
