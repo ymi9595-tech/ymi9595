@@ -424,6 +424,23 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
 .log-sum .sp{background:#FFF7ED; border-color:#FED7AA; color:#B45309}
 .log-sum .sd{background:#ECFDF5; border-color:#BBF7D0; color:#047857}
 
+/* ---------- 세움터 ---------- */
+.eais-badge{margin-top:11px; font-size:12.3px; font-weight:700; color:#1D4ED8; background:var(--blue-soft); border:1px dashed var(--blue-line); border-radius:10px; padding:9px 11px; line-height:1.45}
+.pmt-form{display:grid; grid-template-columns:140px 1fr 140px 120px auto; gap:8px; align-items:end; margin-top:12px}
+.pmt-list{display:flex; flex-direction:column; gap:7px; margin-top:11px}
+.pmt-row{display:grid; grid-template-columns:140px 1fr 110px 120px 34px; gap:8px; align-items:center; border:1px solid var(--line); border-radius:11px; padding:9px 11px; background:#fff; font-size:13px}
+.pmt-row .p-no{font-weight:800; color:var(--ink2); font-size:12.5px}
+.pmt-row .p-site{font-weight:700; color:var(--ink); font-size:13.5px}
+.pmt-row .p-due{font-size:12px; font-weight:700; color:#64748B}
+.pmt-row .p-due.soon{color:var(--red)}
+.pmt-row select{min-height:36px; font-size:12.5px; font-weight:800; padding:6px 8px; border-radius:8px}
+.pmt-row .pmt-del{width:34px; height:34px; border-radius:9px; border:1.5px solid var(--line2); background:#fff; color:#94A3B8; font-weight:800}
+.pmt-row .pmt-del:hover{border-color:#FECACA; color:var(--red); background:var(--red-soft)}
+.pmt-st-recv{border-color:#BFDBFE!important; background:#EFF6FF!important; color:#1D4ED8!important}
+.pmt-st-neg{border-color:#FDE68A!important; background:#FFFBEB!important; color:#B45309!important}
+.pmt-st-fix{border-color:#FECACA!important; background:#FEF2F2!important; color:#DC2626!important}
+.pmt-st-done{border-color:#BBF7D0!important; background:#ECFDF5!important; color:#047857!important}
+
 /* ---------- 반응형 ---------- */
 @media (max-width:1100px){ .summary{grid-template-columns:repeat(3,1fr)} }
 @media (max-width:940px){
@@ -464,6 +481,9 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
   .log-form .lf-wide{grid-column:1 / -1}
   .log-item{grid-template-columns:1fr}
   .log-act{justify-content:flex-end}
+  .pmt-form{grid-template-columns:1fr 1fr}
+  .pmt-row{grid-template-columns:1fr 1fr; gap:6px 8px}
+  .pmt-row .p-site{grid-column:1 / -1}
 }
 @media (max-width:400px){ .summary{grid-template-columns:1fr} }
 </style>
@@ -514,6 +534,7 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
       <a href="#sec-query">질의 검색</a>
       <a href="#sec-qa">Q&amp;A</a>
       <a href="#sec-log">통화 로그</a>
+      <a href="#sec-eais">세움터</a>
       <a href="#sec-fields">분야별 협의</a>
       <a href="#sec-save">저장</a>
     </div>
@@ -869,10 +890,34 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
       <p class="sec-note">상태 배지를 누르면 미해결 → 진행중 → 해결됨 순서로 바뀝니다. 미해결 건만 모아 보려면 위 필터를 사용하세요.</p>
     </section>
 
+    <!-- 세움터 -->
+    <section class="card" id="sec-eais">
+      <div class="card-head">
+        <span class="num">15</span><h2>🏛️ 세움터 확인</h2>
+        <span class="hint" id="eaisHint">민원 진행 상태 메모</span>
+      </div>
+      <div class="qsrc" style="grid-template-columns:repeat(3,1fr)">
+        <a class="site-link" href="https://www.eais.go.kr/" target="_blank" rel="noopener noreferrer" style="justify-content:center">세움터 (eais.go.kr)</a>
+        <a class="site-link" href="https://www.eais.go.kr/" target="_blank" rel="noopener noreferrer" style="justify-content:center">나의민원처리현황</a>
+        <a class="site-link" href="https://www.gov.kr/portal/service/serviceInfo/131000000111" target="_blank" rel="noopener noreferrer" style="justify-content:center">건축물대장 발급</a>
+      </div>
+      <div class="eais-badge">💡 추후 세움터 알림 메일 또는 계정 연동 시 매일 아침 자동 확인 연결 가능 — 지금은 접수번호·보완 마감일을 직접 적어 두는 자리입니다.</div>
+      <div class="pmt-form">
+        <div class="field"><label>접수번호</label><input type="text" id="pmtNo" placeholder="예: 2026-건축-1234"></div>
+        <div class="field"><label>현장명</label><input type="text" id="pmtSite" placeholder="예: ○○리 근생 신축"></div>
+        <div class="field"><label>보완 마감일</label><input type="date" id="pmtDue"></div>
+        <div class="field"><label>상태</label>
+          <select id="pmtStatus"><option value="recv">접수</option><option value="neg">협의중</option><option value="fix">보완요청</option><option value="done">완료</option></select>
+        </div>
+        <button class="btn btn-primary" id="btnAddPmt">추가</button>
+      </div>
+      <div class="pmt-list" id="pmtList"></div>
+    </section>
+
     <!-- 분야별 -->
     <section class="card" id="sec-fields">
       <div class="card-head">
-        <span class="num">15</span><h2>분야별 협의·확인 체크리스트</h2>
+        <span class="num">16</span><h2>분야별 협의·확인 체크리스트</h2>
         <span class="hint" id="autoSaveHint">자동 저장</span>
       </div>
       <div class="cl-top">
@@ -890,7 +935,7 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
 
     <!-- 저장 -->
     <section class="card" id="sec-save">
-      <div class="card-head"><span class="num">16</span><h2>검토건 저장 · 불러오기</h2><span class="hint">이 브라우저에만 저장됩니다</span></div>
+      <div class="card-head"><span class="num">17</span><h2>검토건 저장 · 불러오기</h2><span class="hint">이 브라우저에만 저장됩니다</span></div>
       <div class="save-grid">
         <div class="field s-name"><label>검토건 이름</label><input type="text" id="projName" placeholder="예: ○○리 123-4 근생 신축"></div>
         <button class="btn btn-primary" id="btnSave">현재 검토건 저장</button>
@@ -1202,7 +1247,8 @@ const state = {
   check: {},
   checkOpen: {},
   logs: [],
-  logFilter: "all"
+  logFilter: "all",
+  permits: []
 };
 state.planB.floors = 3;
 
@@ -2251,6 +2297,48 @@ function renderLogs() {
   $("logHint").textContent = `자동 저장 · 미해결 ${c.open}건`;
 }
 
+/* ---------------- 세움터 민원 보드 ---------------- */
+const PSTAT = { recv: "접수", neg: "협의중", fix: "보완요청", done: "완료" };
+const LSK_PMT = "archfu_permits_v1";
+let pmtArmId = null, pmtArmTimer = null;
+
+function savePermits() { try { localStorage.setItem(LSK_PMT, JSON.stringify(state.permits || [])); } catch (e) {} }
+
+function addPermit() {
+  const no = ($("pmtNo").value || "").trim();
+  const site = ($("pmtSite").value || "").trim();
+  if (!no && !site) { toast("접수번호나 현장명을 입력해 주세요."); $("pmtNo").focus(); return; }
+  state.permits.unshift({
+    id: "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+    no: no || "(번호 미기재)", site, due: $("pmtDue").value || "", status: $("pmtStatus").value
+  });
+  $("pmtNo").value = ""; $("pmtSite").value = ""; $("pmtDue").value = ""; $("pmtStatus").value = "recv";
+  savePermits(); renderPermits(); toast("민원을 추가했습니다.");
+}
+
+function renderPermits() {
+  const list = state.permits || [];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const soon = list.filter((x) => x.status !== "done" && x.due && (new Date(x.due) - today) / 86400000 <= 3).length;
+  $("eaisHint").textContent = list.length ? `진행 ${list.length}건 · 마감 임박 ${soon}건` : "민원 진행 상태 메모";
+  $("pmtList").innerHTML = list.length ? list.map((x) => {
+    let dueCls = "";
+    if (x.due && x.status !== "done") {
+      const d = (new Date(x.due) - today) / 86400000;
+      if (d <= 3) dueCls = "soon";
+    }
+    return `<div class="pmt-row" data-pmt="${x.id}">
+      <div class="p-no">${esc(x.no)}</div>
+      <div class="p-site">${esc(x.site || "—")}</div>
+      <div class="p-due ${dueCls}">${x.due ? "보완 " + esc(x.due.slice(5)) : "마감 미입력"}</div>
+      <select class="pmt-st-${x.status}" data-pstat="${x.id}">
+        ${Object.entries(PSTAT).map(([k, v]) => `<option value="${k}" ${x.status === k ? "selected" : ""}>${v}</option>`).join("")}
+      </select>
+      <button type="button" class="pmt-del" data-pdel="${x.id}" aria-label="삭제">✕</button>
+    </div>`;
+  }).join("") : `<div class="log-empty">등록된 민원이 없습니다. 접수번호와 보완 마감일을 적어 두면 마감 임박 건을 바로 볼 수 있습니다.</div>`;
+}
+
 /* ---------------- A4 검토서 ---------------- */
 function todayStr() { const d = new Date(); return `${d.getFullYear()}. ${String(d.getMonth() + 1).padStart(2, "0")}. ${String(d.getDate()).padStart(2, "0")}.`; }
 
@@ -2538,13 +2626,16 @@ function applySnapshot(s) {
   if (s.planB) keepDefaults.planB = { ...newPlan("B", keepDefaults.covLimit, keepDefaults.farLimit), ...s.planB };
   keepDefaults.check = s.check && typeof s.check === "object" ? JSON.parse(JSON.stringify(s.check)) : {};
   keepDefaults.logs = Array.isArray(s.logs) ? JSON.parse(JSON.stringify(s.logs)) : [];
+  keepDefaults.permits = Array.isArray(s.permits) ? JSON.parse(JSON.stringify(s.permits)) : [];
   keepDefaults.checkOpen = s.checkOpen && typeof s.checkOpen === "object" ? { ...s.checkOpen } : {};
   delete keepDefaults.planA.r; delete keepDefaults.planB.r;
   renderAll();
   renderFields();
   renderLogs();
+  renderPermits();
   saveChecklist();
   saveLogs();
+  savePermits();
 }
 
 let deleteArmId = null, deleteArmTimer = null;
@@ -2775,14 +2866,12 @@ function bind() {
 
   /* 통화 로그 */
   $("logAt").value = nowLocal();
-  $("btnAddLog").addEventListener("click", addLog);
-  $("logMemo").addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") addLog(); });
+  $("btnAddLog").addEventListener("click", addLog);  $("logMemo").addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") addLog(); });
   $("logFilter").addEventListener("click", (e) => {
     const b = e.target.closest("[data-lf]"); if (!b) return;
     state.logFilter = b.dataset.lf; renderLogs();
   });
-  $("logList").addEventListener("click", (e) => {
-    const cy = e.target.closest("[data-cycle]");
+  $("logList").addEventListener("click", (e) => {    const cy = e.target.closest("[data-cycle]");
     if (cy) {
       const x = (state.logs || []).find((y) => y.id === cy.dataset.cycle);
       if (x) {
@@ -2887,9 +2976,9 @@ function bind() {
     state.covLimit = 60; state.farLimit = 250; state.roadWidth = 6; state.siteW = 31.6; state.siteD = 31.6;
     state.slope = "flat"; state.slopeDir = "N"; state.roadSide = "S";
     state.planA = newPlan("A", 60, 250); state.planB = { ...newPlan("B", 60, 250), floors: 3 };
-    state.equity = 0; state.loan = 0; state.check = {}; state.logs = [];
+    state.equity = 0; state.loan = 0; state.check = {}; state.logs = []; state.permits = [];
     $("projName").value = "";
-    renderAll(); renderFields(); renderLogs(); saveChecklist(); saveLogs(); toast("새 검토로 시작합니다.");
+    renderAll(); renderFields(); renderLogs(); renderPermits(); saveChecklist(); saveLogs(); savePermits(); toast("새 검토로 시작합니다.");
   });
   $("btnExport").addEventListener("click", () => {
     const payload = { app: "arch-feasibility", exportedAt: new Date().toISOString(), current: snapshot(), projects: lsProjects() };
@@ -2946,6 +3035,30 @@ function bind() {
     }
   });
 
+  /* 세움터 민원 보드 */
+  $("btnAddPmt").addEventListener("click", addPermit);
+  $("pmtList").addEventListener("change", (e) => {
+    const id = e.target.dataset.pstat; if (!id) return;
+    const x = (state.permits || []).find((y) => y.id === id); if (!x) return;
+    x.status = e.target.value; savePermits(); renderPermits();
+  });
+  $("pmtList").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-pdel]"); if (!b) return;
+    const id = b.dataset.pdel;
+    if (pmtArmId !== id) {
+      pmtArmId = id; b.textContent = "?"; b.style.color = "#DC2626";
+      clearTimeout(pmtArmTimer);
+      pmtArmTimer = setTimeout(() => {
+        const el = document.querySelector(`[data-pdel="${id}"]`);
+        if (el) { el.textContent = "✕"; el.style.color = ""; }
+        pmtArmId = null;
+      }, 3000);
+      return;
+    }
+    state.permits = (state.permits || []).filter((y) => y.id !== id);
+    pmtArmId = null; savePermits(); renderPermits(); toast("민원을 삭제했습니다.");
+  });
+
   bind3D();
 }
 
@@ -2996,9 +3109,11 @@ function boot() {
   try { const c = localStorage.getItem(LSC); if (c) state.check = JSON.parse(c) || {}; } catch (e) {}
   try { state.queryMemo = localStorage.getItem("archfu_query_memo") || ""; } catch (e) {}
   try { const lg = localStorage.getItem(LSK_LOG); if (lg) state.logs = JSON.parse(lg) || []; } catch (e) {}
+  try { const pm = localStorage.getItem(LSK_PMT); if (pm) state.permits = JSON.parse(pm) || []; } catch (e) {}
   renderQuery();
   renderQA();
   renderLogs();
+  renderPermits();
   let ok = false;
   try { ok = sessionStorage.getItem(SKEY) === "1"; } catch (e) {}
   if (ok) {
