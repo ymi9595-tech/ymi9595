@@ -296,6 +296,7 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
 .sheet-badges span.b{background:#FEF2F2; border-color:#FECACA; color:#DC2626}
 .sheet-diagrams{display:grid; grid-template-columns:1fr 1fr; gap:2mm 2.5mm}
 .sheet-diagrams.three{grid-template-columns:1.25fr 1fr 1fr}
+.sheet-diagrams.eq{grid-template-columns:1fr 1fr 1fr}
 .sheet-diagrams figure{margin:0}
 .sheet-diagrams figcaption{font-size:6.3pt; font-weight:800; color:#475569; margin-bottom:.4mm; display:flex; justify-content:space-between}
 .sheet-diagrams .box{border:1px solid #E2E8F0; border-radius:.8mm; padding:.8mm; background:#FBFCFE}
@@ -2435,7 +2436,7 @@ function buildSheet() {
       ${fig("A안 대지 배치", `건폐율 ${nf(state.planA.covPct, 0)}%`, siteSVG(state.planA, { small: true }))}
       ${fig("A안 층별 단면", `${state.planA.floors}층 / ${nf(A.height, 1)}m`, sectionSVG(state.planA, { small: true }))}
     </div>
-    <div class="sheet-diagrams three" style="margin-top:1.6mm">
+    <div class="sheet-diagrams eq" style="margin-top:1.6mm">
       ${fig("B안 대지 배치", `건폐율 ${nf(state.planB.covPct, 0)}%`, siteSVG(state.planB, { small: true }))}
       ${fig("B안 층별 단면", `${state.planB.floors}층 / ${nf(B.height, 1)}m`, sectionSVG(state.planB, { small: true }))}
       <figure><figcaption><span>예상 공사비 요약</span><span style="font-weight:600;color:#94A3B8">단위: 억원</span></figcaption>
