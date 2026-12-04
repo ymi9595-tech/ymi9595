@@ -91,9 +91,9 @@ const Scale = (function () {
         '<text x="' + (b4.x - 42) + '" y="' + (b4.y - h / 2) + '" text-anchor="end" font-size="10.5" font-weight="800" fill="#3A4560">' + n + '층</text>' +
         '<text x="' + (b4.x - 42) + '" y="' + (b4.y - h / 2 + 13) + '" text-anchor="end" font-size="9.5" fill="#6B7490">약 ' + pn.height.toFixed(1) + 'm</text></g>'
       ) : '') +
-      (z ? '<text x="196" y="286" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6B7490">' + esc(z.name) + ' · 건폐율 ' + z.cov + '% · 용적률 ' + z.far + '%</text>' : '');
+      (z ? '<text x="196" y="292" text-anchor="middle" font-size="10" font-weight="700" fill="#8A94A8">' + esc(z.name) + ' · ' + z.cov + '% / ' + z.far + '%</text>' : '');
     const cap = $('massCaption');
-    if (cap) cap.textContent = n ? '지상 ' + n + '층 · 약 ' + pn.height.toFixed(1) + 'm · 연면적 ' + fmt(pn.gfaAbove) + '㎡' : '주소를 찾으면 이 땅의 최대 규모가 그려집니다';
+    if (cap) cap.textContent = n ? '지상 ' + n + '층 · 약 ' + pn.height.toFixed(1) + 'm · 연면적 ' + fmt(pn.gfaAbove) + '㎡ (건폐율 ' + pct(pn.cov, 1) + ')' : '주소를 찾으면 이 땅의 최대 규모가 그려집니다';
   }
 
   /* ---------- 판정 칩 ---------- */

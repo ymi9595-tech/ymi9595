@@ -249,9 +249,13 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .site-table th{text-align:left;color:var(--muted);font-weight:600;font-size:11.5px;padding:7px 0;width:82px;vertical-align:middle}
 .site-table td{padding:6px 0;font-weight:700;vertical-align:middle}
 .site-table tr+tr th,.site-table tr+tr td{border-top:1px dashed #EDEFF5}
-.massbox{position:relative;background:#F8F9FC;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.site-table td>.inp,.site-table td>.sel{width:100%}
+.site-table td>div{display:flex;align-items:center;gap:6px;min-width:0}
+.site-table td>div>.inp{flex:1 1 auto;width:auto;min-width:0}
+.site-table td .unit,.site-table td .help{flex:0 0 auto}
+.massbox{position:relative;display:flex;flex-direction:column;background:#F8F9FC;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .massbox svg{display:block;width:100%;height:auto}
-.massbox .caption{position:absolute;left:14px;bottom:12px;font-size:11.5px;color:var(--muted)}
+.massbox .caption{padding:0 14px 12px;font-size:11.5px;color:var(--muted)}
 .judge{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .judge-row{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700}
 .judge-row .st{margin-left:auto;font-size:11px;font-weight:800}
@@ -916,12 +920,12 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 <div id="toast"></div>
 <div id="printRoot"></div>
 
-<script src="js/data.js"></script>
-<script src="js/calc.js"></script>
-<script src="js/core.js"></script>
-<script src="js/scale.js"></script>
-<script src="js/mass3d.js"></script>
-<script src="js/design.js"></script>
-<script src="js/boot.js"></script>
+<script src="js/data.js?v=20261204a"></script>
+<script src="js/calc.js?v=20261204a"></script>
+<script src="js/core.js?v=20261204a"></script>
+<script src="js/scale.js?v=20261204a"></script>
+<script src="js/mass3d.js?v=20261204a"></script>
+<script src="js/design.js?v=20261204a"></script>
+<script src="js/boot.js?v=20261204a"></script>
 </body>
 </html>

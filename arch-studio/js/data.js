@@ -46,7 +46,7 @@ const ZONES = [
   { id:'a2',  g:'농림·자연', name:'자연환경보전지역', short:'자연환경', cov:20, far:80, lawCov:20, lawFar:100, use:'극히 제한', note:'농어가주택 외 사실상 불가.' }
 ];
 const ZMAP = Object.fromEntries(ZONES.map(z => [z.id, z]));
-const RESIDENTIAL_ZONES = ['j1','j2','j3','j4','j5','jr'];
+const RESIDENTIAL_ZONES = ['j1','j2','j3','j4','j5'];
 
 /* 건축물 용도 — 공사비/임대료/전용률 기본값 (2026 안성·평택권 추정, 수정 가능) */
 const USES = {
