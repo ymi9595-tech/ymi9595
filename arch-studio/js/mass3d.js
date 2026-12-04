@@ -83,7 +83,8 @@ const Mass3D = (function () {
     const canvas = $('glcanvas');
     if (!canvas || !renderer) return;
     const box = canvas.parentElement.getBoundingClientRect();
-    W = Math.max(200, box.width); H = Math.max(200, box.height);
+    if (box.width < 60 || box.height < 60) return;
+    W = box.width; H = box.height;
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
