@@ -455,3 +455,4 @@ const Design = (function () {
 
   return { onShow, generate, bind, syncSite, renderChips, printReport };
 })();
+window.Design = Design;

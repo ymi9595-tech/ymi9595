@@ -15,6 +15,7 @@ const APP = {
     roadWidth: 8, roadDir: 'S', gongsi: 0, building: null, source: 'example'
   },
   plan: { use: 'neigh2', floors: 4, basement: 1, plate: 0, floorH: 3.3, pilotti: false, attic: false, roofGarden: false },
+  units: 0,
   progOverride: {},
   feas: { land: 0, mult: 1.8, cost: 0, acq: 4.6, rent: 0, vac: 5, opex: 15, ltv: 60, rate: 4.5, vat: 'tax', sale: 0, deposit: 0, parkPlan: 6 },
   design: null,
@@ -197,23 +198,22 @@ function parkingNeed() {
     if (!g || g === 'none') return;
     groups[g] = groups[g] || { group: g, area: 0, units: 0 };
     groups[g].area += r.area;
-    if (g === 'unit') groups[g].units += Math.max(1, Math.round(r.area / 30));
   });
   const items = Object.values(groups).map(g => {
-    const rule = PARK_RULES[g] || PARK_RULES.other;
-    let need = 0, formula = '';
-    if (g === 'unit') {
-      need = g.units * 1;
-      formula = g.units + '세대 × 1대/세대';
-    } else if (g === 'house') {
+    const rule = PARK_RULES[g.group] || PARK_RULES.other;
+    let need = 0, formula = '', units = 0;
+    if (g.group === 'unit') {
+      units = N(APP.units) > 0 ? Math.round(N(APP.units)) : Math.max(1, Math.round(g.area / 60));
+      need = units;
+      formula = units + '세대 × 1대/세대';
+    } else if (g.group === 'house') {
       need = g.area <= 50 ? g.area / 100 : 1 + Math.max(0, (g.area - 150)) / 100;
-      formula = '1 + (시설면적−150)/100';
-      if (g.area <= 50) formula = '시설면적/100';
+      formula = g.area <= 50 ? '시설면적/100' : '1 + (시설면적−150)/100';
     } else {
       need = g.area / rule.per;
       formula = fmt(g.area) + '㎡ ÷ ' + rule.per + '㎡';
     }
-    return { ...g, rule, need, formula };
+    return { group: g.group, area: g.area, units, rule, need, formula };
   });
   const raw = items.reduce((s, i) => s + i.need, 0);
   return { items, raw, need: Math.ceil(raw - 1e-9) };
@@ -370,7 +370,7 @@ function legalChecks() {
 function saveState() {
   try {
     const s = {
-      site: APP.site, plan: APP.plan, progOverride: APP.progOverride,
+      site: APP.site, plan: APP.plan, progOverride: APP.progOverride, units: APP.units,
       feas: APP.feas, design: APP.design, ui: APP.ui
     };
     localStorage.setItem(LS_KEY, JSON.stringify(s));
@@ -384,6 +384,7 @@ function loadState() {
     if (s.site) APP.site = Object.assign(APP.site, s.site);
     if (s.plan) APP.plan = Object.assign(APP.plan, s.plan);
     if (s.progOverride) APP.progOverride = s.progOverride;
+    if (s.units != null) APP.units = s.units;
     if (s.feas) APP.feas = Object.assign(APP.feas, s.feas);
     if (s.design) APP.design = s.design;
   } catch (e) { /* 손상된 저장값 무시 */ }

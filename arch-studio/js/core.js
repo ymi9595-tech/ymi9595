@@ -245,9 +245,9 @@ function drawSiteMap() {
     '<circle cx="' + (siteX + 18) + '" cy="' + (siteY + 18) + '" r="7" fill="#4F46E5"/>' +
     '<circle cx="' + (siteX + siteW - 18) + '" cy="' + (siteY + 18) + '" r="4" fill="#fff" stroke="#4F46E5" stroke-width="1.5"/>' +
     '</g>' +
-    '<text x="' + (siteX + 20) + '" y="' + (siteY + 32) + '" font-size="10.5" font-weight="800" fill="#6B7490" letter-spacing="1">대지</text>' +
-    '<text x="' + (siteX + 20) + '" y="' + (siteY + 55) + '" font-size="17" font-weight="800" fill="#0F172A">' + (area ? fmt(area, 1) + '㎡' : '면적 미확인') + '</text>' +
-    (z ? '<text x="' + (siteX + 20) + '" y="' + (siteY + 74) + '" font-size="10" font-weight="700" fill="#5A4FD8">' + esc(z.name) + '</text>' : '') +
+    '<text x="' + (siteX + siteW - 16) + '" y="' + (siteY + 34) + '" text-anchor="end" font-size="10.5" font-weight="800" fill="#6B7490" letter-spacing="1">대지</text>' +
+    '<text x="' + (siteX + siteW - 16) + '" y="' + (siteY + 56) + '" text-anchor="end" font-size="17" font-weight="800" fill="#0F172A">' + (area ? fmt(area, 1) + '㎡' : '면적 미확인') + '</text>' +
+    (z ? '<text x="' + (siteX + siteW - 16) + '" y="' + (siteY + 74) + '" text-anchor="end" font-size="10" font-weight="700" fill="#5A4FD8">' + esc(z.name) + '</text>' : '') +
     (area ? '<text x="' + (siteX + siteW / 2) + '" y="' + (siteY + siteH / 2 + 20) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#3B34C9" opacity=".72">건축물</text>' : '') +
     roadLabel +
     /* north */
@@ -367,7 +367,7 @@ async function lookupAddress(addr, statusEl, btn) {
 
   const a = last.address || {}, b = last.building || {}, l = last.land || {};
   const patch = {
-    address: a.jibun || a.road || a.input || addr,
+    address: a.road || a.jibun || a.input || addr,
     jibun: a.jibun || '', road: a.road || '', pnu: a.pnu || '',
     zone: zoneIdFromName(l.zone) || APP.site.zone || '',
     area: Number(b.platArea) || Number(l.platArea) || APP.site.area || 0,
@@ -378,6 +378,7 @@ async function lookupAddress(addr, statusEl, btn) {
   };
   applySite(patch);
   saveRecent(APP.site);
+  renderRecents();
   if (statusEl) {
     statusEl.className = 'hint ok';
     statusEl.textContent = '조회 완료 · ' + (a.jibun || a.road || addr) + (l.zone ? ' · ' + l.zone : '') + (patch.area ? ' · ' + fmt(patch.area, 1) + '㎡' : '');

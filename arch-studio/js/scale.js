@@ -268,6 +268,9 @@ const Scale = (function () {
     const fs = feasibility();
     const pn = planNumbers();
     if ($('feasBadge')) $('feasBadge').textContent = '캡 ' + pct(fs.cap, 1) + ' · ROI ' + pct(fs.roi, 1);
+    if ($('fCost')) $('fCost').placeholder = fmt(fs.baseCost);
+    if ($('fRent')) $('fRent').placeholder = fmt(fs.baseRent);
+    if ($('fLand')) $('fLand').placeholder = fmt(Math.round(fs.autoLand));
     const rows = [
       ['토지비', fs.land, '공시지가 ' + fmt(fs.gongsi) + '원/㎡ × ' + fmt(pn.area) + '㎡ × ' + fs.mult],
       ['취득세·등기', fs.acq, '토지비의 ' + (N(APP.feas.acq) || 0) + '%'],
@@ -435,7 +438,8 @@ const Scale = (function () {
     on('fSale', 'input', (e) => { APP.feas.sale = Math.max(0, N(e.target.value) || 0); renderFeas(); saveState(); });
     on('fDeposit', 'input', (e) => { APP.feas.deposit = Math.max(0, N(e.target.value) || 0); renderFeas(); saveState(); });
     on('fVat', 'change', (e) => { APP.feas.vat = e.target.value; renderFeas(); saveState(); });
-    on('fParkPlan', 'input', (e) => { APP.feas.parkPlan = Math.max(0, N(e.target.value) || 0); renderFeas(); });
+    on('fParkPlan', 'input', (e) => { APP.feas.parkPlan = Math.max(0, N(e.target.value) || 0); renderParkTbl(); renderFeas(); renderJudge(); saveState(); });
+    on('fUnits', 'input', (e) => { APP.units = Math.max(0, N(e.target.value) || 0); renderParkTbl(); renderJudge(); saveState(); });
   }
 
   function syncFeasFields() {
@@ -454,7 +458,9 @@ const Scale = (function () {
     set('fDeposit', f.deposit || '');
     set('fVat', f.vat || 'tax');
     set('fParkPlan', f.parkPlan != null ? f.parkPlan : 6);
+    set('fUnits', APP.units || 0);
   }
 
   return { render, bind, syncFields, syncFeasFields, drawMassSvg };
 })();
+window.Scale = Scale;

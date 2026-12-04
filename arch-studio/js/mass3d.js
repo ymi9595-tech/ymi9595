@@ -566,3 +566,4 @@ const Mass3D = (function () {
 
   return { ensure, syncFromPlan, build, setMode };
 })();
+window.Mass3D = Mass3D;

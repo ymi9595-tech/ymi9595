@@ -651,6 +651,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
             <label>계획 주차 대수 <span class="unit">(대)</span> <span class="help" data-tip="지하·옥외에 실제로 넣을 주차 대수입니다. 지하 1층을 층별 바닥면적만큼 쓰면 대략 바닥면적÷33대가 들어갑니다. 기계식은 2배 이상 가능합니다.">?</span></label>
             <input class="inp sm" id="fParkPlan" type="number" min="0" step="1" style="text-align:right" value="6">
           </div>
+          <div class="field" style="margin-top:8px">
+            <label>세대·호실 수 <span class="unit">(주거)</span> <span class="help" data-tip="다세대·오피스텔의 세대 수입니다. 주차 법정 대수는 세대당 1대(전용 60㎡ 이하 0.7대)로 계산하므로 이 값이 중요합니다. 0이면 연면적으로 자동 추정합니다.">?</span></label>
+            <input class="inp sm" id="fUnits" type="number" min="0" step="1" style="text-align:right" value="0" placeholder="0 = 자동">
+          </div>
           <p class="explain" style="margin-top:9px">지하 1대당 약 <b>33㎡</b>(주차구획 2.5×5.0m + 통로)를 잡으면 필요 면적을 가늠할 수 있습니다. 기계식 주차는 같은 면적에 2대 이상을 넣을 수 있지만 높이·피난 기준을 함께 봐야 합니다.
             <span class="help" data-tip="안성시 주차장 설치 및 관리조례 별표4 확인. 1·2종 근린생활·숙박은 시설면적 200㎡당 1대, 단독주택은 50~150㎡ 1대·150㎡ 초과 100㎡당 1대로 시행령과 같은 기준이 확인됩니다.">?</span>
           </p>
