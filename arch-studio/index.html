@@ -102,6 +102,11 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .hint.warn{color:var(--warn)}
 .hint.ok{color:var(--ok)}
 .recents{margin-top:30px}
+.capabilities{margin-top:26px;display:flex;flex-direction:column;gap:8px}
+.cap{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow-soft)}
+.cap .ci{width:26px;height:26px;border-radius:8px;background:#F2F4F9;display:grid;place-items:center;font-size:13px;flex:0 0 auto}
+.cap b{display:block;font-size:12.5px;font-weight:800}
+.cap span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:1px}
 .recents-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
 .recents-head h2{font-size:14px;font-weight:800}
 .recents-head button{border:0;background:none;color:var(--muted);font-size:12px}
@@ -427,6 +432,12 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
           <button id="clearRecents">전체 삭제</button>
         </div>
         <div id="recentList"></div>
+      </div>
+
+      <div class="capabilities">
+        <div class="cap"><span class="ci">📐</span><div><b>안성시 조례 기준 판정</b><span>건폐율·용적률 한도, 주차·일조·조경 체크까지 12개 항목</span></div></div>
+        <div class="cap"><span class="ci">🏗️</span><div><b>3D 매스 · 일조</b><span>층수·필로티·코어·옥상 조경을 바꿔가며 형태 검토</span></div></div>
+        <div class="cap"><span class="ci">📄</span><div><b>DXF · A4 보고서</b><span>개략 평면을 CAD 도면과 인쇄용 보고서로 내보내기</span></div></div>
       </div>
     </div>
 
@@ -936,13 +947,13 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 <div id="toast"></div>
 <div id="printRoot"></div>
 
-<script src="js/data.js?v=20261204k"></script>
-<script src="js/calc.js?v=20261204k"></script>
-<script src="js/core.js?v=20261204k"></script>
-<script src="js/scale.js?v=20261204k"></script>
-<script src="vendor/three.min.js?v=20261204k"></script>
-<script src="js/mass3d.js?v=20261204k"></script>
-<script src="js/design.js?v=20261204k"></script>
-<script src="js/boot.js?v=20261204k"></script>
+<script src="js/data.js?v=20261204m"></script>
+<script src="js/calc.js?v=20261204m"></script>
+<script src="js/core.js?v=20261204m"></script>
+<script src="js/scale.js?v=20261204m"></script>
+<script src="vendor/three.min.js?v=20261204m"></script>
+<script src="js/mass3d.js?v=20261204m"></script>
+<script src="js/design.js?v=20261204m"></script>
+<script src="js/boot.js?v=20261204m"></script>
 </body>
 </html>

@@ -225,7 +225,7 @@ function drawSiteMap() {
   }
 
   /* 대지 */
-  const siteX = 336, siteY = 104, siteW = 300, siteH = 244;
+  const siteX = 296, siteY = 58, siteW = 304, siteH = 200;
   const bp = Math.min(.92, Math.sqrt(Math.max(.15, cov)));
   const bw = siteW * bp, bh = siteH * bp;
   const bx = siteX + (siteW - bw) / 2, by = siteY + (siteH - bh) / 2;
@@ -249,7 +249,7 @@ function drawSiteMap() {
     '<text x="' + (siteX + siteW - 22) + '" y="' + (siteY + 34) + '" text-anchor="end" font-size="10.5" font-weight="800" fill="#6B7490" letter-spacing="1">대지</text>' +
     '<text x="' + (siteX + siteW - 22) + '" y="' + (siteY + 58) + '" text-anchor="end" font-size="17" font-weight="800" fill="#0F172A">' + (area ? fmt(area, 1) + '㎡' : '면적 미확인') + '</text>' +
     (z ? '<text x="' + (siteX + siteW - 22) + '" y="' + (siteY + 78) + '" text-anchor="end" font-size="10" font-weight="700" fill="#5A4FD8">' + esc(z.name) + '</text>' : '') +
-    (area ? '<text x="' + (siteX + siteW * .58) + '" y="' + (siteY + siteH * .62) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#3B34C9" opacity=".8">건축물</text>' : '') +
+    (area ? '<text x="' + (siteX + siteW * .6) + '" y="' + (siteY + siteH * .7) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#3B34C9" opacity=".8">건축물</text>' : '') +
     roadLabel +
     /* north */
     '<g transform="translate(742,64)"><circle r="24" fill="#fff" stroke="#E1E5EF"/>' +
