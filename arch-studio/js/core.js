@@ -236,7 +236,7 @@ function drawSiteMap() {
     });
     return bi >= 0 ? [bi, bj] : null;
   }
-  const chosen = pickSite(74, 80, 120) || pickSite(62, 66, 130) || pickSite(48, 52, 170) || [0, 0];
+  const chosen = pickSite(72, 72, 140) || pickSite(62, 62, 160) || pickSite(50, 50, 180) || [0, 0];
   const si = chosen[0], sj = chosen[1];
   const site = { x0: X.cells[si][0] + 2, x1: X.cells[si][1] - 2, y0: Y.cells[sj][0] + 2, y1: Y.cells[sj][1] - 2 };
 
@@ -267,7 +267,7 @@ function drawSiteMap() {
 
   /* 선택 필지 + 파란 핀 */
   const sw = site.x1 - site.x0, sh = site.y1 - site.y0;
-  const pinPt = rotatePt(site.x0 + sw / 2, site.y0 + sh * 0.42, ANG, CX, CY);
+  const pinPt = rotatePt(site.x0 + sw / 2, site.y0 + sh * 0.46, ANG, CX, CY);
   const roadW = APP.site.roadWidth || 8;
   const roadLabel = siteRoadName() + (roadW ? ' ' + roadW + 'm' : '');
   const widest = Y.gaps.filter(g => g.c > 120 && g.c < 500).sort((a, b) => b.w - a.w)[0];
@@ -286,7 +286,7 @@ function drawSiteMap() {
       '<text x="670" y="' + labelY.toFixed(1) + '" font-size="10.5" font-weight="700" letter-spacing="3" fill="' + T.label + '" text-anchor="middle">' + esc(roadLabel) + '</text>' +
     '</g>' +
     /* 파란 위치 핀 (지도 회전과 무관하게 세워 둔다) */
-    '<g transform="translate(' + pinPt[0].toFixed(1) + ' ' + pinPt[1].toFixed(1) + ') " filter="url(#pinShadow)">' +
+    '<g transform="translate(' + pinPt[0].toFixed(1) + ' ' + pinPt[1].toFixed(1) + ') scale(.94)" filter="url(#pinShadow)">' +
       '<path d="M0 0 C-3.4 -7.5 -16 -18.5 -16 -31 A16 16 0 0 1 16 -31 C16 -18.5 3.4 -7.5 0 0 Z" fill="' + T.siteLine + '" stroke="#fff" stroke-width="2.2"/>' +
       '<circle cx="0" cy="-31" r="6.2" fill="#fff"/>' +
     '</g>' +
