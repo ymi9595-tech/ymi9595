@@ -163,6 +163,21 @@
 .s3d-report{white-space:pre-wrap; font-size:13px; line-height:1.6; background:#F8FAFC; border:1px solid var(--line);
   border-radius:11px; padding:12px 14px; margin-top:10px; max-height:520px; overflow:auto; color:var(--ink2)}
 
+.s3d-drop.s3d-drop-on{border-color:var(--blue); background:var(--blue-soft); border-style:solid}
+
+/* ---------- 조명·스위치 ---------- */
+.s3d-lightsep{display:inline-block; width:1px; height:22px; background:var(--line); margin:0 2px}
+.s3d-legend{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:10px; font-size:11.5px; font-weight:800; color:#475569}
+.s3d-legend span{display:inline-flex; align-items:center; gap:6px}
+.s3d-legend i{display:inline-block; width:16px; height:16px; border-radius:4px; flex:none}
+.s3d-legend .lg-panel{background:#FFFBEB; border:2px solid #D97706; position:relative}
+.s3d-legend .lg-panel::after{content:""; position:absolute; inset:4px 6px; border-left:2px solid #F59E0B; border-top:2px solid #F59E0B; transform:rotate(45deg)}
+.s3d-legend .lg-down{background:#FFFBEB; border:2px solid #D97706; border-radius:50%}
+.s3d-legend .lg-sen{background:#F5F3FF; border:2px solid #7C3AED; border-radius:50%}
+.s3d-legend .lg-sw{background:#EFF6FF; border:2px solid #2563EB; border-radius:3px}
+#s3dLight table{table-layout:fixed}
+#s3dLight th:first-child,#s3dLight td:first-child{width:20%}
+
 /* ---------- CAD 허브 ---------- */
 .s3d-cad{display:grid; grid-template-columns:1fr 1fr; gap:10px}
 .s3d-cadcard{border:1px solid var(--line); border-radius:14px; padding:13px 14px; background:#fff; display:flex; flex-direction:column; gap:6px}
@@ -216,6 +231,8 @@
   .s3d-mats{grid-template-columns:1fr 1fr}
   .s3d-canvasbox{min-height:360px}
   .s3d-toolbar .tb{min-height:36px; font-size:12px; padding:0 9px}
+  #s3dLight .s3d-legend{font-size:11px}
+  .s3d-legend{gap:8px}
   .s3d-toolbar select{max-width:100%; flex:1 1 100%}
   .s3d-grow-line,.s3d-weekscale{grid-template-columns:96px 1fr 42px; font-size:11px}
   .s3d-check-tbl .pt{font-size:11.5px}
@@ -292,4 +309,28 @@
   .s3d-est td:nth-child(4)::before{content:"합계 "; color:#94A3B8; font-weight:700}
   .s3d-est td input[type=number]{width:100% !important}
   .s3d-total div{flex:1 1 46%}
+}
+
+/* ---------- 모바일: 조명 집계표를 카드형으로 ---------- */
+@media (max-width:760px){
+  #s3dLight table{display:block}
+  #s3dLight thead{display:none}
+  #s3dLight tbody{display:block}
+  #s3dLight tr{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px 6px;
+    padding:10px 0; border-bottom:1px solid #EEF2F7}
+  #s3dLight td{display:block; border:0; padding:0; text-align:left; font-size:12px; white-space:normal}
+  #s3dLight td.r{text-align:left}
+  #s3dLight td:nth-child(1){grid-column:1 / -1; font-size:13.5px}
+  #s3dLight td:nth-child(2){display:none}
+  #s3dLight td:nth-child(3){grid-column:span 2}
+  #s3dLight td:nth-child(4){grid-column:span 2}
+  #s3dLight td:nth-child(5){grid-column:1 / -1}
+  #s3dLight td:nth-child(n+3)::before{color:#94A3B8; font-weight:700}
+  #s3dLight td:nth-child(3)::before{content:"면적 "}
+  #s3dLight td:nth-child(4)::before{content:"권장조도 "}
+  #s3dLight td:nth-child(5)::before{content:"필요광속 "}
+  #s3dLight td:nth-child(6)::before{content:"방등 "}
+  #s3dLight td:nth-child(7)::before{content:"다운 "}
+  #s3dLight td:nth-child(8)::before{content:"센서 "}
+  #s3dLight td:nth-child(9)::before{content:"스위치 "}
 }

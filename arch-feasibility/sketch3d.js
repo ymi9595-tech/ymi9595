@@ -100,6 +100,21 @@
 
   const ROOMCOL = ["#EFF6FF", "#F0FDF4", "#FFF7ED", "#F5F3FF", "#FEF2F2", "#F0F9FF", "#F7FEE7", "#FDF4FF"];
 
+  /* 권장 조도(lx) — KS A 3011 실내 조도 기준을 실무 범위로 정리 */
+  const LX_BY_TYPE = {
+    living: 200, hall: 300, room: 150, bedroom: 150, main: 150, kitchen: 300,
+    bath: 150, entry: 100, study: 500, dress: 200, store: 100, balcony: 100,
+    counter: 400, office: 500, meeting: 500, laundry: 150, stair: 100, terrace: 50
+  };
+  const FIXTURE = {
+    panel: { name: "LED 방등", lm: 4500, w: 50 },
+    down: { name: "다운라이트", lm: 900, w: 8 },
+    sensor: { name: "센서등", lm: 2000, w: 22 }
+  };
+  /* 주등기구(방등) 1개가 담당하는 면적(㎡) — 나머지는 다운라이트로 채움 */
+  const PANEL_PER_M2 = { living: 12, bedroom: 10, room: 10, main: 12, kitchen: 8, hall: 8, counter: 8, office: 8, meeting: 8, study: 10 };
+  const LIGHT_UF = 0.62, LIGHT_MF = 0.8; /* 조명률 · 감광보상률 */
+
   /* ------------------------------------------------------------------ */
   /* 2. 상태                                                             */
   /* ------------------------------------------------------------------ */
@@ -115,6 +130,7 @@
     prices: {},
     checks: {},
     refImg: null,
+    light: { on: false, layer: { fix: true, sw: true, sen: true }, data: null },
     shot3d: null,
     aiImg: null,
     aiPrompt: "",
@@ -399,6 +415,76 @@
     return out;
   }
 
+  /* 최소 폭 보정 — 마지막 방(화장실 등)이 1.4m 띠처럼 찌그러지는 것을 이웃 방에서 폭을 받아 늘립니다. */
+  function overlapsRect(a, b) {
+    return Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) *
+      Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)) > 1e-3;
+  }
+
+  function fixThinRects(rects, minSide) {
+    const list = rects.map((r) => ({ key: r.key, name: r.name, type: r.type, x: r.x, y: r.y, w: r.w, h: r.h }));
+    const skip = new Set();
+    for (let pass = 0; pass < 80; pass++) {
+      let worst = null, def = 0;
+      list.forEach((r) => {
+        if (skip.has(r)) return;
+        const d = minSide - Math.min(r.w, r.h);
+        if (d > def + 1e-6) { def = d; worst = r; }
+      });
+      if (!worst) break;
+      const thinX = worst.w < worst.h;
+      const need = minSide - (thinX ? worst.w : worst.h);
+      const span0 = thinX ? worst.y : worst.x;
+      const span1 = thinX ? worst.y + worst.h : worst.x + worst.w;
+      let done = false;
+      for (const dir of [1, -1]) {
+        /* worst의 변을 빈틈없이 덮는 이웃(여러 개 가능)을 찾아 함께 폭을 나눠 줍니다. */
+        const edge = thinX ? (dir > 0 ? worst.x + worst.w : worst.x) : (dir > 0 ? worst.y + worst.h : worst.y);
+        const donors = list.filter((o) => {
+          if (o === worst) return false;
+          const e = thinX ? (dir > 0 ? o.x : o.x + o.w) : (dir > 0 ? o.y : o.y + o.h);
+          if (!near(e, edge, 0.03)) return false;
+          const a = thinX ? o.y : o.x, b = thinX ? o.y + o.h : o.x + o.w;
+          return b > span0 + 0.02 && a < span1 - 0.02;
+        }).sort((p, q) => (thinX ? p.y : p.x) - (thinX ? q.y : q.x));
+        const picked = [];
+        let cursor = span0;
+        for (const o of donors) {
+          const a = Math.max(span0, thinX ? o.y : o.x);
+          const b = Math.min(span1, thinX ? o.y + o.h : o.x + o.w);
+          if (a > cursor + 0.06) break;
+          if (b > cursor) { picked.push(o); cursor = b; }
+          if (cursor >= span1 - 0.06) break;
+        }
+        if (!picked.length || cursor < span1 - 0.06) continue;
+        const keep = Math.max(0.9, minSide * 0.55);
+        const take = Math.min(need, Math.min.apply(null, picked.map((n) => (thinX ? n.w : n.h))) - keep);
+        if (take <= 0.02) continue;
+        const band = thinX
+          ? { x: dir > 0 ? worst.x + worst.w : worst.x - take, y: span0, w: take, h: span1 - span0 }
+          : { x: span0, y: dir > 0 ? worst.y + worst.h : worst.y - take, w: span1 - span0, h: take };
+        if (list.some((o) => o !== worst && picked.indexOf(o) < 0 && overlapsRect(o, band))) continue;
+        if (thinX) {
+          if (dir > 0) worst.w += take;
+          else { worst.x -= take; worst.w += take; }
+          picked.forEach((n) => { n.x += (dir > 0 ? take : 0); n.w -= take; });
+        } else {
+          if (dir > 0) worst.h += take;
+          else { worst.y -= take; worst.h += take; }
+          picked.forEach((n) => { n.y += (dir > 0 ? take : 0); n.h -= take; });
+        }
+        done = true;
+        break;
+      }
+      if (!done) skip.add(worst);
+    }
+    list.forEach((r, i) => {
+      rects[i].x = r3(r.x); rects[i].y = r3(r.y);
+      rects[i].w = r3(Math.max(0.2, r.w)); rects[i].h = r3(Math.max(0.2, r.h));
+    });
+    return rects;
+  }
+
   function parsePrompt(text) {
     const raw = String(text || "").replace(/\s+/g, " ").trim();
     if (!raw) return null;
@@ -477,6 +563,8 @@
     items.sort((a, b) => (order[a.type] == null ? 5 : order[a.type]) - (order[b.type] == null ? 5 : order[b.type]));
 
     const rects = layoutItems(items.map((i) => ({ key: i.key, name: i.name, type: i.type, area: i.area })), { x: 0, y: 0, w: W, h: D });
+    /* 마지막 방이 좁은 띠로 찌그러지지 않도록 최소 폭을 확보합니다. */
+    fixThinRects(rects, clamp(0.55 * Math.sqrt((W * D) / Math.max(1, rects.length)), 0.9, 1.7));
     const seen = {};
     const rooms = rects.map((r, i) => {
       const base = SPACE[r.type] ? SPACE[r.type].name : r.name;
@@ -666,6 +754,9 @@
       parts.push(`<circle data-obj="op" data-id="${o.id}" cx="${X(b2.x)}" cy="${Y(b2.y)}" r="10" fill="transparent"/>`);
     });
 
+    /* 조명·스위치 기구 */
+    if (S.light.on) parts.push(lightSVGParts(g));
+
     /* 실명 + 면적 */
     p.rooms.forEach((r) => {
       const cx = X(r.x + r.w / 2), cy = Y(r.y + r.h / 2);
@@ -849,7 +940,7 @@
   function undo() {
     if (!S._undo || !S._undo.length) { setHint("되돌릴 작업이 없습니다."); return; }
     S.plan = JSON.parse(S._undo.pop());
-    renderSVG(); renderRooms(); renderEstimate();
+    renderRooms(); renderEstimate(); renderLights();
     if (V.ready) buildModel();
     persist();
   }
@@ -857,6 +948,7 @@
   function changed() {
     renderRooms();
     renderEstimate();
+    renderLights();
     if (V.ready) buildModel();
     persist();
   }
@@ -1033,6 +1125,13 @@
       text("AREA", cx, cy - 0.22, 0.16, `${(roomArea(r)).toFixed(1)}m2 / ${(roomArea(r) / PYEONG).toFixed(1)}py`);
     });
 
+    /* 왕복 복원용 메타데이터 — 999 주석이라 AutoCAD 등 다른 CAD에서는 무시됩니다. */
+    try {
+      const payload = JSON.stringify({ app: "archfu-sketch3d", v: 1, plan: plan, mats: { wall: S.mats.wall, floor: S.mats.floor } });
+      const b64 = b64enc(payload);
+      for (let i = 0; i < b64.length; i += 200) p(999, "ARCHFU-META:" + b64.slice(i, i + 200));
+    } catch (e) { /* 메타데이터를 못 넣어도 도면은 정상 */ }
+
     p(0, "ENDSEC"); p(0, "EOF");
     return out.join("\r\n") + "\r\n";
   }
@@ -1052,6 +1151,632 @@
     const nm = "평면도_" + new Date().toISOString().slice(0, 10) + ".dxf";
     download(nm, new Blob([dxf], { type: "application/dxf" }));
     setHint(`DXF 저장 완료 (${nm}) — AutoCAD에서 바로 열어 편집할 수 있습니다. 한글 실명은 \\U+ 유니코드로 기록됩니다.`);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 7-B. ASCII DXF 불러오기                                             */
+  /* ------------------------------------------------------------------ */
+  function b64enc(str) {
+    const bytes = new TextEncoder().encode(String(str));
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64dec(b64) {
+    const bin = atob(String(b64 || ""));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  const DXF_UNITS = {
+    1: ["in", 0.0254], 2: ["ft", 0.3048], 3: ["mi", 1609.344], 4: ["㎜", 0.001],
+    5: ["㎝", 0.01], 6: ["m", 1], 7: ["km", 1000], 8: ["¼in", 2.54e-8], 9: ["mil", 2.54e-5], 10: ["yd", 0.9144]
+  };
+
+  /* \U+XXXX 유니코드, MTEXT 서식 코드, %%d 같은 제어 문자를 사람이 읽는 글자로 */
+  function dxfDecode(s) {
+    return String(s == null ? "" : s)
+      .replace(/\\U\+([0-9A-Fa-f]{4})/g, (m, h) => String.fromCharCode(parseInt(h, 16)))
+      .replace(/\\P/g, " ").replace(/\\~/g, " ")
+      .replace(/\\[A-Za-z][^;\\]*;/g, "")
+      .replace(/%%[dD]/g, "°").replace(/%%[cC]/g, "Ø").replace(/%%[pP]/g, "±").replace(/%%%%/g, "%")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  /* 그룹코드/값 쌍으로 나누기 (줄이 어긋나도 다시 맞춰 읽습니다) */
+  function dxfPairs(text) {
+    const lines = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").split("\n");
+    const out = [];
+    let i = 0;
+    while (i < lines.length) {
+      const raw = lines[i].trim();
+      if (!raw) { i++; continue; }
+      if (!/^-?\d+$/.test(raw)) { i++; continue; }
+      out.push({ c: Number(raw), v: lines[i + 1] == null ? "" : lines[i + 1] });
+      i += 2;
+    }
+    return out;
+  }
+
+  function dxfFirst(vals, code, dflt) {
+    const a = vals && vals[String(code)];
+    return (a && a.length) ? a[0] : (dflt === undefined ? "" : dflt);
+  }
+
+  /* SECTION·ENTITIES·TABLES 를 따라가며 엔티티와 헤더 값을 모음 */
+  function dxfParse(text) {
+    const pairs = dxfPairs(text);
+    const ents = [], header = {}, meta = [];
+    let sec = "", cur = null, headVar = "";
+    for (let i = 0; i < pairs.length; i++) {
+      const { c, v } = pairs[i];
+      if (c === 999) { meta.push(String(v).trim()); continue; }
+      if (c === 0) {
+        const t = String(v).trim().toUpperCase();
+        cur = null;
+        if (t === "SECTION" || t === "ENDSEC" || t === "EOF") {
+          if (t !== "SECTION") sec = "";
+          continue;
+        }
+        cur = { type: t, sec, vals: {} };
+        ents.push(cur);
+        continue;
+      }
+      if (c === 2 && !cur) { sec = String(v).trim().toUpperCase(); continue; }
+      if (sec === "HEADER" && c === 9) { headVar = String(v).trim(); continue; }
+      if (sec === "HEADER" && headVar && (c === 70 || c === 1 || c === 3)) { header[headVar] = v; continue; }
+      if (cur) {
+        const k = String(c);
+        if (!cur.vals[k]) cur.vals[k] = [];
+        cur.vals[k].push(v);
+      }
+    }
+    return { ents, header, meta };
+  }
+
+  /* LINE · LWPOLYLINE · POLYLINE · TEXT/MTEXT/ATTRIB 을 꺼냄 */
+  function dxfGeom(parsed) {
+    const out = { lines: [], polys: [], texts: [], layers: new Set() };
+    let poly = null;
+    parsed.ents.forEach((e) => {
+      if (e.sec !== "ENTITIES") return;
+      const v = e.vals;
+      const layer = String(dxfFirst(v, 8, "0")).trim();
+      if (e.type === "LINE") {
+        out.layers.add(layer);
+        out.lines.push({ layer, x1: num(dxfFirst(v, 10)), y1: num(dxfFirst(v, 20)), x2: num(dxfFirst(v, 11)), y2: num(dxfFirst(v, 21)) });
+      } else if (e.type === "LWPOLYLINE") {
+        out.layers.add(layer);
+        const xs = v[10] || [], ys = v[20] || [];
+        const pts = xs.map((x, i) => [num(x), num(ys[i])]);
+        out.polys.push({ layer, pts, closed: (num(dxfFirst(v, 70, 0)) & 1) === 1 });
+      } else if (e.type === "POLYLINE") {
+        out.layers.add(layer);
+        const flag = num(dxfFirst(v, 70, 0));
+        poly = { layer, pts: [], closed: (flag & 1) === 1 };
+      } else if (e.type === "VERTEX" && poly) {
+        const xs = v[10] || [], ys = v[20] || [];
+        if (xs.length) poly.pts.push([num(xs[0]), num(ys[0])]);
+      } else if (e.type === "SEQEND") {
+        if (poly && poly.pts.length > 1) out.polys.push(poly);
+        poly = null;
+      } else if (e.type === "TEXT" || e.type === "MTEXT" || e.type === "ATTRIB") {
+        out.layers.add(layer);
+        const xs = v[10] || [], ys = v[20] || [];
+        if (!xs.length) return;
+        const txt = (v[1] || []).join("") || (v[3] || []).join("");
+        const flat = dxfDecode(txt);
+        if (!flat) return;
+        out.texts.push({ layer, x: num(xs[0]), y: num(ys[0]), h: Math.abs(num(dxfFirst(v, 40, 0))), text: flat });
+      }
+    });
+    if (poly && poly.pts.length > 1) out.polys.push(poly);
+    return out;
+  }
+
+  function dxfRole(layer) {
+    const n = String(layer || "").toUpperCase();
+    if (!n || n === "0" || n === "DEFPOINTS") return "skip";
+    if (/HATCH|PATT|PEN|DIM|ANNO|TEXT|LABEL|TAG|MARK|SYMB|글|치수|문자|명칭/.test(n)) return "aux";
+    if (/WALL|벽|PARTI|칸막/.test(n)) return "wall";
+    if (/DOOR|WIND|GLAZ|OPEN|문|窓|창|개구/.test(n)) return "opening";
+    if (/FURN|가구|EQPM|FURNITURE/.test(n)) return "furn";
+    if (/COL|기둥|BEAM|보|STR|GRID|축/.test(n)) return "wall";
+    return "other";
+  }
+
+  function dxfUnit(header, extent, pref) {
+    if (pref === "mm") return { k: 0.001, label: "㎜ (직접 지정)" };
+    if (pref === "cm") return { k: 0.01, label: "㎝ (직접 지정)" };
+    if (pref === "m") return { k: 1, label: "m (직접 지정)" };
+    const ins = Number(header.$INSUNITS || 0);
+    if (DXF_UNITS[ins]) return { k: DXF_UNITS[ins][1], label: DXF_UNITS[ins][0] + " (도면 헤더)" };
+    if (!extent || !isFinite(extent)) return { k: 0.001, label: "㎜ (추정)" };
+    if (extent >= 100) return { k: 0.001, label: "㎜ (도면 크기로 추정)" };
+    if (extent >= 20) return { k: 0.01, label: "㎝ (도면 크기로 추정)" };
+    return { k: 1, label: "m (도면 크기로 추정)" };
+  }
+
+  function dxfSegs(geo, k) {
+    const segs = [];
+    const push = (layer, x1, y1, x2, y2) => segs.push({ layer, x1: x1 * k, y1: y1 * k, x2: x2 * k, y2: y2 * k });
+    geo.lines.forEach((l) => push(l.layer, l.x1, l.y1, l.x2, l.y2));
+    geo.polys.forEach((p) => {
+      const pts = p.pts;
+      for (let i = 0; i < pts.length - 1; i++) push(p.layer, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]);
+      if (p.closed && pts.length > 2) push(p.layer, pts[pts.length - 1][0], pts[pts.length - 1][1], pts[0][0], pts[0][1]);
+    });
+    return segs.filter((s) => Math.hypot(s.x2 - s.x1, s.y2 - s.y1) > 0.03);
+  }
+
+  /* 벽으로 그린 두 줄(단선·복선)을 중심선 + 두께로 정리 */
+  function dxfWalls(segs) {
+    const H = [], Vv = [], other = [];
+    segs.forEach((s) => {
+      if (Math.abs(s.y1 - s.y2) < 0.012) H.push({ fix: (s.y1 + s.y2) / 2, a: Math.min(s.x1, s.x2), b: Math.max(s.x1, s.x2) });
+      else if (Math.abs(s.x1 - s.x2) < 0.012) Vv.push({ fix: (s.x1 + s.x2) / 2, a: Math.min(s.y1, s.y2), b: Math.max(s.y1, s.y2) });
+      else other.push(s);
+    });
+    const used = new Set();
+    const found = [];
+    const pairUp = (arr, horiz) => {
+      const buckets = new Map();
+      arr.forEach((x, i) => {
+        const key = Math.round((x.b - x.a) * 10);
+        if (!buckets.has(key)) buckets.set(key, []);
+        /* 같은 길이 선분이 너무 많으면 비교 횟수를 제한 (아주 큰 도면 보호) */
+        if (buckets.get(key).length < 400) buckets.get(key).push(i);
+      });
+      buckets.forEach((idxs) => {
+        for (let i = 0; i < idxs.length; i++) {
+          const a = arr[idxs[i]];
+          if (used.has(a)) continue;
+          for (let j = i + 1; j < idxs.length; j++) {
+            const b = arr[idxs[j]];
+            if (used.has(b)) continue;
+            const gap = Math.abs(a.fix - b.fix);
+            if (gap < 0.06 || gap > 0.45) continue;
+            const ov = Math.min(a.b, b.b) - Math.max(a.a, b.a);
+            if (ov < Math.min(a.b - a.a, b.b - b.a) * 0.6) continue;
+            const fix = (a.fix + b.fix) / 2, t = gap;
+            const s0 = Math.max(a.a, b.a), s1 = Math.min(a.b, b.b);
+            found.push(horiz ? { x1: s0, y1: fix, x2: s1, y2: fix, t } : { x1: fix, y1: s0, x2: fix, y2: s1, t });
+            used.add(a); used.add(b);
+            break;
+          }
+        }
+      });
+    };
+    pairUp(H, true); pairUp(Vv, false);
+    H.forEach((x) => { if (!used.has(x)) found.push({ x1: x.a, y1: x.fix, x2: x.b, y2: x.fix, t: 0.15 }); });
+    Vv.forEach((x) => { if (!used.has(x)) found.push({ x1: x.fix, y1: x.a, x2: x.fix, y2: x.b, t: 0.15 }); });
+    other.forEach((s) => found.push({ x1: s.x1, y1: s.y1, x2: s.x2, y2: s.y2, t: 0.15 }));
+
+    /* 같은 선상의 겹치는 구간은 합치기 */
+    const groups = new Map();
+    found.forEach((w) => {
+      const horiz = Math.abs(w.y1 - w.y2) < 0.02;
+      const fix = horiz ? (w.y1 + w.y2) / 2 : (w.x1 + w.x2) / 2;
+      const key = (horiz ? "H" : "V") + Math.round(fix * 50);
+      if (!groups.has(key)) groups.set(key, { horiz, fix, iv: [] });
+      groups.get(key).iv.push([Math.min(horiz ? w.x1 : w.y1, horiz ? w.x2 : w.y2), Math.max(horiz ? w.x1 : w.y1, horiz ? w.x2 : w.y2), w.t || 0.15]);
+    });
+    const walls = [];
+    groups.forEach((g) => {
+      const iv = g.iv.slice().sort((p, q) => p[0] - q[0]);
+      const merged = [];
+      iv.forEach(([a, b, t]) => {
+        const last = merged[merged.length - 1];
+        if (last && a <= last[1] + 0.02) { last[1] = Math.max(last[1], b); last[2] = Math.max(last[2], t); }
+        else merged.push([a, b, t]);
+      });
+      merged.forEach(([a, b, t]) => {
+        if (b - a < 0.08) return;
+        walls.push(g.horiz
+          ? { id: uid("w"), x1: r3(a), y1: r3(g.fix), x2: r3(b), y2: r3(g.fix), t: r3(clamp(t, 0.08, 0.6)), ext: false }
+          : { id: uid("w"), x1: r3(g.fix), y1: r3(a), x2: r3(g.fix), y2: r3(b), t: r3(clamp(t, 0.08, 0.6)), ext: false });
+      });
+    });
+    return walls;
+  }
+
+  /* 벽으로 둘러싸인 바닥 영역을 찾아 방(사각형)으로 근사 */
+  function dxfRoomRegions(walls) {
+    if (!walls.length) return [];
+    const b = { minX: 1e9, minY: 1e9, maxX: -1e9, maxY: -1e9 };
+    walls.forEach((w) => {
+      const t = (w.t || 0.15) / 2;
+      b.minX = Math.min(b.minX, Math.min(w.x1, w.x2) - t);
+      b.maxX = Math.max(b.maxX, Math.max(w.x1, w.x2) + t);
+      b.minY = Math.min(b.minY, Math.min(w.y1, w.y2) - t);
+      b.maxY = Math.max(b.maxY, Math.max(w.y1, w.y2) + t);
+    });
+    const M = 0.9;
+    const minX = b.minX - M, maxX = b.maxX + M, minY = b.minY - M, maxY = b.maxY + M;
+    const W = maxX - minX, H = maxY - minY;
+    if (!(W > 0.5) || !(H > 0.5)) return [];
+    const cell = Math.max(0.04, Math.sqrt((W * H) / 420000));
+    const nx = Math.ceil(W / cell), ny = Math.ceil(H / cell), N = nx * ny;
+    const blocked = new Uint8Array(N);
+    const mark = (w) => {
+      const half = (w.t || 0.15) / 2 + cell * 0.55;
+      const x0 = Math.max(0, Math.floor((Math.min(w.x1, w.x2) - half - minX) / cell));
+      const x1 = Math.min(nx - 1, Math.ceil((Math.max(w.x1, w.x2) + half - minX) / cell));
+      const y0 = Math.max(0, Math.floor((Math.min(w.y1, w.y2) - half - minY) / cell));
+      const y1 = Math.min(ny - 1, Math.ceil((Math.max(w.y1, w.y2) + half - minY) / cell));
+      const dx = w.x2 - w.x1, dy = w.y2 - w.y1;
+      const L2 = dx * dx + dy * dy || 1;
+      for (let iy = y0; iy <= y1; iy++) {
+        const py = minY + (iy + 0.5) * cell;
+        for (let ix = x0; ix <= x1; ix++) {
+          const px = minX + (ix + 0.5) * cell;
+          let t = ((px - w.x1) * dx + (py - w.y1) * dy) / L2;
+          t = t < 0 ? 0 : (t > 1 ? 1 : t);
+          const qx = w.x1 + dx * t, qy = w.y1 + dy * t;
+          if ((px - qx) * (px - qx) + (py - qy) * (py - qy) <= half * half) blocked[iy * nx + ix] = 1;
+        }
+      }
+    };
+    walls.forEach(mark);
+
+    /* 문 빈 구간(같은 선상 1.2m 이하)은 임시로 막아 실이 새지 않게 */
+    const groups = new Map();
+    walls.forEach((w) => {
+      if (Math.abs(w.y1 - w.y2) < 0.02) {
+        const key = "H" + Math.round(w.y1 * 50);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push({ a: Math.min(w.x1, w.x2), b: Math.max(w.x1, w.x2), fix: w.y1 });
+      } else if (Math.abs(w.x1 - w.x2) < 0.02) {
+        const key = "V" + Math.round(w.x1 * 50);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push({ a: Math.min(w.y1, w.y2), b: Math.max(w.y1, w.y2), fix: w.x1 });
+      }
+    });
+    groups.forEach((arr, key) => {
+      arr.sort((p, q) => p.a - q.a);
+      for (let i = 0; i < arr.length - 1; i++) {
+        const gap = arr[i + 1].a - arr[i].b;
+        if (gap > 0.06 && gap <= 1.2) {
+          const horiz = key[0] === "H";
+          mark(horiz
+            ? { x1: arr[i].b, y1: arr[i].fix, x2: arr[i + 1].a, y2: arr[i].fix, t: 0.03 }
+            : { x1: arr[i].fix, y1: arr[i].b, x2: arr[i].fix, y2: arr[i + 1].a, t: 0.03 });
+        }
+      }
+    });
+
+    /* 바깥에서 번지는 영역 표시 */
+    const seen = new Uint8Array(N);
+    const qx = new Int32Array(N), qy = new Int32Array(N);
+    let qh = 0, qt = 0;
+    const seed = (ix, iy) => {
+      const id = iy * nx + ix;
+      if (blocked[id] || seen[id]) return;
+      seen[id] = 1; qx[qt] = ix; qy[qt] = iy; qt++;
+    };
+    for (let ix = 0; ix < nx; ix++) { seed(ix, 0); seed(ix, ny - 1); }
+    for (let iy = 0; iy < ny; iy++) { seed(0, iy); seed(nx - 1, iy); }
+    while (qh < qt) {
+      const ix = qx[qh], iy = qy[qh]; qh++;
+      if (ix > 0) seed(ix - 1, iy);
+      if (ix < nx - 1) seed(ix + 1, iy);
+      if (iy > 0) seed(ix, iy - 1);
+      if (iy < ny - 1) seed(ix, iy + 1);
+    }
+
+    /* 남은 빈 공간 = 실 */
+    const comp = new Uint8Array(N);
+    const rooms = [];
+    for (let iy = 0; iy < ny; iy++) {
+      for (let ix = 0; ix < nx; ix++) {
+        const id = iy * nx + ix;
+        if (blocked[id] || seen[id] || comp[id]) continue;
+        let h2 = 0, t2 = 0;
+        qx[t2] = ix; qy[t2] = iy; t2++; comp[id] = 1;
+        let cnt = 0, x0 = ix, x1 = ix, y0 = iy, y1 = iy;
+        while (h2 < t2) {
+          const cx2 = qx[h2], cy2 = qy[h2]; h2++;
+          cnt++;
+          if (cx2 < x0) x0 = cx2; if (cx2 > x1) x1 = cx2;
+          if (cy2 < y0) y0 = cy2; if (cy2 > y1) y1 = cy2;
+          const nb = [[cx2 - 1, cy2], [cx2 + 1, cy2], [cx2, cy2 - 1], [cx2, cy2 + 1]];
+          for (let k = 0; k < 4; k++) {
+            const ax = nb[k][0], ay = nb[k][1];
+            if (ax < 0 || ay < 0 || ax >= nx || ay >= ny) continue;
+            const aid = ay * nx + ax;
+            if (blocked[aid] || seen[aid] || comp[aid]) continue;
+            comp[aid] = 1; qx[t2] = ax; qy[t2] = ay; t2++;
+          }
+        }
+        const area = cnt * cell * cell;
+        if (area < 1.2) continue;
+        const rx = minX + x0 * cell, ry = minY + y0 * cell;
+        const rw = (x1 - x0 + 1) * cell, rh = (y1 - y0 + 1) * cell;
+        if (rw < 0.9 || rh < 0.9) continue;
+        if (rw * rh > area * 3.2) continue;
+        rooms.push({ x: r3(rx), y: r3(ry), w: r3(rw), h: r3(rh), area: r3(area), cx: rx + rw / 2, cy: ry + rh / 2 });
+      }
+    }
+    return rooms;
+  }
+
+  function planFromDXF(text, opts) {
+    const parsed = dxfParse(text);
+    const info = { meta: false, unit: "", layers: [], lines: 0, labels: 0, rooms: 0, walls: 0, note: "" };
+
+    /* 1) 이 도구가 내보낸 파일이면 메타데이터로 그대로 복원 */
+    const metaB64 = parsed.meta.filter((m) => m.indexOf("ARCHFU-META:") === 0).map((m) => m.slice(12)).join("");
+    if (metaB64) {
+      try {
+        const meta = JSON.parse(b64dec(metaB64));
+        if (meta && meta.plan && Array.isArray(meta.plan.rooms) && meta.plan.rooms.length) {
+          const src = meta.plan;
+          const p = newPlan(src.name || "불러온 도면");
+          p.wallH = num(src.wallH) || 2.7;
+          p.rooms = src.rooms.map((r, i) => ({
+            id: r.id || uid("rm"), type: r.type || "room", name: String(r.name || "실 " + (i + 1)),
+            x: num(r.x), y: num(r.y), w: Math.max(0.2, num(r.w)), h: Math.max(0.2, num(r.h)),
+            color: r.color || ROOMCOL[i % ROOMCOL.length]
+          }));
+          p.walls = (src.walls || []).map((w) => ({
+            id: w.id || uid("w"), x1: num(w.x1), y1: num(w.y1), x2: num(w.x2), y2: num(w.y2),
+            t: num(w.t) || 0.18, ext: !!w.ext
+          }));
+          const wallIds = new Set(p.walls.map((w) => w.id));
+          p.openings = (src.openings || []).filter((o) => wallIds.has(o.wallId)).map((o) => ({
+            id: o.id || uid("o"), wallId: o.wallId, pos: num(o.pos), w: num(o.w) || 0.9, h: num(o.h) || 2.05,
+            sill: num(o.sill), kind: o.kind === "window" ? "window" : (o.kind === "entry" ? "entry" : "door")
+          }));
+          p.furn = (src.furn || []).map((f) => ({
+            id: f.id || uid("f"), kind: FURN[f.kind] ? f.kind : "table", x: num(f.x), y: num(f.y),
+            w: num(f.w), d: num(f.d), rot: num(f.rot)
+          }));
+          if (meta.mats && MATMAP[meta.mats.wall] && MATMAP[meta.mats.floor]) {
+            S.mats.wall = meta.mats.wall; S.mats.floor = meta.mats.floor;
+          }
+          info.meta = true;
+          info.unit = "저장값 그대로";
+          info.rooms = p.rooms.length; info.walls = p.walls.length;
+          return { plan: p, info };
+        }
+      } catch (e) { /* 메타데이터가 깨졌으면 기하 파싱으로 */ }
+    }
+
+    /* 2) 일반 DXF — 벽·실 위주로 읽기 */
+    const geo = dxfGeom(parsed);
+    info.layers = [...geo.layers];
+    const rawSegs = dxfSegs(geo, 1);
+    if (!rawSegs.length) return { plan: null, info };
+    let ext = 0;
+    rawSegs.forEach((s) => { ext = Math.max(ext, Math.abs(s.x1), Math.abs(s.y1), Math.abs(s.x2), Math.abs(s.y2)); });
+    const unit = dxfUnit(parsed.header, ext, opts && opts.unit);
+    info.unit = unit.label;
+    const k = unit.k;
+    const segs = dxfSegs(geo, k);
+    info.lines = segs.length;
+
+    const wallSegs = segs.filter((s) => { const r = dxfRole(s.layer); return r === "wall"; });
+    const otherSegs = segs.filter((s) => { const r = dxfRole(s.layer); return r === "other"; });
+    const useSegs = wallSegs.length ? wallSegs : otherSegs;
+    let walls = dxfWalls(useSegs);
+    if (!walls.length) return { plan: null, info };
+
+    const labels = geo.texts
+      .filter((t) => { const role = dxfRole(t.layer); return role !== "furn" && role !== "opening"; })
+      .map((t) => ({ x: t.x * k, y: t.y * k, h: t.h * k, text: t.text }))
+      .filter((t) => t.text.length >= 1 && t.text.length <= 24 && !/^[\d.,\s%-]+$/.test(t.text));
+    info.labels = labels.length;
+
+    const regions = dxfRoomRegions(walls);
+    const b = { minX: 1e9, minY: 1e9, maxX: -1e9, maxY: -1e9 };
+    walls.forEach((w) => {
+      b.minX = Math.min(b.minX, w.x1, w.x2); b.maxX = Math.max(b.maxX, w.x1, w.x2);
+      b.minY = Math.min(b.minY, w.y1, w.y2); b.maxY = Math.max(b.maxY, w.y1, w.y2);
+    });
+    walls.forEach((w) => {
+      w.ext = Math.abs(w.x1 - b.minX) < 0.05 || Math.abs(w.x1 - b.maxX) < 0.05 || Math.abs(w.y1 - b.minY) < 0.05 || Math.abs(w.y1 - b.maxY) < 0.05;
+    });
+
+    const plan = newPlan("불러온 도면");
+    plan.wallH = (opts && opts.wallH) || 2.7;
+    plan.walls = walls;
+    plan.rooms = regions.map((r, i) => {
+      const near = labels
+        .filter((t) => t.x >= r.x - 0.3 && t.x <= r.x + r.w + 0.3 && t.y >= r.y - 0.3 && t.y <= r.y + r.h + 0.3)
+        .sort((p, q) => Math.hypot(p.x - r.cx, p.y - r.cy) - Math.hypot(q.x - r.cx, q.y - r.cy))[0];
+      let type = "room", name = "실 " + (i + 1);
+      if (near) {
+        name = near.text.slice(0, 20);
+        const hit = ALIAS.find(([a]) => near.text.indexOf(a) >= 0);
+        if (hit) type = hit[1];
+      }
+      return {
+        id: uid("rm"), type, name, x: r.x, y: r.y, w: r.w, h: r.h,
+        color: ROOMCOL[i % ROOMCOL.length]
+      };
+    });
+    plan.openings = [];
+    plan.furn = [];
+    info.rooms = plan.rooms.length;
+    info.walls = plan.walls.length;
+    if (!plan.rooms.length) info.note = "닫힌 실을 찾지 못했습니다. 벽만 불러왔으니 2단계에서 방을 그려 주세요.";
+    return { plan, info };
+  }
+
+  async function importDXFFile(file, opts) {
+    if (!file) return;
+    if (file.size > 40 * 1024 * 1024) { setStatus("s3dDxfStatus", "파일이 너무 큽니다(40MB 초과).", "err"); return; }
+    setStatus("s3dDxfStatus", '<span class="s3d-spin"></span>DXF를 읽는 중…', "wait");
+    let text = "";
+    try {
+      const buf = await file.arrayBuffer();
+      try { text = new TextDecoder("utf-8", { fatal: true }).decode(buf); }
+      catch (e1) {
+        try { text = new TextDecoder("euc-kr").decode(buf); }
+        catch (e2) { text = new TextDecoder("utf-8").decode(buf); }
+      }
+    } catch (e) {
+      setStatus("s3dDxfStatus", "파일을 읽지 못했습니다: " + (e && e.message ? e.message : e), "err");
+      return;
+    }
+    if (!/SECTION/i.test(text) || !/ENTITIES/i.test(text)) {
+      setStatus("s3dDxfStatus", "DXF 형식이 아닙니다. AutoCAD에서 ‘다른 이름으로 저장 → DXF(*.dxf) → ASCII’로 저장한 파일인지 확인해 주세요.", "err");
+      return;
+    }
+    let res = null;
+    try { res = planFromDXF(text, opts || {}); } catch (e) {
+      setStatus("s3dDxfStatus", "DXF를 해석하다 멈췄습니다: " + (e && e.message ? e.message : e), "err");
+      return;
+    }
+    if (!res || !res.plan) {
+      setStatus("s3dDxfStatus", "도면에서 벽(LINE·POLYLINE)을 찾지 못했습니다. 레이어·도면 단위를 확인해 주세요.", "err");
+      return;
+    }
+    const p = res.plan;
+    applyPlan(p);
+    renderMatChips();
+    const inf = res.info;
+    setStatus("s3dDxfStatus",
+      `불러오기 완료 — 방 ${p.rooms.length}개 · 벽 ${p.walls.length}개 · 문·창 ${p.openings.length}개 · 가구 ${p.furn.length}점 · 단위 ${inf.unit}${inf.meta ? " · 이 도구에서 내보낸 파일(완전 복원)" : ""}${inf.note ? "<br>" + inf.note : ""}`,
+      "ok");
+    setHint(`DXF 불러오기 완료 — 방 ${p.rooms.length}개. 2단계에서 벽·문·가구를 다듬으세요.`);
+    const tgt = $("s3dStep2");
+    if (tgt) tgt.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function bindDxfImport() {
+    const drop = $("s3dDxfDrop"), inp = $("s3dDxfInput");
+    if (!drop || !inp || drop._bound) return;
+    drop._bound = true;
+    const opts = () => {
+      const u = ($("s3dDxfUnit") || {}).value || "auto";
+      const wh = num(($("s3dDxfWallH") || {}).value) || 0;
+      return { unit: u === "auto" ? "" : u, wallH: wh };
+    };
+    const open = () => inp.click();
+    drop.addEventListener("click", open);
+    drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    inp.addEventListener("change", () => {
+      const f = inp.files && inp.files[0];
+      if (f) importDXFFile(f, opts());
+      inp.value = "";   /* 같은 파일을 다시 골라도 실행되도록 */
+    });
+    ["dragenter", "dragover"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("s3d-drop-on"); }));
+    ["dragleave", "dragend"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("s3d-drop-on"); }));
+    drop.addEventListener("drop", (e) => {
+      e.preventDefault();
+      drop.classList.remove("s3d-drop-on");
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) importDXFFile(f, opts());
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 7-C. OBJ 3D 내보내기 (Wavefront · Y-up · 1 unit = 1 m)              */
+  /* ------------------------------------------------------------------ */
+  function buildOBJ(plan) {
+    const H = plan.wallH || 2.7;
+    const verts = [];
+    const lines = [];
+    let vn = 0;
+    const emit = (name, mat) => { lines.push("", "o " + name); lines.push("usemtl " + mat); };
+    const box = (cx, cz, w, d, y0, y1, ux, uy) => {
+      const hw = w / 2, hd = d / 2;
+      const P = (lx, ly, lz) => [cx + lx * ux - lz * uy, ly, cz + lx * uy + lz * ux];
+      const loc = [[-hw, -hd], [hw, -hd], [hw, hd], [-hw, hd]];
+      const bottom = loc.map(([a, b]) => P(a, y0, b));
+      const top = loc.map(([a, b]) => P(a, y1, b));
+      const add = (p) => { verts.push(r3(p[0]) + " " + r3(p[1]) + " " + r3(p[2])); return ++vn; };
+      const bottomIds = bottom.map(add), topIds = top.map(add);
+      /* 반시계 방향(바깥쪽 법선)으로 면 기록 */
+      lines.push("f " + [bottomIds[0], bottomIds[3], bottomIds[2], bottomIds[1]].join(" "));
+      lines.push("f " + [topIds[0], topIds[1], topIds[2], topIds[3]].join(" "));
+      lines.push("f " + [bottomIds[0], bottomIds[1], topIds[1], topIds[0]].join(" "));
+      lines.push("f " + [bottomIds[1], bottomIds[2], topIds[2], topIds[1]].join(" "));
+      lines.push("f " + [bottomIds[2], bottomIds[3], topIds[3], topIds[2]].join(" "));
+      lines.push("f " + [bottomIds[3], bottomIds[0], topIds[0], topIds[3]].join(" "));
+    };
+    const wallSeg = (w, a0, a1, y0, y1) => {
+      const L = wallLen(w) || 1;
+      const ux = (w.x2 - w.x1) / L, uy = (w.y2 - w.y1) / L;
+      const mid = (a0 + a1) / 2;
+      box(w.x1 + ux * mid, w.y1 + uy * mid, a1 - a0, w.t || 0.18, y0, y1, ux, uy);
+    };
+
+    /* 바닥 */
+    emit("floor", "floor_" + S.mats.floor);
+    plan.rooms.forEach((r) => box(r.x + r.w / 2, r.y + r.h / 2, r.w, r.h, -0.08, 0, 1, 0));
+
+    /* 벽체 + 개구부 */
+    emit("walls", "wall_" + S.mats.wall);
+    plan.walls.forEach((w) => {
+      const L = wallLen(w);
+      if (L < 0.1) return;
+      const ops = plan.openings.filter((o) => o.wallId === w.id)
+        .map((o) => ({ a: clamp(o.pos * L - o.w / 2, 0, L), b: clamp(o.pos * L + o.w / 2, 0, L), sill: o.sill || 0, h: o.h }))
+        .sort((p, q) => p.a - q.a);
+      let cur = 0;
+      ops.forEach((o) => {
+        if (o.a > cur) wallSeg(w, cur, o.a, 0, H);
+        if (o.sill > 0.02) wallSeg(w, o.a, o.b, 0, o.sill);
+        const head = o.sill + o.h;
+        if (head < H - 0.02) wallSeg(w, o.a, o.b, head, H);
+        cur = Math.max(cur, o.b);
+      });
+      if (cur < L) wallSeg(w, cur, L, 0, H);
+    });
+
+    /* 창호 프레임 · 유리 */
+    emit("openings", "frame");
+    plan.openings.forEach((o) => {
+      const w = plan.walls.find((x) => x.id === o.wallId);
+      if (!w) return;
+      const L = wallLen(w) || 1;
+      const ux = (w.x2 - w.x1) / L, uy = (w.y2 - w.y1) / L;
+      const c = o.pos * L, t = (w.t || 0.18) + 0.03;
+      const P = (d, y) => ({ x: w.x1 + ux * d, y: w.y1 + uy * d, hy: y });
+      const fw = 0.06;
+      const at = (d) => { const p = P(d, 0); box(p.x, p.y, fw, t, o.sill, o.sill + o.h, ux, uy); };
+      at(clamp(c - o.w / 2 + fw / 2, 0, L));
+      at(clamp(c + o.w / 2 - fw / 2, 0, L));
+      const head = o.sill + o.h;
+      const ph = P(c, 0);
+      box(ph.x, ph.y, o.w, t, head - fw, head, ux, uy);
+      if (o.sill > 0.05) box(ph.x, ph.y, o.w, t, o.sill, o.sill + fw, ux, uy);
+      if (o.kind === "window") {
+        emit("glass", "glass");
+        box(ph.x, ph.y, Math.max(0.1, o.w - fw * 2), 0.03, o.sill + fw, head - fw, ux, uy);
+      }
+    });
+
+    /* 가구 */
+    emit("furniture", "furniture");
+    plan.furn.forEach((f) => {
+      const d = FURN[f.kind] || FURN.table;
+      const c = Math.cos(f.rot || 0), sn = Math.sin(f.rot || 0);
+      box(f.x, f.y, f.w, f.d, 0, d.h, c, sn);
+      if (f.kind === "sofa") box(f.x, f.y, f.w, 0.16, d.h, d.h + 0.42, c, sn);
+      if (f.kind === "counter" || f.kind === "kitchen" || f.kind === "island") box(f.x, f.y, f.w + 0.05, f.d + 0.05, d.h, d.h + 0.05, c, sn);
+    });
+
+    const head = [
+      "# 건축 규모·사업성 검토 — 스케치·3D 3D 모델",
+      "# 단위: m (1 unit = 1 m) · Y축이 위쪽입니다.",
+      `# 방 ${plan.rooms.length}개 · 벽 ${plan.walls.length}개 · 개구부 ${plan.openings.length}개 · 가구 ${plan.furn.length}점`,
+      "# Blender · SketchUp · Rhino 에서 그대로 열 수 있습니다."
+    ].join("\n");
+    return [head, verts.map((v) => "v " + v).join("\n"), lines.join("\n")].join("\n") + "\n";
+  }
+
+  function exportOBJ() {
+    if (!S.plan || !S.plan.rooms.length) { setHint("먼저 평면도를 만들어 주세요."); return; }
+    const obj = buildOBJ(S.plan);
+    const nm = "3D모델_" + new Date().toISOString().slice(0, 10) + ".obj";
+    download(nm, new Blob([obj], { type: "text/plain;charset=utf-8" }));
+    setHint(`OBJ 3D 모델 저장 완료 (${nm}) — Blender·SketchUp·Rhino에서 바로 열립니다.`);
+    setStatus("s3dStatus3d", `OBJ 저장 완료 — 벽·바닥·창호·가구 포함 (${nm})`, "ok");
   }
 
   /* ------------------------------------------------------------------ */
@@ -1812,7 +2537,7 @@
     S.plan = plan;
     S.view.sel = null;
     S.view.wallPending = null;
-    renderSVG(); renderRooms(); renderEstimate();
+    renderRooms(); renderEstimate(); renderLights();
     if (V.ready) { buildModel(); fitView(); }
     persist();
     composePrompt();
@@ -1951,6 +2676,177 @@
         </div>`).join("")}
       <p class="s3d-mini" style="margin-top:6px">총 공사기간 약 <b>${nf(s.total, 1)}주</b> (${esc3(S.buildType === "new" ? "신축" : "리모델링")} · 바닥면적 기준 자동 산정) · 검사·승인 기간은 관할 관청 일정에 따라 달라집니다.</p>
     `;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* 10-B. 조명·스위치 자동 배치 · 천장 기구 집계                         */
+  /* ------------------------------------------------------------------ */
+  function lightGrid(room, n, inset) {
+    const pts = [];
+    if (!n || n < 1) return pts;
+    const mx = Math.min(inset, room.w * 0.28), my = Math.min(inset, room.h * 0.28);
+    const w = Math.max(0.2, room.w - mx * 2), h = Math.max(0.2, room.h - my * 2);
+    let cols = Math.max(1, Math.round(Math.sqrt((n * w) / Math.max(0.2, h))));
+    let rows = Math.ceil(n / cols);
+    while (cols * rows < n) cols++;
+    let k = 0;
+    for (let r = 0; r < rows && k < n; r++) {
+      for (let c = 0; c < cols && k < n; c++) {
+        const x = room.x + mx + (cols === 1 ? w / 2 : (w * (c + 0.5)) / cols);
+        const y = room.y + my + (rows === 1 ? h / 2 : (h * (r + 0.5)) / rows);
+        pts.push({ x: r3(x), y: r3(y) });
+        k++;
+      }
+    }
+    return pts;
+  }
+
+  /* 스위치는 실에 붙은 문 옆 안쪽에 — 문이 없으면 방 모서리 */
+  function lightSwitchPoint(plan, room) {
+    let best = null;
+    (plan.openings || []).forEach((o) => {
+      if (o.kind === "window") return;
+      const w = plan.walls.find((x) => x.id === o.wallId);
+      if (!w) return;
+      const L = wallLen(w);
+      const c = o.pos * L;
+      const seg = roomsOnWall(plan, w).filter((s) => s.room.id === room.id && c >= s.a - 0.1 && c <= s.b + 0.1)[0];
+      if (!seg || best) return;
+      best = { w, o, c, L };
+    });
+    if (!best) {
+      return {
+        x: r3(room.x + Math.min(0.5, room.w / 2)), y: r3(room.y + Math.min(0.35, room.h / 2)), door: false
+      };
+    }
+    const w = best.w, L = best.L;
+    const ux = (w.x2 - w.x1) / L, uy = (w.y2 - w.y1) / L;
+    const sgn = sideOfRoom(room, w) >= 0 ? 1 : -1;
+    const nx = -uy * sgn, ny = ux * sgn;
+    const lat = best.o.w / 2 + 0.22;
+    const bx = w.x1 + ux * best.c + nx * 0.26;
+    const by = w.y1 + uy * best.c + ny * 0.26;
+    return {
+      x: r3(clamp(bx + ux * lat, room.x + 0.12, room.x + room.w - 0.12)),
+      y: r3(clamp(by + uy * lat, room.y + 0.12, room.y + room.h - 0.12)),
+      door: true
+    };
+  }
+
+  function computeLights(plan) {
+    const res = { rooms: [], total: { panel: 0, down: 0, sensor: 0, sw: 0, lm: 0, watt: 0 } };
+    if (!plan) return res;
+    (plan.rooms || []).forEach((r) => {
+      const A = roomArea(r);
+      if (A < 0.3) return;
+      const lx = LX_BY_TYPE[r.type] || 200;
+      const need = (lx * A) / (LIGHT_UF * LIGHT_MF);
+      const wet = /^(bath|entry|store|laundry|dress|balcony|stair|terrace)$/.test(r.type);
+      const row = {
+        id: r.id, name: r.name, type: r.type, area: A, lx: lx, need: need,
+        panel: 0, down: 0, sensor: 0, sw: 1, fix: [], swpts: []
+      };
+      if (wet) {
+        row.sensor = clamp(Math.ceil(need / FIXTURE.sensor.lm), 1, 6);
+        lightGrid(r, row.sensor, 0.55).forEach((p) => row.fix.push({ kind: "sensor", x: p.x, y: p.y }));
+      } else {
+        const per = PANEL_PER_M2[r.type] || 10;
+        row.panel = clamp(Math.floor(A / per), 1, 5);
+        row.panel = Math.min(row.panel, Math.max(1, Math.ceil(need / FIXTURE.panel.lm)));
+        const rest = need - row.panel * FIXTURE.panel.lm;
+        row.down = rest > 700 ? clamp(Math.ceil(rest / FIXTURE.down.lm), 1, 18) : 0;
+        lightGrid(r, row.panel, Math.min(0.9, r.w * 0.22)).forEach((p) => row.fix.push({ kind: "panel", x: p.x, y: p.y }));
+        if (row.down) {
+          lightGrid(r, row.down, Math.min(0.7, Math.min(r.w, r.h) * 0.2))
+            .forEach((p) => row.fix.push({ kind: "down", x: p.x, y: p.y }));
+        }
+      }
+      row.sw = clamp(1 + (A > 15 ? 1 : 0) + (row.panel > 0 && row.down > 0 ? 1 : 0), 1, 3);
+      const sp = lightSwitchPoint(plan, r);
+      row.swpts.push({ x: sp.x, y: sp.y, n: row.sw });
+      row.lm = row.panel * FIXTURE.panel.lm + row.down * FIXTURE.down.lm + row.sensor * FIXTURE.sensor.lm;
+      row.watt = row.panel * FIXTURE.panel.w + row.down * FIXTURE.down.w + row.sensor * FIXTURE.sensor.w;
+      res.rooms.push(row);
+      res.total.panel += row.panel;
+      res.total.down += row.down;
+      res.total.sensor += row.sensor;
+      res.total.sw += row.sw;
+      res.total.lm += row.lm;
+      res.total.watt += row.watt;
+    });
+    return res;
+  }
+
+  /* 2D 도면 위 기호 — 방등(사각+십자), 다운라이트(원), 센서등(호), 스위치(번호) */
+  function lightSVGParts(g) {
+    const d = S.light.data;
+    if (!d) return "";
+    const X = g.toX, Y = g.toY, L = S.light.layer;
+    const out = [];
+    d.rooms.forEach((row) => {
+      row.fix.forEach((f) => {
+        const cx = X(f.x), cy = Y(f.y);
+        if (f.kind === "sensor") {
+          if (!L.sen) return;
+          out.push(`<g opacity=".96">
+            <circle cx="${cx}" cy="${cy}" r="19" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.4"/>
+            <path d="M${cx - 11} ${cy - 1} a11 11 0 0 1 22 0" fill="none" stroke="#7C3AED" stroke-width="2.2"/>
+            <circle cx="${cx}" cy="${cy - 1}" r="2.8" fill="#7C3AED"/></g>`);
+        } else if (f.kind === "panel") {
+          if (!L.fix) return;
+          out.push(`<g>
+            <rect x="${cx - 27}" y="${cy - 27}" width="54" height="54" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2.6"/>
+            <path d="M${cx - 13} ${cy}h26M${cx} ${cy - 13}v26" stroke="#F59E0B" stroke-width="2.4"/></g>`);
+        } else {
+          if (!L.fix) return;
+          out.push(`<g>
+            <circle cx="${cx}" cy="${cy}" r="15" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2"/>
+            <circle cx="${cx}" cy="${cy}" r="4.5" fill="#F59E0B"/></g>`);
+        }
+      });
+      if (L.sw) {
+        row.swpts.forEach((s) => {
+          const cx = X(s.x), cy = Y(s.y);
+          const w = 13 + (s.n - 1) * 9;
+          out.push(`<g>
+            <rect x="${cx - w / 2}" y="${cy - 13}" width="${w}" height="26" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.4"/>
+            <text x="${cx}" y="${cy + 5}" font-size="13" font-weight="800" fill="#1D4ED8" text-anchor="middle">${s.n}</text></g>`);
+        });
+      }
+    });
+    return out.join("");
+  }
+
+  function renderLights() {
+    S.light.data = S.light.on ? computeLights(S.plan) : null;
+    const tb = $("s3dLightBody");
+    const sum = $("s3dLightSum");
+    const d = S.light.data;
+    if (tb) {
+      tb.innerHTML = d && d.rooms.length
+        ? d.rooms.map((r) => `<tr>
+            <td class="l"><b>${esc3(r.name)}</b></td>
+            <td class="l s3d-mini">${esc3((SPACE[r.type] || {}).name || "-")}</td>
+            <td class="r">${nf(r.area, 1)}㎡</td>
+            <td class="r">${nf(r.lx, 0)} lx</td>
+            <td class="r">${nf(r.need, 0)} lm</td>
+            <td class="r">${r.panel || "-"}</td>
+            <td class="r">${r.down || "-"}</td>
+            <td class="r">${r.sensor || "-"}</td>
+            <td class="r">${r.sw}</td>
+          </tr>`).join("")
+        : `<tr><td colspan="9" class="s3d-mini">${S.light.on ? "방이 없습니다. 1단계에서 평면도를 먼저 만들어 주세요." : "위의 ‘조명·스위치 자동 배치’를 켜면 실별 집계표가 나옵니다."}</td></tr>`;
+    }
+    if (sum) {
+      sum.innerHTML = d && d.rooms.length
+        ? `<span class="s3d-tag info">방등 ${d.total.panel}</span>
+           <span class="s3d-tag info">다운라이트 ${d.total.down}</span>
+           <span class="s3d-tag info">센서등 ${d.total.sensor}</span>
+           <span class="s3d-tag info">스위치 ${d.total.sw}</span>
+           <span class="s3d-tag">총 ${nf(d.total.lm, 0)} lm · ${nf(d.total.watt, 0)} W</span>`
+        : `<span class="s3d-mini">토글을 켜면 2D 도면에 기구가 배치되고 아래에 집계표가 나옵니다.</span>`;
+    }
+    renderSVG();
   }
 
   /* ------------------------------------------------------------------ */
@@ -2113,6 +3009,16 @@
       return `<tr><td class="l">${esc3(c.name)}</td><td class="c">${label}</td><td class="l">${esc3(memo)}</td></tr>`;
     }).join("");
     const hasChk = CHECKS.some((c) => (S.checks[c.id] || {}).st || (S.checks[c.id] || {}).memo);
+    const ld = (S.light.on && S.light.data && S.light.data.rooms.length) ? S.light.data : null;
+    const lightSec = ld ? `
+      <h2>3. 실별 조명·스위치 집계</h2>
+      <table>
+        <thead><tr><th style="width:26%">실</th><th>면적(㎡)</th><th>권장 조도(lx)</th><th>방등</th><th>다운라이트</th><th>센서등</th><th>스위치</th></tr></thead>
+        <tbody>${ld.rooms.map((r) => `<tr><td class="l">${esc3(r.name)}</td><td>${nf(r.area, 1)}</td><td>${nf(r.lx, 0)}</td><td>${r.panel || "-"}</td><td>${r.down || "-"}</td><td>${r.sensor || "-"}</td><td>${r.sw}</td></tr>`).join("")}
+          <tr><td class="l"><b>합계</b></td><td>${nf(ld.rooms.reduce((a, r) => a + r.area, 0), 1)}</td><td>—</td><td><b>${ld.total.panel}</b></td><td><b>${ld.total.down}</b></td><td><b>${ld.total.sensor}</b></td><td><b>${ld.total.sw}</b></td></tr>
+        </tbody>
+      </table>
+      <div class="ps-disc">조명 수량은 실 용도별 권장 조도와 면적으로 계산한 개략치입니다(UF 0.62 · MF 0.80 · LED 방등 4,500lm · 다운라이트 900lm · 센서등 2,000lm 가정). 천장고·배광·색온도에 따라 달라지므로 등기구 업체 견적과 조도 측정으로 확인하세요.</div>` : "";
 
     return `
     <div class="ps-page">
@@ -2142,7 +3048,8 @@
           <span>${r.weeks}주</span>
         </div>`).join("")}
       </div>
-      ${hasChk ? `<h2>3. 건축 vs 구조 도면 1차 점검 요약</h2>
+      ${lightSec}
+      ${hasChk ? `<h2>${ld ? "4" : "3"}. 건축 vs 구조 도면 1차 점검 요약</h2>
       <table><thead><tr><th style="width:30%">항목</th><th style="width:16%">판정</th><th>메모</th></tr></thead><tbody>${chkRows}</tbody></table>` : ""}
       <div class="ps-disc">
         <b>개략 참고용입니다.</b> 본 견적·공정표는 입력한 평면도 면적·벽체 길이·선택 마감재로 자동 계산한 개략치이며, 실제 시공사 견적(자재 등급·현장 여건·층수·양중·철거 범위·부가세 처리)과 차이가 있습니다. 정밀 견적은 현장 실측 후 별도로 받으시기 바랍니다.
@@ -2167,8 +3074,17 @@
   /* ------------------------------------------------------------------ */
   const CAD_LINKS = [
     {
-      name: "CadCraft", tag: "무료 · 오픈소스 2D CAD (DWG·DXF)",
-      desc: "명령어 방식 2D 제도 + 3D 탭. DWG·DXF를 열고 저장하며, 도면이 내 컴퓨터에만 남습니다. AutoCAD 명령에 익숙하면 그대로 씁니다.",
+      name: "CADCraft (ArtCraft)", tag: "무료 · 오픈소스 · GitHub 8.7k★",
+      desc: "영상에서 다룬 인기 저장소. DXF R12~2018을 그대로 읽고 쓰고, 명령어·객체스냅·블록·치수·도면층을 그대로 쓰는 2D/3D CAD입니다. 브라우저(WebAssembly)와 Windows·macOS·Linux에서 돌아갑니다.",
+      links: [
+        ["GitHub (인기 저장소)", "https://github.com/storytold/cadcraft"],
+        ["공식 앱 페이지", "https://getartcraft.com/apps/cadcraft"],
+        ["다운로드", "https://github.com/storytold/cadcraft/releases"]
+      ]
+    },
+    {
+      name: "CadCraft (getcadcraft)", tag: "무료 · 2D 제도 + 3D · DWG·DXF",
+      desc: "명령어 방식 2D 제도 + 3D 탭. DWG·DXF를 열고 저장하며, 도면이 내 컴퓨터에만 남습니다. 설치 없이 브라우저에서 바로 시작할 수 있습니다.",
       links: [
         ["공식 사이트", "https://getcadcraft.com/"],
         ["브라우저에서 열기", "https://getcadcraft.com/use/cadcraft"],
@@ -2198,10 +3114,10 @@
     return `
     <div class="s3d-hero">
       <h2>🎨 스케치·3D·AI 투시도</h2>
-      <p>손스케치나 말로 평면도를 만들고, 2D로 다듬어 <b>DXF</b>로 내보내고, 바로 <b>3D 마감 뷰</b>로 확인한 뒤 <b>AI 실사 투시도</b>까지 한 화면에서 처리합니다. API 키 없이도 1·2·3단계와 물량·견적은 100% 무료로 동작합니다.</p>
+      <p>손스케치·기존 <b>DXF</b>·말로 평면도를 만들고, 2D로 다듬어 <b>DXF·OBJ</b>로 내보내고, 바로 <b>3D 마감 뷰</b>로 확인한 뒤 <b>AI 실사 투시도</b>까지 한 화면에서 처리합니다. 실별 <b>조명·스위치 자동 배치</b>와 기구 집계표까지 뽑을 수 있고, API 키 없이도 1·2·3단계와 물량·견적은 100% 무료로 동작합니다.</p>
       <div class="s3d-steps">
-        <span>1 업로드·말로 평면</span><span>2 2D 편집·DXF</span><span>3 3D 마감 뷰</span>
-        <span>4 구도·프롬프트</span><span>5 AI 투시도</span><span>+ 물량·견적</span><span>+ 도면 교차검수</span>
+        <span>1 업로드·DXF·말로 평면</span><span>2 2D 편집·DXF·OBJ</span><span>3 3D 마감 뷰</span>
+        <span>4 구도·프롬프트</span><span>5 AI 투시도</span><span>+ 물량·견적</span><span>+ 조명 집계</span><span>+ 도면 교차검수</span>
       </div>
     </div>
 
@@ -2214,6 +3130,7 @@
         <button type="button" class="on" data-start="text">말로 평면도 그리기</button>
         <button type="button" data-start="img">손스케치·도면 사진 올리기</button>
         <button type="button" data-start="sample">샘플 불러오기</button>
+        <button type="button" data-start="dxf">📂 DXF 불러오기</button>
       </div>
 
       <div data-pane="text">
@@ -2251,6 +3168,22 @@
         <div class="s3d-sample" id="s3dSamples"></div>
         <p class="s3d-note">샘플은 실무에서 자주 쓰는 구성으로 만든 예시입니다. 불러온 뒤 2단계에서 벽·문·가구를 자유롭게 고치세요.</p>
       </div>
+
+      <div data-pane="dxf" hidden>
+        <div class="s3d-drop" id="s3dDxfDrop" role="button" tabindex="0">
+          <b>📂 DXF 파일 클릭해서 불러오기</b>
+          <small>Line·Polyline·Text · 파일을 여기로 끌어다 놓아도 됩니다</small>
+          <input type="file" id="s3dDxfInput" accept=".dxf,application/dxf,text/plain" hidden>
+        </div>
+        <div class="field-grid" style="margin-top:11px">
+          <div class="field"><label>단위 <span class="tip">보통 자동으로 맞춥니다</span></label>
+            <select id="s3dDxfUnit"><option value="auto">자동 감지 (도면 헤더·크기)</option><option value="mm">㎜</option><option value="cm">㎝</option><option value="m">m</option></select></div>
+          <div class="field"><label>이 도면의 층고 <span class="tip">m</span></label>
+            <div class="unit"><input type="number" id="s3dDxfWallH" value="2.7" min="2" max="6" step="0.05" inputmode="decimal"><span>m</span></div></div>
+        </div>
+        <p class="s3d-status" id="s3dDxfStatus"></p>
+        <p class="s3d-note">이 도구에서 내보낸 <b>평면도_*.dxf</b>는 방·문·창·가구까지 그대로 복원됩니다(왕복). 외부 CAD 도면은 <b>벽·실 위주</b>로 읽고, 문·창은 벽의 빈 구간으로 남으므로 2단계에서 ‘문/창문’ 도구로 채우면 됩니다. 블록(INSERT)·해치·치수는 읽지 않습니다.</p>
+      </div>
     </section>
 
     <!-- 2단계 -->
@@ -2272,6 +3205,7 @@
             <button type="button" class="tb sm" id="s3dUndoBtn" title="되돌리기">↶ 되돌리기</button>
             <span class="sep"></span>
             <button type="button" class="tb sm" id="s3dDxfBtn" style="background:#ECFDF5;border-color:#BBF7D0;color:#047857">⬇ DXF 내보내기</button>
+            <button type="button" class="tb sm" id="s3dObjBtn" style="background:#EFF6FF;border-color:#BFDBFE;color:#1D4ED8">🧊 OBJ 3D 내보내기</button>
             <label class="s3d-slider" style="max-width:150px;margin-left:auto" title="도면 확대">🔍 <input type="range" id="s3dZoom" min="100" max="260" step="10" value="100"></label>
           </div>
           <div class="s3d-planwrap">
@@ -2292,6 +3226,32 @@
           <p class="s3d-note">DXF는 <b>WALLS·OPENINGS·FURN·LABELS</b> 레이어로 나뉘어 저장됩니다. AutoCAD에서 켜고 레이어만 꺼 가며 이어서 작업할 수 있습니다.</p>
         </div>
       </div>
+    </section>
+
+    <!-- 조명·스위치 -->
+    <section class="card s3d-sec" id="s3dLight">
+      <div class="card-head"><span class="num">💡</span><h2>조명·스위치 자동 배치 &amp; 천장 기구 집계표</h2>
+        <span class="hint">실 용도·면적 → 권장 조도 계산</span></div>
+      <p class="s3d-sub">실 용도별 권장 조도(KS A 3011 참고)와 면적으로 필요한 광속을 계산해 <b>방등·다운라이트·센서등·스위치</b>를 2D 도면 위에 자동 배치합니다.</p>
+      <div class="s3d-row">
+        <label class="switch"><input type="checkbox" id="s3dLightOn"> 조명·스위치 자동 배치</label>
+        <span class="s3d-lightsep"></span>
+        <label class="switch"><input type="checkbox" id="s3dLightFix" checked> 등기구</label>
+        <label class="switch"><input type="checkbox" id="s3dLightSw" checked> 스위치</label>
+        <label class="switch"><input type="checkbox" id="s3dLightSen" checked> 센서등</label>
+        <button type="button" class="btn btn-ghost btn-sm" id="s3dLightRefresh">↻ 다시 계산</button>
+      </div>
+      <div class="s3d-row" id="s3dLightSum" style="margin-top:10px"></div>
+      <div class="s3d-legend">
+        <span><i class="lg-panel"></i>방등</span><span><i class="lg-down"></i>다운라이트</span>
+        <span><i class="lg-sen"></i>센서등</span><span><i class="lg-sw"></i>스위치</span>
+        <span class="s3d-mini" style="margin-left:auto">2단계 도면 위에 표시 — 레이어별로 꺼서 볼 수 있습니다</span>
+      </div>
+      <table class="s3d-tbl" style="margin-top:8px">
+        <thead><tr><th>실</th><th>용도</th><th style="text-align:right">면적</th><th style="text-align:right">권장 조도</th><th style="text-align:right">필요 광속</th><th style="text-align:right">방등</th><th style="text-align:right">다운라이트</th><th style="text-align:right">센서등</th><th style="text-align:right">스위치</th></tr></thead>
+        <tbody id="s3dLightBody"></tbody>
+      </table>
+      <p class="s3d-note">계산 기준: 조명률 <b>UF 0.62</b> · 감광보상률 <b>MF 0.80</b>, LED 방등 4,500lm·다운라이트 900lm·센서등 2,000lm. 천장고·등기구 배광·벽면 반사율에 따라 달라지므로 <b>실제 조도는 업체 견적·측정</b>으로 확인하세요.</p>
     </section>
 
     <!-- 3단계 -->
@@ -2319,6 +3279,7 @@
           <label class="s3d-slider">화각 FOV <input type="range" id="s3dFov" min="35" max="95" step="1" value="55"><b id="s3dFovOut">55°</b></label>
           <div class="s3d-row" style="margin-top:10px">
             <button type="button" class="btn btn-primary btn-sm" id="s3dCapBtn">📸 3D 구도 캡처</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="s3dObjBtn2">🧊 OBJ 3D 내보내기</button>
           </div>
           <p class="s3d-status" id="s3dStatus3d"></p>
           <p class="s3d-note">벽을 클릭하면 지금 선택한 마감이 <b>벽 전체</b>에, 바닥을 클릭하면 <b>바닥 전체</b>에 적용됩니다. 회전은 드래그, 확대는 휠·두 손가락입니다.</p>
@@ -2485,7 +3446,7 @@
       <div class="card-head"><span class="num">🧰</span><h2>무료 2D·3D CAD 바로가기</h2>
         <span class="hint">DXF 이후 정밀 작업은 여기서</span></div>
       <div class="s3d-cad">${cadCards}</div>
-      <p class="s3d-note" style="margin-top:10px">이 탭에서 만든 도면을 <b>DXF로 내보낸 뒤 CadCraft에서 열면</b> 레이어·치수 그대로 이어서 다듬고 DWG로 저장해 실무 도면으로 넘길 수 있습니다. 3D 부재·접합 모델링은 SolidCraft에서 STEP·STL로 이어갑니다. 둘 다 무료·오픈소스이며 계정 없이 내 컴퓨터에서 동작합니다.</p>
+      <p class="s3d-note" style="margin-top:10px">이 탭에서 만든 도면을 <b>DXF로 내보낸 뒤</b> CADCraft나 CadCraft에서 열면 레이어·치수 그대로 이어서 다듬고 DWG로 저장해 실무 도면으로 넘길 수 있습니다. 3D 부재·접합 모델링은 SolidCraft에서 STEP·STL로 이어갑니다. 세 앱 모두 무료이며 계정 없이 내 컴퓨터에서 동작합니다. <b>DXF 불러오기</b>로 기존 도면을 이 탭에 다시 가져올 수도 있습니다.</p>
     </section>
     `;
   }
@@ -2580,6 +3541,29 @@
     $("s3dRotBtn").addEventListener("click", rotateSel);
     $("s3dUndoBtn").addEventListener("click", undo);
     $("s3dDxfBtn").addEventListener("click", exportDXF);
+    if ($("s3dObjBtn")) $("s3dObjBtn").addEventListener("click", exportOBJ);
+    if ($("s3dObjBtn2")) $("s3dObjBtn2").addEventListener("click", exportOBJ);
+    bindDxfImport();
+
+    /* 조명·스위치 자동 배치 */
+    const lightOnEl = $("s3dLightOn");
+    if (lightOnEl) {
+      lightOnEl.checked = S.light.on;
+      lightOnEl.addEventListener("change", () => {
+        S.light.on = lightOnEl.checked;
+        renderLights();
+        setHint(S.light.on
+          ? "2D 도면에 등기구·스위치를 배치했습니다. 실별 집계표는 아래 ‘조명·스위치’ 섬션에 있습니다."
+          : "조명·스위치 표시를 끘습니다.");
+      });
+    }
+    [["s3dLightFix", "fix"], ["s3dLightSw", "sw"], ["s3dLightSen", "sen"]].forEach((pair) => {
+      const el = $(pair[0]);
+      if (!el) return;
+      el.checked = !!S.light.layer[pair[1]];
+      el.addEventListener("change", () => { S.light.layer[pair[1]] = el.checked; renderSVG(); });
+    });
+    if ($("s3dLightRefresh")) $("s3dLightRefresh").addEventListener("click", renderLights);
 
     document.addEventListener("keydown", (e) => {
       if ($("sec-sketch3d").hidden) return;
@@ -2764,7 +3748,7 @@
     init: init,
     show: showView,
     bindTabs: bindTabs,
-    _debug: { parsePrompt: parsePrompt, buildDXF: buildDXF, deriveWalls: deriveWalls, metrics: metrics, estRows: estRows, planFromJSON: planFromJSON, S: S, V: V }
+    _debug: { parsePrompt: parsePrompt, fixThinRects: fixThinRects, layoutItems: layoutItems, buildDXF: buildDXF, deriveWalls: deriveWalls, metrics: metrics, estRows: estRows, planFromJSON: planFromJSON, S: S, V: V }
   };
 
   /* ?view=sketch 로 열면 잠금 해제 후 바로 이 탭을 보여 줍니다. */
