@@ -493,7 +493,7 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
 <!-- ================= 잠금 ================= -->
 <div id="lock">
   <div class="lock-card" id="lockCard">
-    <div class="lock-badge">📐</div>
+    <div class="lock-badge"><svg viewBox="0 0 48 48" width="1em" height="1em" aria-hidden="true" style="display:block"><rect x="3" y="3" width="42" height="42" rx="12" fill="#2563EB"/><path d="M15 33V21l9-6 9 6v12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 33v-7h8v7" fill="none" stroke="#BFDBFE" stroke-width="2.4" stroke-linejoin="round"/><circle cx="34" cy="14" r="2.2" fill="#93C5FD"/></svg></div>
     <h1>건축 규모·사업성 검토</h1>
     <p class="lock-sub">개인용 도구입니다.<br>4자리 PIN을 입력해 주세요.</p>
     <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
@@ -513,7 +513,7 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
 <div id="app" hidden>
   <header class="topbar">
     <div class="topbar-in">
-      <div class="brand"><span class="ico">📐</span><span>건축 규모·사업성 검토</span><small>초기 기획용</small></div>
+      <div class="brand"><span class="ico"><svg viewBox="0 0 48 48" width="1em" height="1em" aria-hidden="true" style="display:block"><rect x="3" y="3" width="42" height="42" rx="12" fill="#2563EB"/><path d="M15 33V21l9-6 9 6v12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 33v-7h8v7" fill="none" stroke="#BFDBFE" stroke-width="2.4" stroke-linejoin="round"/><circle cx="34" cy="14" r="2.2" fill="#93C5FD"/></svg></span><span>건축 규모·사업성 검토</span><small>초기 기획용</small></div>
       <div class="spacer"></div>
       <button class="btn btn-ghost" id="btnPreview">A4 미리보기</button>
       <button class="btn btn-primary" id="btnPrint">PDF 저장 / 인쇄</button>
@@ -1717,7 +1717,7 @@ function sectionSVG(plan, opt) {
     const inset = set ? Math.min(bw * 0.34, Math.max(10, (r.sb / Math.max(state.siteD, 1)) * bw)) : 0;
     out.push(`<rect x="${bx}" y="${y}" width="${bw}" height="${Math.max(6, fh - 1.4)}" rx="2" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>`);
     if (set && inset > 0) {
-      out.push(`<rect x="${bx}" y="${y}" width="${inset}" height="${Math.max(6, fh - 1.4)}" rx="2" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3.5 2.4"/>`);
+      out.push(`<rect x="${bx}" y="${y}" width="${inset}" height="${Math.max(6, fh - 1.4)}" rx="2" fill="#FFF7F7" stroke="#F87171" stroke-width="1" stroke-dasharray="3.5 2.4"/>`);
     }
     if (fh >= 18) {
       out.push(`<text x="${bx + 7}" y="${y + fh / 2 + 3.6}" font-size="${9.2 * f}" font-weight="800" fill="#0F172A">${fl}F</text>`);
@@ -1855,16 +1855,18 @@ function buildScene() {
   const baseY = Math.max(hAt(-bw / 2, -bd / 2), hAt(bw / 2, -bd / 2), hAt(bw / 2, bd / 2), hAt(-bw / 2, bd / 2));
   const sb = state.setbackOn ? r.sb : 0;
   const use = USES[plan2.use];
+  const COL3 = { nearby: "#93C5FD", house: "#FCD34D", multi: "#86EFAC", officetel: "#C4B5FD", mixed: "#93C5FD", plant: "#CBD5E1" };
+  const baseCol = COL3[plan2.use] || "#BFDBFE";
 
   for (let i = 0; i < floors; i++) {
     const y0 = baseY + i * fh;
     const y1 = y0 + fh;
-    const set = sb > 0 && y1 > 10;
+    const set = sb > 0 && (i + 1) * fh > 10;
     let d = bd, zc = 0;
     if (set) { d = Math.max(2, bd - sb); zc = sb / 2; }
-    let col = use.color;
+    let col = baseCol;
     let roof = "#F8FAFC";
-    if (plan2.use === "mixed") col = i === 0 ? USES.nearby.color : USES.multi.color;
+    if (plan2.use === "mixed") col = i === 0 ? COL3.nearby : COL3.multi;
     box(0, y0, zc, bw, fh * 0.985, d, col, { roof: i === floors - 1 ? roof : shadeColor(col, 1.02) });
     if (set) {
       /* 후퇴부 표시 띠 */
@@ -1924,10 +1926,11 @@ function draw3D() {
 
   const model = buildScene();
   const R = Math.hypot(model.W, model.D, model.height + 4) / 2;
-  const dist = R * 3.05 / view3.zoom;
+  const dist = R * 2.5 / view3.zoom;
   const pitch = view3.pitch, yaw = view3.yaw;
-  const eye = [dist * Math.cos(pitch) * Math.sin(yaw), model.height * 0.32 + dist * Math.sin(pitch), dist * Math.cos(pitch) * Math.cos(yaw)];
-  const center = [0, model.height * 0.32, 0];
+  const midY = model.baseY + (model.height - model.baseY) * 0.42;
+  const eye = [dist * Math.cos(pitch) * Math.sin(yaw), midY + dist * Math.sin(pitch), dist * Math.cos(pitch) * Math.cos(yaw)];
+  const center = [0, midY, 0];
   const fwd = norm([center[0] - eye[0], center[1] - eye[1], center[2] - eye[2]]);
   const right = norm(cross(fwd, [0, 1, 0]));
   const up = cross(right, fwd);
@@ -1974,7 +1977,7 @@ function draw3D() {
   ctx.strokeStyle = "#334155"; ctx.lineWidth = 1.6; ctx.setLineDash([6, 4]); ctx.stroke(); ctx.setLineDash([]);
 
   /* 북쪽 표시 */
-  const npt = projectPoint([0, 0.2, -model.D / 2 - 3], cam);
+  const npt = projectPoint([-model.W / 2 - 4, 0.3, -model.D / 2 - 4], cam);
   ctx.fillStyle = "#1D4ED8"; ctx.font = "700 13px -apple-system, 'Malgun Gothic', sans-serif";
   ctx.textAlign = "center"; ctx.fillText("N ↑", npt.x, npt.y);
 
