@@ -84,7 +84,7 @@ const Design = (function () {
         px += w;
       });
     });
-    return { W, D, rects, core: { x: usableW + .6, y: 0, w: coreW, h: coreD }, corridor: { x: 0, y: bandH, w: usableW, h: corr } };
+    return { W, D, rects, core: { x: usableW + .6, y: 0, w: coreW, h: D }, corridor: { x: 0, y: bandH, w: usableW, h: corr } };
   }
 
   function roomsForFloor(type, floor, floors, P, units) {
@@ -147,7 +147,7 @@ const Design = (function () {
     const corr = layout.corridor;
     const cx = pad + corr.x * scale, cy = pad + corr.y * scale, cw = corr.w * scale, ch = corr.h * scale;
     const core = layout.core;
-    const finalW = w + pad * 2, finalH = h + pad * 2;
+    const finalW = w + pad * 2, finalH = h + pad * 2 + 12;
     return '<svg viewBox="0 0 ' + finalW + ' ' + finalH + '" role="img" aria-label="' + esc(title) + '">' +
       '<defs><pattern id="h' + Math.random().toString(36).slice(2, 6) + '" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#CBD2E2" stroke-width="1.4"/></pattern></defs>' +
       '<rect x="' + pad + '" y="' + pad + '" width="' + w + '" height="' + h + '" fill="#fff" stroke="#0F172A" stroke-width="3"/>' +
@@ -155,9 +155,19 @@ const Design = (function () {
       '<rect x="' + cx + '" y="' + cy + '" width="' + cw + '" height="' + ch + '" fill="#EDF0F7" stroke="#B9C1D4" stroke-width=".8" stroke-dasharray="3 2"/>' +
       '<text x="' + (cx + cw / 2) + '" y="' + (cy + ch / 2) + '" text-anchor="middle" font-size="' + (fs - 1) + '" fill="#7B869E" font-weight="700">복도</text>' +
       '<rect x="' + (pad + core.x * scale) + '" y="' + (pad + core.y * scale) + '" width="' + (core.w * scale) + '" height="' + (core.h * scale) + '" fill="#DDE3F0" stroke="#8E9AB5" stroke-width="1"/>' +
-      '<text x="' + (pad + (core.x + core.w / 2) * scale) + '" y="' + (pad + (core.y + core.h / 2) * scale) + '" text-anchor="middle" font-size="' + (fs - 1.5) + '" fill="#48536E" font-weight="700">계단·' + (picked.elevator ? 'EV' : '복도') + '</text>' +
+      (function () {
+        let g = '';
+        const cx0 = pad + core.x * scale, cy0 = pad + core.y * scale, cwid = core.w * scale, chh = core.h * scale;
+        for (let k = 1; k < 8; k++) {
+          const yy = cy0 + chh * k / 8;
+          g += '<line x1="' + (cx0 + 4) + '" y1="' + yy + '" x2="' + (cx0 + cwid - 4) + '" y2="' + yy + '" stroke="#C2CBDE" stroke-width=".7"/>';
+        }
+        g += '<text x="' + (cx0 + cwid / 2) + '" y="' + (cy0 + chh * .12) + '" text-anchor="middle" font-size="' + (fs - 2) + '" fill="#5A6480" font-weight="700">계단</text>';
+        if (picked.elevator) g += '<rect x="' + (cx0 + cwid * .22) + '" y="' + (cy0 + chh * .45) + '" width="' + (cwid * .56) + '" height="' + (cwid * .56) + '" fill="none" stroke="#8E9AB5"/><text x="' + (cx0 + cwid / 2) + '" y="' + (cy0 + chh * .45 + cwid * .4) + '" text-anchor="middle" font-size="' + (fs - 2) + '" fill="#5A6480" font-weight="700">EV</text>';
+        return g;
+      })() +
       '<g transform="translate(' + (finalW - 26) + ',18)"><path d="M0 -8 L5 6 L0 3 L-5 6 Z" fill="#0F172A"/><text y="16" text-anchor="middle" font-size="7" font-weight="800" fill="#0F172A">N</text></g>' +
-      '<text x="' + pad + '" y="' + (finalH - 1) + '" font-size="8" fill="#8A94A8">' + esc(sub || '') + ' · 개략 평면(치수·구조 미반영)</text>' +
+      '<text x="' + pad + '" y="' + (finalH - 3) + '" font-size="8" fill="#8A94A8">' + esc(sub || '') + ' · 개략 평면(치수·구조 미반영)</text>' +
       '</svg>';
   }
 
@@ -438,7 +448,7 @@ const Design = (function () {
     const pn = planNumbers();
     const fs = feasibility();
     const rows = d.floorPlan.map(f => '<tr><td>' + f.label + '</td><td>' + f.use + '</td><td class="num">' + fmt(f.area, 1) + '</td><td>' + f.rooms.map(r => esc(r.name) + ' ' + Math.round(r.area) + '㎡').join(', ') + '</td></tr>').join('');
-    const plans = d.floorPlan.slice(0, 4).map(f => '<div class="pr-plan" style="width:48%;display:inline-block;vertical-align:top;margin:0 1% 4mm 0">' + svgPlan(f.layout, f.label, f.label) + '</div>').join('');
+    const plans = '<div class="pr-plans">' + d.floorPlan.slice(0, 6).map(f => '<div class="pr-plan">' + svgPlan(f.layout, f.label, f.label) + '</div>').join('') + '</div>';
     pr.innerHTML =
       '<div class="pr-head"><div><h1>건축 기획 보고서</h1><div style="font-size:9pt;color:#444">' + esc(APP.site.address || '') + '</div></div>' +
       '<div class="pr-meta">' + new Date().toLocaleDateString('ko-KR') + '<br>개략 기획 · 인허가 전 검토용</div></div>' +

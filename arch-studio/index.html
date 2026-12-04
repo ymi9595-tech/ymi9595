@@ -329,6 +329,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   #printRoot .pr-meta{font-size:8.5pt;color:#444;text-align:right}
   #printRoot .pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
   #printRoot .pr-plan{page-break-inside:avoid}
+  #printRoot h2{page-break-after:avoid}
+  #printRoot .pr-plans{display:flex;flex-wrap:wrap;gap:3mm}
+  #printRoot .pr-plans .pr-plan{width:calc(50% - 3mm);margin:0}
+  #printRoot .pr-plan svg{max-height:78mm}
   #printRoot .pr-foot{margin-top:6mm;font-size:8pt;color:#555;border-top:1px solid #ccc;padding-top:2mm}
 }
 
@@ -921,13 +925,13 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 <div id="toast"></div>
 <div id="printRoot"></div>
 
-<script src="js/data.js?v=20261204e"></script>
-<script src="js/calc.js?v=20261204e"></script>
-<script src="js/core.js?v=20261204e"></script>
-<script src="js/scale.js?v=20261204e"></script>
-<script src="vendor/three.min.js?v=20261204e"></script>
-<script src="js/mass3d.js?v=20261204e"></script>
-<script src="js/design.js?v=20261204e"></script>
-<script src="js/boot.js?v=20261204e"></script>
+<script src="js/data.js?v=20261204f"></script>
+<script src="js/calc.js?v=20261204f"></script>
+<script src="js/core.js?v=20261204f"></script>
+<script src="js/scale.js?v=20261204f"></script>
+<script src="vendor/three.min.js?v=20261204f"></script>
+<script src="js/mass3d.js?v=20261204f"></script>
+<script src="js/design.js?v=20261204f"></script>
+<script src="js/boot.js?v=20261204f"></script>
 </body>
 </html>
