@@ -121,6 +121,17 @@ input[type=number]{-moz-appearance:textfield}
 .lookup-row{display:flex; gap:9px; flex-wrap:wrap}
 .lookup-input{flex:1 1 320px; min-width:220px}
 .lookup-links{display:flex; gap:7px; flex-wrap:wrap; margin-top:11px}
+.lookup-live{display:flex; gap:9px; flex-wrap:wrap; align-items:center; margin-top:11px}
+.lookup-live .btn{flex:0 0 auto}
+.lookup-msg{font-size:12.8px; color:var(--muted); font-weight:600; line-height:1.45}
+.addr-live{margin-top:11px; padding:12px 14px; border:1.5px solid var(--blue-line); background:var(--blue-soft); border-radius:12px}
+.addr-live .al-head{display:flex; align-items:center; gap:7px; font-weight:800; font-size:13.5px; color:var(--blue-dark)}
+.addr-live .al-badge{margin-left:auto; font-size:11.5px; font-weight:800; color:#065F46; background:#D1FAE5; border:1px solid #A7F3D0; border-radius:999px; padding:2px 8px}
+.addr-live .al-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:9px 14px; margin-top:9px}
+.addr-live .al-grid b{display:block; font-size:11.5px; color:var(--muted); font-weight:700}
+.addr-live .al-grid span{font-size:13.5px; color:var(--ink); font-weight:700; word-break:break-all}
+.addr-live .al-note{margin-top:9px; font-size:12.5px; color:var(--ink2); line-height:1.55}
+.addr-live .al-note.warn{color:#92400E; background:#FEF3C7; border:1px solid #FDE68A; border-radius:9px; padding:7px 10px; font-weight:700}
 .site-link{display:inline-flex; align-items:center; gap:6px; padding:10px 13px; min-height:44px; border-radius:11px;
   border:1.5px solid var(--line2); background:#fff; color:var(--ink2); font-weight:700; font-size:14px; text-decoration:none; transition:.13s}
 .site-link:hover{border-color:var(--blue-line); background:var(--blue-soft); color:var(--blue-dark)}
@@ -624,6 +635,11 @@ table.ts-tbl tr.pick td{background:#F8FAFF}
         </div>
         <button class="btn btn-ghost" id="btnCopyAddr" style="flex:0 0 auto">주소 복사</button>
       </div>
+      <div class="lookup-live">
+        <button type="button" class="btn btn-primary" id="btnAddrLookup">🔍 주소 자동 조회</button>
+        <span class="lookup-msg" id="addrLookupMsg">주소 입력 후 누르면 대지면적·기존 건물·용도지역을 공공데이터에서 채웁니다.</span>
+      </div>
+      <div class="addr-live" id="addrResult" hidden></div>
       <div class="lookup-links" id="siteLinks">
         <a class="site-link" data-site="eum"><span class="dot" style="background:#0EA5E9"></span>토지이음 <small>용도지역·규제</small></a>
         <a class="site-link" data-site="eais"><span class="dot" style="background:#6366F1"></span>세움터 <small>인허가</small></a>
@@ -3466,6 +3482,163 @@ function boot() {
   }
 }
 boot();
+</script>
+<script>
+/* ============================================================
+   실시간 주소 자동 조회 (공공데이터 중계 서버 · JSONP)
+   - 중계 서버 URL과 접근 열쇠만 페이지에 둡니다. 공공데이터·브이월드 API 키는 서버(Apps Script)에만 있습니다.
+   ============================================================ */
+(function () {
+  const ADDR_API = {
+    url: "https://script.google.com/macros/s/AKfycbziFfed683bdXE_GOa6WO7sCgKYInhWirvneH88U7sY7lv0qtlNCR934RrDi3CZukoY_Q/exec",
+    key: "dbk7q2m4x9"
+  };
+  let jsonpSeq = 0;
+
+  function addrJsonp(params) {
+    return new Promise((resolve, reject) => {
+      const fn = "archAddrCb" + (++jsonpSeq) + "_" + Date.now();
+      const q = new URLSearchParams(params);
+      q.set("k", ADDR_API.key);
+      q.set("callback", fn);
+      const s = document.createElement("script");
+      const timer = setTimeout(() => { done(); reject(new Error("응답 시간 초과")); }, 30000);
+      function done() {
+        clearTimeout(timer);
+        try { delete window[fn]; } catch (e) { window[fn] = undefined; }
+        s.remove();
+      }
+      window[fn] = (data) => { done(); resolve(data); };
+      s.onerror = () => { done(); reject(new Error("중계 서버에 연결하지 못했습니다")); };
+      s.src = ADDR_API.url + (ADDR_API.url.indexOf("?") >= 0 ? "&" : "?") + q.toString();
+      document.body.appendChild(s);
+    });
+  }
+
+  /* 브이월드 용도지역명 -> 이 앱의 용도지역 id */
+  function zoneIdFromName(name) {
+    if (!name) return null;
+    const norm = (v) => String(v).replace(/\s+/g, "").replace(/지역$/, "");
+    const target = norm(name);
+    const hit = (typeof ZONES !== "undefined" ? ZONES : []).find((z) => norm(z.name) === target || norm(z.name).replace(/^제?\d종/, "") === target);
+    return hit ? hit.id : null;
+  }
+  /* 지목명 -> 지목 선택값 */
+  function jimokFromName(name) {
+    if (!name) return null;
+    const v = String(name);
+    if (v.indexOf("대지") >= 0 || v === "대") return "daeji";
+    if (v.indexOf("임야") >= 0 || v === "임") return "forest";
+    if (v.indexOf("농지") >= 0 || v.indexOf("전") === 0 || v.indexOf("답") === 0 || v.indexOf("과수원") >= 0) return "farm";
+    return "etc";
+  }
+
+  function nf2(v, d) {
+    if (v === null || v === undefined || v === "" || !isFinite(v)) return "–";
+    return Number(v).toLocaleString("ko-KR", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  }
+
+  function renderAddrResult(j, filled, missing) {
+    const box = $("addrResult");
+    const a = j.address || {}, b = j.building || {}, l = j.land || {};
+    const rows = [];
+    const jibun = a.jibun || a.road || a.input || "";
+    if (jibun) rows.push(["정제 주소", jibun]);
+    if (a.pnu) rows.push(["PNU", a.pnu]);
+    if (b.use || b.totArea || b.approveDate) {
+      const parts = [];
+      if (b.use) parts.push(b.use);
+      if (b.totArea) parts.push("연면적 " + nf2(b.totArea, 2) + "㎥".replace("㎥", "㎡"));
+      if (b.approveDate) parts.push("사용승인 " + b.approveDate);
+      rows.push(["기존 건물", parts.join(" · ")]);
+    } else if (a.pnu) {
+      rows.push(["기존 건물", "건축물대장 없음(나대지 등)"]);
+    }
+    const landBits = [];
+    if (l.jimok) landBits.push(l.jimok);
+    if (l.zone) landBits.push(l.zone);
+    if (landBits.length) rows.push(["지목 · 용도지역", landBits.join(" · ")]);
+    if (l.officialPrice) rows.push(["개별공시지가", nf2(l.officialPrice, 0) + "원/㎡" + (l.officialYear ? " (" + l.officialYear + ")" : "")]);
+    box.innerHTML =
+      '<div class="al-head">🔍 실시간 조회 결과<span class="al-badge">공공데이터</span></div>' +
+      '<div class="al-grid">' + rows.map(([k, v]) => '<div><b>' + k + '</b><span>' + String(v).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])) + '</span></div>').join("") + '</div>' +
+      (missing ? '<p class="al-note warn">대지면적·기존 건물 자동 입력 완료 · 용도지역/지목은 V-World 토지정보 API 추가 시 자동 반영되며, 현재는 아래에서 선택해 주세요</p>' : '') +
+      (filled && filled.length ? '<p class="al-note">' + filled.join(" · ") + ' 자동 입력 후 규모·사업성을 다시 계산했습니다.</p>' : '');
+    box.hidden = false;
+  }
+
+  function applyAddrResult(j) {
+    const a = j.address || {}, b = j.building || {}, l = j.land || {};
+    const filled = [];
+    const plat = Number(b.platArea) || 0;
+    if (plat > 0) {
+      const prev = Number(state.areaM2) || 0;
+      state.areaM2 = plat;
+      if (prev > 0) { const k = Math.sqrt(plat / prev); state.siteW = state.siteW * k; state.siteD = state.siteD * k; }
+      else { state.siteW = Math.sqrt(plat * 1.4); state.siteD = plat / Math.max(state.siteW, 1); }
+      state.planA.parking = null; state.planB.parking = null;
+      filled.push("대지면적 " + nf2(plat, 2) + "㎡");
+    }
+    const zid = zoneIdFromName(l.zone);
+    if (zid && zid !== state.zone) {
+      state.zone = zid;
+      if (state.preset !== "custom" && typeof zoneLimits === "function") {
+        const lim = zoneLimits(state.preset, state.zone);
+        const oc = state.covLimit, of2 = state.farLimit;
+        state.covLimit = lim.cov; state.farLimit = lim.far;
+        [state.planA, state.planB].forEach((p) => {
+          if (Math.abs(p.covPct - oc) < 0.01) p.covPct = lim.cov;
+          if (Math.abs(p.farPct - of2) < 0.01) p.farPct = lim.far;
+        });
+      }
+      filled.push("용도지역 " + l.zone);
+    }
+    if (Number(l.officialPrice) > 0) { state.gongsi = Number(l.officialPrice); filled.push("공시지가 " + nf2(l.officialPrice, 0) + "원/㎡"); }
+    const jm = jimokFromName(l.jimok);
+    if (jm && l.jimok) { state.jimok = jm; filled.push("지목 " + l.jimok); }
+    const jibun = a.jibun || a.road || a.input || "";
+    if (jibun) { state.address = jibun; setInput($("addr"), jibun); }
+    renderAll();
+    renderAddrResult(j, filled, !l.zone || !l.jimok);
+    return filled.length;
+  }
+
+  async function doAddrLookup() {
+    const addr = ($("addr") && $("addr").value || "").trim();
+    const msg = $("addrLookupMsg"), btn = $("btnAddrLookup"), box = $("addrResult");
+    if (!addr) { toast("주소를 먼저 입력해 주세요."); $("addr").focus(); return; }
+    state.address = addr;
+    btn.disabled = true;
+    box.hidden = true;
+    msg.textContent = "공공데이터 조회 중… (10초 안팎 걸릴 수 있습니다)";
+    try {
+      const j = await addrJsonp({ action: "lookup", address: addr, type: "commercial", deal: "sale" });
+      if (!j || j.ok === false) throw new Error((j && j.message) || "조회 실패");
+      if (!j.address || !j.address.pnu) {
+        msg.textContent = "주소를 찾지 못했습니다. 지번(예: ○○리 123-4)으로 다시 시도하거나 대지면적을 직접 입력해 주세요.";
+        if (j.notes && j.notes.length) msg.textContent += " (" + j.notes[0] + ")";
+        return;
+      }
+      const n = applyAddrResult(j);
+      msg.textContent = n > 0 ? "조회 완료 · 공공데이터에서 자동으로 채웠습니다." : "조회는 되었으나 새로 채울 항목이 없습니다.";
+      toast("공공데이터 조회 완료");
+    } catch (e) {
+      msg.textContent = "조회하지 못했습니다 — " + ((e && e.message) || e) + " · 대지면적은 아래에서 직접 입력해 주세요.";
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  const bindLive = () => {
+    const btn = $("btnAddrLookup");
+    if (!btn) return;
+    btn.addEventListener("click", doAddrLookup);
+    const inp = $("addr");
+    if (inp) inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); doAddrLookup(); } });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindLive);
+  else bindLive();
+})();
 </script>
 </body>
 </html>
