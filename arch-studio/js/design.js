@@ -56,22 +56,34 @@ const Design = (function () {
     const usableW = Math.max(4, W - coreW - .6);
     const corr = 1.8;
     const bandH = Math.max(2.4, (D - corr) / 2);
-    const rects = [];
-    let band = 0, x = 0;
+    const bands = [[], []];
+    let b = 0, x = 0;
     const overflow = [];
     rooms.forEach(r => {
       let w = clamp(r.area / bandH, 2.2, usableW);
-      if (x + w > usableW + .01) { band++; x = 0; }
-      if (band > 1) { overflow.push(r); return; }
-      const y = band === 0 ? 0 : bandH + corr;
-      const h = Math.min(bandH, D - y);
-      rects.push({ name: r.name, area: r.area, x, y, w, h });
+      if (x + w > usableW + .01) { b++; x = 0; }
+      if (b > 1) { overflow.push(r); return; }
+      bands[b].push({ name: r.name, area: r.area, w: w });
       x += w;
     });
     if (overflow.length) {
-      const rest = overflow.reduce((s, r) => s + r.area, 0);
-      rects.push({ name: '공용·기타', area: rest, x: Math.max(0, usableW - 3), y: 0, w: Math.min(3, usableW), h: bandH, muted: true });
+      bands[1].push({ name: '공용·기타', area: overflow.reduce((s, r) => s + r.area, 0), w: 2.6, muted: true });
     }
+    const rects = [];
+    bands.forEach((list, bi) => {
+      if (!list.length) return;
+      const used = list.reduce((s, r) => s + r.w, 0);
+      const k = used < usableW ? Math.min(1.5, usableW / used) : 1;
+      let px = 0;
+      const y = bi === 0 ? 0 : bandH + corr;
+      const h = Math.min(bandH, D - y);
+      list.forEach(r => {
+        const w = Math.min(r.w * k, usableW - px);
+        if (w < .4) return;
+        rects.push({ name: r.name, area: r.area, x: px, y: y, w: w, h: h, muted: r.muted });
+        px += w;
+      });
+    });
     return { W, D, rects, core: { x: usableW + .6, y: 0, w: coreW, h: coreD }, corridor: { x: 0, y: bandH, w: usableW, h: corr } };
   }
 
