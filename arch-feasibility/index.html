@@ -81,6 +81,8 @@ button{cursor:pointer}
 .wrap{max-width:1240px; margin:0 auto; padding:18px 20px 70px; display:flex; flex-direction:column; gap:15px}
 .grid2{display:grid; grid-template-columns:1fr 1fr; gap:15px}
 .grid2 > *,.field-grid > *,.grid3 > *{min-width:0}
+.split-3d{grid-template-columns:1.55fr 1fr}
+.split-tax{grid-template-columns:1fr 1.15fr}
 .grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:15px}
 .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:19px 20px; scroll-margin-top:96px}
 .card-head{display:flex; align-items:center; gap:9px; margin-bottom:15px; flex-wrap:wrap}
@@ -446,7 +448,7 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
 /* ---------- 반응형 ---------- */
 @media (max-width:1100px){ .summary{grid-template-columns:repeat(3,1fr)} }
 @media (max-width:940px){
-  .grid2,.grid3{grid-template-columns:1fr}
+  .grid2,.grid3,.split-3d,.split-tax{grid-template-columns:1fr}
   .save-grid{grid-template-columns:1fr 1fr}
   .save-grid .s-name{grid-column:1 / -1}
   .viewer canvas{height:360px}
@@ -680,7 +682,7 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
         <span class="num">6</span><h2>3D 매스 · 토지 지형 뷰어</h2>
         <span class="hint">드래그 회전 · 휠/핀치 확대</span>
       </div>
-      <div class="grid2" style="grid-template-columns:1.55fr 1fr;align-items:start">
+      <div class="grid2 split-3d" style="align-items:start">
         <div class="viewer">
           <canvas id="c3d"></canvas>
           <div class="vtag" id="vtag"></div>
@@ -744,7 +746,7 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
         <span class="num">8</span><h2>임대·분양 수지 · 대출 · 민감도</h2>
         <span class="hint" id="yieldPlanTag">A안 기준</span>
       </div>
-      <div class="grid2" style="grid-template-columns:1fr 1fr;align-items:start">
+      <div class="grid2" style="align-items:start">
         <div>
           <div class="field-grid">
             <div class="field"><label>공용률 <span class="tip">계단·EL·복도</span></label><div class="unit"><input type="number" id="commonRate" min="0" max="60" step="1" inputmode="decimal"><span>%</span></div></div>
@@ -779,7 +781,7 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
         <span class="num">9</span><h2>세금 · 부대비용 · 총 투자사업비</h2>
         <span class="hint" id="taxPlanTag">A안 기준</span>
       </div>
-      <div class="grid2" style="grid-template-columns:1fr 1.15fr;align-items:start">
+      <div class="grid2 split-tax" style="align-items:start">
         <div>
           <div class="field-grid">
             <div class="field span2"><label>토지 매입가 <span class="tip" id="landHint">0억</span></label><div class="unit"><input type="number" id="landPrice" min="0" step="100" inputmode="decimal"><span>만원</span></div></div>
