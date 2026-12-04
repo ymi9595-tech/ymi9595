@@ -351,30 +351,51 @@
   /* ------------------------------------------------------------------ */
   /* 4. 말로 평면도 만들기 (무료 파서)                                    */
   /* ------------------------------------------------------------------ */
+  /* 방 배치 — squarified treemap: 면적 비율을 지키면서 최대한 정사각형에 가깝게 나눕니다. */
+  function squarifyWorst(row, side) {
+    const sum = row.reduce((a, x) => a + x.area, 0);
+    if (sum <= 0) return Infinity;
+    let mx = 0, mn = Infinity;
+    row.forEach((r) => { mx = Math.max(mx, r.area); mn = Math.min(mn, r.area); });
+    return Math.max((side * side * mx) / (sum * sum), (sum * sum) / (side * side * mn));
+  }
+
   function layoutItems(items, rect) {
-    if (!items.length) return [];
-    if (items.length === 1) return [{ key: items[0].key, name: items[0].name, type: items[0].type, area: items[0].area, x: rect.x, y: rect.y, w: rect.w, h: rect.h }];
-    const total = items.reduce((a, b) => a + b.area, 0) || 1;
-    let acc = 0, k = 1, best = 1e9;
-    for (let i = 1; i < items.length; i++) {
-      acc += items[i - 1].area;
-      const diff = Math.abs(acc / total - 0.5);
-      if (diff < best) { best = diff; k = i; }
+    const out = [];
+    const list = items.map((it) => ({ key: it.key, name: it.name, type: it.type, area: Math.max(0.4, it.area) }));
+    let free = { x: rect.x, y: rect.y, w: rect.w, h: rect.h };
+    let i = 0;
+    while (i < list.length) {
+      const side = Math.max(0.001, Math.min(free.w, free.h));
+      let row = [list[i]];
+      let j = i + 1;
+      while (j < list.length) {
+        const cand = row.concat([list[j]]);
+        if (squarifyWorst(cand, side) <= squarifyWorst(row, side)) { row = cand; j++; } else break;
+      }
+      const sum = row.reduce((a, x) => a + x.area, 0);
+      if (free.w >= free.h) {
+        const w = sum / Math.max(free.h, 0.001);
+        let y = free.y;
+        row.forEach((it) => {
+          const h = it.area / Math.max(w, 0.001);
+          out.push({ key: it.key, name: it.name, type: it.type, x: r3(free.x), y: r3(y), w: r3(w), h: r3(h) });
+          y += h;
+        });
+        free.x += w; free.w -= w;
+      } else {
+        const h = sum / Math.max(free.w, 0.001);
+        let x = free.x;
+        row.forEach((it) => {
+          const wd = it.area / Math.max(h, 0.001);
+          out.push({ key: it.key, name: it.name, type: it.type, x: r3(x), y: r3(free.y), w: r3(wd), h: r3(h) });
+          x += wd;
+        });
+        free.y += h; free.h -= h;
+      }
+      i = j;
     }
-    const head = items.slice(0, k), tail = items.slice(k);
-    const a1 = head.reduce((a, b) => a + b.area, 0) / total;
-    const horizontal = rect.w >= rect.h;
-    let r1, r2;
-    if (horizontal) {
-      const w1 = rect.w * a1;
-      r1 = { x: rect.x, y: rect.y, w: w1, h: rect.h };
-      r2 = { x: rect.x + w1, y: rect.y, w: rect.w - w1, h: rect.h };
-    } else {
-      const h1 = rect.h * a1;
-      r1 = { x: rect.x, y: rect.y, w: rect.w, h: h1 };
-      r2 = { x: rect.x, y: rect.y + h1, w: rect.w, h: rect.h - h1 };
-    }
-    return layoutItems(head, r1).concat(layoutItems(tail, r2));
+    return out;
   }
 
   function parsePrompt(text) {
@@ -648,8 +669,8 @@
     p.rooms.forEach((r) => {
       const cx = X(r.x + r.w / 2), cy = Y(r.y + r.h / 2);
       const a = roomArea(r);
-      parts.push(`<text x="${cx}" y="${cy - 2}" font-size="13" font-weight="800" fill="#1E293B" text-anchor="middle">${esc3(r.name)}</text>`);
-      parts.push(`<text x="${cx}" y="${cy + 14}" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="middle">${nf(a, 1)}㎡ · ${nf(a / PYEONG, 1)}평</text>`);
+      parts.push(`<text x="${cx}" y="${cy - 2}" font-size="13" font-weight="800" fill="#1E293B" text-anchor="middle" stroke="#fff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">${esc3(r.name)}</text>`);
+      parts.push(`<text x="${cx}" y="${cy + 14}" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="middle" stroke="#fff" stroke-width="2.8" paint-order="stroke" stroke-linejoin="round">${nf(a, 1)}㎡ · ${nf(a / PYEONG, 1)}평</text>`);
     });
 
     /* 벽 그리기 미리보기 */
@@ -1162,7 +1183,7 @@
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.outputEncoding = THREE.sRGBEncoding;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.05;
+        renderer.toneMappingExposure = 0.92;
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         renderer.domElement.style.cssText = "display:block;width:100%;height:100%;touch-action:none";
@@ -1172,9 +1193,9 @@
         scene.background = new THREE.Color(0xEFF4FA);
         const camera = new THREE.PerspectiveCamera(55, 1, 0.05, 400);
 
-        scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xD9E2EC, 0.85));
-        scene.add(new THREE.AmbientLight(0xFFFFFF, 0.25));
-        const dl = new THREE.DirectionalLight(0xFFFFFF, 1.25);
+        scene.add(new THREE.HemisphereLight(0xFFFFFF, 0xC9D6E4, 0.55));
+        scene.add(new THREE.AmbientLight(0xFFFFFF, 0.16));
+        const dl = new THREE.DirectionalLight(0xFFFFFF, 1.8);
         dl.position.set(9, 14, 7);
         dl.castShadow = true;
         dl.shadow.mapSize.set(1024, 1024);
@@ -1233,7 +1254,7 @@
     /* 대지(바닥) */
     const ground = new THREE.Mesh(
       new THREE.PlaneGeometry(b.w + 8, b.h + 8),
-      new THREE.MeshStandardMaterial({ color: 0xE6EDF5, roughness: 1 })
+      new THREE.MeshStandardMaterial({ color: 0xD7E1EC, roughness: 1 })
     );
     ground.rotation.x = -Math.PI / 2;
     ground.position.set(cx, -0.10, cz);
@@ -1367,7 +1388,7 @@
     if (!S.plan) return;
     const b = planBounds(S.plan);
     V.cam.target.set(b.minX + b.w / 2, (S.plan.wallH || 2.7) * 0.42, -(b.minY + b.h / 2));
-    V.cam.radius = Math.max(b.w, b.h) * 1.5 + 3;
+    V.cam.radius = Math.max(b.w, b.h) * 1.22 + 2.5;
     V.cam.theta = -0.85;
     V.cam.phi = 1.0;
     scheduleRender();
@@ -1486,7 +1507,7 @@
     const H = S.plan.wallH || 2.7;
     if (kind === "iso") {
       V.cam.target.set(b.minX + b.w / 2, H * 0.4, -(b.minY + b.h / 2));
-      V.cam.radius = Math.max(b.w, b.h) * 1.5 + 2; V.cam.theta = -0.85; V.cam.phi = 1.0; V.cam.fov = 55;
+      V.cam.radius = Math.max(b.w, b.h) * 1.25 + 2; V.cam.theta = -0.85; V.cam.phi = 1.02; V.cam.fov = 55;
     } else if (kind === "top") {
       V.cam.target.set(b.minX + b.w / 2, 0, -(b.minY + b.h / 2));
       V.cam.radius = Math.max(b.w, b.h) * 1.7 + 2; V.cam.theta = 0; V.cam.phi = 0.2; V.cam.fov = 45;
