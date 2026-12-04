@@ -277,23 +277,23 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
 .sheet-meta b{font-size:8.2pt}
 .page h2{font-size:9.2pt; margin:3.2mm 0 1.4mm; padding-left:2mm; border-left:3px solid #2563EB; line-height:1.2}
 .sheet-table{width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums}
-.sheet-table th,.sheet-table td{border:1px solid #D5DEE9; padding:1.3mm 1.8mm; font-size:7.8pt; text-align:right}
+.sheet-table th,.sheet-table td{border:1px solid #D5DEE9; padding:.95mm 1.7mm; font-size:7.5pt; text-align:right}
 .sheet-table th{background:#F4F7FB; color:#334155; font-weight:700; text-align:center; font-size:7.4pt}
 .sheet-table td.l{text-align:left; color:#334155; font-weight:600}
 .sheet-table td.b{font-weight:800}
 .sheet-kv{display:grid; grid-template-columns:repeat(4,1fr); border:1px solid #D5DEE9; overflow:hidden; margin-bottom:2mm}
-.sheet-kv > div{padding:1.4mm 2.2mm; border-right:1px solid #E6ECF3; border-bottom:1px solid #E6ECF3}
+.sheet-kv > div{padding:1.1mm 2.1mm; border-right:1px solid #E6ECF3; border-bottom:1px solid #E6ECF3}
 .sheet-kv > div:nth-child(4n){border-right:0}
 .sheet-kv .k{font-size:6.7pt; color:#64748B; font-weight:700}
 .sheet-kv .v{font-size:8.4pt; font-weight:800; letter-spacing:-.02em}
 .sheet-badges{display:flex; flex-wrap:wrap; gap:1.2mm}
-.sheet-badges span{font-size:6.7pt; font-weight:700; border:1px solid #E2E8F0; background:#F8FAFC; color:#475569; border-radius:99px; padding:.6mm 2mm}
+.sheet-badges span{font-size:6.3pt; font-weight:700; border:1px solid #E2E8F0; background:#F8FAFC; color:#475569; border-radius:99px; padding:.45mm 1.7mm}
 .sheet-badges span.w{background:#FFF7ED; border-color:#FED7AA; color:#B45309}
 .sheet-badges span.b{background:#FEF2F2; border-color:#FECACA; color:#DC2626}
 .sheet-diagrams{display:grid; grid-template-columns:1fr 1fr; gap:2mm 2.5mm}
 .sheet-diagrams.three{grid-template-columns:1.25fr 1fr 1fr}
 .sheet-diagrams figure{margin:0}
-.sheet-diagrams figcaption{font-size:6.6pt; font-weight:800; color:#475569; margin-bottom:.6mm; display:flex; justify-content:space-between}
+.sheet-diagrams figcaption{font-size:6.3pt; font-weight:800; color:#475569; margin-bottom:.4mm; display:flex; justify-content:space-between}
 .sheet-diagrams .box{border:1px solid #E2E8F0; border-radius:.8mm; padding:.8mm; background:#FBFCFE}
 .sheet-diagrams svg,.sheet-diagrams img{display:block; width:100%; height:auto}
 .sheet-diagrams img{border-radius:.8mm}
@@ -2366,7 +2366,7 @@ function buildSheet() {
 
   /* 배지 */
   const checks = lawChecks();
-  const badgeHtml = checks.map(([c, t]) => {
+  const badgeHtml = checks.filter(([c]) => c !== "ok").slice(0, 9).map(([c, t]) => {
     const plain = t.replace(/<[^>]+>/g, "");
     const short = plain.length > 34 ? plain.slice(0, 34) + "…" : plain;
     return `<span class="${c === "bad" ? "b" : c === "warn" ? "w" : ""}">${esc(short)}</span>`;
@@ -2396,7 +2396,7 @@ function buildSheet() {
     ["월 임대수익", fA.monthly, fB.monthly], ["연 임대수익", fA.annualRent, fB.annualRent],
     ["대출이자", fA.interest, fB.interest], ["연 순수익", fA.net, fB.net]
   ].map(([k, a, b]) => `<tr><td class="l">${k}</td><td>${nf(a / 10000, 2)}억</td><td>${nf(b / 10000, 2)}억</td></tr>`).join("")
-    + `<tr><td class="l">임대수익률 / ROE</td><td>${nf(fA.yieldOnTotal, 2)}% / ${nf(fA.roe, 2)}%</td><td>${nf(fB.yieldOnTotal, 2)}% / ${nf(fB.roe, 2)}%</td></tr>`
+    + `<tr><td class="l">임대수익률 / ROE</td><td>${nf(fA.yieldOnTotal, 2)}% / ${state.equity > 0 ? nf(fA.roe, 2) + "%" : "—"}</td><td>${nf(fB.yieldOnTotal, 2)}% / ${state.equity > 0 ? nf(fB.roe, 2) + "%" : "—"}</td></tr>`
     + `<tr><td class="l">회수기간</td><td>${fA.payback > 0 ? nf(fA.payback, 1) + "년" : "—"}</td><td>${fB.payback > 0 ? nf(fB.payback, 1) + "년" : "—"}</td></tr>`
     : [
       ["분양수익", fA.saleTotal, fB.saleTotal], ["분양 손익", fA.saleGain, fB.saleGain]
@@ -2421,26 +2421,28 @@ function buildSheet() {
     <div class="sheet-badges" style="margin-bottom:1mm">${badgeHtml}</div>
     <h2>A안 · B안 비교</h2>
     <table class="sheet-table"><thead><tr><th style="width:34%">항목</th><th style="color:#1D4ED8">A안</th><th>B안</th></tr></thead><tbody>${cmpRows}</tbody></table>
-    <h2>기획 조닝 개념도</h2>
+    <h2>기획 조닝 개념도 · 예상 공사비</h2>
     <div class="sheet-diagrams three">
       ${shot ? fig("3D 매스·지형", `${state.active}안`, `<img src="${shot}" alt="3D 매스">`) : ""}
       ${fig("A안 대지 배치", `건폐율 ${nf(state.planA.covPct, 0)}%`, siteSVG(state.planA, { small: true }))}
-      ${fig("A안 층별 단면", `${state.planA.floors}층 / ${nf(state.planA.height, 1)}m`, sectionSVG(state.planA, { small: true }))}
+      ${fig("A안 층별 단면", `${state.planA.floors}층 / ${nf(A.height, 1)}m`, sectionSVG(state.planA, { small: true }))}
     </div>
-    <div class="sheet-diagrams" style="margin-top:2mm">
+    <div class="sheet-diagrams three" style="margin-top:1.6mm">
       ${fig("B안 대지 배치", `건폐율 ${nf(state.planB.covPct, 0)}%`, siteSVG(state.planB, { small: true }))}
-      ${fig("B안 층별 단면", `${state.planB.floors}층 / ${nf(state.planB.height, 1)}m`, sectionSVG(state.planB, { small: true }))}
+      ${fig("B안 층별 단면", `${state.planB.floors}층 / ${nf(B.height, 1)}m`, sectionSVG(state.planB, { small: true }))}
+      <figure><figcaption><span>예상 공사비 요약</span><span style="font-weight:600;color:#94A3B8">단위: 억원</span></figcaption>
+        <div class="box" style="padding:1mm">
+          <table class="sheet-table" style="font-size:6.9pt">
+            <thead><tr><th>구분</th><th>A안</th><th>B안</th></tr></thead>
+            <tbody>
+              <tr><td class="l">공사비</td><td class="b">${nf(A.cost / 10000, 2)}</td><td class="b">${nf(B.cost / 10000, 2)}</td></tr>
+              <tr><td class="l">VAT</td><td>${nf(A.costVat / 10000, 2)}</td><td>${nf(B.costVat / 10000, 2)}</td></tr>
+              <tr><td class="l">총 투자</td><td class="b">${nf(fA.totalInvest / 10000, 2)}</td><td class="b">${nf(fB.totalInvest / 10000, 2)}</td></tr>
+            </tbody>
+          </table>
+        </div></figure>
     </div>
     <p class="sheet-note">※ 본 도식은 입력된 법정 건폐율·용적률·층수를 반영한 초기 기획 조닝 개념도이며, 일조권 사선·이격거리·코어 계획은 본설계에서 확정됩니다. (축척 아님)</p>
-    <h2>예상 공사비 요약</h2>
-    <table class="sheet-table">
-      <thead><tr><th>구분</th><th>A안</th><th>B안</th></tr></thead>
-      <tbody>
-        <tr><td class="l">공사비(VAT 별도)</td><td class="b">${nf(A.cost / 10000, 2)}억</td><td class="b">${nf(B.cost / 10000, 2)}억</td></tr>
-        <tr><td class="l">VAT ${state.vatMode === "taxable" ? "(10%)" : "(면세·제외)"}</td><td>${nf(A.costVat / 10000, 2)}억</td><td>${nf(B.costVat / 10000, 2)}억</td></tr>
-        <tr><td class="l">총 투자사업비</td><td class="b">${nf(fA.totalInvest / 10000, 2)}억</td><td class="b">${nf(fB.totalInvest / 10000, 2)}억</td></tr>
-      </tbody>
-    </table>
     <div class="sheet-sign"><span>검토자</span><span>확인</span></div>
   </div>`;
 
@@ -2453,9 +2455,8 @@ function buildSheet() {
     <table class="sheet-table"><thead><tr><th>구분</th><th>A안</th><th>B안</th></tr></thead><tbody>${yieldRows}</tbody></table>
     <h2>민감도 (공사비 · 수익 ±10% — ${state.incomeMode === "rent" ? "임대수익률 %" : "분양 손익 억원"})</h2>
     <table class="sheet-table"><thead><tr><th>공사비 \\ 수익</th><th>−10%</th><th>기준</th><th>+10%</th></tr></thead><tbody>${sensRows(fA, A)}</tbody></table>
-    <h2>법규 · 협의 체크 요약</h2>
-    <div class="sheet-badges">${badgeHtml}</div>
-    <table class="sheet-table" style="margin-top:1.5mm">
+    <h2>분야별 진행 · 담당 요약</h2>
+    <table class="sheet-table">
       <thead><tr><th style="width:26%">분야</th><th style="width:14%">확인</th><th>담당처 · 메모</th></tr></thead>
       <tbody>${FIELDS.map((f) => {
         const dn = f.items.filter((_, i) => checkState(f.id + "_" + i).d).length;
