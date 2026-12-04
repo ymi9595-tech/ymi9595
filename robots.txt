@@ -7,6 +7,7 @@ Disallow: /queen-office-q9m2
 Disallow: /vault-ideas-k9m4
 Disallow: /arch-feasibility/
 Disallow: /store-remote
+Disallow: /realtor-ai/
 
 # 매장 · 농장 · 생활 도구 (개인용 — 검색 노출 금지)
 Disallow: /studycafe-og/
