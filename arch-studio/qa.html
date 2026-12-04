@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>QA · 화면 크기 검증</title>
+<style>
+  html,body{margin:0;background:#F3F4F8;font:12px/1.4 "Pretendard","Malgun Gothic",sans-serif;color:#333}
+  #cap{padding:6px 10px;background:#0B1120;color:#fff;display:flex;gap:14px;align-items:center}
+  #cap b{color:#9FE3C4}
+  #fr{display:block;border:0;background:#fff;margin:0}
+</style>
+</head>
+<body>
+<div id="cap"><span id="c1">–</span><b id="errs">errors 0</b><span id="c2"></span></div>
+<iframe id="fr" title="검증 화면"></iframe>
+<script>
+  var p = new URLSearchParams(location.search);
+  var size = p.get('size') || 'desktop';
+  var view = p.get('view') || 'home';
+  var W = size === 'mobile' ? 390 : 1440;
+  var H = size === 'mobile' ? 844 : 900;
+  var fr = document.getElementById('fr');
+  fr.style.width = W + 'px';
+  fr.style.height = H + 'px';
+  document.getElementById('c1').textContent = W + '×' + H + ' · ' + view;
+  fr.src = './index.html#' + view;
+  function check() {
+    try {
+      var w = fr.contentWindow;
+      var list = (w.__errs || []).slice();
+      document.getElementById('errs').textContent = list.length ? ('errors ' + list.length + ': ' + list.join(' | ')) : 'errors 0';
+      document.getElementById('errs').style.color = list.length ? '#FFB4B4' : '#9FE3C4';
+      var h = w.document.documentElement.scrollHeight;
+      document.getElementById('c2').textContent = 'scrollHeight ' + h;
+    } catch (e) {
+      document.getElementById('errs').textContent = 'iframe check failed';
+    }
+  }
+  fr.addEventListener('load', function () { setTimeout(check, 1200); setTimeout(check, 4000); });
+  window.__qa = { check: check, frame: fr, W: W, H: H };
+</script>
+</body>
+</html>
