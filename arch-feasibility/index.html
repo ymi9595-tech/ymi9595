@@ -2107,7 +2107,7 @@ function renderYield() {
     }
   }
   const cellAt = (ci, ri) => cells.find((c) => c.ci === ci && c.ri === ri).v;
-  let html = `<thead><tr><th>공사비 \\ 수익</th><th>−10%</th><th>기준</th><th>+10%</th></tr></thead><tbody>`;
+  let html = `<thead><tr><th>공사비 ↓ / 수익 →</th><th>−10%</th><th>기준</th><th>+10%</th></tr></thead><tbody>`;
   ["−10%", "기준", "+10%"].forEach((label, ci) => {
     html += `<tr><th>${label}</th>`;
     [0, 1, 2].forEach((ri) => {
@@ -2463,7 +2463,7 @@ function buildSheet() {
     <h2>${state.incomeMode === "rent" ? "임대 수지" : "분양 수지"}</h2>
     <table class="sheet-table"><thead><tr><th>구분</th><th>A안</th><th>B안</th></tr></thead><tbody>${yieldRows}</tbody></table>
     <h2>민감도 (공사비 · 수익 ±10% — ${state.incomeMode === "rent" ? "임대수익률 %" : "분양 손익 억원"})</h2>
-    <table class="sheet-table"><thead><tr><th>공사비 \\ 수익</th><th>−10%</th><th>기준</th><th>+10%</th></tr></thead><tbody>${sensRows(fA, A)}</tbody></table>
+    <table class="sheet-table"><thead><tr><th>공사비 ↓ / 수익 →</th><th>−10%</th><th>기준</th><th>+10%</th></tr></thead><tbody>${sensRows(fA, A)}</tbody></table>
     <h2>분야별 진행 · 담당 요약</h2>
     <table class="sheet-table">
       <thead><tr><th style="width:26%">분야</th><th style="width:14%">확인</th><th>담당처 · 메모</th></tr></thead>
