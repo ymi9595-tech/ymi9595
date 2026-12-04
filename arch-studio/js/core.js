@@ -34,7 +34,17 @@ function bindTooltips() {
   document.addEventListener('click', (e) => {
     const h = e.target.closest('.help');
     document.querySelectorAll('.help.open').forEach(x => { if (x !== h) x.classList.remove('open'); });
-    if (h) { e.stopPropagation(); h.classList.toggle('open'); return; }
+    if (h) {
+      e.stopPropagation();
+      if (!h.querySelector('.tip')) {
+        const tip = document.createElement('div');
+        tip.className = 'tip';
+        tip.textContent = h.dataset.tip || '';
+        h.appendChild(tip);
+      }
+      h.classList.toggle('open');
+      return;
+    }
     if (!e.target.closest('.tip')) document.querySelectorAll('.help.open').forEach(x => x.classList.remove('open'));
   });
 }
@@ -274,8 +284,7 @@ function applySite(patch) {
   APP.feas.rent = 0;
   saveState();
   renderSiteUI();
-  if (window.Scale) Scale.syncFields();
-  if (window.Scale) Scale.render();
+  if (window.Scale) { Scale.syncFields(); Scale.syncFeasFields(); Scale.render(); }
   if (window.Mass3D) Mass3D.syncFromPlan();
   if (window.Design) Design.syncSite();
 }

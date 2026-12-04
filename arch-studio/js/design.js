@@ -213,6 +213,7 @@ const Design = (function () {
 
     /* 층별 배분 */
     const plateArea = Math.min(pn.maxFoot || area * .6, area * (pn.covLimit / 100));
+    if (!(plateArea > 0)) { toast('용도지역을 먼저 골라 주세요. (건폐율·용적률 기준이 필요합니다)'); showTab('scale'); return; }
     const floorPlan = [];
     const ratio = 1.25;
     const w = Math.sqrt(plateArea / ratio), d = plateArea / w;
@@ -327,7 +328,7 @@ const Design = (function () {
       '<div class="legend"><span><i style="background:#EEF2FF;border:1px solid #B9C1D4"></i>실</span><span><i style="background:#DDE3F0"></i>코어</span><span><i style="background:#EDF0F7"></i>복도</span><span>치수·구조는 도면 단계에서 확정</span></div>' +
       '<ul class="checklist" style="margin-top:10px">' + circ + '</ul></div>' +
       '<div class="result-block"><h3><span class="n">3</span>배치 · 주차</h3><div class="plan-svgs">' +
-      '<div class="plan-card"><div class="pc-head"><span>배치도(개략)</span><span>1/300</span></div>' + svgSite({ cov: d.plate / (d.site.area || 1) * 100, gfa: d.gfa }) + '</div>' +
+      '<div class="plan-card"><div class="pc-head"><span>배치도(개략)</span><span>1/300</span></div>' + svgSite({ cov: d.site.area ? d.plate / d.site.area * 100 : 50, gfa: d.gfa }) + '</div>' +
       '<div class="plan-card"><div class="pc-head"><span>지하 주차 ' + d.park + '대</span><span>B1</span></div>' + svgParking(Math.max(1, d.park)) + '</div>' +
       '</div></div>' +
       '<div class="result-block"><h3><span class="n">4</span>법규·설계 유의사항</h3><ul class="checklist">' + notes + '</ul></div>' +
