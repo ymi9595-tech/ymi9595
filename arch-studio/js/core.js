@@ -442,7 +442,7 @@ function answerLocal(q) {
   if (!area) return '<b>먼저 대지를 정해 주세요.</b><br>홈에서 주소를 조회하면 대지면적·용도지역이 채워지고, 그 값으로 바로 답할 수 있습니다. 조회가 안 되면 [건축 규모 판정]에서 직접 입력해도 됩니다.';
 
   if (has(['주차'])) {
-    out.push('<b>법정 주차는 ' + pk.need + '대</b>입니다. ' + pk.items.map(i => i.rule.label + ' ' + fmt(i.area) + '㎡ ÷ ' + i.rule.per + '㎡ = ' + i.need.toFixed(1) + '대').join(' · ') + '를 합쳐 올림한 값입니다.');
+    out.push('<b>법정 주차는 ' + pk.need + '대</b>입니다. ' + pk.items.map(i => i.rule.label + ' — ' + i.formula + ' = ' + i.need.toFixed(1) + '대').join(' · ') + '를 합쳐 올림한 값입니다.');
     out.push('계획 ' + parkingPlan() + '대와 비교하면 ' + (parkingPlan() >= pk.need ? '<b>' + (parkingPlan() - pk.need) + '대 여유</b>' : '<b>' + (pk.need - parkingPlan()) + '대 부족</b>') + '입니다. 지하 1대당 약 ' + DEFAULTS.parkingAreaPerCar + '㎡가 필요합니다.');
   }
   if (has(['건폐율'])) {
