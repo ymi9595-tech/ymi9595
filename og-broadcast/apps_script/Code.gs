@@ -1,7 +1,7 @@
 /**
  * 스터디카페 OG 원격 안내방송 트리거 (og-broadcast)
  * - 폴링:  ?action=poll&callback=cb      (JSONP)
- * - 방송:  ?action=trigger&track=lounge|laptop|hallway|studyroom&k=비밀키
+ * - 방송:  ?action=trigger&track=lounge|laptop|hallway|studyroom|park|smoke&k=비밀키
  * - 상태:  ?action=status&callback=cb
  * ScriptProperties: SECRET, seq, track, ts, updated
  */
@@ -9,8 +9,19 @@ var TRACKS = {
   lounge: '라운지',
   laptop: '노트북존·2인석',
   hallway: '복도',
-  studyroom: '스터디룸'
+  studyroom: '스터디룸',
+  park: '외부차량 주차금지',
+  smoke: '주차장 금연'
 };
+
+/** 허용 트랙 목록(오류 응답용) */
+function trackIds() {
+  var ids = [];
+  for (var k in TRACKS) {
+    if (TRACKS.hasOwnProperty(k)) { ids.push(k); }
+  }
+  return ids;
+}
 
 var DEFAULT_SECRET = 'ogb-change-me-0000';
 
@@ -66,7 +77,7 @@ function handleTrigger(p) {
   }
   var track = String(p.track || '');
   if (!TRACKS[track]) {
-    return { ok: false, error: 'bad_track', allowed: ['lounge', 'laptop', 'hallway', 'studyroom'] };
+    return { ok: false, error: 'bad_track', allowed: trackIds() };
   }
   var lock = LockService.getScriptLock();
   try {
