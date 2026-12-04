@@ -395,6 +395,35 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
 .stage-body .owner{background:#FFFBF5; border:1px solid #FDE9C8; border-radius:9px; padding:8px 10px}
 .stage-body .owner p{color:#92400E}
 
+/* ---------- 통화 로그 ---------- */
+.log-form{display:grid; grid-template-columns:150px 130px 130px 1fr; gap:8px; align-items:end}
+.log-form .lf-wide{grid-column:1 / -1}
+.log-form textarea{min-height:58px}
+.log-filter{display:flex; gap:6px; flex-wrap:wrap; margin:12px 0 10px}
+.log-filter button{border:1.5px solid var(--line2); background:#fff; border-radius:999px; padding:6px 12px; font-size:12.5px; font-weight:800; color:#475569}
+.log-filter button.on{background:var(--blue); border-color:var(--blue); color:#fff}
+.log-list{display:flex; flex-direction:column; gap:7px}
+.log-item{display:grid; grid-template-columns:88px 1fr auto; gap:10px; align-items:start; border:1px solid var(--line); border-radius:12px; padding:11px 12px; background:#fff}
+.log-item.s-open{border-left:4px solid #DC2626}
+.log-item.s-prog{border-left:4px solid #D97706}
+.log-item.s-done{border-left:4px solid #059669; background:#FCFEFD}
+.log-when{font-size:11.5px; color:#64748B; font-weight:700; line-height:1.4}
+.log-who{display:inline-block; font-size:11px; font-weight:800; color:var(--blue-dark); background:var(--blue-soft); border:1px solid var(--blue-line); border-radius:999px; padding:1px 8px; margin-bottom:4px}
+.log-memo{font-size:13.5px; color:var(--ink2); line-height:1.5; white-space:pre-wrap}
+.log-act{display:flex; gap:5px; align-items:center}
+.log-act button{border-radius:999px; padding:5px 10px; font-size:11.5px; font-weight:800; border:1.5px solid; white-space:nowrap}
+.log-act .st-open{background:#FEF2F2; border-color:#FECACA; color:#DC2626}
+.log-act .st-prog{background:#FFF7ED; border-color:#FED7AA; color:#B45309}
+.log-act .st-done{background:#ECFDF5; border-color:#BBF7D0; color:#047857}
+.log-act .del{background:#fff; border-color:var(--line2); color:#94A3B8}
+.log-act .del.armed{background:#FEF2F2; border-color:#FECACA; color:#DC2626}
+.log-empty{font-size:13.5px; color:var(--muted); padding:12px 2px}
+.log-sum{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+.log-sum span{font-size:12px; font-weight:800; border-radius:999px; padding:4px 10px; border:1px solid}
+.log-sum .so{background:#FEF2F2; border-color:#FECACA; color:#DC2626}
+.log-sum .sp{background:#FFF7ED; border-color:#FED7AA; color:#B45309}
+.log-sum .sd{background:#ECFDF5; border-color:#BBF7D0; color:#047857}
+
 /* ---------- 반응형 ---------- */
 @media (max-width:1100px){ .summary{grid-template-columns:repeat(3,1fr)} }
 @media (max-width:940px){
@@ -431,6 +460,10 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
   .lawbar .lawhint{margin-left:0; width:100%}
   .stage-grid{grid-template-columns:1fr}
   .tl-table .tl-name{white-space:normal}
+  .log-form{grid-template-columns:1fr 1fr}
+  .log-form .lf-wide{grid-column:1 / -1}
+  .log-item{grid-template-columns:1fr}
+  .log-act{justify-content:flex-end}
 }
 @media (max-width:400px){ .summary{grid-template-columns:1fr} }
 </style>
@@ -480,6 +513,7 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
       <a href="#sec-law">법규 체크</a>
       <a href="#sec-query">질의 검색</a>
       <a href="#sec-qa">Q&amp;A</a>
+      <a href="#sec-log">통화 로그</a>
       <a href="#sec-fields">분야별 협의</a>
       <a href="#sec-save">저장</a>
     </div>
@@ -807,10 +841,38 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
       <p class="sec-note">※ 답변은 실무 일반론입니다. 해당 필지의 최종 판단은 관할 허가과·담당자 확인이 필요합니다.</p>
     </section>
 
+    <!-- 통화·협의 로그 -->
+    <section class="card" id="sec-log">
+      <div class="card-head">
+        <span class="num">14</span><h2>📞 현장 통화·협의 진행 로그</h2>
+        <span class="hint" id="logHint">자동 저장</span>
+      </div>
+      <div class="log-form">
+        <div class="field"><label>날짜·시각</label><input type="datetime-local" id="logAt"></div>
+        <div class="field"><label>대상</label>
+          <select id="logWho">
+            <option>건축주</option><option>시청·구청</option><option>측량</option><option>구조</option>
+            <option>설비</option><option>전기</option><option>조경</option><option>토목·환경</option><option>소방</option><option>기타</option>
+          </select>
+        </div>
+        <div class="field"><label>상태</label>
+          <select id="logStatus"><option value="open">🔴 미해결</option><option value="prog">🟡 진행중</option><option value="done">🟢 해결됨</option></select>
+        </div>
+        <button class="btn btn-primary" id="btnAddLog">로그 추가</button>
+        <div class="field lf-wide"><label>통화 · 협의 메모</label>
+          <textarea id="logMemo" placeholder="예: ○○시청 건축과 — 정북일조는 10m 초과분만 적용된다고 구두 확인, 서면 회신 요청"></textarea>
+        </div>
+      </div>
+      <div class="log-sum" id="logSum"></div>
+      <div class="log-filter" id="logFilter"></div>
+      <div class="log-list" id="logList"></div>
+      <p class="sec-note">상태 배지를 누르면 미해결 → 진행중 → 해결됨 순서로 바뀝니다. 미해결 건만 모아 보려면 위 필터를 사용하세요.</p>
+    </section>
+
     <!-- 분야별 -->
     <section class="card" id="sec-fields">
       <div class="card-head">
-        <span class="num">14</span><h2>분야별 협의·확인 체크리스트</h2>
+        <span class="num">15</span><h2>분야별 협의·확인 체크리스트</h2>
         <span class="hint" id="autoSaveHint">자동 저장</span>
       </div>
       <div class="cl-top">
@@ -828,7 +890,7 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
 
     <!-- 저장 -->
     <section class="card" id="sec-save">
-      <div class="card-head"><span class="num">15</span><h2>검토건 저장 · 불러오기</h2><span class="hint">이 브라우저에만 저장됩니다</span></div>
+      <div class="card-head"><span class="num">16</span><h2>검토건 저장 · 불러오기</h2><span class="hint">이 브라우저에만 저장됩니다</span></div>
       <div class="save-grid">
         <div class="field s-name"><label>검토건 이름</label><input type="text" id="projName" placeholder="예: ○○리 123-4 근생 신축"></div>
         <button class="btn btn-primary" id="btnSave">현재 검토건 저장</button>
@@ -1138,7 +1200,9 @@ const state = {
   planA: newPlan("A", 60, 250),
   planB: newPlan("B", 60, 250),
   check: {},
-  checkOpen: {}
+  checkOpen: {},
+  logs: [],
+  logFilter: "all"
 };
 state.planB.floors = 3;
 
@@ -2139,6 +2203,54 @@ function renderQA() {
     </details>`).join("") : `<div class="qa-empty">해당하는 Q&A가 없습니다. 다른 키워드로 찾아보세요.</div>`;
 }
 
+/* ---------------- 통화·협의 로그 ---------------- */
+const LOG_LABEL = { open: "🔴 미해결", prog: "🟡 진행중", done: "🟢 해결됨" };
+const LSK_LOG = "archfu_calllog_v1";
+let logArmId = null, logArmTimer = null;
+
+function nowLocal() {
+  const d = new Date(), p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function saveLogs() { try { localStorage.setItem(LSK_LOG, JSON.stringify(state.logs || [])); } catch (e) {} }
+
+function addLog() {
+  const memo = ($("logMemo").value || "").trim();
+  if (!memo) { toast("통화·협의 메모를 입력해 주세요."); $("logMemo").focus(); return; }
+  state.logs.unshift({
+    id: "l" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+    at: $("logAt").value || nowLocal(),
+    who: $("logWho").value,
+    status: $("logStatus").value,
+    memo
+  });
+  $("logMemo").value = "";
+  $("logAt").value = nowLocal();
+  $("logStatus").value = "open";
+  saveLogs(); renderLogs(); toast("통화 로그를 추가했습니다.");
+}
+
+function renderLogs() {
+  const f = state.logFilter || "all";
+  const list = state.logs || [];
+  const c = { open: 0, prog: 0, done: 0 };
+  list.forEach((x) => { c[x.status] = (c[x.status] || 0) + 1; });
+  $("logSum").innerHTML = `<span class="so">미해결 ${c.open}</span><span class="sp">진행중 ${c.prog}</span><span class="sd">해결됨 ${c.done}</span>`;
+  $("logFilter").innerHTML = [["all", `전체 ${list.length}`], ["open", "🔴 미해결"], ["prog", "🟡 진행중"], ["done", "🟢 해결됨"]]
+    .map(([v, l]) => `<button type="button" data-lf="${v}" class="${f === v ? "on" : ""}">${l}</button>`).join("");
+  const view = f === "all" ? list : list.filter((x) => x.status === f);
+  $("logList").innerHTML = view.length ? view.map((x) => `
+    <div class="log-item s-${x.status}" data-log="${x.id}">
+      <div class="log-when">${esc((x.at || "").replace("T", "  "))}</div>
+      <div><span class="log-who">${esc(x.who)}</span><div class="log-memo">${esc(x.memo)}</div></div>
+      <div class="log-act">
+        <button type="button" class="st-${x.status}" data-cycle="${x.id}">${LOG_LABEL[x.status] || x.status}</button>
+        <button type="button" class="del" data-del="${x.id}">✕</button>
+      </div>
+    </div>`).join("") : `<div class="log-empty">기록된 통화·협의가 없습니다. 위에서 메모를 적고 <b>로그 추가</b>를 눌러 남겨 보세요.</div>`;
+  $("logHint").textContent = `자동 저장 · 미해결 ${c.open}건`;
+}
+
 /* ---------------- A4 검토서 ---------------- */
 function todayStr() { const d = new Date(); return `${d.getFullYear()}. ${String(d.getMonth() + 1).padStart(2, "0")}. ${String(d.getDate()).padStart(2, "0")}.`; }
 
@@ -2425,11 +2537,14 @@ function applySnapshot(s) {
   if (s.planA) keepDefaults.planA = { ...newPlan("A", keepDefaults.covLimit, keepDefaults.farLimit), ...s.planA };
   if (s.planB) keepDefaults.planB = { ...newPlan("B", keepDefaults.covLimit, keepDefaults.farLimit), ...s.planB };
   keepDefaults.check = s.check && typeof s.check === "object" ? JSON.parse(JSON.stringify(s.check)) : {};
+  keepDefaults.logs = Array.isArray(s.logs) ? JSON.parse(JSON.stringify(s.logs)) : [];
   keepDefaults.checkOpen = s.checkOpen && typeof s.checkOpen === "object" ? { ...s.checkOpen } : {};
   delete keepDefaults.planA.r; delete keepDefaults.planB.r;
   renderAll();
   renderFields();
+  renderLogs();
   saveChecklist();
+  saveLogs();
 }
 
 let deleteArmId = null, deleteArmTimer = null;
@@ -2657,6 +2772,42 @@ function bind() {
     const ok = await copyText(qaPlain(x));
     toast(ok ? "답변을 복사했습니다. 카톡·문자에 붙여넣으세요." : "복사에 실패했습니다.");
   });
+
+  /* 통화 로그 */
+  $("logAt").value = nowLocal();
+  $("btnAddLog").addEventListener("click", addLog);
+  $("logMemo").addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") addLog(); });
+  $("logFilter").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lf]"); if (!b) return;
+    state.logFilter = b.dataset.lf; renderLogs();
+  });
+  $("logList").addEventListener("click", (e) => {
+    const cy = e.target.closest("[data-cycle]");
+    if (cy) {
+      const x = (state.logs || []).find((y) => y.id === cy.dataset.cycle);
+      if (x) {
+        x.status = x.status === "open" ? "prog" : x.status === "prog" ? "done" : "open";
+        saveLogs(); renderLogs();
+      }
+      return;
+    }
+    const dl = e.target.closest("[data-del]");
+    if (dl) {
+      const id = dl.dataset.del;
+      if (logArmId !== id) {
+        logArmId = id; dl.classList.add("armed"); dl.textContent = "삭제?";
+        clearTimeout(logArmTimer);
+        logArmTimer = setTimeout(() => {
+          const b = document.querySelector(`[data-del="${id}"]`);
+          if (b) { b.classList.remove("armed"); b.textContent = "✕"; }
+          logArmId = null;
+        }, 3000);
+        return;
+      }
+      state.logs = (state.logs || []).filter((y) => y.id !== id);
+      logArmId = null; saveLogs(); renderLogs(); toast("로그를 삭제했습니다.");
+    }
+  });
   $("setbackOn").addEventListener("change", () => { state.setbackOn = $("setbackOn").checked; renderAll(); });
   $("vatOn").addEventListener("change", () => { state.vatOn = $("vatOn").checked; state.vatMode = state.vatOn ? "taxable" : "exempt"; renderAll(); });
 
@@ -2736,9 +2887,9 @@ function bind() {
     state.covLimit = 60; state.farLimit = 250; state.roadWidth = 6; state.siteW = 31.6; state.siteD = 31.6;
     state.slope = "flat"; state.slopeDir = "N"; state.roadSide = "S";
     state.planA = newPlan("A", 60, 250); state.planB = { ...newPlan("B", 60, 250), floors: 3 };
-    state.equity = 0; state.loan = 0; state.check = {};
+    state.equity = 0; state.loan = 0; state.check = {}; state.logs = [];
     $("projName").value = "";
-    renderAll(); saveChecklist(); toast("새 검토로 시작합니다.");
+    renderAll(); renderFields(); renderLogs(); saveChecklist(); saveLogs(); toast("새 검토로 시작합니다.");
   });
   $("btnExport").addEventListener("click", () => {
     const payload = { app: "arch-feasibility", exportedAt: new Date().toISOString(), current: snapshot(), projects: lsProjects() };
@@ -2844,8 +2995,10 @@ function boot() {
   bind();
   try { const c = localStorage.getItem(LSC); if (c) state.check = JSON.parse(c) || {}; } catch (e) {}
   try { state.queryMemo = localStorage.getItem("archfu_query_memo") || ""; } catch (e) {}
+  try { const lg = localStorage.getItem(LSK_LOG); if (lg) state.logs = JSON.parse(lg) || []; } catch (e) {}
   renderQuery();
   renderQA();
+  renderLogs();
   let ok = false;
   try { ok = sessionStorage.getItem(SKEY) === "1"; } catch (e) {}
   if (ok) {
