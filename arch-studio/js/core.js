@@ -180,7 +180,7 @@ function bindRecents() {
 
 /* ---------- 대지 SVG ---------- */
 /* 지도 톤 — 머대노 스타일: 따뜻한 크림 바탕, 연한 베이지 필지, 파란 필지 테두리 + 파란 핀 */
-const MAP_TONE = { bg:'#F7F5EE', block:'#EAE5D8', blockAlt:'#EFEADE', blockLine:'#E1DBC9', site:'#D8DCF7', siteLine:'#1D4ED8', label:'#B3AA96' };
+const MAP_TONE = { bg:'#F8F6F0', block:'#E9E6DE', blockAlt:'#EEEBE4', blockLine:'#E0DCD1', site:'#D2D5E6', siteLine:'#1D4ED8', label:'#ADA79C' };
 
 function siteRoadName() {
   const raw = String(APP.site.road || APP.site.address || '').trim();
@@ -212,22 +212,22 @@ function drawSiteMap() {
     while (p < to) {
       const w = base * (0.7 + rnd() * 0.66);
       cells.push([p, p + w]);
-      const wide = rnd() > 0.76;
-      const g = wide ? 22 + rnd() * 15 : 4 + rnd() * 4;
+      const wide = rnd() > 0.8;
+      const g = wide ? 16 + rnd() * 10 : 3 + rnd() * 4;
       if (wide) gaps.push({ c: p + w + g / 2, w: g });
       p += w + g;
     }
     return { cells, gaps };
   }
-  const X = axis(-330, 1270, 80);
-  const Y = axis(-250, 830, 84);
+  const X = axis(-330, 1270, 66);
+  const Y = axis(-250, 830, 70);
 
   /* 선택 필지: (470, 245) 근처 칸을 골라 한 필지로 쓴다 */
   let si = 0, sj = 0, best = 1e9;
   X.cells.forEach((c, i) => {
     Y.cells.forEach((d, j) => {
       const cw = c[1] - c[0], ch = d[1] - d[0];
-      if (cw < 46 || ch < 46) return;
+      if (cw < 52 || ch < 56) return;
       const dist = Math.hypot((c[0] + c[1]) / 2 - 470, (d[0] + d[1]) / 2 - 245);
       if (dist < best) { best = dist; si = i; sj = j; }
     });
@@ -285,7 +285,7 @@ function drawSiteMap() {
       '<circle cx="0" cy="-31" r="6.2" fill="#fff"/>' +
     '</g>' +
     /* 방위 */
-    '<g transform="translate(752,54)"><circle r="18" fill="#FFFFFF" fill-opacity=".86" stroke="#EDE7D9"/>' +
+    '<g transform="translate(736,60)"><circle r="17" fill="#FFFFFF" fill-opacity=".88" stroke="#E9E4D9"/>' +
       '<path d="M0 -10 L5 2 L0 -1.2 L-5 2 Z" fill="#5B6070"/>' +
       '<text y="13.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#8C8F99">N</text></g>';
 }
