@@ -181,11 +181,11 @@ const Design = (function () {
       '<rect width="' + W + '" height="' + H + '" fill="#F7F9FD"/>' +
       '<rect x="0" y="250" width="' + W + '" height="50" fill="#EDF1F7"/>' +
       '<line x1="0" y1="275" x2="' + W + '" y2="275" stroke="#CBD3E1" stroke-width="2" stroke-dasharray="10 8"/>' +
-      '<text x="16" y="243" font-size="9" fill="#7B869E">도로 ' + (APP.site.roadWidth || 8) + 'm</text>' +
+      '<text x="16" y="241" font-size="12" font-weight="700" fill="#5C6884">도로 ' + (APP.site.roadWidth || 8) + 'm</text>' +
       '<rect x="' + sx + '" y="' + sy + '" width="' + sw + '" height="' + sd + '" fill="#fff" stroke="#4F46E5" stroke-width="2" stroke-dasharray="7 5"/>' +
       '<rect x="' + (bx + 6) + '" y="' + (by + 6) + '" width="' + (bw - 12) + '" height="' + (bd - 12) + '" fill="#EEF2FF" stroke="#3B34C9" stroke-width="1.4"/>' +
-      '<text x="' + (bx + bw / 2) + '" y="' + (by + bd / 2 - 2) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#2A3550">건물</text>' +
-      '<text x="' + (bx + bw / 2) + '" y="' + (by + bd / 2 + 12) + '" text-anchor="middle" font-size="9" fill="#68738C">' + fmt(build.gfa) + '㎡</text>' +
+      '<text x="' + (bx + bw / 2) + '" y="' + (by + bd / 2 - 2) + '" text-anchor="middle" font-size="16" font-weight="800" fill="#2A3550">건물</text>' +
+      '<text x="' + (bx + bw / 2) + '" y="' + (by + bd / 2 + 14) + '" text-anchor="middle" font-size="11" fill="#68738C">' + fmt(build.gfa) + '㎡</text>' +
       '<rect x="' + (bx + 8) + '" y="' + (by + bd - 24) + '" width="' + Math.min(60, bw - 16) + '" height="14" fill="#DCE5F7" stroke="#AAB7D3"/>' +
       '<text x="' + (bx + 12) + '" y="' + (by + bd - 14) + '" font-size="8" fill="#48536E">주차</text>' +
       '<circle cx="' + (bx + bw - 14) + '" cy="' + (by + 14) + '" r="5" fill="#BFE3CB" stroke="#7CB68C"/>' +
@@ -193,30 +193,31 @@ const Design = (function () {
       '<path d="M' + (bx + bw / 2) + ' ' + (by + bd) + ' L' + (bx + bw / 2) + ' ' + (by + bd + 12) + '" stroke="#0F172A" stroke-width="2"/>' +
       '<polygon points="' + (bx + bw / 2 - 4) + ',' + (by + bd + 12) + ' ' + (bx + bw / 2 + 4) + ',' + (by + bd + 12) + ' ' + (bx + bw / 2) + ',' + (by + bd + 20) + '" fill="#0F172A"/>' +
       '<text x="' + (bx + bw / 2) + '" y="' + (by + bd + 34) + '" text-anchor="middle" font-size="8" fill="#48536E">주출입</text>' +
-      '<text x="' + (sx + 4) + '" y="' + (sy - 6) + '" font-size="9" font-weight="700" fill="#4F46E5">대지 ' + fmt(planNumbers().area, 1) + '㎡</text>' +
+      '<text x="' + (sx + 4) + '" y="' + (sy - 8) + '" font-size="12" font-weight="800" fill="#4F46E5">대지 ' + fmt(planNumbers().area, 1) + '㎡</text>' +
       '<g transform="translate(' + (W - 34) + ',28)"><circle r="15" fill="#fff" stroke="#E1E5EF"/><path d="M0 -8 L4 3 L0 2 L-4 3 Z" fill="#0F172A"/><text y="13" text-anchor="middle" font-size="7" font-weight="800" fill="#0F172A">N</text></g>' +
       '</svg>';
   }
 
   function svgParking(count) {
-    const cols = Math.min(6, Math.max(3, Math.ceil(Math.sqrt(count))));
-    const rows = Math.max(1, Math.ceil(count / cols));
-    const cw = 46, ch = 88, aisle = 54;
-    const W = cols * cw + 40, H = rows * (ch + aisle) + 40;
+    const n = Math.max(1, count);
+    const cols = Math.min(12, Math.max(4, Math.ceil(n / 2)));
+    const cw = 44, ch = 82, W = cols * cw + 60, H = 300;
     let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="지하 주차 계획">';
     s += '<rect width="' + W + '" height="' + H + '" fill="#F7F9FD" stroke="#0F172A" stroke-width="2.4"/>';
-    let n = 0;
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols && n < count; c++) {
-        const x = 20 + c * cw, y = 20 + r * (ch + aisle);
-        s += '<rect x="' + (x + 2) + '" y="' + y + '" width="' + (cw - 4) + '" height="' + ch + '" fill="#fff" stroke="#B9C1D4" stroke-width="1"/>';
-        s += '<text x="' + (x + cw / 2) + '" y="' + (y + 22) + '" text-anchor="middle" font-size="10" fill="#68738C">' + (n + 1) + '</text>';
-        s += '<rect x="' + (x + 8) + '" y="' + (y + 32) + '" width="' + (cw - 16) + '" height="' + (ch - 44) + '" rx="5" fill="#E7ECF7" stroke="#C3CDE0"/>';
-        n++;
-      }
-      s += '<text x="' + (W / 2) + '" y="' + (20 + r * (ch + aisle) + ch + aisle / 2 + 4) + '" text-anchor="middle" font-size="9" fill="#8A94A8">통로 ' + (r + 1) + '</text>';
+    s += '<rect x="18" y="112" width="' + (W - 36) + '" height="76" fill="#EDF1F8"/>';
+    s += '<text x="' + (W / 2) + '" y="156" text-anchor="middle" font-size="11" fill="#8A94A8" font-weight="700">통로 6.0m</text>';
+    for (let i = 0; i < n; i++) {
+      const row = i < cols ? 0 : 1;
+      const c = i % cols;
+      const x = 30 + c * cw, y = row === 0 ? 30 : 188;
+      s += '<rect x="' + (x + 1) + '" y="' + y + '" width="' + (cw - 3) + '" height="' + ch + '" fill="#fff" stroke="#B9C1D4" stroke-width="1"/>';
+      s += '<text x="' + (x + cw / 2) + '" y="' + (y + 16) + '" text-anchor="middle" font-size="9" fill="#68738C">' + (i + 1) + '</text>';
+      s += '<rect x="' + (x + 7) + '" y="' + (y + 24) + '" width="' + (cw - 15) + '" height="' + (ch - 34) + '" rx="5" fill="#E7ECF7" stroke="#C3CDE0"/>';
     }
-    s += '<text x="20" y="' + (H - 8) + '" font-size="9" fill="#68738C">' + count + '대 · 1대당 약 ' + DEFAULTS.parkingAreaPerCar + '㎡(구획+통로)</text></svg>';
+    s += '<path d="M' + 12 + ' ' + 250 + ' L' + 12 + ' ' + 60 + '" stroke="#0F172A" stroke-width="0"/>';
+    s += '<text x="30" y="' + (H - 12) + '" font-size="9" fill="#68738C">' + n + '대 · 1대당 약 ' + DEFAULTS.parkingAreaPerCar + '㎡(구획+통로) · 램프 폭 6m 이상</text>';
+    s += '<g transform="translate(' + (W - 30) + ',26)"><path d="M0 -7 L4 4 L0 2 L-4 4 Z" fill="#0F172A"/><text y="13" text-anchor="middle" font-size="7" font-weight="800" fill="#0F172A">N</text></g>';
+    s += '</svg>';
     return s;
   }
 
@@ -448,7 +449,7 @@ const Design = (function () {
     const pn = planNumbers();
     const fs = feasibility();
     const rows = d.floorPlan.map(f => '<tr><td>' + f.label + '</td><td>' + f.use + '</td><td class="num">' + fmt(f.area, 1) + '</td><td>' + f.rooms.map(r => esc(r.name) + ' ' + Math.round(r.area) + '㎡').join(', ') + '</td></tr>').join('');
-    const plans = '<div class="pr-plans">' + d.floorPlan.slice(0, 6).map(f => '<div class="pr-plan">' + svgPlan(f.layout, f.label, f.label) + '</div>').join('') + '</div>';
+    const plans = d.floorPlan.slice(0, 6).map(f => '<div class="pr-plan">' + svgPlan(f.layout, f.label, f.label) + '</div>').join('');
     pr.innerHTML =
       '<div class="pr-head"><div><h1>건축 기획 보고서</h1><div style="font-size:9pt;color:#444">' + esc(APP.site.address || '') + '</div></div>' +
       '<div class="pr-meta">' + new Date().toLocaleDateString('ko-KR') + '<br>개략 기획 · 인허가 전 검토용</div></div>' +
