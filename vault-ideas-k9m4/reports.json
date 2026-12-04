@@ -1,7 +1,104 @@
 {
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "note": "매일 밤 10시 결산 스케줄이 오늘 기록을 이 파일에 추가합니다. days 배열에 날짜별로 쌓입니다.",
   "days": [
+    {
+      "date": "2026-12-04",
+      "summary": "사이트 전체 41회 조회(활성 사용자 4명) · 판매 0건 · 유튜브 4채널 구독자 191명",
+      "sites": {
+        "users": 4,
+        "views": 41,
+        "items": [
+          {
+            "name": "당장 가볼까?(korea-travel)",
+            "users": 2,
+            "views": 14
+          },
+          {
+            "name": "단비 놀이터(playground)",
+            "users": 3,
+            "views": 7
+          },
+          {
+            "name": "일본 여행(japan-travel)",
+            "users": 1,
+            "views": 4
+          },
+          {
+            "name": "세계 놀이터(world-playground)",
+            "users": 2,
+            "views": 4
+          },
+          {
+            "name": "AI 가이드(ai-guide)",
+            "users": 2,
+            "views": 3
+          },
+          {
+            "name": "5일 미션(korea-5day-mission)",
+            "users": 1,
+            "views": 3
+          },
+          {
+            "name": "한복 컬러링(hanbok-coloring)",
+            "users": 1,
+            "views": 2
+          },
+          {
+            "name": "한복 스튜디오(hanbok-studio)",
+            "users": 1,
+            "views": 1
+          },
+          {
+            "name": "한옥 등불(hanok-lantern)",
+            "users": 1,
+            "views": 1
+          },
+          {
+            "name": "한국 부적(korean-talisman)",
+            "users": 1,
+            "views": 1
+          },
+          {
+            "name": "사주·타로(saju-tarot)",
+            "users": 1,
+            "views": 1
+          }
+        ],
+        "note": "GA4 2026-12-04 00:00~21:50 조회 — 조회수 41회·활성 사용자 4명·활성 사용자당 조회수 10.25·사용자당 평균 참여시간 8분 07초·이벤트 98건·주요 이벤트 0. 어제(25회·3명)보다 조회수가 늘었고, 오늘은 당장 가볼까?(14회·2명·4분 03초)와 단비 놀이터(7회·3명·43초)가 앞섰으며 그동안 1위였던 사주·타로는 1회(1명·3분 36초)로 급감. 처음 잡힌 경로: /korea-5day-mission/(3회)·/hanbok-studio/(1회)·/hanok-lantern/(1회). AI 가이드 3회(2명·49초). 조회 시점 최근 30분 실시간 활성 사용자 0명. GA4 홈의 '조회수 44.6% 감소'는 이전 기간(지난주 같은 요일) 비교값이라 어제 대비와 다름. 당일 데이터는 마감 전이라 22시 이후 조금 더 늘 수 있음."
+      },
+      "sales": {
+        "count": 0,
+        "amount": 0,
+        "items": [],
+        "note": "오늘 판매 없음. 톡스토어 판매자센터(21:54): 판매중 30개·품절 0·판매대기 0·상품문의 미답변 0·정산예상 0원(12-04 확정 기준)·오늘 출고 필요 0건·입금대기/배송요청/배송준비/배송중/배송지연 0건·취소/반품/교환 0건·당월 누적 주문 0건(12월)·전월 0건·스토어 등급 루키(판매건수 0건·판매금액 0원). 스마트스토어 판매자센터는 로그인이 풀려 있어(네이버 커머스ID 로그인 화면) ymi9595 아이디로 시도했으나 '로그인 아이디 또는 비밀번호가 잘못 입력되었습니다'로 거부돼 오늘 수치 미확인(추가 시도는 계정 잠금 위험이 있어 하지 않음) — 계획대로 메일 기준으로만 확인. ymi9595@gmail.com 오늘(newer_than:1d) 메일 22건 중 판매·주문 알림 0건: Google Play 주문 영수증 3건·결제 완료 1건·환불 검토·정기결제 취소 안내, Temu 리뷰 요청 2건, 라우드소싱 외주 안내 2건, Cloudflare 이메일 인증 2건, Google 보안 알림, 공공데이터포털 인증번호, Substack/Medium 뉴스레터. 크몽·유페이퍼·Payhip·Ko-fi·Gumroad·Adobe Stock은 오늘 메일 알림 기준으로만 확인(대시보드 별도 접속 없음)."
+      },
+      "youtube": {
+        "items": [
+          {
+            "name": "K푸드농장레시피",
+            "subscribers": 173,
+            "views": null
+          },
+          {
+            "name": "K-Food Farm Kitchen",
+            "subscribers": 8,
+            "views": null
+          },
+          {
+            "name": "그때, 그 우리",
+            "subscribers": 5,
+            "views": null
+          },
+          {
+            "name": "Seoul Study Cafe Ambience",
+            "subscribers": 5,
+            "views": null
+          }
+        ],
+        "note": "YouTube Studio 21:56 기준 4채널 구독자 합계 191명(12-03 168명 → +23). K푸드농장레시피 173(+19, 28일 구독자 +168)·K-Food Farm Kitchen 8(+3)·Seoul Study Cafe Ambience 5(+1)·그때, 그 우리 5(변동 없음). 채널별 당일 조회수는 Studio 고급 모드에서 오늘 날짜가 잡히지 않아 null로 두고 48시간 조회수를 기록: K푸드농장레시피 26,263회·K-Food Farm Kitchen 2,208회·Seoul Study Cafe Ambience 1,399회·그때, 그 우리 31회. 최근 28일: K푸드농장레시피 23.1만(시청시간 621.2시간·월간 시청자 5.9만·유입 YouTube 검색 45%·탐색 기능 27%·채널 페이지 16%)·K-Food Farm Kitchen 7.0천(14.5시간)·Seoul Study Cafe Ambience 1.5천(2.5시간)·그때, 그 우리 1.2천(4.6시간). 오늘 업로드: K푸드농장레시피 1편 — '기사식당 감자조림, 감자가 윤나게 조리는 순서 #shorts'(12-04, 1,302회·좋아요 25·평균 조회율 137%), K-Food Farm Kitchen 영어 Shorts 4편 — Jeyuk Bokkeum(제육볶음) 1,049회·Eomuk Bokkeum(어묵볶음) 388회·Gyeran Mari(계란말이) 305회·Gamja Jorim(감자조림) 118회, Seoul Study Cafe Ambience 1편 — 'Hanbok Coloring ASMR Part 4/4'(12-04 게시, 조회 1회·클릭률 2%), 그때, 그 우리 0편(최신 삐삐편 11-26·조회 17회). 같은 계정으로 관리하는 한량고고(@한량샤샤) 구독자 218명(12-03 215명)은 결산 4채널 합계에서 제외."
+      }
+    },
     {
       "date": "2026-12-03",
       "summary": "사이트 전체 25회 조회(활성 사용자 3명) · 판매 0건 · 유튜브 4채널 구독자 168명",
