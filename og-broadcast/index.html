@@ -90,7 +90,7 @@
 
   <div id="warn"></div>
 
-  <button id="armBtn" type="button">🔊 방송 대기 시작</button>
+  <button id="armBtn" type="button">방송 대기 시작</button>
   <div id="armHint">처음 한 번만 눌러 주세요. 누른 뒤부터 4초마다 새 방송이 있는지 확인합니다.<br>화면은 켜 두고 충전기를 연결해 주세요.</div>
 
   <div id="statusBox">
@@ -360,7 +360,7 @@
     playingId = id;
     window.OG_STATE.playing = id;
     markCard(id, true);
-    setState("play", "🎧 " + t.name + " 방송 재생 중",
+    setState("play", t.name + " 방송 재생 중",
       detailText("재생을 시작했습니다 (" + clock() + ")"));
 
     try { a.pause(); } catch (e) {}
@@ -374,7 +374,7 @@
       var msg = (err && err.name) ? err.name : String(err);
       DEBUG.plays.push({ id: id, ok: false, at: clock(), error: msg });
       note("play fail " + id + ": " + msg);
-      setState("err", "⚠️ 재생이 막혔어요",
+      setState("err", "재생이 막혔어요",
         "위의 <b>방송 대기 시작</b> 버튼을 한 번 눌러 주세요. (" + msg + ")");
       addLog("<b>" + clock() + "</b> · " + t.name + " 재생 실패 · " + msg);
     };
@@ -390,7 +390,7 @@
       playingId = "";
       window.OG_STATE.playing = "";
       markCard("", false);
-      if (armed) { setState("wait", "✅ 대기 중 · 새 방송을 기다립니다", detailText()); }
+      if (armed) { setState("wait", "대기 중 · 새 방송을 기다립니다", detailText()); }
     };
   }
 
@@ -411,7 +411,7 @@
       if (!data || data.ok !== true) {
         DEBUG.failures = DEBUG.failures + 1;
         note("poll bad: " + (data ? JSON.stringify(data) : "null"));
-        setState("err", "⚠️ 서버 응답이 이상해요", detailText("응답: " + (data ? String(data.error || "?") : "없음")));
+        setState("err", "서버 응답이 이상해요", detailText("응답: " + (data ? String(data.error || "?") : "없음")));
         schedulePoll(CONFIG.pollMs);
         return;
       }
@@ -434,7 +434,7 @@
           playTrack(String(data.track), "재접속 복구" + (data.ts ? " " + data.ts : ""));
         } else {
           note("baseline seq " + seq);
-          setState("wait", "✅ 대기 중 · 새 방송을 기다립니다",
+          setState("wait", "대기 중 · 새 방송을 기다립니다",
             detailText("지금부터 들어오는 방송만 재생합니다"));
           addLog("<b>" + clock() + "</b> · 대기 시작 (현재 방송번호 " + seq + ")");
         }
@@ -451,7 +451,7 @@
         }
       } else {
         if (!playingId) {
-          setState("wait", "✅ 대기 중 · 새 방송을 기다립니다", detailText());
+          setState("wait", "대기 중 · 새 방송을 기다립니다", detailText());
         }
       }
       schedulePoll(CONFIG.pollMs);
@@ -459,7 +459,7 @@
       pollBusy = false;
       DEBUG.failures = DEBUG.failures + 1;
       note("poll fail: " + err);
-      setState("err", "⚠️ 연결을 확인하는 중",
+      setState("err", "연결을 확인하는 중",
         detailText("네트워크 응답 없음 (" + err + ") · 잠시 뒤 다시 시도합니다"));
       schedulePoll(CONFIG.pollMs);
     });
@@ -479,8 +479,8 @@
     note("armed");
     var unlocked = unlockAll();
     btn.className = "on";
-    btn.innerHTML = "✅ 방송 대기 중";
-    setState("wait", "✅ 대기 중 · 새 방송을 기다립니다",
+    btn.innerHTML = "방송 대기 중 · 켜짐";
+    setState("wait", "대기 중 · 새 방송을 기다립니다",
       "오디오 준비 " + unlocked + "/" + TRACKS.length + " · " + detailText());
     addLog("<b>" + clock() + "</b> · 방송 대기 시작");
     schedulePoll(300);
