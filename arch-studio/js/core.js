@@ -122,8 +122,8 @@ function renderSiteUI() {
   if ($('liArea')) $('liArea').innerHTML = area ? fmt(area, 1) + '<small style="font-size:10px;font-weight:600;color:var(--muted)"> ㎡</small>' : '–';
   if ($('liCov')) $('liCov').textContent = z ? z.cov + '%' : '–';
   if ($('liFar')) $('liFar').textContent = z ? z.far + '%' : '–';
-  if ($('liGongsi')) $('liGongsi').textContent = s.gongsi ? fmt(s.gongsi) + '원' : '–';
-  if ($('liJimok')) $('liJimok').textContent = (s.jimok || '–') + (s.roadWidth ? ' · ' + s.roadWidth + 'm' : '');
+  if ($('liGongsi')) $('liGongsi').textContent = s.gongsi ? fmt(s.gongsi) + '원/㎡' : '–';
+  if ($('liJimok')) $('liJimok').textContent = s.jimok || '–';
 
   drawSiteMap();
   renderRecents();
@@ -179,87 +179,98 @@ function bindRecents() {
 }
 
 /* ---------- 대지 SVG ---------- */
+/* 지도 톤 — 머대노 스타일: 따뜻한 크림 바탕, 연한 베이지 필지, 파란 필지 테두리 + 파란 핀 */
+const MAP_TONE = { bg:'#F7F5EE', block:'#EAE5D8', blockAlt:'#EFEADE', blockLine:'#E1DBC9', site:'#D8DCF7', siteLine:'#1D4ED8', label:'#B3AA96' };
+
+function siteRoadName() {
+  const raw = String(APP.site.road || APP.site.address || '').trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  for (let i = tokens.length - 1; i >= 0; i--) {
+    const t = tokens[i];
+    if (/[0-9]/.test(t)) continue;
+    if (/(대로|로|길)$/.test(t) && t.length >= 2) return t;
+  }
+  return '도로';
+}
+function rotatePt(x, y, deg, cx, cy) {
+  const r = deg * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+  const dx = x - cx, dy = y - cy;
+  return [cx + dx * c - dy * s, cy + dx * s + dy * c];
+}
+
 function drawSiteMap() {
   const svg = $('sitemap');
   if (!svg) return;
-  const z = zone();
-  const area = siteArea();
-  const cov = z && area ? plate() / area : 0;
-  const roadDir = APP.site.roadDir || 'S';
-  const seed = hashStr(APP.site.address || 'site');
-  const rnd = mulberry(seed);
+  const rnd = mulberry(hashStr(APP.site.address || 'site'));
+  const T = MAP_TONE;
+  const ANG = -11, CX = 400, CY = 280;
 
-  /* 배경 필지 */
-  let parcels = '';
-  const cell = 118;
-  for (let gy = 40; gy < 560; gy += cell) {
-    for (let gx = 40; gx < 800; gx += cell) {
-      const jx = (rnd() - .5) * 8, jy = (rnd() - .5) * 8;
-      const w = cell - 16 + (rnd() - .5) * 10, h = cell - 16 + (rnd() - .5) * 10;
-      if (gx + w > 770 || gy + h > 535) continue;
-      parcels += '<rect x="' + (gx + jx + 8).toFixed(1) + '" y="' + (gy + jy + 8).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="#E7EAF1" stroke="#DDE2EC" stroke-width="1"/>';
+  /* 도로 격자 — 간격이 곧 도로, 셀 안을 다시 필지로 나눈다 */
+  const vx = [], hy = [];
+  for (let x = -320; x <= 1260; x += 224) vx.push(x);
+  for (let y = -240; y <= 820; y += 198) hy.push(y);
+
+  /* 선택 필지가 놓일 자리(격자 셀) */
+  const SITE = { x0: 374, y0: 176, x1: 554, y1: 334 };
+
+  let blocks = '';
+  for (let i = 0; i < vx.length - 1; i++) {
+    for (let j = 0; j < hy.length - 1; j++) {
+      const bx0 = vx[i] + 22, bx1 = vx[i + 1] - 22;
+      const by0 = hy[j] + 20, by1 = hy[j + 1] - 20;
+      const cw = bx1 - bx0, ch = by1 - by0;
+      if (cw < 34 || ch < 34) continue;
+      if (bx0 === SITE.x0 && by0 === SITE.y0) continue; /* 선택 필지 자리는 비워 둔다 */
+      const cols = cw > 150 ? (rnd() > .45 ? 3 : 2) : (rnd() > .3 ? 2 : 1);
+      const cuts = [0];
+      for (let k = 1; k < cols; k++) cuts.push((k + (rnd() - .5) * .34) / cols);
+      cuts.push(1);
+      for (let k = 0; k < cols; k++) {
+        const px0 = bx0 + cw * cuts[k], px1 = bx0 + cw * cuts[k + 1];
+        const rows = ch > 130 ? (rnd() > .45 ? 2 : 1) : (rnd() > .72 ? 2 : 1);
+        const rcuts = [0];
+        for (let m = 1; m < rows; m++) rcuts.push((m + (rnd() - .5) * .4) / rows);
+        rcuts.push(1);
+        for (let m = 0; m < rows; m++) {
+          const py0 = by0 + ch * rcuts[m], py1 = by0 + ch * rcuts[m + 1];
+          const w = px1 - px0 - 6, h = py1 - py0 - 6;
+          if (w < 6 || h < 6) continue;
+          const fill = rnd() > .78 ? T.blockAlt : T.block;
+          blocks += '<rect x="' + (px0 + 3).toFixed(1) + '" y="' + (py0 + 3).toFixed(1) +
+            '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) +
+            '" rx="3" fill="' + fill + '" stroke="' + T.blockLine + '" stroke-width="1"/>';
+        }
+      }
     }
   }
 
-  /* 도로 */
-  const roadW = 76;
-  let road = '', roadLabel = '', roadX = 0, roadY = 0, labelRot = 0;
-  if (roadDir === 'S') { roadY = 470; road = '<rect x="0" y="' + roadY + '" width="800" height="90" fill="#F7F8FB"/>'; }
-  if (roadDir === 'N') { roadY = 0; road = '<rect x="0" y="0" width="800" height="90" fill="#F7F8FB"/>'; }
-  if (roadDir === 'E') { roadX = 700; road = '<rect x="' + roadX + '" y="0" width="100" height="560" fill="#F7F8FB"/>'; }
-  if (roadDir === 'W') { roadX = 0; road = '<rect x="0" y="0" width="100" height="560" fill="#F7F8FB"/>'; }
-
-  let lane = '';
-  if (roadDir === 'S' || roadDir === 'N') {
-    const y = roadDir === 'S' ? roadY + 45 : 45;
-    let d = '';
-    for (let x = 10; x < 800; x += 44) d += '<line x1="' + x + '" y1="' + y + '" x2="' + (x + 22) + '" y2="' + y + '" stroke="#CBD3E1" stroke-width="2"/>';
-    lane = d;
-    roadLabel = '<text x="' + 640 + '" y="' + (roadDir === 'S' ? roadY + 30 : 30) + '" font-size="11" fill="#8A94A8" font-weight="700" letter-spacing="2">도로 ' + (APP.site.roadWidth || 8) + 'm</text>';
-  } else {
-    const x = roadDir === 'E' ? roadX + 50 : 50;
-    let d = '';
-    for (let y = 10; y < 560; y += 44) d += '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y + 22) + '" stroke="#CBD3E1" stroke-width="2"/>';
-    lane = d;
-    roadLabel = '<text x="' + (roadDir === 'E' ? roadX + 62 : 16) + '" y="300" font-size="11" fill="#8A94A8" font-weight="700" letter-spacing="2" transform="rotate(90 ' + (roadDir === 'E' ? roadX + 62 : 16) + ' 300)">도로 ' + (APP.site.roadWidth || 8) + 'm</text>';
-  }
-
-  /* 대지 */
-  const siteX = 296, siteY = 58, siteW = 304, siteH = 200;
-  const bp = Math.min(.92, Math.sqrt(Math.max(.15, cov)));
-  const bw = siteW * bp, bh = siteH * bp;
-  const bx = siteX + (siteW - bw) / 2, by = siteY + (siteH - bh) / 2;
-  const setback = 8;
+  /* 선택 필지 + 파란 핀 */
+  const sx = SITE.x0 + 2, sy = SITE.y0 + 2, sw = SITE.x1 - SITE.x0 - 4, sh = SITE.y1 - SITE.y0 - 4;
+  const pinPt = rotatePt(sx + sw / 2, sy + 12, ANG, CX, CY);
+  const roadW = APP.site.roadWidth || 8;
+  const roadLabel = siteRoadName() + (roadW ? ' ' + roadW + 'm' : '');
 
   svg.innerHTML =
     '<defs>' +
-    '<pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="7" stroke="#4F46E5" stroke-opacity=".28" stroke-width="3"/></pattern>' +
-    '<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0B1120" flood-opacity=".16"/></filter>' +
+    '<filter id="pinShadow" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0B1120" flood-opacity=".26"/></filter>' +
+    '<filter id="parcelGlow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1D4ED8" flood-opacity=".18"/></filter>' +
     '</defs>' +
-    '<rect width="800" height="560" fill="#EFF2F7"/>' +
-    parcels + road + lane +
-    '<g filter="url(#soft)"><rect x="' + siteX + '" y="' + siteY + '" width="' + siteW + '" height="' + siteH + '" rx="4" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5" stroke-dasharray="9 6"/></g>' +
-    (area ? '<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" fill="url(#hatch)" stroke="#3B34C9" stroke-width="1.6" rx="2"/>' : '') +
-    (area ? '<rect x="' + (siteX + setback) + '" y="' + (siteY + setback) + '" width="' + (siteW - setback * 2) + '" height="' + (siteH - setback * 2) + '" fill="none" stroke="#C9CFFA" stroke-width="1" stroke-dasharray="4 4"/>' : '') +
-    '<g>' +
-    '<circle cx="' + (siteX + 18) + '" cy="' + (siteY + 18) + '" r="7" fill="#4F46E5"/>' +
-    '<circle cx="' + (siteX + siteW - 18) + '" cy="' + (siteY + 18) + '" r="4" fill="#fff" stroke="#4F46E5" stroke-width="1.5"/>' +
+    '<rect width="800" height="560" fill="' + T.bg + '"/>' +
+    '<g transform="rotate(' + ANG + ' ' + CX + ' ' + CY + ')">' +
+      blocks +
+      '<rect x="' + sx + '" y="' + sy + '" width="' + sw + '" height="' + sh + '" rx="5" fill="' + T.site +
+        '" stroke="' + T.siteLine + '" stroke-width="5" stroke-linejoin="round" filter="url(#parcelGlow)"/>' +
+      '<text x="660" y="' + (hy[3] + 4) + '" font-size="10.5" font-weight="700" letter-spacing="3" fill="' + T.label + '" text-anchor="middle">' + esc(roadLabel) + '</text>' +
     '</g>' +
-    '<rect x="' + (siteX + siteW - 176) + '" y="' + (siteY + 14) + '" width="162" height="82" rx="11" fill="#FFFFFF" fill-opacity=".94" stroke="#E3E6EF"/>' +
-    '<text x="' + (siteX + siteW - 22) + '" y="' + (siteY + 34) + '" text-anchor="end" font-size="10.5" font-weight="800" fill="#6B7490" letter-spacing="1">대지</text>' +
-    '<text x="' + (siteX + siteW - 22) + '" y="' + (siteY + 58) + '" text-anchor="end" font-size="17" font-weight="800" fill="#0F172A">' + (area ? fmt(area, 1) + '㎡' : '면적 미확인') + '</text>' +
-    (z ? '<text x="' + (siteX + siteW - 22) + '" y="' + (siteY + 78) + '" text-anchor="end" font-size="10" font-weight="700" fill="#5A4FD8">' + esc(z.name) + '</text>' : '') +
-    (area ? '<text x="' + (siteX + siteW * .6) + '" y="' + (siteY + siteH * .7) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#3B34C9" opacity=".8">건축물</text>' : '') +
-    roadLabel +
-    /* north */
-    '<g transform="translate(742,64)"><circle r="24" fill="#fff" stroke="#E1E5EF"/>' +
-    '<path d="M0 -13 L7 8 L0 4 L-7 8 Z" fill="#0B1120"/>' +
-    '<text y="19" text-anchor="middle" font-size="9" font-weight="800" fill="#0B1120">N</text></g>' +
-    /* scale */
-    '<g transform="translate(28,42)"><rect x="-8" y="-12" width="120" height="34" rx="6" fill="#fff" fill-opacity=".9" stroke="#E6E8EF"/>' +
-    '<line x1="0" y1="0" x2="100" y2="0" stroke="#0F172A" stroke-width="1.6"/>' +
-    '<line x1="0" y1="-4" x2="0" y2="4" stroke="#0F172A" stroke-width="1.6"/><line x1="50" y1="-3" x2="50" y2="3" stroke="#0F172A" stroke-width="1.2"/><line x1="100" y1="-4" x2="100" y2="4" stroke="#0F172A" stroke-width="1.6"/>' +
-    '<text x="0" y="15" font-size="8" fill="#6B7490">0</text><text x="46" y="15" font-size="8" fill="#6B7490">10</text><text x="93" y="15" font-size="8" fill="#6B7490">20m</text></g>';
+    /* 파란 위치 핀 (지도 회전과 무관하게 세워 둔다) */
+    '<g transform="translate(' + pinPt[0].toFixed(1) + ' ' + pinPt[1].toFixed(1) + ')" filter="url(#pinShadow)">' +
+      '<path d="M0 0 C-3.4 -7.5 -16 -18.5 -16 -31 A16 16 0 0 1 16 -31 C16 -18.5 3.4 -7.5 0 0 Z" fill="' + T.siteLine + '" stroke="#fff" stroke-width="2.4"/>' +
+      '<circle cx="0" cy="-31" r="6.2" fill="#fff"/>' +
+    '</g>' +
+    /* 방위 */
+    '<g transform="translate(752,54)"><circle r="18" fill="#FFFFFF" fill-opacity=".86" stroke="#EDE7D9"/>' +
+      '<path d="M0 -10 L5 2 L0 -1.2 L-5 2 Z" fill="#5B6070"/>' +
+      '<text y="13.5" text-anchor="middle" font-size="7.5" font-weight="800" fill="#8C8F99">N</text></g>';
 }
 function hashStr(s) {
   let h = 2166136261;
