@@ -182,6 +182,7 @@
   };
 
   var STORE_KEY = "ogb_lastseq";
+  var pollDelay = 0;
   var pollTimer = null;
   var pollBusy = false;
   var lastSeq = -1;
@@ -414,11 +415,17 @@
     pollTimer = setTimeout(pollOnce, ms);
   }
 
+  function backoff() {
+    pollDelay = pollDelay ? Math.min(pollDelay * 2, 60000) : CONFIG.pollMs * 2;
+    schedulePoll(pollDelay);
+  }
+
   function pollOnce() {
     pollTimer = null;
     if (pollBusy) { schedulePoll(CONFIG.pollMs); return; }
     pollBusy = true;
     DEBUG.polls = DEBUG.polls + 1;
+    if (!pollDelay) { pollDelay = CONFIG.pollMs; }
 
     jsonp({ action: "poll" }, function (data) {
       pollBusy = false;
@@ -426,7 +433,7 @@
         DEBUG.failures = DEBUG.failures + 1;
         note("poll bad: " + (data ? JSON.stringify(data) : "null"));
         setState("err", "서버 응답이 이상해요", detailText("응답: " + (data ? String(data.error || "?") : "없음")));
-        schedulePoll(CONFIG.pollMs);
+        backoff();
         return;
       }
       var seq = Number(data.seq);
@@ -468,14 +475,15 @@
           setState("wait", "대기 중 · 새 방송을 기다립니다", detailText());
         }
       }
-      schedulePoll(CONFIG.pollMs);
+      pollDelay = CONFIG.pollMs;
+      schedulePoll(pollDelay);
     }, function (err) {
       pollBusy = false;
       DEBUG.failures = DEBUG.failures + 1;
       note("poll fail: " + err);
       setState("err", "연결을 확인하는 중",
-        detailText("네트워크 응답 없음 (" + err + ") · 잠시 뒤 다시 시도합니다"));
-      schedulePoll(CONFIG.pollMs);
+        detailText("네트워크 응답 없음 (" + err + ") · " + Math.round(pollDelay / 1000) + "초 뒤 다시 시도"));
+      backoff();
     });
   }
 
