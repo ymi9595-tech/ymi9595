@@ -88,9 +88,9 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 
 /* ---------- home ---------- */
 .home{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:48px;align-items:start;padding-top:30px}
-.home-left{max-width:474px}
+.home-left{max-width:474px;padding-top:40px}
 .home-title{display:inline-block;font-size:clamp(29px,2.95vw,39px);font-weight:800;letter-spacing:-.045em;line-height:1.26;border-bottom:3px solid var(--ink);padding:0 3px 13px 1px}
-.lede{color:var(--muted);font-size:14.5px;line-height:1.72;max-width:422px;margin-top:19px}
+.lede{color:var(--muted);font-size:14.5px;line-height:1.72;max-width:422px;margin-top:19px;word-break:keep-all}
 .searchbar{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line-2);border-radius:14px;padding:6px 6px 6px 7px;margin-top:26px;box-shadow:0 14px 32px -28px rgba(11,17,32,.85);transition:.15s}
 .searchbar:focus-within{border-color:var(--navy);box-shadow:0 0 0 4px rgba(11,17,32,.07)}
 .searchbar .s-ic{width:36px;height:36px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;flex:0 0 auto}
@@ -362,7 +362,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 /* ---------- responsive ---------- */
 @media (max-width:1150px){
   .home{grid-template-columns:minmax(0,1fr);gap:30px;padding-top:20px}
-  .home-left{max-width:none;min-width:0}
+  .home-left{max-width:none;min-width:0;padding-top:0}
   .home-right{min-width:0}
   .lede{max-width:min(422px,100%)}
   .home-title{font-size:34px}
@@ -386,6 +386,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .sitecard-head .btn{flex:0 0 auto;white-space:nowrap}
   .sitecard-head .tag{flex:0 0 auto}
   .tb-right .chip-line{display:none}
+  .searchbar .s-ic{width:32px;height:32px;border-radius:9px}
+  .searchbar button{padding:0 13px;font-size:12.5px;height:36px}
   .wrap{padding:18px 14px 34px}
   .home-title{font-size:clamp(26px,7.4vw,30px);padding-bottom:11px}
   .lede{font-size:14px}
@@ -973,13 +975,13 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 <div id="toast"></div>
 <div id="printRoot"></div>
 
-<script src="js/data.js?v=20261204v"></script>
-<script src="js/calc.js?v=20261204v"></script>
-<script src="js/core.js?v=20261204v"></script>
-<script src="js/scale.js?v=20261204v"></script>
-<script src="vendor/three.min.js?v=20261204v"></script>
-<script src="js/mass3d.js?v=20261204v"></script>
-<script src="js/design.js?v=20261204v"></script>
-<script src="js/boot.js?v=20261204v"></script>
+<script src="js/data.js?v=20261204w"></script>
+<script src="js/calc.js?v=20261204w"></script>
+<script src="js/core.js?v=20261204w"></script>
+<script src="js/scale.js?v=20261204w"></script>
+<script src="vendor/three.min.js?v=20261204w"></script>
+<script src="js/mass3d.js?v=20261204w"></script>
+<script src="js/design.js?v=20261204w"></script>
+<script src="js/boot.js?v=20261204w"></script>
 </body>
 </html>
