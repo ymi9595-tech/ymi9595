@@ -13,7 +13,7 @@ const Mass3D = (function () {
   const opts = {
     floors: 4, cov: 60, bsm: 1, floorH: 3.3, pilotti: false, core: true,
     garden: false, attic: false, parking: true, road: 'S', ctx: 4,
-    trees: true, sun: 12, shadow: true, grid: true
+    trees: true, sun: 14, shadow: true, grid: true
   };
 
   function siteDims() {
@@ -48,11 +48,11 @@ const Mass3D = (function () {
     scene.fog = new THREE.Fog(0xEDF1F8, 190, 360);
     camera = new THREE.PerspectiveCamera(36, 1, 0.3, 1500);
 
-    const hemi = new THREE.HemisphereLight(0xffffff, 0xDFE5F0, .72);
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xD7DFEC, .58);
     scene.add(hemi);
     const amb = new THREE.AmbientLight(0xffffff, .18);
     scene.add(amb);
-    const sun = new THREE.DirectionalLight(0xFFF4E6, 1.9);
+    const sun = new THREE.DirectionalLight(0xFFF3E2, 2.15);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
     const sc = sun.shadow.camera;
@@ -149,7 +149,7 @@ const Mass3D = (function () {
     /* ---- 지면 ---- */
     const ground = new THREE.Mesh(
       new THREE.PlaneGeometry(320, 320),
-      new THREE.MeshStandardMaterial({ color: 0xE9EEF6, roughness: 1 })
+      new THREE.MeshStandardMaterial({ color: 0xE3E9F2, roughness: 1 })
     );
     ground.rotation.x = -Math.PI / 2;
     ground.position.y = -0.05;
@@ -214,7 +214,7 @@ const Mass3D = (function () {
     const wall = mat(0xF3F5FA, { roughness: .92 });
     const slabM = mat(0xE6EAF3, { roughness: .9 });
     const frameM = mat(0xD6DCE8, { roughness: .8 });
-    const glass = glassMat(0x8FA6C4);
+    const glass = glassMat(0x7690B2);
     const residential = ['house', 'villa', 'officetel'].includes(APP.plan.use);
     const coreW = Math.min(3.6, bw * .24), coreD = Math.min(3.6, bd * .24);
     const coreX = -bw / 2 + coreW / 2 + .4, coreZ = -bd / 2 + coreD / 2 + .4;
@@ -352,6 +352,7 @@ const Mass3D = (function () {
         if (opts.road === 'E' && x > 0) return;
         if (opts.road === 'W' && x < 0) return;
         const bwid = 13 + (idx % 3) * 6, bdep = 12 + ((idx + 1) % 3) * 5;
+        x *= 1.22; z *= 1.22;
         const h = hgt * (.75 + (idx % 3) * .3);
         const b = addBox(ctxGroup, bwid, h, bdep, x, h / 2, z, mat(0xE4E9F2, { roughness: .95 }));
         b.castShadow = true; b.receiveShadow = true;
@@ -381,7 +382,7 @@ const Mass3D = (function () {
       const R = 130;
       sun.position.set(-Math.sin(th) * Math.cos(alt) * R, Math.sin(alt) * R, Math.cos(th) * Math.cos(alt) * R);
       sun.castShadow = !!opts.shadow;
-      sun.intensity = opts.shadow ? 1.9 : 1.2;
+      sun.intensity = opts.shadow ? 2.15 : 1.25;
       sun.target.position.set(0, 0, 0);
       sun.target.updateMatrixWorld();
     }
@@ -412,7 +413,7 @@ const Mass3D = (function () {
     if (!camera) return;
     if (reset) {
       const s = Math.max(dims.w, dims.d);
-      orbit.radius = s * 1.75 + 20;
+      orbit.radius = s * 1.62 + 16;
       orbit.target.set(0, Math.max(2.5, opts.floors * opts.floorH * .38), 0);
     }
     const r = orbit.radius, ph = clamp(orbit.phi, .16, 1.5);
