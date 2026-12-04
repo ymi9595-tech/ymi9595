@@ -214,6 +214,8 @@ table.cmp tr.grp td{background:#F1F5F9; font-size:12px; color:#475569; font-weig
 
 /* ---------- 배지 ---------- */
 .badge-list{display:flex; flex-direction:column; gap:6px}
+.badge-list > div{display:block; border:1px solid #E2E8F0; border-radius:10px; padding:8px 10px; font-size:12.8px; font-weight:600; line-height:1.45; color:var(--ink2); background:#F8FAFC}
+.badge-list > div b{font-weight:800}
 .bd{display:flex; gap:8px; align-items:flex-start; padding:8px 10px; border-radius:10px; font-size:12.8px; font-weight:600; line-height:1.45; border:1px solid}
 .headd{border-color:#E2E8F0; background:#F8FAFC; color:var(--ink2)}
 .badge-list > div.ok{background:var(--green-soft); border-color:#BBF7D0; color:#047857}
@@ -328,6 +330,55 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
 .lawbar a{font-size:12.5px; font-weight:700; color:var(--ink2); text-decoration:none; border-bottom:1px solid #CBD5E1; padding-bottom:1px; white-space:nowrap}
 .lawbar a:hover{color:var(--blue-dark); border-bottom-color:var(--blue-line)}
 .lawbar .lawhint{margin-left:auto; font-size:11.5px; color:#94A3B8; font-weight:600}
+
+/* ---------- 법규 바로가기 허브 ---------- */
+.lawhub{display:grid; grid-template-columns:1fr 1fr; gap:11px; align-items:start}
+.lawgrp{border:1px solid var(--line); border-radius:14px; background:#fff; padding:12px 13px; break-inside:avoid}
+.lawgrp.g-moleg{border-color:var(--blue-line); background:linear-gradient(180deg,#F3F8FF,#fff 70%)}
+.lawgrp.g-build{border-color:#BBF7D0; background:linear-gradient(180deg,#F3FCF6,#fff 70%)}
+.lawgrp.g-survey{border-color:#FDE9C8; background:linear-gradient(180deg,#FFFBF3,#fff 70%)}
+.lawgrp.g-anseong{border-color:#DDD6FE; background:linear-gradient(180deg,#FAF7FF,#fff 70%)}
+.lg-head{display:flex; align-items:center; gap:8px; margin-bottom:9px; flex-wrap:wrap}
+.lg-head .lg-ico{width:29px; height:29px; border-radius:9px; display:grid; place-items:center; font-size:15px; background:#fff; border:1px solid var(--line2); flex:none}
+.lg-head b{font-size:14.5px; letter-spacing:-.01em}
+.lg-head small{font-size:11.5px; color:#94A3B8; font-weight:700}
+.lg-links{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.lg-links a{display:block; border:1.5px solid var(--line2); background:#fff; border-radius:10px; padding:8px 10px; text-decoration:none; color:var(--ink2); font-size:12.8px; font-weight:800; line-height:1.3; min-height:44px}
+.lg-links a b{display:block; font-size:12.8px; color:var(--ink); font-weight:800}
+.lg-links a small{display:block; font-size:11px; font-weight:600; color:#94A3B8; margin-top:2px}
+.lg-links a:hover{border-color:var(--blue-line); background:var(--blue-soft)}
+.lg-links a:hover b{color:var(--blue-dark)}
+.lg-links.wide{grid-template-columns:1fr}
+
+/* 배지 항목 안의 법령 바로가기 */
+.badge-list > div .bk-links{display:flex; gap:5px; flex-wrap:wrap; margin-top:7px}
+.bk-link{display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:800; text-decoration:none; background:#fff; border:1px solid var(--line2); color:#334155; border-radius:999px; padding:4px 9px; min-height:28px; line-height:1.2}
+.bk-link:hover{border-color:var(--blue-line); color:var(--blue-dark); background:var(--blue-soft)}
+
+/* ---------- 세금·절세 전략 ---------- */
+.taxstrat{display:grid; grid-template-columns:1fr 1fr; gap:11px; align-items:start}
+.ts-card{border:1px solid var(--line); border-radius:14px; padding:13px 14px; background:#fff}
+.ts-card.ts-full{grid-column:1 / -1}
+.ts-card h3{font-size:15px; display:flex; align-items:center; gap:7px; margin-bottom:4px}
+.ts-card .ts-sub{font-size:12px; color:var(--muted); font-weight:700; margin-bottom:9px}
+.ts-row{display:flex; justify-content:space-between; gap:10px; font-size:13px; padding:6px 0; border-bottom:1px dashed #E7EDF4}
+.ts-row:last-of-type{border-bottom:0}
+.ts-row span{color:var(--ink2); font-weight:700}
+.ts-row b{font-variant-numeric:tabular-nums; font-weight:800}
+.ts-big{margin-top:9px; padding:10px 12px; border-radius:11px; background:var(--blue-soft); border:1px solid var(--blue-line); font-size:13px; font-weight:800; color:var(--blue-dark); line-height:1.5}
+.ts-big.warn{background:var(--amber-soft); border-color:#FED7AA; color:#B45309}
+.ts-big.ok{background:var(--green-soft); border-color:#BBF7D0; color:#047857}
+.ts-note{font-size:12px; color:var(--muted); font-weight:600; margin-top:8px; line-height:1.55}
+.ts-links{display:flex; gap:6px; flex-wrap:wrap; margin-top:9px}
+table.ts-tbl{width:100%; border-collapse:collapse; font-size:12.5px; margin-top:4px}
+table.ts-tbl th{background:#F1F5F9; font-weight:800; color:#475569; padding:7px 6px; border:1px solid var(--line); font-size:12px; text-align:center}
+table.ts-tbl td{padding:7px 6px; border:1px solid var(--line); font-weight:700; color:var(--ink2); text-align:right; font-variant-numeric:tabular-nums}
+table.ts-tbl td.l{text-align:left}
+table.ts-tbl td.hl{color:var(--blue-dark); background:#F5F9FF; font-weight:800}
+table.ts-tbl tr.pick td{background:#F8FAFF}
+.ts-check{list-style:none; display:grid; gap:5px; margin-top:2px}
+.ts-check li{display:flex; gap:7px; font-size:12.5px; color:var(--ink2); font-weight:700; line-height:1.45}
+.ts-check li::before{content:"☐"; color:#94A3B8; font-weight:800}
 
 /* ---------- 지목 ---------- */
 .jimok-box{margin-top:12px; padding:12px; border:1px dashed #CBD5E1; border-radius:12px; background:#FBFDFF}
@@ -450,6 +501,7 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
 @media (max-width:1100px){ .summary{grid-template-columns:repeat(3,1fr)} }
 @media (max-width:940px){
   .grid2,.grid3,.split-3d,.split-tax{grid-template-columns:1fr}
+  .lawhub,.taxstrat{grid-template-columns:1fr}
   .save-grid{grid-template-columns:1fr 1fr}
   .save-grid .s-name{grid-column:1 / -1}
   .viewer canvas{height:360px}
@@ -532,6 +584,7 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
   </header>
   <nav class="navbar no-print">
     <div class="navbar-in">
+      <a href="#sec-lawhub">법제처·법규</a>
       <a href="#sec-site">대지·법규</a>
       <a href="#sec-plans">계획 A·B</a>
       <a href="#sec-3d">3D 매스</a>
@@ -586,10 +639,72 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
       <p class="sec-note" style="padding-left:4px">요약은 <b id="summaryPlan">A안</b> 기준입니다 · 최대 건축면적·연면적은 법정 한도 · 세부는 아래 카드에서 직접 수정할 수 있습니다.</p>
       <div class="lawbar">
         <span class="lawbadge" id="lawDateBadge" data-law-date="2026-12-04">법령·세율 기준일: 2026-12-04</span>
-        <a href="https://www.law.go.kr" target="_blank" rel="noopener noreferrer">국가법령정보센터 ↗</a>
-        <a href="https://www.elis.go.kr" target="_blank" rel="noopener noreferrer">자치법규정보시스템 ↗</a>
+        <a href="https://www.moleg.go.kr/" target="_blank" rel="noopener noreferrer">법제처 ↗</a>
+        <a href="https://www.law.go.kr/" target="_blank" rel="noopener noreferrer">국가법령정보센터 ↗</a>
+        <a href="https://www.law.go.kr/법령/건축법" target="_blank" rel="noopener noreferrer">건축법 ↗</a>
+        <a href="https://www.elis.go.kr/main/totSrchList?ctpvCd=&amp;sggCd=&amp;curPage=1&amp;srchKwd=%EC%95%88%EC%84%B1%EC%8B%9C%20%EA%B1%B4%EC%B6%95%20%EC%A1%B0%EB%A1%80" target="_blank" rel="noopener noreferrer">안성시 건축조례 ↗</a>
         <span class="lawhint">매월 1일 법규·세율 최신화 점검</span>
       </div>
+    </section>
+
+    <!-- 법제처 · 법규 사이트 -->
+    <section class="card" id="sec-lawhub">
+      <div class="card-head">
+        <span class="num">⚖</span><h2>법제처 · 법규 사이트 바로가기</h2>
+        <span class="hint">법령 원문은 법제처 / 인허가 실무는 건축 법규 사이트</span>
+      </div>
+      <div class="lawhub">
+
+        <div class="lawgrp g-moleg">
+          <div class="lg-head"><span class="lg-ico">⚖️</span><b>법제처</b><small>법령·해석례 원문</small></div>
+          <div class="lg-links">
+            <a href="https://www.moleg.go.kr/" target="_blank" rel="noopener noreferrer"><b>법제처 메인</b><small>moleg.go.kr</small></a>
+            <a href="https://www.law.go.kr/" target="_blank" rel="noopener noreferrer"><b>국가법령정보센터</b><small>법령·행정규칙</small></a>
+            <a href="https://www.law.go.kr/LSW/cgmExpcSc.do?menuId=11&amp;subMenuId=71" target="_blank" rel="noopener noreferrer"><b>법령해석례</b><small>유권해석 검색</small></a>
+            <a href="https://www.elis.go.kr/" target="_blank" rel="noopener noreferrer"><b>자치법규정보시스템</b><small>지자체 조례(ELIS)</small></a>
+          </div>
+        </div>
+
+        <div class="lawgrp g-anseong">
+          <div class="lg-head"><span class="lg-ico">🏙️</span><b>안성시 조례</b><small>기본 지자체 · 안성시</small></div>
+          <div class="lg-links">
+            <a href="https://www.elis.go.kr/main/totSrchList?ctpvCd=&amp;sggCd=&amp;curPage=1&amp;srchKwd=%EC%95%88%EC%84%B1%EC%8B%9C%20%EA%B1%B4%EC%B6%95%20%EC%A1%B0%EB%A1%80" target="_blank" rel="noopener noreferrer"><b>안성시 건축 조례</b><small>건폐율·용적률·조경</small></a>
+            <a href="https://www.elis.go.kr/main/totSrchList?ctpvCd=&amp;sggCd=&amp;curPage=1&amp;srchKwd=%EC%95%88%EC%84%B1%EC%8B%9C%20%EB%8F%84%EC%8B%9C%EA%B3%84%ED%9A%8D%20%EC%A1%B0%EB%A1%80" target="_blank" rel="noopener noreferrer"><b>안성시 도시계획 조례</b><small>용도지역·지구</small></a>
+            <a href="https://www.elis.go.kr/main/totSrchList?ctpvCd=&amp;sggCd=&amp;curPage=1&amp;srchKwd=%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%A3%BC%EC%B0%A8%EC%9E%A5%20%EC%84%A4%EC%B9%98%20%EB%B0%8F%20%EA%B4%80%EB%A6%AC%EC%A1%B0%EB%A1%80" target="_blank" rel="noopener noreferrer"><b>안성시 주차장 조례</b><small>부설주차 기준</small></a>
+            <a href="https://www.anseong.go.kr/" target="_blank" rel="noopener noreferrer"><b>안성시청</b><small>건축과 민원 안내</small></a>
+          </div>
+        </div>
+
+        <div class="lawgrp g-build">
+          <div class="lg-head"><span class="lg-ico">🏗️</span><b>건축·인허가 법규</b><small>허가·신고 실무</small></div>
+          <div class="lg-links">
+            <a href="https://eminwon.molit.go.kr/main.do" target="_blank" rel="noopener noreferrer"><b>국토교통부 질의회신</b><small>민원마당·유권해석</small></a>
+            <a href="https://www.eais.go.kr/" target="_blank" rel="noopener noreferrer"><b>세움터</b><small>건축행정시스템</small></a>
+            <a href="https://www.eum.go.kr/web/am/amMain.jsp" target="_blank" rel="noopener noreferrer"><b>토지이음</b><small>지역·지구·규제</small></a>
+            <a href="https://www.law.go.kr/법령/건축법" target="_blank" rel="noopener noreferrer"><b>건축법 전문</b><small>law.go.kr</small></a>
+            <a href="https://www.law.go.kr/법령/국토의계획및이용에관한법률" target="_blank" rel="noopener noreferrer"><b>국토계획법</b><small>용도지역·행위제한</small></a>
+            <a href="https://www.nfds.go.kr/" target="_blank" rel="noopener noreferrer"><b>국가화재정보시스템</b><small>소방 법령·화재안전기준</small></a>
+          </div>
+        </div>
+
+        <div class="lawgrp g-survey">
+          <div class="lg-head"><span class="lg-ico">🗺️</span><b>건축 사전검토 사이트</b><small>필지·규제·환경 확인</small></div>
+          <div class="lg-links">
+            <a href="https://www.vworld.kr/" target="_blank" rel="noopener noreferrer"><b>브이월드</b><small>연속지적도·2D/3D</small></a>
+            <a href="https://www.realtyprice.kr/" target="_blank" rel="noopener noreferrer"><b>부동산공시가격 알리미</b><small>공시지가 조회</small></a>
+            <a href="https://njy.mafra.go.kr/" target="_blank" rel="noopener noreferrer"><b>농지공간포털</b><small>농지·농업진흥지역</small></a>
+            <a href="https://igis.forestland.go.kr/FLIS_NET/" target="_blank" rel="noopener noreferrer"><b>산지정보시스템</b><small>보전산지·산지구분</small></a>
+            <a href="https://gis-heritage.go.kr/main.do" target="_blank" rel="noopener noreferrer"><b>국가유산공간정보</b><small>현상변경·보존지역</small></a>
+            <a href="https://webgis.neins.go.kr/map.do" target="_blank" rel="noopener noreferrer"><b>국토환경성평가지도</b><small>ECVAM·생태자연도</small></a>
+            <a href="https://map.ngii.go.kr/" target="_blank" rel="noopener noreferrer"><b>국토정보플랫폼</b><small>수치지형도·항공사진</small></a>
+            <a href="https://beec.energy.or.kr/" target="_blank" rel="noopener noreferrer"><b>건축물 에너지효율등급</b><small>에너지절약계획서</small></a>
+            <a href="https://www.kira.or.kr/index.do" target="_blank" rel="noopener noreferrer"><b>대한건축사협회</b><small>건축사·설계도서</small></a>
+            <a href="https://www.gov.kr/portal/service/serviceInfo/161300000067" target="_blank" rel="noopener noreferrer"><b>건축물대장 발급</b><small>정부24</small></a>
+          </div>
+        </div>
+
+      </div>
+      <p class="sec-note">※ 법령은 시행일 기준으로 개정됩니다. 각 항목의 <b>📖 바로보기</b>를 누르면 해당 조문이 새 창으로 열립니다.</p>
     </section>
 
     <!-- 대지·법규 -->
@@ -806,6 +921,20 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
       </div>
     </section>
 
+    <!-- 세금·절세 전략 -->
+    <section class="card" id="sec-taxplan">
+      <div class="card-head">
+        <span class="num">💰</span><h2>세금 · 절세 전략 시뮬레이터</h2>
+        <span class="hint" id="taxStratTag">A안 기준</span>
+      </div>
+      <div class="taxstrat">
+        <div class="ts-card" id="tsVat"></div>
+        <div class="ts-card" id="tsName"></div>
+        <div class="ts-card ts-full" id="tsGift"></div>
+      </div>
+      <p class="sec-note">※ 기준일 <b>2026-12-04</b> 세법·세율로 계산한 개략치입니다. 입력값(토지비·공사비·임대수익·전용면적·주용도·VAT 설정)이 바뀌면 자동으로 다시 계산됩니다. <b>실제 신고 전 세무사 최종 확인</b>이 필요합니다.</p>
+    </section>
+
     <!-- 공정 타임라인 -->
     <section class="card" id="sec-time">
       <div class="card-head">
@@ -909,7 +1038,7 @@ body.preview #printSheet{display:block; padding:24px 14px 60px}
       <div class="qsrc" style="grid-template-columns:repeat(3,1fr)">
         <a class="site-link" href="https://www.eais.go.kr/" target="_blank" rel="noopener noreferrer" style="justify-content:center">세움터 (eais.go.kr)</a>
         <a class="site-link" href="https://www.eais.go.kr/" target="_blank" rel="noopener noreferrer" style="justify-content:center">나의민원처리현황</a>
-        <a class="site-link" href="https://www.gov.kr/portal/service/serviceInfo/131000000111" target="_blank" rel="noopener noreferrer" style="justify-content:center">건축물대장 발급</a>
+        <a class="site-link" href="https://www.gov.kr/portal/service/serviceInfo/161300000067" target="_blank" rel="noopener noreferrer" style="justify-content:center">건축물대장 발급</a>
       </div>
       <div class="eais-badge">💡 추후 세움터 알림 메일 또는 계정 연동 시 매일 아침 자동 확인 연결 가능 — 지금은 접수번호·보완 마감일을 직접 적어 두는 자리입니다.</div>
       <div class="pmt-form">
@@ -1398,10 +1527,10 @@ function lock() {
 /* ---------------- 조회 ---------------- */
 const SITES = {
   eum: () => "https://www.eum.go.kr/web/am/amMain.jsp",
-  eais: () => "https://cloud.eais.go.kr/",
+  eais: () => "https://www.eais.go.kr/",
   kakao: (q) => "https://map.kakao.com/?q=" + encodeURIComponent(q || ""),
   disco: () => "https://www.disco.re/",
-  land: (q) => "https://new.land.naver.com/search?query=" + encodeURIComponent(q || "")
+  land: (q) => "https://fin.land.naver.com/search?query=" + encodeURIComponent(q || "")
 };
 async function copyText(t) {
   if (!t) return false;
@@ -1541,48 +1670,75 @@ function lawChecks() {
   const f = calcFin(p);
   const A = r.total;
   const out = [];
-  const add = (c, t) => out.push([c, t]);
+  const add = (c, t, links) => out.push([c, t, links || null]);
+  const L = (name, art) => "https://www.law.go.kr/법령/" + name + (art ? "/" + art : "");
+  const ELIS = (kw) => "https://www.elis.go.kr/main/totSrchList?ctpvCd=&sggCd=&curPage=1&srchKwd=" + encodeURIComponent(kw);
+  const AS_BLD = ELIS("안성시 건축 조례");
+  const AS_PARK = ELIS("안성시 주차장 설치 및 관리조례");
 
   /* 지목 · 전용 */
   if (state.jimok === "farm") {
-    add("bad", `<b>🌾 농지전용 의제처리</b> — 피해방지계획서 필요 · 농지보전부담금 약 ${nf(f.ag, 0)}만원 (전 ${nf(state.jeonyong > 0 ? state.jeonyong : state.areaM2, 0)}㎡ × 공시지가 ${nf(state.gongsi, 0)}원 × 30%)`);
+    add("bad", `<b>🌾 농지전용 의제처리</b> — 피해방지계획서 필요 · 농지보전부담금 약 ${nf(f.ag, 0)}만원 (전 ${nf(state.jeonyong > 0 ? state.jeonyong : state.areaM2, 0)}㎡ × 공시지가 ${nf(state.gongsi, 0)}원 × 30%)`,
+      [["📖 농지법 제34조", L("농지법", "제34조")], ["농지법", L("농지법")], ["농지공간포털", "https://njy.mafra.go.kr/"]]);
   } else if (state.jimok === "forest") {
-    add("bad", `<b>🌲 산지전용 의제처리</b> — 산림조사서·평균경사도·입목축적조사서, 대체산림자원조성비·복구비 확인`);
+    add("bad", `<b>🌲 산지전용 의제처리</b> — 산림조사서·평균경사도·입목축적조사서, 대체산림자원조성비·복구비 확인`,
+      [["📖 산지관리법 제14조", L("산지관리법", "제14조")], ["산지정보시스템", "https://igis.forestland.go.kr/FLIS_NET/"]]);
   } else {
-    add("ok", `<b>🌱 지목</b> — ${state.jimok === "daeji" ? "대지" : "기타"} · 전용 절차 없음`);
+    add("ok", `<b>🌱 지목</b> — ${state.jimok === "daeji" ? "대지" : "기타"} · 전용 절차 없음`,
+      [["📖 건축법 제11조", L("건축법", "제11조")]]);
   }
-  if (state.ditch) add("warn", `<b>🌉 진입로</b> — 구거·하천·도로점용 있음 → 하천점용·도로점용허가 의제 확인`);
+  if (state.ditch) add("warn", `<b>🌉 진입로</b> — 구거·하천·도로점용 있음 → 하천점용·도로점용허가 의제 확인`,
+    [["📖 하천법 제33조", L("하천법", "제33조")], ["도로법 제61조", L("도로법", "제61조")]]);
 
   /* 면적 · 층수 트리거 */
-  if (A > 150) add("warn", `<b>🔌 정보통신 사용전검사</b> — 연면적 ${nf(A, 0)}㎡ (150㎡ 초과)`);
-  else add("ok", `<b>🔌 정보통신</b> — 연면적 ${nf(A, 0)}㎡ (150㎡ 이하)`);
+  if (A > 150) add("warn", `<b>🔌 정보통신 사용전검사</b> — 연면적 ${nf(A, 0)}㎡ (150㎡ 초과)`,
+    [["📖 정보통신공사업법 제36조", L("정보통신공사업법", "제36조")]]);
+  else add("ok", `<b>🔌 정보통신</b> — 연면적 ${nf(A, 0)}㎡ (150㎡ 이하)`,
+    [["📖 정보통신공사업법 제36조", L("정보통신공사업법", "제36조")]]);
 
-  if (state.areaM2 >= 200) add("warn", `<b>🌳 법정 조경</b> — 대지 ${nf(state.areaM2, 0)}㎡ (200㎡ 이상)`);
-  else add("ok", `<b>🌳 조경</b> — 대지 ${nf(state.areaM2, 0)}㎡ (200㎡ 미만 · 의무 없음)`);
+  if (state.areaM2 >= 200) add("warn", `<b>🌳 법정 조경</b> — 대지 ${nf(state.areaM2, 0)}㎡ (200㎡ 이상)`,
+    [["📖 건축법 제42조", L("건축법", "제42조")], ["📖 안성시 건축 조례", AS_BLD]]);
+  else add("ok", `<b>🌳 조경</b> — 대지 ${nf(state.areaM2, 0)}㎡ (200㎡ 미만 · 의무 없음)`,
+    [["📖 건축법 제42조", L("건축법", "제42조")], ["📖 안성시 건축 조례", AS_BLD]]);
 
-  if (p.floors >= 2 || A >= 200) add("warn", `<b>🧱 구조안전·내진</b> — ${p.floors}층 · ${nf(A, 0)}㎡ → 구조안전확인서·내진설계 확인 대상`);
-  if (A >= 400 || r.gfaBelow >= 150) add("warn", `<b>🚒 소방 협의</b> — 연면적 ${nf(A, 0)}㎡ → 소방서 건축허가 동의 대상`);
-  if (A >= 500) add("warn", `<b>♻️ 에너지절약계획서</b> — 연면적 500㎡ 이상 · 지반조사(보링) 검토`);
-  if (A >= 660) add("warn", `<b>📋 품질관리</b> — 660㎡ 이상 · 착공 시 품질관리계획·품질관리자 선임`);
-  if (A >= 1000) add("bad", `<b>🌫️ 비산먼지·특정공사</b> — 1,000㎡ 이상 사전신고(환경과) · 안전관리예치금(1%)`);
-  if (p.floors >= 6 || state.piloti) add("warn", `<b>🧯 구조기술사 협력</b> — ${state.piloti ? "필로티" : "6층 이상"} → 건축구조기술사 협력 서명날인 필수`);
+  if (p.floors >= 2 || A >= 200) add("warn", `<b>🧱 구조안전·내진</b> — ${p.floors}층 · ${nf(A, 0)}㎡ → 구조안전확인서·내진설계 확인 대상`,
+    [["📖 건축법 제48조", L("건축법", "제48조")]]);
+  if (A >= 400 || r.gfaBelow >= 150) add("warn", `<b>🚒 소방 협의</b> — 연면적 ${nf(A, 0)}㎡ → 소방서 건축허가 동의 대상`,
+    [["📖 소방시설법", L("소방시설설치및관리에관한법률")], ["국가화재정보", "https://www.nfds.go.kr/"]]);
+  if (A >= 500) add("warn", `<b>♻️ 에너지절약계획서</b> — 연면적 500㎡ 이상 · 지반조사(보링) 검토`,
+    [["📖 녹색건축물법 제14조", L("녹색건축물조성지원법", "제14조")], ["건축물에너지효율", "https://beec.energy.or.kr/"]]);
+  if (A >= 660) add("warn", `<b>📋 품질관리</b> — 660㎡ 이상 · 착공 시 품질관리계획·품질관리자 선임`,
+    [["📖 건설기술진흥법 제55조", L("건설기술진흥법", "제55조")]]);
+  if (A >= 1000) add("bad", `<b>🌫️ 비산먼지·특정공사</b> — 1,000㎡ 이상 사전신고(환경과) · 안전관리예치금(1%)`,
+    [["📖 대기환경보전법 제43조", L("대기환경보전법", "제43조")]]);
+  if (p.floors >= 6 || state.piloti) add("warn", `<b>🧯 구조기술사 협력</b> — ${state.piloti ? "필로티" : "6층 이상"} → 건축구조기술사 협력 서명날인 필수`,
+    [["📖 건축법 제48조", L("건축법", "제48조")], ["건축사법", L("건축사법")]]);
 
   /* 배치 · 일조 · 주차 */
   if (r.height > 10) {
-    if (z.resi) add("warn", `<b>☀️ 정북일조 사선</b> — 주거지역 · H ${nf(r.height, 1)}m → 북측 ${nf(r.sb, 1)}m 후퇴(10m 초과분)`);
-    else add("warn", `<b>☀️ 높이 ${nf(r.height, 1)}m</b> — 10m 초과: 가로구역 높이제한·사선 확인`);
+    if (z.resi) add("warn", `<b>☀️ 정북일조 사선</b> — 주거지역 · H ${nf(r.height, 1)}m → 북측 ${nf(r.sb, 1)}m 후퇴(10m 초과분)`,
+      [["📖 건축법 제61조", L("건축법", "제61조")], ["📖 안성시 건축 조례", AS_BLD]]);
+    else add("warn", `<b>☀️ 높이 ${nf(r.height, 1)}m</b> — 10m 초과: 가로구역 높이제한·사선 확인`,
+      [["📖 건축법 제60조", L("건축법", "제60조")], ["건축법 제61조", L("건축법", "제61조")]]);
   } else {
-    add("ok", `<b>☀️ 높이 ${nf(r.height, 1)}m</b> — 10m 이하(정북일조 대상 아님)`);
+    add("ok", `<b>☀️ 높이 ${nf(r.height, 1)}m</b> — 10m 이하(정북일조 대상 아님)`,
+      [["📖 건축법 제61조", L("건축법", "제61조")]]);
   }
 
-  if (state.roadWidth < 4) add("bad", `<b>🛣️ 도로 ${nf(state.roadWidth, 1)}m</b> — 4m 미만: 건축선 2m 후퇴 → 건축면적 약 ${nf(state.siteW * 2, 0)}㎡ 감소 가능`);
-  else add("ok", `<b>🛣️ 도로 ${nf(state.roadWidth, 1)}m</b> — 4m 이상: 건축선 후퇴 없음(조례 확인)`);
+  if (state.roadWidth < 4) add("bad", `<b>🛣️ 도로 ${nf(state.roadWidth, 1)}m</b> — 4m 미만: 건축선 2m 후퇴 → 건축면적 약 ${nf(state.siteW * 2, 0)}㎡ 감소 가능`,
+    [["📖 건축법 제44조", L("건축법", "제44조")], ["건축법 제46조", L("건축법", "제46조")]]);
+  else add("ok", `<b>🛣️ 도로 ${nf(state.roadWidth, 1)}m</b> — 4m 이상: 건축선 후퇴 없음(조례 확인)`,
+    [["📖 건축법 제46조", L("건축법", "제46조")], ["📖 안성시 건축 조례", AS_BLD]]);
 
-  if (r.park >= 9) add("warn", `<b>🅿️ 주차 ${nf(r.park, 0)}대</b> — 대지 안 차로·회전반경·램프 폭 확보 필요 (지하주차 검토)`);
-  else if (r.park >= 6) add("warn", `<b>🅿️ 주차 ${nf(r.park, 0)}대</b> — 6대 이상: 차로 폭·진입 동선 확인 필요`);
-  else add("ok", `<b>🅿️ 주차 ${nf(r.park, 0)}대</b> — 소규모, 대지 내 배치 여유`);
+  if (r.park >= 9) add("warn", `<b>🅿️ 주차 ${nf(r.park, 0)}대</b> — 대지 안 차로·회전반경·램프 폭 확보 필요 (지하주차 검토)`,
+    [["📖 주차장법 제19조", L("주차장법", "제19조")], ["📖 안성시 주차장 조례", AS_PARK]]);
+  else if (r.park >= 6) add("warn", `<b>🅿️ 주차 ${nf(r.park, 0)}대</b> — 6대 이상: 차로 폭·진입 동선 확인 필요`,
+    [["📖 주차장법 제19조", L("주차장법", "제19조")], ["📖 안성시 주차장 조례", AS_PARK]]);
+  else add("ok", `<b>🅿️ 주차 ${nf(r.park, 0)}대</b> — 소규모, 대지 내 배치 여유`,
+    [["📖 주차장법 제19조", L("주차장법", "제19조")], ["📖 안성시 주차장 조례", AS_PARK]]);
 
-  if (r.limited) add("info", `<b>📐 용적률</b> — 층수 기준 연면적이 한도를 초과해 ${nf(r.okFloors, 0)}층까지만 가능`);
+  if (r.limited) add("info", `<b>📐 용적률</b> — 층수 기준 연면적이 한도를 초과해 ${nf(r.okFloors, 0)}층까지만 가능`,
+    [["📖 건축법 제56조", L("건축법", "제56조")], ["📖 안성시 도시계획 조례", ELIS("안성시 도시계획 조례")]]);
   return out;
 }
 
@@ -1595,7 +1751,7 @@ function renderLaw() {
   $("lawNote").textContent = note;
 
   const checks = lawChecks();
-  $("lawBadges").innerHTML = checks.map(([c, t]) => `<div class="${c}">${t}</div>`).join("");
+  $("lawBadges").innerHTML = checks.map(([c, t, links]) => `<div class="${c}"><div>${t}</div>${links && links.length ? `<div class="bk-links">${links.map(([lab, href]) => `<a class="bk-link" href="${href}" target="_blank" rel="noopener noreferrer">${lab} ↗</a>`).join("")}</div>` : ""}</div>`).join("");
   const bad = checks.filter((c) => c[0] === "bad").length;
   const warn = checks.filter((c) => c[0] === "warn").length;
   const ok = checks.filter((c) => c[0] === "ok").length;
@@ -2158,6 +2314,128 @@ function renderTax() {
   $("taxTable").innerHTML = html;
 }
 
+/* ---------------- 세금 · 절세 전략 ---------------- */
+const INC_BR = [[1400, 0.06, 0], [5000, 0.15, 126], [8800, 0.24, 576], [15000, 0.35, 1544], [30000, 0.38, 1994], [50000, 0.40, 2594], [100000, 0.42, 3594], [Infinity, 0.45, 6594]];
+const GIFT_BR = [[10000, 0.10, 0], [50000, 0.20, 1000], [100000, 0.30, 6000], [300000, 0.40, 16000], [Infinity, 0.50, 46000]];
+function bracketTax(base, table) {
+  if (!(base > 0)) return 0;
+  for (const [lim, rate, ded] of table) if (base <= lim) return Math.max(0, base * rate - ded);
+  return 0;
+}
+function won(v) {
+  const n = Math.round(v);
+  if (Math.abs(n) >= 10000) return `${nf(n / 10000, 2)}억`;
+  return `${nf(n, 0)}만원`;
+}
+function renderTaxStrategy() {
+  const p = activePlan();
+  const r = p.r || calc(p);
+  const f = calcFin(p);
+  const use = USES[p.use] || USES.nearby;
+  const cost = r.cost;
+  const vatAmt = cost * 0.10;
+  const small = r.effArea <= 85;
+  const taxable = state.vatMode === "taxable";
+  const tag = $("taxStratTag");
+  if (tag) tag.textContent = `${state.active}안 기준 · ${use.label}`;
+
+  /* 1) 부가세 */
+  const vatBadge = taxable
+    ? `<div class="ts-big ok">일반과세자 · 과세용도 → 공사비 매입부가세 <b>${won(vatAmt)}</b> 조기환급 예상</div>`
+    : `<div class="ts-big warn">면세 · 과세용도 아님 → 환급 0원 · 매입부가세 <b>${won(vatAmt)}</b>는 공사원가에 포함</div>`;
+  const mixNote = p.use === "mixed"
+    ? `<div class="ts-note">겸용건물은 <b>과세·면세 면적 안분</b>이 필요합니다. 전용 85㎡ 이하 주거부분은 면세로 보아 그 면적만큼 공제·환급이 줄어듭니다.</div>`
+    : "";
+  $("tsVat").innerHTML = `
+    <h3>🧾 신축 부가세 환급·추징</h3>
+    <div class="ts-sub">주용도 ${use.label} · 전용 ${nf(r.effArea, 1)}㎡ ${small ? "(국민주택규모 85㎡ 이하)" : "(85㎡ 초과)"}</div>
+    <div class="ts-row"><span>공사비 (VAT 별도)</span><b>${won(cost)}</b></div>
+    <div class="ts-row"><span>매입부가세 (10%)</span><b>${won(vatAmt)}</b></div>
+    <div class="ts-row"><span>계약 시 실제 지급액</span><b>${won(cost + (taxable ? vatAmt : 0))}</b></div>
+    ${vatBadge}
+    ${mixNote}
+    <div class="ts-note">⚠️ <b>추징 주의</b> — 준공 후 10년 이내에 면세 용도로 전용하거나 폐업하면, 그때 매입세액을 다시 계산해 납부해야 합니다(과세사업 기간 비율로 재계산).</div>
+    <div class="ts-note">환급은 통상 신고 시 조기환급(25일 내)으로 신청하며, 세금계산서·계좌이체 증빙이 있어야 합니다.</div>
+    <div class="ts-links">
+      <a class="bk-link" href="https://www.law.go.kr/법령/부가가치세법" target="_blank" rel="noopener noreferrer">부가가치세법 ↗</a>
+      <a class="bk-link" href="https://www.hometax.go.kr/" target="_blank" rel="noopener noreferrer">홈택스 ↗</a>
+      <a class="bk-link" href="https://taxlaw.nts.go.kr/index.do" target="_blank" rel="noopener noreferrer">국세법령정보 ↗</a>
+    </div>`;
+
+  /* 2) 명의·보유 구조 */
+  const rent = f.annualRent;
+  const base = rent * 0.6;
+  const single = bracketTax(base, INC_BR) * 1.1;
+  const couple = bracketTax(base / 2, INC_BR) * 1.1 * 2;
+  const corpRate = base <= 20000 ? 0.09 : base <= 200000 ? 0.19 : 0.24;
+  const corp = base * corpRate * 1.1;
+  const afterRent = rent - single;
+  const rows2 = [
+    ["개인 단독명의", "종합소득세 누진(6~45%)", single, rent - single],
+    ["부부 공동명의(1/2)", "각자 누진분산", couple, rent - couple],
+    ["법인 신축", `법인세 ${nf(corpRate * 100, 0)}%`, corp, rent - corp]
+  ].map(([n, s, t, a]) => `<tr class="${n === "부부 공동명의(1/2)" ? "pick" : ""}"><td class="l">${n}<br><small style="font-weight:600;color:#94A3B8">${s}</small></td><td>${won(t)}</td><td class="hl">${won(a)}</td></tr>`).join("");
+  $("tsName").innerHTML = `
+    <h3>👤 명의·보유 구조 비교</h3>
+    <div class="ts-sub">연 임대수익 ${won(rent)} · 필요경비 40% 가정(과세표준 ${won(base)})</div>
+    <div class="table-scroll"><table class="ts-tbl">
+      <thead><tr><th>구분</th><th>연 예상세금</th><th>세후 임대수익</th></tr></thead>
+      <tbody>${rows2}</tbody>
+    </table></div>
+    <div class="ts-big ${couple < single * 0.95 ? "ok" : ""}">부부 공동명의로 나누면 연 약 <b>${won(Math.max(0, single - couple))}</b> 절감 (누진구간 완화)</div>
+    <div class="ts-note">※ 법인은 취득세가 <b>과밀억제권역에서 2배(근생 9.4%)</b>가 될 수 있고, 이익을 빼낼 때 배당소득세(15.4%)·급여·4대보험이 추가됩니다. 안성은 과밀억제권역이 아니라 중과 대상은 아니지만, 관할 확인이 필요합니다.</div>
+    <div class="ts-links">
+      <a class="bk-link" href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener noreferrer">소득세법 ↗</a>
+      <a class="bk-link" href="https://www.law.go.kr/법령/법인세법" target="_blank" rel="noopener noreferrer">법인세법 ↗</a>
+      <a class="bk-link" href="https://taxlaw.nts.go.kr/index.do" target="_blank" rel="noopener noreferrer">국세법령정보 ↗</a>
+    </div>`;
+
+  /* 3) 증여 */
+  const land = f.land;
+  const after = land + cost;
+  const giftRows = [
+    ["자녀 — 토지 사전증여", land, 5000],
+    ["자녀 — 완공 후 증여", after, 5000],
+    ["배우자 — 토지 사전증여", land, 60000],
+    ["배우자 — 완공 후 증여", after, 60000]
+  ].map(([n, v, ded]) => {
+    const taxBase = Math.max(0, v - ded);
+    const tax = bracketTax(taxBase, GIFT_BR) * 0.97;
+    return `<tr class="${/완공/.test(n) ? "pick" : ""}"><td class="l">${n}</td><td>${won(v)}</td><td>${won(ded)}</td><td>${won(taxBase)}</td><td class="hl">${won(tax)}</td></tr>`;
+  }).join("");
+  const childGap = bracketTax(Math.max(0, after - 5000), GIFT_BR) * 0.97 - bracketTax(Math.max(0, land - 5000), GIFT_BR) * 0.97;
+  $("tsGift").innerHTML = `
+    <h3>🎁 토지 사전증여 후 신축 vs 완공 후 증여</h3>
+    <div class="ts-sub">토지 ${won(land)} · 건물(공사비) ${won(cost)} · 증여공제 10년 합산(자녀 5천만 / 배우자 6억)</div>
+    <div class="table-scroll"><table class="ts-tbl">
+      <thead><tr><th>시나리오</th><th>증여재산가액</th><th>공제</th><th>과세표준</th><th>예상 증여세</th></tr></thead>
+      <tbody>${giftRows}</tbody>
+    </table></div>
+    <div class="ts-big ${childGap > 0 ? "warn" : "ok"}">자녀 기준, 토지 사전증여가 완공 후 증여보다 약 <b>${won(Math.abs(childGap))}</b> ${childGap > 0 ? "유리" : "불리"} (건물분 ${won(cost)}이 증여재산가액에 더해지는 차이)</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:11px; margin-top:10px" class="ts-inner2">
+      <div>
+        <div style="font-size:12.5px; font-weight:800; color:#475569; margin-bottom:6px">📌 자금출처 소명 체크리스트</div>
+        <ul class="ts-check">
+          <li>증여자(부모)의 재산 취득·처분 이력</li>
+          <li>증여 계약(공정증서)·계좌이체 내역</li>
+          <li>수증자(자녀)의 소득·저축 증빙</li>
+          <li>공사비 지급 계좌(발주자 명의 일치)</li>
+          <li>양도·상속 발생 시 취득가액 통지서 보관</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:12.5px; font-weight:800; color:#475569; margin-bottom:6px">⚠️ 감정평가·평가기준</div>
+        <div class="ts-note" style="margin-top:0">비주거용(근생·상업) 건물은 <b>감정평가액</b>이 기준이 됩니다. 사전증여 후 신축하면 <b>취득가액이 낮게 통지</b>되어 나중에 양도세가 늘 수 있고, 완공 후 증여는 증여세는 늘지만 <b>건물 취득가액이 높아</b> 이후 양도세가 줄어듭니다. 토지·건물 모두 취득세(4.6%·3.16%)도 별도입니다.</div>
+      </div>
+    </div>
+    <div class="ts-links">
+      <a class="bk-link" href="https://www.law.go.kr/법령/상속세및증여세법" target="_blank" rel="noopener noreferrer">상속세 및 증여세법 ↗</a>
+      <a class="bk-link" href="https://www.hometax.go.kr/" target="_blank" rel="noopener noreferrer">홈택스 ↗</a>
+      <a class="bk-link" href="https://taxlaw.nts.go.kr/index.do" target="_blank" rel="noopener noreferrer">국세법령정보 ↗</a>
+      <a class="bk-link" href="https://www.law.go.kr/법령/지방세법" target="_blank" rel="noopener noreferrer">지방세법 ↗</a>
+    </div>`;
+}
+
 /* ---------------- 체크리스트 ---------------- */
 function checkState(id) {
   if (!state.check[id]) state.check[id] = { d: false, o: "", m: "" };
@@ -2224,7 +2502,7 @@ function guideText() {
 /* ---------------- 질의 검색 · Q&A ---------------- */
 const QSRC = {
   law: (kw) => ({ url: "https://www.law.go.kr/LSW/lsSc.do?query=" + encodeURIComponent(kw), copy: true }),
-  molit: () => ({ url: "https://www.molit.go.kr/", copy: true }),
+  molit: () => ({ url: "https://eminwon.molit.go.kr/main.do", copy: true }),
   epeople: () => ({ url: "https://www.epeople.go.kr/", copy: true }),
   all: (kw) => ({ url: "https://www.google.com/search?q=" + encodeURIComponent("국토교통부 질의회신 유권해석 " + kw), copy: false })
 };
@@ -2598,6 +2876,7 @@ function renderAll() {
   renderCompare();
   renderYield();
   renderTax();
+  renderTaxStrategy();
   renderTimeline();
   renderStages();
   renderMethod("A");
