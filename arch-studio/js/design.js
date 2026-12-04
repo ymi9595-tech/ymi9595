@@ -219,6 +219,8 @@ const Design = (function () {
     const w = Math.sqrt(plateArea / ratio), d = plateArea / w;
     for (let f = floors; f >= 1; f--) {
       const rooms = roomsForFloor(type, f, floors, plateArea, units);
+      const sum0 = rooms.reduce((s, r) => s + r.area, 0);
+      if (plateArea - sum0 > 8) rooms.push({ name: '공용·기타', area: plateArea - sum0 });
       const layout = packRooms(w, d, rooms);
       const sum = rooms.reduce((s, r) => s + r.area, 0);
       floorPlan.push({ floor: f, label: f + '층', rooms, layout, area: plateArea, used: sum, use: floorUseName(type, f) });
@@ -229,7 +231,7 @@ const Design = (function () {
     const costEst = type === 'logistics' || type === 'factory'
       ? (USES.warehouse.cost * gfa)
       : (fs.baseCost * gfa);
-    const budgetWon = budget * 10000000;
+    const budgetWon = budget * 100000000;
     const over = budgetWon > 0 && costEst > budgetWon;
 
     const design = {
@@ -285,7 +287,11 @@ const Design = (function () {
     if (type === 'logistics' || type === 'factory') list.push({ ok: false, text: '창고·공장은 바닥 하중과 지게차 동선(회전반경 3.5m 이상)을 먼저 잡고, 사무실은 별동으로 분리하는 편이 좋습니다.' });
     if (over) list.push({ ok: false, text: '예산 ' + won(budget) + '보다 공사비가 ' + won(cost - budget) + ' 초과합니다. 마감·설비 수준을 낮추거나 층수를 줄이는 안을 함께 검토하세요.' });
     else if (budget > 0) list.push({ ok: true, text: '예산 ' + won(budget) + ' 안에서 공사비 ' + won(cost) + '으로 추정됩니다(여유 ' + won(budget - cost) + ').' });
-    list.push({ ok: true, text: '정북 일조: 인접 대지가 주거지역이면 높이 10m 초과분은 높이의 1/2을 띄워야 합니다. 지붕·옥탑 높이까지 포함해 검토하세요.' });
+    if (RESIDENTIAL_ZONES.includes(APP.site.zone)) {
+      list.push({ ok: false, text: '주거지역입니다. 정북 일조: 높이 10m 초과분은 인접 대지경계선에서 높이의 1/2을 띄워야 합니다(건축법 §61). 지붕·옥탑 높이까지 포함해 검토하세요.' });
+    } else {
+      list.push({ ok: true, text: '정북 일조 규정은 전용·일반주거지역에만 적용됩니다. 다만 인접 대지가 주거지역이면 그쪽 기준을 확인하세요.' });
+    }
     return list;
   }
   function circulationFor(type) {
