@@ -42,17 +42,18 @@ const Mass3D = (function () {
     if ('outputColorSpace' in renderer && THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
     else if (THREE.sRGBEncoding && 'outputEncoding' in renderer) renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.localClippingEnabled = true;
+    if (THREE.ACESFilmicToneMapping) { renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0; }
 
     scene = new THREE.Scene();
     scene.background = new THREE.Color(0xEDF1F8);
     scene.fog = new THREE.Fog(0xEDF1F8, 190, 360);
     camera = new THREE.PerspectiveCamera(36, 1, 0.3, 1500);
 
-    const hemi = new THREE.HemisphereLight(0xffffff, 0xD7DFEC, .58);
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xCBD5E4, .5);
     scene.add(hemi);
-    const amb = new THREE.AmbientLight(0xffffff, .18);
+    const amb = new THREE.AmbientLight(0xffffff, .12);
     scene.add(amb);
-    const sun = new THREE.DirectionalLight(0xFFF3E2, 2.15);
+    const sun = new THREE.DirectionalLight(0xFFF3E2, 1.45);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
     const sc = sun.shadow.camera;
@@ -149,7 +150,7 @@ const Mass3D = (function () {
     /* ---- 지면 ---- */
     const ground = new THREE.Mesh(
       new THREE.PlaneGeometry(320, 320),
-      new THREE.MeshStandardMaterial({ color: 0xE3E9F2, roughness: 1 })
+      new THREE.MeshStandardMaterial({ color: 0xD9E1ED, roughness: 1 })
     );
     ground.rotation.x = -Math.PI / 2;
     ground.position.y = -0.05;
@@ -214,7 +215,7 @@ const Mass3D = (function () {
     const wall = mat(0xF3F5FA, { roughness: .92 });
     const slabM = mat(0xE6EAF3, { roughness: .9 });
     const frameM = mat(0xD6DCE8, { roughness: .8 });
-    const glass = glassMat(0x7690B2);
+    const glass = glassMat(0x5E7CA3);
     const residential = ['house', 'villa', 'officetel'].includes(APP.plan.use);
     const coreW = Math.min(3.6, bw * .24), coreD = Math.min(3.6, bd * .24);
     const coreX = -bw / 2 + coreW / 2 + .4, coreZ = -bd / 2 + coreD / 2 + .4;
@@ -360,7 +361,7 @@ const Mass3D = (function () {
         addBox(ctxGroup, bwid - 2, .5, bdep - 2, x, h + .25, z, mat(0xD8DEE9));
         /* 창 띠 몇 개 */
         for (let k = 1; k < cf; k++) {
-          addBox(ctxGroup, bwid + .06, .55, bdep + .06, x, k * 3 + 1.2, z, glass, false);
+          addBox(ctxGroup, bwid + .06, .5, bdep + .06, x, k * 3 + 1.2, z, mat(0xAEBBD0, { roughness: .4, metalness: .3 }), false);
         }
       });
     }
@@ -382,7 +383,7 @@ const Mass3D = (function () {
       const R = 130;
       sun.position.set(-Math.sin(th) * Math.cos(alt) * R, Math.sin(alt) * R, Math.cos(th) * Math.cos(alt) * R);
       sun.castShadow = !!opts.shadow;
-      sun.intensity = opts.shadow ? 2.15 : 1.25;
+      sun.intensity = opts.shadow ? 1.45 : .95;
       sun.target.position.set(0, 0, 0);
       sun.target.updateMatrixWorld();
     }
