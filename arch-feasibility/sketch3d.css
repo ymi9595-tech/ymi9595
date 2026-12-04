@@ -57,7 +57,7 @@
 
 /* ---------- 2단계 에디터 ---------- */
 .s3d-editor-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:14px; align-items:start}
-.s3d-planwrap{position:relative; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.s3d-planwrap{position:relative; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:auto}
 .s3d-planwrap svg{display:block; width:100%; height:auto; touch-action:none; cursor:crosshair; user-select:none}
 .s3d-planhint{position:absolute; left:10px; top:9px; font-size:11px; font-weight:800; color:#475569; background:rgba(255,255,255,.9);
   border:1px solid var(--line); border-radius:999px; padding:3px 9px; pointer-events:none}
@@ -275,4 +275,20 @@
   .eb-board{grid-template-columns:1fr}
   .eb-form{grid-template-columns:1fr 1fr}
   .sup-row{grid-template-columns:1fr; gap:5px}
+}
+
+/* ---------- 모바일: 견적 표를 카드형으로 ---------- */
+@media (max-width:760px){
+  .s3d-est table{display:block}
+  .s3d-est thead{display:none}
+  .s3d-est tbody{display:block}
+  .s3d-est tr{display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px 8px; padding:9px 0; border-bottom:1px solid #EEF2F7}
+  .s3d-est td{display:block; border:0; padding:0; text-align:left}
+  .s3d-est td.l{grid-column:1 / -1}
+  .s3d-est td.l br{display:block}
+  .s3d-est td:nth-child(2)::before{content:"수량 "; color:#94A3B8; font-weight:700}
+  .s3d-est td:nth-child(3)::before{content:"단가 "; color:#94A3B8; font-weight:700}
+  .s3d-est td:nth-child(4)::before{content:"합계 "; color:#94A3B8; font-weight:700}
+  .s3d-est td input[type=number]{width:100% !important}
+  .s3d-total div{flex:1 1 46%}
 }

@@ -107,6 +107,7 @@
     plan: null,
     bots: false,
     view: { mode: "select", furn: "table", wallPending: null, drag: null, sel: null },
+    zoom: 1,
     mats: { wall: "paint", floor: "wood" },
     buildType: "reno",
     vat: true,
@@ -669,8 +670,9 @@
     p.rooms.forEach((r) => {
       const cx = X(r.x + r.w / 2), cy = Y(r.y + r.h / 2);
       const a = roomArea(r);
-      parts.push(`<text x="${cx}" y="${cy - 2}" font-size="13" font-weight="800" fill="#1E293B" text-anchor="middle" stroke="#fff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">${esc3(r.name)}</text>`);
-      parts.push(`<text x="${cx}" y="${cy + 14}" font-size="10.5" font-weight="700" fill="#64748B" text-anchor="middle" stroke="#fff" stroke-width="2.8" paint-order="stroke" stroke-linejoin="round">${nf(a, 1)}㎡ · ${nf(a / PYEONG, 1)}평</text>`);
+      const fsN = clamp(g.vbW / 62, 13, 24), fsA = Math.round(fsN * 0.8);
+      parts.push(`<text x="${cx}" y="${cy - 2}" font-size="${fsN}" font-weight="800" fill="#1E293B" text-anchor="middle" stroke="#fff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">${esc3(r.name)}</text>`);
+      parts.push(`<text x="${cx}" y="${cy + 14}" font-size="${fsA}" font-weight="700" fill="#64748B" text-anchor="middle" stroke="#fff" stroke-width="2.8" paint-order="stroke" stroke-linejoin="round">${nf(a, 1)}㎡ · ${nf(a / PYEONG, 1)}평</text>`);
     });
 
     /* 벽 그리기 미리보기 */
@@ -679,7 +681,7 @@
       parts.push(`<circle cx="${X(pnd.x)}" cy="${Y(pnd.y)}" r="6" fill="#2563EB"/>`);
     }
 
-    host.innerHTML = `<svg id="s3dSvg" viewBox="0 0 ${g.vbW} ${g.vbH}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;touch-action:none">
+    host.innerHTML = `<svg id="s3dSvg" viewBox="0 0 ${g.vbW} ${g.vbH}" preserveAspectRatio="xMidYMid meet" style="width:${Math.round((S.zoom || 1) * 100)}%;height:auto;display:block;touch-action:none">
       ${parts.join("")}
     </svg>`;
     bindSvg();
@@ -2270,6 +2272,7 @@
             <button type="button" class="tb sm" id="s3dUndoBtn" title="되돌리기">↶ 되돌리기</button>
             <span class="sep"></span>
             <button type="button" class="tb sm" id="s3dDxfBtn" style="background:#ECFDF5;border-color:#BBF7D0;color:#047857">⬇ DXF 내보내기</button>
+            <label class="s3d-slider" style="max-width:150px;margin-left:auto" title="도면 확대">🔍 <input type="range" id="s3dZoom" min="100" max="260" step="10" value="100"></label>
           </div>
           <div class="s3d-planwrap">
             <span class="s3d-planhint" id="s3dPlanHint">드래그로 가구 이동 · 휠 확대는 3D에서</span>
@@ -2569,6 +2572,11 @@
       });
     });
     $("s3dFurnSel").addEventListener("change", () => { S.view.furn = $("s3dFurnSel").value; });
+    const zoomEl = $("s3dZoom");
+    if (zoomEl) {
+      zoomEl.value = Math.round((S.zoom || 1) * 100);
+      zoomEl.addEventListener("input", () => { S.zoom = (+zoomEl.value) / 100; renderSVG(); });
+    }
     $("s3dRotBtn").addEventListener("click", rotateSel);
     $("s3dUndoBtn").addEventListener("click", undo);
     $("s3dDxfBtn").addEventListener("click", exportDXF);
