@@ -24,7 +24,7 @@
   fr.style.width = W + 'px';
   fr.style.height = H + 'px';
   document.getElementById('c1').textContent = W + '×' + H + ' · ' + view;
-  fr.src = './index.html#' + view;
+  fr.src = './index.html?v=' + Date.now() + '#' + view;
   function check() {
     try {
       var w = fr.contentWindow;
