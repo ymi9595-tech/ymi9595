@@ -225,7 +225,7 @@ function drawSiteMap() {
   }
 
   /* 대지 */
-  const siteX = 250, siteY = 150, siteW = 300, siteH = 230;
+  const siteX = 322, siteY = 96, siteW = 302, siteH = 252;
   const bp = Math.min(.92, Math.sqrt(Math.max(.15, cov)));
   const bw = siteW * bp, bh = siteH * bp;
   const bx = siteX + (siteW - bw) / 2, by = siteY + (siteH - bh) / 2;
@@ -245,9 +245,10 @@ function drawSiteMap() {
     '<circle cx="' + (siteX + 18) + '" cy="' + (siteY + 18) + '" r="7" fill="#4F46E5"/>' +
     '<circle cx="' + (siteX + siteW - 18) + '" cy="' + (siteY + 18) + '" r="4" fill="#fff" stroke="#4F46E5" stroke-width="1.5"/>' +
     '</g>' +
-    '<text x="' + (siteX + siteW / 2) + '" y="' + (siteY + siteH / 2 - (area ? bh / 2 + 14 : 4)) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#33306F" letter-spacing=".5">대지</text>' +
-    '<text x="' + (siteX + siteW / 2) + '" y="' + (siteY + siteH / 2 - (area ? bh / 2 + 0 : -12)) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#0F172A">' + (area ? fmt(area, 1) + '㎡' : '면적 미확인') + '</text>' +
-    (z ? '<text x="' + (siteX + siteW / 2) + '" y="' + (siteY + siteH / 2 + (area ? bh / 2 + 16 : 34)) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#6B7490">' + esc(z.name) + '</text>' : '') +
+    '<text x="' + (siteX + 20) + '" y="' + (siteY + 32) + '" font-size="10.5" font-weight="800" fill="#6B7490" letter-spacing="1">대지</text>' +
+    '<text x="' + (siteX + 20) + '" y="' + (siteY + 55) + '" font-size="17" font-weight="800" fill="#0F172A">' + (area ? fmt(area, 1) + '㎡' : '면적 미확인') + '</text>' +
+    (z ? '<text x="' + (siteX + 20) + '" y="' + (siteY + 74) + '" font-size="10" font-weight="700" fill="#5A4FD8">' + esc(z.name) + '</text>' : '') +
+    (area ? '<text x="' + (siteX + siteW / 2) + '" y="' + (siteY + siteH / 2 + 20) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#3B34C9" opacity=".72">건축물</text>' : '') +
     roadLabel +
     /* north */
     '<g transform="translate(742,64)"><circle r="24" fill="#fff" stroke="#E1E5EF"/>' +
