@@ -105,7 +105,7 @@
           <div class="c-name">라운지</div>
           <div class="c-desc">대화 소리 줄이기 · 장난 금지</div>
         </div>
-        <div class="c-btn"><button class="playBtn" type="button" data-track="lounge">▶ 직접</button></div>
+        <div class="c-btn"><button class="playBtn" type="button" data-track="lounge">재생</button></div>
       </div>
     </div>
     <div class="card" id="card_laptop">
@@ -114,7 +114,7 @@
           <div class="c-name">노트북존 · 2인석</div>
           <div class="c-desc">다른 자리 가지 않기 · 대화하지 않기</div>
         </div>
-        <div class="c-btn"><button class="playBtn" type="button" data-track="laptop">▶ 직접</button></div>
+        <div class="c-btn"><button class="playBtn" type="button" data-track="laptop">재생</button></div>
       </div>
     </div>
     <div class="card" id="card_hallway">
@@ -123,7 +123,7 @@
           <div class="c-name">복도</div>
           <div class="c-desc">장난 · 대화하지 마세요</div>
         </div>
-        <div class="c-btn"><button class="playBtn" type="button" data-track="hallway">▶ 직접</button></div>
+        <div class="c-btn"><button class="playBtn" type="button" data-track="hallway">재생</button></div>
       </div>
     </div>
     <div class="card" id="card_studyroom">
@@ -132,7 +132,7 @@
           <div class="c-name">스터디룸</div>
           <div class="c-desc">큰소리 · 벽 치기 금지</div>
         </div>
-        <div class="c-btn"><button class="playBtn" type="button" data-track="studyroom">▶ 직접</button></div>
+        <div class="c-btn"><button class="playBtn" type="button" data-track="studyroom">재생</button></div>
       </div>
     </div>
   </div>
@@ -352,11 +352,25 @@
     return okCount;
   }
 
+  function stopOthers(exceptId) {
+    for (var i = 0; i < TRACKS.length; i++) {
+      var oid = TRACKS[i].id;
+      if (oid === exceptId) { continue; }
+      var oa = audioMap[oid];
+      if (!oa) { continue; }
+      try {
+        if (!oa.paused) { oa.pause(); }
+        oa.currentTime = 0;
+      } catch (e) {}
+    }
+  }
+
   function playTrack(id, reason) {
     var t = track(id);
     var a = audioMap[id];
     if (!t || !a) { return; }
     note("play " + id + " (" + reason + ")");
+    stopOthers(id);
     playingId = id;
     window.OG_STATE.playing = id;
     markCard(id, true);
