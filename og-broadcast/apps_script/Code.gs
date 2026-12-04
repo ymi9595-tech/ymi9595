@@ -23,15 +23,15 @@ function nowKst() {
 }
 
 function readState() {
-  var sp = props();
-  var seq = Number(sp.getProperty('seq') || 0);
+  var all = props().getProperties() || {};
+  var seq = Number(all.seq || 0);
   if (!seq) { seq = 0; }
   return {
     ok: true,
     seq: seq,
-    track: sp.getProperty('track') || '',
-    ts: sp.getProperty('ts') || '',
-    updated: sp.getProperty('updated') || ''
+    track: all.track || '',
+    ts: all.ts || '',
+    updated: all.updated || ''
   };
 }
 
@@ -59,7 +59,8 @@ function doGet(e) {
 
 function handleTrigger(p) {
   var sp = props();
-  var secret = sp.getProperty('SECRET') || DEFAULT_SECRET;
+  var all = sp.getProperties() || {};
+  var secret = all.SECRET || DEFAULT_SECRET;
   if (String(p.k || '') !== secret) {
     return { ok: false, error: 'bad_key' };
   }
@@ -74,7 +75,7 @@ function handleTrigger(p) {
     return { ok: false, error: 'busy' };
   }
   try {
-    var seq = Number(sp.getProperty('seq') || 0) + 1;
+    var seq = Number(all.seq || 0) + 1;
     var stamp = nowKst();
     sp.setProperties({
       seq: String(seq),
