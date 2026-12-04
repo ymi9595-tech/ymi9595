@@ -1,0 +1,412 @@
+<!doctype html><meta charset="utf-8"><title>paste</title><style>body{margin:0}textarea{width:100%;height:95vh;font:12px monospace}</style><textarea id="t" spellcheck="false">/** 공인중개사 실무 AI 비서 - 공공데이터 중계 (Apps Script 웹앱 버전) v8
+ *  배포: 배포 &gt; 새 배포 &gt; 웹앱 / 실행: 나 / 액세스: 모든 사용자
+ *  ?action=lookup&amp;address=주소&amp;type=apt&amp;deal=sale&amp;k=열쇠
+ *  ?action=diag&amp;address=주소&amp;k=열쇠   (V-World 응답 원문 진단)
+ *  ?action=onbid&amp;sd=경기도&amp;sgg=안성시  /  ?action=health  /  &amp;callback=f (JSONP)
+ *  키는 이 스크립트(비공개)에만 있고 앱에는 배포 URL만 저장한다.
+ *  v7: V-World 2D데이터 API(LT_C_UQ111 용도지역 / LP_PA_CBND_BUBUN 지번·공시지가) 폴백 추가 — NED 미승인 키로도 용도지역·공시지가 채움.
+ *  v8: V-World가 Google 서버에서 간헐 502/연결실패를 내므로 재시도(최대 3회) + 브라우저형 헤더 추가, 호출 순서 최적화(2D 지적도 우선). */
+var CFG = {
+  DATA_GO_KR_KEY: &#x27;__DATA_KEY__&#x27;,
+  VWORLD_KEY: &#x27;__VWORLD_KEY__&#x27;,
+  VWORLD_DOMAIN: &#x27;https://ymi9595-tech.github.io&#x27;,
+  ONBID_URL: &#x27;https://apis.data.go.kr/B010003/OnbidRlstListSrvc2/getPrptRlstListSrvc2&#x27;,
+  TOKEN: &#x27;__TOKEN__&#x27;
+};
+function doGet(e) {
+  var p = (e &amp;&amp; e.parameter) || {};
+  var out;
+  try {
+    if (CFG.TOKEN &amp;&amp; p.k !== CFG.TOKEN) {
+      out = { ok: false, message: &#x27;접근 열쇠(k) 불일치&#x27; };
+    } else if (p.action === &#x27;lookup&#x27;) { out = doLookup(p); }
+    else if (p.action === &#x27;trades&#x27;) { out = doTrades(p); }
+    else if (p.action === &#x27;onbid&#x27;) { out = doOnbid(p); }
+    else if (p.action === &#x27;diag&#x27;) { out = doDiag(p); }
+    else if (p.action === &#x27;probe&#x27;) { out = doProbe(p); }
+    else { out = { ok: true, mode: &#x27;live&#x27;, server: &#x27;apps-script&#x27;, version: 9, time: new Date().toISOString() }; }
+  } catch (err) { out = { ok: false, message: String((err &amp;&amp; err.message) || err) }; }
+  var body = JSON.stringify(out);
+  if (p.callback) {
+    return ContentService.createTextOutput(p.callback + &#x27;(&#x27; + body + &#x27;);&#x27;)
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
+}
+function api(url, opt) {
+  var tries = (opt &amp;&amp; opt.tries) || 3, wait = (opt &amp;&amp; opt.wait) || 350, last = null;
+  for (var i = 0; i &lt; tries; i++) {
+    try {
+      var res = UrlFetchApp.fetch(url, {
+        muteHttpExceptions: true, followRedirects: true, validateHttpsCertificates: true,
+        headers: {
+          &#x27;User-Agent&#x27;: &#x27;Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36&#x27;,
+          &#x27;Referer&#x27;: CFG.VWORLD_DOMAIN + &#x27;/&#x27;,
+          &#x27;Accept&#x27;: &#x27;application/json, text/plain, */*&#x27;
+        }
+      });
+      var code = res.getResponseCode();
+      var t = res.getContentText();
+      var d = null;
+      try { d = JSON.parse(t); } catch (e) { d = null; }
+      last = { status: code, data: d, text: String(t).slice(0, 300), attempt: i + 1 };
+      if (code &lt; 500 &amp;&amp; code !== 0) return last;
+    } catch (err) {
+      last = { status: 0, data: null, text: String((err &amp;&amp; err.message) || err).slice(0, 200), attempt: i + 1 };
+    }
+    if (i &lt; tries - 1) Utilities.sleep(wait);
+  }
+  return last;
+}
+function findArr(o, d) {
+  d = d || 0;
+  if (!o || d &gt; 5) return null;
+  if (Object.prototype.toString.call(o) === &#x27;[object Array]&#x27;) return o;
+  if (typeof o !== &#x27;object&#x27;) return null;
+  var ks = [&#x27;item&#x27;, &#x27;items&#x27;, &#x27;record&#x27;, &#x27;records&#x27;, &#x27;row&#x27;, &#x27;list&#x27;, &#x27;result&#x27;, &#x27;field&#x27;];
+  for (var i = 0; i &lt; ks.length; i++) {
+    if (o[ks[i]]) {
+      if (Object.prototype.toString.call(o[ks[i]]) === &#x27;[object Array]&#x27;) return o[ks[i]];
+      var x = findArr(o[ks[i]], d + 1);
+      if (x) return x;
+    }
+  }
+  for (var k in o) { var y = findArr(o[k], d + 1); if (y) return y; }
+  return null;
+}
+function pick(o, ks) {
+  if (!o) return null;
+  for (var i = 0; i &lt; ks.length; i++) {
+    var v = o[ks[i]];
+    if (v !== undefined &amp;&amp; v !== null &amp;&amp; v !== &#x27;&#x27;) return v;
+  }
+  return null;
+}
+function num(v) {
+  var n = Number(String(v == null ? &#x27;&#x27; : v).replace(/[^\d.\-]/g, &#x27;&#x27;));
+  return isFinite(n) ? n : 0;
+}
+function fdate(v) {
+  if (!v) return null;
+  var s = String(v).replace(/\D/g, &#x27;&#x27;);
+  return s.length === 8 ? s.slice(0, 4) + &#x27;-&#x27; + s.slice(4, 6) + &#x27;-&#x27; + s.slice(6, 8) : String(v);
+}
+/* ---- V-World 주소 API (getcoord / getAddress) ---- */
+function geo(addr, type, diag) {
+  var url = &#x27;https://api.vworld.kr/req/address?service=address&amp;request=getcoord&amp;version=2.0&#x27;
+    + &#x27;&amp;crs=epsg:4326&amp;refine=true&amp;simple=false&amp;format=json&amp;type=&#x27; + type
+    + &#x27;&amp;domain=&#x27; + encodeURIComponent(CFG.VWORLD_DOMAIN)
+    + &#x27;&amp;key=&#x27; + encodeURIComponent(CFG.VWORLD_KEY) + &#x27;&amp;address=&#x27; + encodeURIComponent(addr);
+  var r = api(url);
+  var res = r.data &amp;&amp; r.data.response;
+  if (diag) diag.push({ call: &#x27;getcoord(&#x27; + type + &#x27;)&#x27;, http: r.status, status: (res &amp;&amp; res.status) || &#x27;(none)&#x27;, code: (res &amp;&amp; res.error &amp;&amp; res.error.code) || &#x27;&#x27;, text: (res &amp;&amp; res.error &amp;&amp; res.error.text) || (r.data ? &#x27;&#x27; : r.text) });
+  if (!res || res.status !== &#x27;OK&#x27; || !res.result || !res.result.point) return null;
+  var st = (res.refined &amp;&amp; res.refined.structure) || res.result.structure || {};
+  return {
+    lat: Number(res.result.point.y), lng: Number(res.result.point.x),
+    text: (res.refined &amp;&amp; res.refined.text) || &#x27;&#x27;, lc: st.level4LC, st: st
+  };
+}
+/* ---- V-World 2D데이터 API (req/data GetFeature) ---- */
+function vworld2d(layer, lng, lat, extra) {
+  var url = &#x27;https://api.vworld.kr/req/data?service=data&amp;request=GetFeature&amp;version=2.0&#x27;
+    + &#x27;&amp;data=&#x27; + layer + &#x27;&amp;geomFilter=&#x27; + encodeURIComponent(&#x27;POINT(&#x27; + lng + &#x27; &#x27; + lat) + &#x27;)&#x27;
+    + &#x27;&amp;crs=EPSG:4326&amp;format=json&amp;size=10&amp;page=1&#x27;
+    + &#x27;&amp;domain=&#x27; + encodeURIComponent(CFG.VWORLD_DOMAIN)
+    + &#x27;&amp;key=&#x27; + encodeURIComponent(CFG.VWORLD_KEY) + (extra || &#x27;&#x27;);
+  return api(url);
+}
+function features(r, diag, tag) {
+  var res = r &amp;&amp; r.data &amp;&amp; r.data.response;
+  if (diag) diag.push({ call: tag || &#x27;data&#x27;, http: (r &amp;&amp; r.status) || 0, status: (res &amp;&amp; res.status) || &#x27;(none)&#x27;, code: (res &amp;&amp; res.error &amp;&amp; res.error.code) || &#x27;&#x27;, text: (res &amp;&amp; res.error &amp;&amp; res.error.text) || (r &amp;&amp; !r.data ? r.text : &#x27;&#x27;) });
+  if (!res || res.status !== &#x27;OK&#x27; || !res.result) return [];
+  var fc = res.result.featureCollection;
+  return (fc &amp;&amp; fc.features) || [];
+}
+/** 도로명 또는 지번 주소 -&gt; PNU (주소 API 지번 응답 level4LC → 없으면 2D 연속지적도 폴백) */
+function resolve(addr, diag) {
+  var out = { pnu: null, lat: null, lng: null, jibun: null, road: null, dong: null, bunji: null };
+  var g = geo(addr, &#x27;PARCEL&#x27;, diag);
+  if (g) {
+    out.lat = g.lat; out.lng = g.lng; out.jibun = g.text;
+    if (/^\d{19}$/.test(String(g.lc || &#x27;&#x27;))) out.pnu = g.lc;
+    if (g.st) {
+      out.bunji = g.st.level5 || null;
+      if (!out.jibun) out.jibun = [g.st.level1, g.st.level2, g.st.level4L, g.st.level5].filter(function (x) { return !!x; }).join(&#x27; &#x27;);
+      if (out.bunji) {
+        var parts = String(out.jibun || &#x27;&#x27;).split(/\s+/);
+        for (var pi = parts.length - 1; pi &gt; 0; pi--) {
+          if (parts[pi] === out.bunji) { out.dong = parts[pi - 1]; break; }
+        }
+      }
+      if (!out.dong) out.dong = g.st.level4A || g.st.level4L || null;
+    }
+  }
+  var r = geo(addr, &#x27;ROAD&#x27;, diag);
+  if (r) {
+    out.road = r.text;
+    if (out.lat == null) { out.lat = r.lat; out.lng = r.lng; }
+  }
+  if (out.lat == null) {
+    var nm = nominatim(addr);
+    if (nm) { out.lat = nm.lat; out.lng = nm.lng; if (!out.jibun) out.jibun = nm.label; out.geocoder = &#x27;nominatim&#x27;; }
+  }
+  /* 2D 연속지적도 — 좌표만 있으면 지번·PNU·공시지가·지목기호를 한 번에 받는다(주소 API 보다 먼저 시도) */
+  if (out.lat != null &amp;&amp; out.lng != null) {
+    var pf = features(vworld2d(&#x27;LP_PA_CBND_BUBUN&#x27;, out.lng, out.lat), diag, &#x27;data(LP_PA_CBND_BUBUN)&#x27;);
+    if (pf.length) {
+      var pr = pf[0].properties || {};
+      out.parcel = pr;
+      if (!out.pnu &amp;&amp; /^\d{19}$/.test(String(pr.pnu || &#x27;&#x27;))) out.pnu = String(pr.pnu);
+      if (!out.jibun &amp;&amp; pr.addr) out.jibun = String(pr.addr);
+      if (!out.bunji &amp;&amp; pr.jibun) out.bunji = String(pr.jibun).replace(/[^0-9\-]/g, &#x27;&#x27;);
+    }
+  }
+  if (!out.pnu &amp;&amp; out.lat != null) {
+    var rv = api(&#x27;https://api.vworld.kr/req/address?service=address&amp;request=getAddress&amp;version=2.0&#x27;
+      + &#x27;&amp;crs=epsg:4326&amp;point=&#x27; + out.lng + &#x27;,&#x27; + out.lat + &#x27;&amp;type=both&amp;zipcode=false&amp;simple=false&amp;format=json&#x27;
+      + &#x27;&amp;domain=&#x27; + encodeURIComponent(CFG.VWORLD_DOMAIN)
+      + &#x27;&amp;key=&#x27; + encodeURIComponent(CFG.VWORLD_KEY));
+    var res = rv.data &amp;&amp; rv.data.response;
+    var parcel = null;
+    if (res &amp;&amp; res.status === &#x27;OK&#x27; &amp;&amp; res.result) {
+      for (var i = 0; i &lt; res.result.length; i++) {
+        if (res.result[i].type === &#x27;parcel&#x27;) parcel = res.result[i].text;
+        if (res.result[i].type === &#x27;road&#x27; &amp;&amp; !out.road) out.road = res.result[i].text;
+      }
+    }
+    if (parcel) {
+      if (!out.jibun) out.jibun = parcel;
+      var gp = geo(parcel, &#x27;PARCEL&#x27;, diag);
+      if (gp &amp;&amp; /^\d{19}$/.test(String(gp.lc || &#x27;&#x27;))) out.pnu = gp.lc;
+    }
+  }
+  return out;
+}
+/** 건축물대장: PNU 11번째 자리(1=대지, 2=산) -&gt; API platGbCd(0=대지, 1=산) */
+function building(pnu, notes) {
+  var q = &#x27;&amp;sigunguCd=&#x27; + pnu.slice(0, 5) + &#x27;&amp;bjdongCd=&#x27; + pnu.slice(5, 10)
+    + &#x27;&amp;platGbCd=&#x27; + (pnu.charAt(10) === &#x27;2&#x27; ? &#x27;1&#x27; : &#x27;0&#x27;)
+    + &#x27;&amp;bun=&#x27; + pnu.slice(11, 15) + &#x27;&amp;ji=&#x27; + pnu.slice(15, 19) + &#x27;&amp;numOfRows=20&amp;pageNo=1&amp;_type=json&#x27;;
+  var ops = [&#x27;getBrTitleInfo&#x27;, &#x27;getBrRecapTitleInfo&#x27;], rows = null;
+  for (var i = 0; i &lt; ops.length; i++) {
+    var r = api(&#x27;https://apis.data.go.kr/1613000/BldRgstHubService/&#x27; + ops[i]
+      + &#x27;?serviceKey=&#x27; + encodeURIComponent(CFG.DATA_GO_KR_KEY) + q);
+    var code = r.data &amp;&amp; pick(r.data, [&#x27;resultCode&#x27;]);
+    if (code &amp;&amp; String(code) !== &#x27;00&#x27;) notes.push(&#x27;건축물대장 오류코드 &#x27; + code);
+    rows = findArr(r.data);
+    if (rows &amp;&amp; rows.length) break;
+  }
+  if (!rows || !rows.length) {
+    notes.push(&#x27;건축물대장 정보 없음 - 대장 미등재(토지·나대지)이거나 지번을 확인해야 합니다.&#x27;);
+    return null;
+  }
+  var o = rows[0], viol = pick(o, [&#x27;violBldYn&#x27;]);
+  return {
+    buildingName: pick(o, [&#x27;bldNm&#x27;, &#x27;bldNmDc&#x27;]),
+    use: pick(o, [&#x27;mainPurpsCdNm&#x27;, &#x27;etcPurps&#x27;]),
+    structure: pick(o, [&#x27;strctCdNm&#x27;]),
+    totArea: num(pick(o, [&#x27;totArea&#x27;])),
+    platArea: num(pick(o, [&#x27;platArea&#x27;])),
+    archArea: num(pick(o, [&#x27;archArea&#x27;])),
+    approveDate: fdate(pick(o, [&#x27;useAprDay&#x27;])),
+    floors: pick(o, [&#x27;grndFlrCnt&#x27;]) ? pick(o, [&#x27;grndFlrCnt&#x27;]) + &#x27;층&#x27; : null,
+    household: pick(o, [&#x27;hhldCnt&#x27;]),
+    violation: viol ? (String(viol).toUpperCase() === &#x27;Y&#x27; ? &#x27;Y&#x27; : &#x27;N&#x27;) : &#x27;unknown&#x27;,
+    dong: pick(o, [&#x27;dongNm&#x27;]), ho: pick(o, [&#x27;hoNm&#x27;]), rows: rows.length
+  };
+}
+/** 토지정보: NED(국가중점) 우선 → 미승인 키는 2D데이터 API로 용도지역·공시지가 폴백 */
+function land(pnu, notes, diag, pt, parcelProps) {var JIMOK_MAP = { &#x27;대&#x27;: &#x27;대지&#x27;, &#x27;전&#x27;: &#x27;농지&#x27;, &#x27;답&#x27;: &#x27;농지&#x27;, &#x27;과&#x27;: &#x27;농지&#x27;, &#x27;임&#x27;: &#x27;임야&#x27;, &#x27;잡&#x27;: &#x27;기타&#x27;, &#x27;목&#x27;: &#x27;농지&#x27;, &#x27;장&#x27;: &#x27;기타&#x27;, &#x27;천&#x27;: &#x27;기타&#x27;, &#x27;구&#x27;: &#x27;기타&#x27;, &#x27;유&#x27;: &#x27;기타&#x27;, &#x27;도&#x27;: &#x27;기타&#x27;, &#x27;철&#x27;: &#x27;기타&#x27;, &#x27;수&#x27;: &#x27;기타&#x27;, &#x27;공&#x27;: &#x27;기타&#x27;, &#x27;체&#x27;: &#x27;기타&#x27;, &#x27;묘&#x27;: &#x27;기타&#x27;, &#x27;사&#x27;: &#x27;기타&#x27;, &#x27;답 &#x27;: &#x27;농지&#x27; };
+  var base = &#x27;https://api.vworld.kr/ned/data/&#x27;;
+  var out = { jimok: null, zone: null, officialPrice: 0, officialYear: null, restrictions: [], source: &#x27;&#x27; };
+  var nedOK = false;
+  if (pnu) {
+    var lu = api(base + &#x27;getLandUseAttr?key=&#x27; + encodeURIComponent(CFG.VWORLD_KEY) + &#x27;&amp;pnu=&#x27; + pnu + &#x27;&amp;format=json&amp;numOfRows=5&amp;pageNo=1&#x27;);
+    var luRes = lu.data &amp;&amp; lu.data.response;
+    var nedErr = String(JSON.stringify(lu.data || lu.text || &#x27;&#x27;));
+    nedOK = !/INCORRECT_KEY|INVALID_KEY/.test(nedErr);
+    if (diag) diag.push({ call: &#x27;ned getLandUseAttr&#x27;, http: lu.status, status: (luRes &amp;&amp; luRes.status) || &#x27;(none)&#x27;, code: (luRes &amp;&amp; luRes.error &amp;&amp; luRes.error.code) || (nedOK ? &#x27;&#x27; : &#x27;INCORRECT_KEY&#x27;), text: (luRes &amp;&amp; luRes.error &amp;&amp; luRes.error.text) || lu.text });
+    var rows = findArr(lu.data);
+    if (rows &amp;&amp; rows.length) {
+      var o = rows[0];
+      out.jimok = pick(o, [&#x27;lndcgrCodeNm&#x27;, &#x27;lndcgrNm&#x27;]);
+      out.zone = pick(o, [&#x27;prposArea1Nm&#x27;]);
+      for (var i = 1; i &lt;= 5; i++) { var v = pick(o, [&#x27;cnflcAt&#x27; + i + &#x27;Nm&#x27;]); if (v) out.restrictions.push(v); }
+      if (out.zone || out.jimok) out.source = &#x27;ned&#x27;;
+    }
+    if (nedOK) {
+      var y = new Date().getFullYear(), ys = [y - 1, y - 2];
+      for (var j = 0; j &lt; ys.length; j++) {
+        var pr = api(base + &#x27;getIndvdLandPriceAttr?key=&#x27; + encodeURIComponent(CFG.VWORLD_KEY) + &#x27;&amp;pnu=&#x27; + pnu + &#x27;&amp;stdrYear=&#x27; + ys[j] + &#x27;&amp;format=json&amp;numOfRows=5&amp;pageNo=1&#x27;);
+        var ps = findArr(pr.data);
+        if (ps &amp;&amp; ps.length) {
+          var v2 = num(pick(ps[0], [&#x27;pblntfPclnd&#x27;]));
+          if (v2) { out.officialPrice = v2; out.officialYear = pick(ps[0], [&#x27;stdrYear&#x27;]) || String(ys[j]); out.source = &#x27;ned&#x27;; break; }
+        }
+      }
+    }
+  }
+  /* 2D데이터 폴백 — 용도지역(LT_C_UQ111) · 지번/공시지가(LP_PA_CBND_BUBUN) */
+  if (pt &amp;&amp; pt.lat != null &amp;&amp; pt.lng != null &amp;&amp; (!out.zone || !out.officialPrice)) {
+    if (!out.zone) {
+      var zf = features(vworld2d(&#x27;LT_C_UQ111&#x27;, pt.lng, pt.lat), diag, &#x27;data(LT_C_UQ111)&#x27;);
+      if (zf.length) {
+        var zp = zf[0].properties || {};
+        out.zone = pick(zp, [&#x27;uname&#x27;, &#x27;UNAME&#x27;, &#x27;prposArea1Nm&#x27;]) || null;
+        if (out.zone) out.source = out.source ? out.source + &#x27;+vworld2d&#x27; : &#x27;vworld2d&#x27;;
+      }
+    }
+    if (!out.officialPrice || !out.jimok) {
+      var jp = parcelProps || null;
+      if (!jp) {
+        var jf = features(vworld2d(&#x27;LP_PA_CBND_BUBUN&#x27;, pt.lng, pt.lat), diag, &#x27;data(LP_PA_CBND_BUBUN)&#x27;);
+        if (jf.length) jp = jf[0].properties || null;
+      }
+      if (jp) {
+        var jg = num(pick(jp, [&#x27;jiga&#x27;]));
+        if (jg &amp;&amp; !out.officialPrice) { out.officialPrice = jg; out.officialYear = pick(jp, [&#x27;gosi_year&#x27;]) || null; out.source = out.source ? out.source + &#x27;+vworld2d&#x27; : &#x27;vworld2d&#x27;; }
+        if (!out.jimok) {
+          var jb = String(pick(jp, [&#x27;jibun&#x27;]) || &#x27;&#x27;);
+          var mk = jb.replace(/[0-9\-]/g, &#x27;&#x27;).replace(/\s/g, &#x27;&#x27;).slice(-1);
+          if (mk &amp;&amp; JIMOK_MAP[mk]) { out.jimok = JIMOK_MAP[mk]; out.jimokSource = &#x27;vworld2d(연속지적도 지번 표기)&#x27;; out.source = out.source ? out.source + &#x27;+vworld2d&#x27; : &#x27;vworld2d&#x27;; }
+        }
+      }
+    }
+  }
+  if (!out.zone) notes.push(&#x27;용도지역을 자동으로 받지 못했습니다. 아래에서 직접 선택해 주세요.&#x27;);
+  if (!out.jimok) notes.push(&#x27;지목은 V-World 국가중점(NED) API 승인 후 자동 표시됩니다.&#x27;);
+  if (!out.officialPrice) notes.push(&#x27;개별공시지가는 자동으로 받지 못했습니다.&#x27;);
+  return out;
+}
+var SVC = {
+  apt: { sale: [&#x27;RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev&#x27;, &#x27;RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade&#x27;], rent: [&#x27;RTMSDataSvcAptRent/getRTMSDataSvcAptRent&#x27;] },
+  officetel: { sale: [&#x27;RTMSDataSvcOffiTrade/getRTMSDataSvcOffiTrade&#x27;], rent: [&#x27;RTMSDataSvcOffiRent/getRTMSDataSvcOffiRent&#x27;] },
+  commercial: { sale: [&#x27;RTMSDataSvcNrgTrade/getRTMSDataSvcNrgTrade&#x27;], rent: [] },
+  land: { sale: [], rent: [] }
+};
+function trades(pnu, type, deal, notes, target) {
+  var ops = (SVC[type] &amp;&amp; SVC[type][deal === &#x27;sale&#x27; ? &#x27;sale&#x27; : &#x27;rent&#x27;]) || [];
+  if (!ops.length) { notes.push(&#x27;이 물건 유형은 실거래가 API가 없습니다(공시지가·시세 참고).&#x27;); return []; }
+  var now = new Date(), months = [];
+  for (var i = 0; i &lt; 3; i++) {
+    var d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    months.push(String(d.getFullYear()) + (&#x27;0&#x27; + (d.getMonth() + 1)).slice(-2));
+  }
+  var got = [];
+  for (var a = 0; a &lt; ops.length; a++) {
+    var hit = false;
+    for (var b = 0; b &lt; months.length; b++) {
+      var r = api(&#x27;https://apis.data.go.kr/1613000/&#x27; + ops[a] + &#x27;?serviceKey=&#x27; + encodeURIComponent(CFG.DATA_GO_KR_KEY)
+        + &#x27;&amp;LAWD_CD=&#x27; + pnu.slice(0, 5) + &#x27;&amp;DEAL_YMD=&#x27; + months[b] + &#x27;&amp;numOfRows=200&amp;pageNo=1&amp;_type=json&#x27;);
+      if (!r.data) continue;
+      var rows = findArr(r.data);
+      if (!rows) continue;
+      hit = true;
+      for (var c = 0; c &lt; rows.length; c++) {
+        var it = rows[c], amt = num(pick(it, [&#x27;dealAmount&#x27;]));
+        if (!amt) continue;
+        got.push({
+          name: pick(it, [&#x27;aptNm&#x27;, &#x27;offiNm&#x27;, &#x27;bldNm&#x27;]),
+          deal: deal === &#x27;sale&#x27; ? &#x27;매매&#x27; : (num(pick(it, [&#x27;monthlyRent&#x27;])) ? &#x27;월세&#x27; : &#x27;전세&#x27;),
+          amount: amt * 10000,
+          deposit: num(pick(it, [&#x27;deposit&#x27;])) * 10000,
+          rent: num(pick(it, [&#x27;monthlyRent&#x27;])) * 10000,
+          area: num(pick(it, [&#x27;excluUseAr&#x27;, &#x27;dealArea&#x27;])),
+          floor: pick(it, [&#x27;floor&#x27;]),
+          umd: pick(it, [&#x27;umdNm&#x27;]), jibun: pick(it, [&#x27;jibun&#x27;]),
+          date: String(pick(it, [&#x27;dealYear&#x27;]) || &#x27;&#x27;).slice(-4) + &#x27;-&#x27; + (&#x27;0&#x27; + String(pick(it, [&#x27;dealMonth&#x27;]) || &#x27;&#x27;)).slice(-2) + &#x27;-&#x27; + (&#x27;0&#x27; + String(pick(it, [&#x27;dealDay&#x27;]) || &#x27;&#x27;)).slice(-2),
+          ym: months[b]
+        });
+      }
+    }
+    if (hit) break;
+  }
+  got.sort(function (x, y) { return x.date &lt; y.date ? 1 : -1; });
+  if (!got.length) { notes.push(&#x27;최근 3개월 실거래 내역이 없습니다.&#x27;); return []; }
+  var same = got;
+  if (target &amp;&amp; target.dong &amp;&amp; target.bunji) {
+    same = got.filter(function (t) { return String(t.umd || &#x27;&#x27;) === String(target.dong) &amp;&amp; String(t.jibun || &#x27;&#x27;) === String(target.bunji); });
+  }
+  if (same.length) return same.slice(0, 8);
+  notes.push(&#x27;이 지번의 최근 거래가 없어 &#x27; + pnu.slice(0, 5) + &#x27; 시·군·구 전체 최근 거래를 보여 줍니다.&#x27;);
+  return got.slice(0, 8);
+}
+function doLookup(p) {
+  var addr = String(p.address || &#x27;&#x27;).replace(/^\s+|\s+$/g, &#x27;&#x27;);
+  if (!addr) return { ok: false, message: &#x27;address 필요&#x27; };
+  var notes = [], diag = [], g = resolve(addr, diag);
+  var out = { ok: true, source: &#x27;live&#x27;, version: 9, address: { input: addr, road: g.road, jibun: g.jibun, pnu: g.pnu, lat: g.lat, lng: g.lng }, building: null, land: null, trades: [], notes: notes };
+  if (!g.pnu) {
+    out.source = &#x27;partial&#x27;;
+    notes.push(&#x27;주소를 찾지 못했습니다. 지번(예: ○○동 123-4)이나 도로명+건물번호로 다시 시도해 주세요.&#x27;);
+    if (String(p.debug || &#x27;&#x27;) === &#x27;1&#x27;) out.debug = diag;
+    return out;
+  }
+  out.building = building(g.pnu, notes);
+  out.land = land(g.pnu, notes, diag, { lat: g.lat, lng: g.lng }, g.parcel || null);
+  out.trades = trades(g.pnu, p.type || &#x27;apt&#x27;, p.deal || &#x27;sale&#x27;, notes, { dong: g.dong, bunji: g.bunji });
+  if (!out.building &amp;&amp; !out.land.jimok &amp;&amp; !out.land.zone &amp;&amp; !out.land.officialPrice &amp;&amp; !out.trades.length) out.source = &#x27;partial&#x27;;
+  if (String(p.debug || &#x27;&#x27;) === &#x27;1&#x27;) out.debug = diag;
+  return out;
+}
+function doTrades(p) {
+  var addr = String(p.address || &#x27;&#x27;).replace(/^\s+|\s+$/g, &#x27;&#x27;);
+  var g = resolve(addr), notes = [];
+  if (!g.pnu) return { ok: false, message: &#x27;주소를 찾지 못했습니다.&#x27; };
+  return { ok: true, pnu: g.pnu, jibun: g.jibun, trades: trades(g.pnu, p.type || &#x27;apt&#x27;, p.deal || &#x27;sale&#x27;, notes, { dong: g.dong, bunji: g.bunji }), notes: notes };
+}
+function nominatim(addr) {
+  var url = &#x27;https://nominatim.openstreetmap.org/search?format=json&amp;limit=1&amp;accept-language=ko&amp;countrycodes=kr&amp;q=&#x27; + encodeURIComponent(addr);
+  var r = api(url, { tries: 2, wait: 500 });
+  var arr = r &amp;&amp; r.data;
+  if (!arr || !arr.length) return null;
+  return { lat: Number(arr[0].lat), lng: Number(arr[0].lon), label: arr[0].display_name };
+}
+function doProbe(p) {
+  var pt = { lng: 127.17411696323248, lat: 37.00735454270851 };
+  var out = { ok: true, version: 9, calls: [] };
+  function rec(tag, url, tries) {
+    var r = api(url, { tries: tries || 1, wait: 400 });
+    var res = r &amp;&amp; r.data &amp;&amp; r.data.response;
+    out.calls.push({ tag: tag, http: r &amp;&amp; r.status, status: (res &amp;&amp; res.status) || (Array.isArray(r &amp;&amp; r.data) ? &#x27;array&#x27; : &#x27;&#x27;) || &#x27;&#x27;,
+      code: (res &amp;&amp; res.error &amp;&amp; res.error.code) || &#x27;&#x27;, text: String((r &amp;&amp; r.text) || &#x27;&#x27;).slice(0, 160) });
+  }
+  rec(&#x27;2D LT_C_UQ111&#x27;, &#x27;https://api.vworld.kr/req/data?service=data&amp;request=GetFeature&amp;version=2.0&amp;data=LT_C_UQ111&amp;geomFilter=&#x27; + encodeURIComponent(&#x27;POINT(&#x27; + pt.lng + &#x27; &#x27; + pt.lat + &#x27;)&#x27;) + &#x27;&amp;crs=EPSG:4326&amp;format=json&amp;size=1&amp;page=1&amp;domain=&#x27; + encodeURIComponent(CFG.VWORLD_DOMAIN) + &#x27;&amp;key=&#x27; + encodeURIComponent(CFG.VWORLD_KEY));
+  rec(&#x27;2D LP_PA_CBND_BUBUN&#x27;, &#x27;https://api.vworld.kr/req/data?service=data&amp;request=GetFeature&amp;version=2.0&amp;data=LP_PA_CBND_BUBUN&amp;geomFilter=&#x27; + encodeURIComponent(&#x27;POINT(&#x27; + pt.lng + &#x27; &#x27; + pt.lat + &#x27;)&#x27;) + &#x27;&amp;crs=EPSG:4326&amp;format=json&amp;size=1&amp;page=1&amp;domain=&#x27; + encodeURIComponent(CFG.VWORLD_DOMAIN) + &#x27;&amp;key=&#x27; + encodeURIComponent(CFG.VWORLD_KEY));
+  rec(&#x27;getcoord http&#x27;, &#x27;http://api.vworld.kr/req/address?service=address&amp;request=getcoord&amp;version=2.0&amp;crs=epsg:4326&amp;refine=true&amp;simple=false&amp;format=json&amp;type=ROAD&amp;domain=&#x27; + encodeURIComponent(CFG.VWORLD_DOMAIN) + &#x27;&amp;key=&#x27; + encodeURIComponent(CFG.VWORLD_KEY) + &#x27;&amp;address=&#x27; + encodeURIComponent(String(p.address || &#x27;경기도 안성시 공도읍 송원길 35&#x27;)));
+  rec(&#x27;nominatim&#x27;, &#x27;https://nominatim.openstreetmap.org/search?format=json&amp;limit=1&amp;accept-language=ko&amp;countrycodes=kr&amp;q=&#x27; + encodeURIComponent(String(p.address || &#x27;경기도 안성시 공도읍 송원길 35&#x27;)));
+  rec(&#x27;data.go.kr&#x27;, &#x27;https://apis.data.go.kr/1613000/BldRgstHubService/getBrTitleInfo?serviceKey=&#x27; + encodeURIComponent(CFG.DATA_GO_KR_KEY) + &#x27;&amp;sigunguCd=41550&amp;bjdongCd=25029&amp;platGbCd=1&amp;bun=0781&amp;ji=0003&amp;numOfRows=1&amp;pageNo=1&amp;_type=json&#x27;);
+  return out;
+}
+function doDiag(p) {
+  var addr = String(p.address || &#x27;&#x27;).replace(/^\s+|\s+$/g, &#x27;&#x27;);
+  var diag = [];
+  var g = resolve(addr, diag);
+  var out = { ok: true, version: 9, address: g, calls: diag };
+  return out;
+}
+function doOnbid(p) {
+  var q = { pageNo: p.page || &#x27;1&#x27;, numOfRows: p.rows || &#x27;20&#x27;, resultType: &#x27;json&#x27;,
+    prptDivCd: p.prptDivCd || &#x27;0007&#x27;, pvctTrgtYn: p.pvct || &#x27;N&#x27;, bidDivCd: &#x27;0001&#x27;,
+    dspsMthodCd: p.dspsMthodCd || &#x27;0001&#x27;, lctnSdnm: p.sd, lctnSggnm: p.sgg, lctnEmdNm: p.emd,
+    lowstBidPrcStart: p.min, lowstBidPrcEnd: p.max, bidPrdYmdStart: p.start, bidPrdYmdEnd: p.end, onbidCltrNm: p.kw };
+  var qs = &#x27;serviceKey=&#x27; + encodeURIComponent(CFG.DATA_GO_KR_KEY);
+  for (var k in q) { if (q[k]) qs += &#x27;&amp;&#x27; + k + &#x27;=&#x27; + encodeURIComponent(q[k]); }
+  var r = api(CFG.ONBID_URL + (CFG.ONBID_URL.indexOf(&#x27;?&#x27;) &gt;= 0 ? &#x27;&amp;&#x27; : &#x27;?&#x27;) + qs);
+  var code = r.data &amp;&amp; pick(r.data, [&#x27;returnReasonCode&#x27;, &#x27;resultCode&#x27;]);
+  if (code &amp;&amp; String(code) !== &#x27;00&#x27;) {
+    return { ok: false, code: code, message: &#x27;온비드 API 응답 오류(코드 &#x27; + code + &#x27;). 공공데이터포털 활용신청의 요청 URL을 확인해 코드의 ONBID_URL에 넣어 주세요.&#x27; };
+  }
+  var rows = findArr(r.data);
+  if (!rows) return { ok: false, message: &#x27;온비드 응답 없음&#x27;, sample: r.text };
+  var items = rows.map(function (it) {
+    return { no: pick(it, [&#x27;cltrMngNo&#x27;]), name: pick(it, [&#x27;onbidCltrNm&#x27;, &#x27;cltrNm&#x27;]),
+      addr: [pick(it, [&#x27;lctnSdnm&#x27;]), pick(it, [&#x27;lctnSggnm&#x27;]), pick(it, [&#x27;lctnEmdNm&#x27;]), pick(it, [&#x27;lctnDtlAdr&#x27;])].filter(function (x) { return !!x; }).join(&#x27; &#x27;),
+      appraisal: num(pick(it, [&#x27;apslEvlAmt&#x27;])), minBid: num(pick(it, [&#x27;lowestBidPrc&#x27;, &#x27;lowstBidPrc&#x27;])),
+      start: pick(it, [&#x27;bidPrdBgngDt&#x27;]), end: pick(it, [&#x27;bidPrdEndDt&#x27;]),
+      fail: pick(it, [&#x27;usbdNftCnt&#x27;]) || &#x27;0&#x27;, org: pick(it, [&#x27;orgNm&#x27;]), kind: pick(it, [&#x27;prptDivCdNm&#x27;]) };
+  });
+  return { ok: true, total: items.length, items: items };
+}
+</textarea>
