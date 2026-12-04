@@ -1,0 +1,278 @@
+/* =====================================================================
+   스케치·3D·AI 투시도 탭 — 전용 스타일
+   기존 index.html 의 :root 변수(--blue, --card, --line …)를 그대로 씁니다.
+   ===================================================================== */
+
+/* ---------- 상단 탭 ---------- */
+.s3d-tabs{border-bottom:1px solid var(--line); background:#fff}
+.s3d-tabs-in{max-width:1240px; margin:0 auto; padding:8px 16px; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none}
+.s3d-tabs-in::-webkit-scrollbar{display:none}
+.s3d-tab{flex:none; display:inline-flex; align-items:center; gap:7px; min-height:42px; padding:0 16px; border-radius:12px;
+  border:1.5px solid var(--line2); background:#fff; color:var(--ink2); font-weight:800; font-size:14.5px; transition:.13s}
+.s3d-tab:hover{border-color:var(--blue-line); color:var(--blue-dark); background:var(--blue-soft)}
+.s3d-tab.on{background:var(--blue); border-color:var(--blue); color:#fff; box-shadow:0 6px 16px rgba(37,99,235,.22)}
+#mainWrap.s3d-sketch-mode > *:not(#sec-sketch3d){display:none !important}
+
+/* ---------- 공통 ---------- */
+#sec-sketch3d{display:flex; flex-direction:column; gap:15px}
+.s3d-hero{background:linear-gradient(135deg,#EFF6FF 0%,#FFFFFF 55%,#FFF7ED 100%); border:1px solid var(--blue-line);
+  border-radius:var(--radius); padding:18px 20px; box-shadow:var(--shadow)}
+.s3d-hero h2{font-size:21px; letter-spacing:-.03em}
+.s3d-hero p{margin-top:6px; font-size:13.5px; color:var(--ink2); line-height:1.55; max-width:860px}
+.s3d-steps{display:flex; gap:6px; flex-wrap:wrap; margin-top:12px}
+.s3d-steps span{font-size:11.5px; font-weight:800; color:var(--blue-dark); background:#fff; border:1px solid var(--blue-line);
+  border-radius:999px; padding:4px 10px}
+.s3d-sec{scroll-margin-top:110px}
+.s3d-sub{font-size:13px; color:var(--muted); font-weight:700; margin:-6px 0 12px; line-height:1.5}
+.s3d-sub b{color:var(--ink2)}
+.s3d-hr{height:1px; background:var(--line); margin:14px 0}
+.s3d-row{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.s3d-grow{flex:1 1 auto; min-width:0}
+.s3d-mini{font-size:12px; color:var(--muted); font-weight:700; line-height:1.5}
+.s3d-tag{display:inline-block; font-size:11px; font-weight:800; border-radius:999px; padding:2px 8px; border:1px solid}
+.s3d-tag.ok{background:var(--green-soft); border-color:#BBF7D0; color:#047857}
+.s3d-tag.warn{background:var(--amber-soft); border-color:#FED7AA; color:#B45309}
+.s3d-tag.bad{background:var(--red-soft); border-color:#FECACA; color:var(--red)}
+.s3d-tag.info{background:var(--blue-soft); border-color:var(--blue-line); color:var(--blue-dark)}
+
+/* 단계 배지 */
+.s3d-badge{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:800; color:var(--blue-dark);
+  background:var(--blue-soft); border:1px solid var(--blue-line); border-radius:999px; padding:3px 10px}
+
+/* ---------- 1단계 ---------- */
+.s3d-modebar{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px}
+.s3d-modebar button{min-height:38px; padding:0 13px; border-radius:10px; border:1.5px solid var(--line2); background:#fff;
+  color:var(--ink2); font-weight:800; font-size:13px}
+.s3d-modebar button.on{background:var(--blue); border-color:var(--blue); color:#fff}
+.s3d-sample{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.s3d-sample button{text-align:left; border:1.5px solid var(--line2); background:#fff; border-radius:12px; padding:11px 12px; transition:.13s}
+.s3d-sample button:hover{border-color:var(--blue-line); background:var(--blue-soft)}
+.s3d-sample b{display:block; font-size:13.5px; color:var(--ink)}
+.s3d-sample small{display:block; font-size:11.5px; color:var(--muted); font-weight:700; margin-top:2px; line-height:1.4}
+.s3d-drop{border:2px dashed var(--line2); border-radius:14px; padding:16px; text-align:center; background:#FCFDFF; cursor:pointer}
+.s3d-drop:hover{border-color:var(--blue-line); background:var(--blue-soft)}
+.s3d-drop b{display:block; font-size:14px; color:var(--ink2)}
+.s3d-drop small{font-size:12px; color:var(--muted)}
+.s3d-thumb{max-width:100%; max-height:170px; border-radius:10px; border:1px solid var(--line); margin-top:10px; display:block}
+
+/* ---------- 2단계 에디터 ---------- */
+.s3d-editor-grid{display:grid; grid-template-columns:1.55fr 1fr; gap:14px; align-items:start}
+.s3d-planwrap{position:relative; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.s3d-planwrap svg{display:block; width:100%; height:auto; touch-action:none; cursor:crosshair; user-select:none}
+.s3d-planhint{position:absolute; left:10px; top:9px; font-size:11px; font-weight:800; color:#475569; background:rgba(255,255,255,.9);
+  border:1px solid var(--line); border-radius:999px; padding:3px 9px; pointer-events:none}
+.s3d-toolbar{display:flex; gap:5px; flex-wrap:wrap; align-items:center; margin-bottom:10px}
+.s3d-toolbar .tb{min-height:38px; padding:0 11px; border-radius:10px; border:1.5px solid var(--line2); background:#fff;
+  color:var(--ink2); font-weight:800; font-size:12.5px}
+.s3d-toolbar .tb.on{background:var(--blue); border-color:var(--blue); color:#fff}
+.s3d-toolbar .tb.sm{min-height:34px; font-size:12px; padding:0 9px}
+.s3d-toolbar .sep{width:1px; height:24px; background:var(--line); margin:0 3px}
+.s3d-toolbar select{min-height:38px; font-size:12.5px; font-weight:800; border-radius:10px; padding:6px 30px 6px 10px; max-width:180px}
+.s3d-tbl{width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums}
+.s3d-tbl th{font-size:11.5px; color:var(--muted); font-weight:800; text-align:left; padding:6px 6px; border-bottom:1px solid var(--line)}
+.s3d-tbl td{padding:7px 6px; border-bottom:1px solid #F1F5F9; vertical-align:middle}
+.s3d-tbl tr:last-child td{border-bottom:0}
+.s3d-tbl td.r{text-align:right; font-weight:700; white-space:nowrap}
+.s3d-tbl td.l{text-align:left}
+.s3d-tbl input[type=text]{min-height:34px; padding:5px 8px; font-size:13px; border-radius:8px}
+.s3d-tbl input[type=number]{min-height:34px; padding:5px 8px; font-size:13px; border-radius:8px; text-align:right}
+.s3d-roomrow .dot{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:middle}
+.s3d-kv{display:grid; grid-template-columns:1fr auto; gap:5px 10px; font-size:13px}
+.s3d-kv dt{color:var(--muted); font-weight:700}
+.s3d-kv dd{margin:0; text-align:right; font-weight:800; font-variant-numeric:tabular-nums}
+
+/* ---------- 3단계 3D ---------- */
+.s3d-3dgrid{display:grid; grid-template-columns:1.5fr 1fr; gap:14px; align-items:start}
+.s3d-canvasbox{position:relative; background:linear-gradient(180deg,#FBFDFF 0%,#EEF4FB 100%); border:1px solid #E4ECF5;
+  border-radius:14px; overflow:hidden; min-height:420px}
+.s3d-canvasbox canvas{display:block; width:100%; height:100%; touch-action:none; cursor:grab}
+.s3d-canvasbox canvas:active{cursor:grabbing}
+.s3d-dock{position:absolute; left:10px; bottom:10px; display:flex; gap:6px; flex-wrap:wrap; max-width:calc(100% - 20px)}
+.s3d-dock button{font-size:11.5px; font-weight:800; color:#334155; background:rgba(255,255,255,.92); border:1px solid #DDE6F0;
+  border-radius:999px; padding:5px 11px; backdrop-filter:blur(4px)}
+.s3d-dock button.on{background:var(--blue); border-color:var(--blue); color:#fff}
+.s3d-loading{position:absolute; inset:0; display:grid; place-items:center; font-size:13px; font-weight:800; color:var(--muted);
+  background:rgba(248,250,252,.8)}
+.s3d-mats{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+.s3d-mat{display:flex; align-items:center; gap:8px; border:1.5px solid var(--line2); background:#fff; border-radius:11px;
+  padding:7px 9px; font-size:12.5px; font-weight:800; color:var(--ink2); text-align:left}
+.s3d-mat.on{border-color:var(--blue); box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.s3d-mat i{width:26px; height:26px; border-radius:7px; flex:none; border:1px solid rgba(15,23,42,.12); display:block}
+.s3d-slider{display:flex; align-items:center; gap:8px; font-size:12px; font-weight:800; color:#475569}
+.s3d-slider input[type=range]{flex:1 1 auto; accent-color:var(--blue); min-height:0}
+
+/* ---------- 4·5단계 ---------- */
+.s3d-cmp{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.s3d-shot{border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff}
+.s3d-shot header{display:flex; align-items:center; gap:6px; padding:8px 11px; background:#F8FAFC; border-bottom:1px solid var(--line);
+  font-size:12px; font-weight:800; color:var(--ink2)}
+.s3d-shot header .s3d-tag{margin-left:auto}
+.s3d-shot .ph{display:grid; place-items:center; min-height:230px; padding:14px; text-align:center; font-size:12.5px;
+  color:var(--muted); font-weight:700; background:repeating-linear-gradient(45deg,#FBFDFF,#FBFDFF 10px,#F4F8FD 10px,#F4F8FD 20px)}
+.s3d-shot img{display:block; width:100%; height:auto}
+.s3d-keybox{display:flex; gap:7px; align-items:center; flex-wrap:wrap}
+.s3d-keybox input{flex:1 1 260px; min-width:200px}
+.s3d-note{font-size:12px; color:var(--muted); line-height:1.5; margin-top:6px}
+.s3d-note b{color:var(--ink2)}
+.s3d-warn{border:1px solid #FDE68A; background:#FFFBEB; color:#92400E; border-radius:11px; padding:10px 12px; font-size:12.5px;
+  font-weight:700; line-height:1.55}
+.s3d-warn.red{border-color:#FECACA; background:#FEF2F2; color:#991B1B}
+.s3d-status{font-size:12.5px; font-weight:800; margin-top:8px; min-height:18px}
+.s3d-status.err{color:var(--red)}
+.s3d-status.ok{color:#047857}
+.s3d-status.wait{color:var(--blue-dark)}
+.s3d-spin{display:inline-block; width:12px; height:12px; border:2px solid var(--blue-line); border-top-color:var(--blue);
+  border-radius:50%; animation:s3dspin .7s linear infinite; vertical-align:-1px; margin-right:5px}
+@keyframes s3dspin{to{transform:rotate(360deg)}}
+
+/* ---------- 물량·견적 ---------- */
+.s3d-est{display:grid; grid-template-columns:1.25fr 1fr; gap:14px; align-items:start}
+.s3d-total{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+.s3d-total div{flex:1 1 150px; background:#F8FAFC; border:1px solid var(--line); border-radius:12px; padding:10px 12px}
+.s3d-total b{display:block; font-size:19px; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.s3d-total span{font-size:11.5px; color:var(--muted); font-weight:800}
+.s3d-total .hl{background:var(--blue-soft); border-color:var(--blue-line)}
+.s3d-gantt{display:flex; flex-direction:column; gap:7px; margin-top:4px}
+.s3d-grow-line{display:grid; grid-template-columns:132px 1fr 54px; gap:8px; align-items:center; font-size:12px; font-weight:800; color:var(--ink2)}
+.s3d-bar{position:relative; height:20px; background:#F1F5F9; border-radius:6px; overflow:hidden}
+.s3d-bar i{position:absolute; top:0; bottom:0; border-radius:6px; background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+.s3d-bar i.w2{background:linear-gradient(90deg,#0EA5E9,#38BDF8)}
+.s3d-bar i.w3{background:linear-gradient(90deg,#059669,#34D399)}
+.s3d-bar i.w4{background:linear-gradient(90deg,#D97706,#FBBF24)}
+.s3d-bar i.w5{background:linear-gradient(90deg,#7C3AED,#A78BFA)}
+.s3d-bar i.w6{background:linear-gradient(90deg,#DB2777,#F472B6)}
+.s3d-grow-line span.wk{text-align:right; color:var(--muted); font-weight:700}
+.s3d-weekscale{display:grid; grid-template-columns:132px 1fr 54px; gap:8px; font-size:10.5px; color:#94A3B8; font-weight:700}
+.s3d-weekscale .sc{display:flex; justify-content:space-between}
+
+/* ---------- 도면 교차검수 ---------- */
+.s3d-check-tbl{width:100%; border-collapse:collapse; font-size:13px}
+.s3d-check-tbl th{font-size:11.5px; color:var(--muted); font-weight:800; text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); background:#F8FAFC}
+.s3d-check-tbl td{padding:9px 8px; border-bottom:1px solid #F1F5F9; vertical-align:top}
+.s3d-check-tbl tr:last-child td{border-bottom:0}
+.s3d-check-tbl .nm{font-weight:800; color:var(--ink); white-space:nowrap}
+.s3d-check-tbl .pt{font-size:12px; color:var(--ink2); line-height:1.5}
+.s3d-check-tbl .pt em{display:block; font-style:normal; color:#94A3B8; font-size:11.5px; margin-top:2px}
+.s3d-check-tbl select{min-height:34px; font-size:12px; font-weight:800; padding:5px 26px 5px 8px; border-radius:8px; width:110px}
+.s3d-check-tbl input[type=text]{min-height:34px; font-size:12.5px; padding:5px 8px; border-radius:8px; min-width:120px}
+.s3d-check-sum{display:flex; gap:7px; flex-wrap:wrap; margin-top:10px}
+.s3d-files{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+.s3d-file{border:1.5px dashed var(--line2); border-radius:12px; padding:10px; text-align:center; background:#FCFDFF; cursor:pointer; font-size:12px; font-weight:800; color:var(--ink2)}
+.s3d-file:hover{border-color:var(--blue-line); background:var(--blue-soft)}
+.s3d-file img{display:block; width:100%; max-height:150px; object-fit:contain; border-radius:8px; margin-top:8px; background:#fff}
+.s3d-report{white-space:pre-wrap; font-size:13px; line-height:1.6; background:#F8FAFC; border:1px solid var(--line);
+  border-radius:11px; padding:12px 14px; margin-top:10px; max-height:520px; overflow:auto; color:var(--ink2)}
+
+/* ---------- CAD 허브 ---------- */
+.s3d-cad{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.s3d-cadcard{border:1px solid var(--line); border-radius:14px; padding:13px 14px; background:#fff; display:flex; flex-direction:column; gap:6px}
+.s3d-cadcard .top{display:flex; align-items:center; gap:8px}
+.s3d-cadcard .top b{font-size:15px}
+.s3d-cadcard p{font-size:12.5px; color:var(--ink2); line-height:1.5}
+.s3d-cadcard .links{display:flex; gap:6px; flex-wrap:wrap; margin-top:auto; padding-top:4px}
+.s3d-cadcard .links a{font-size:12px; font-weight:800; text-decoration:none; color:var(--blue-dark); background:var(--blue-soft);
+  border:1px solid var(--blue-line); border-radius:999px; padding:5px 10px}
+.s3d-cadcard .links a:hover{background:#DBEAFE}
+
+/* ---------- 인쇄(견적서) ---------- */
+#s3dPrintSheet{display:none}
+@media print{
+  @page{size:A4; margin:12mm}
+  body.s3d-printing{background:#fff!important}
+  body.s3d-printing #app{display:none!important}
+  body.s3d-printing #printSheet{display:none!important}
+  body.s3d-printing #toast{display:none!important}
+  body.s3d-printing #s3dPrintSheet{display:block!important}
+}
+#s3dPrintSheet .ps-page{width:186mm; margin:0 auto; color:#0F172A; font-size:9.6pt; line-height:1.45}
+#s3dPrintSheet h1{font-size:16pt; letter-spacing:-.02em; margin:0 0 2mm}
+#s3dPrintSheet .ps-sub{font-size:8.4pt; color:#475569; margin-bottom:4mm}
+#s3dPrintSheet table{width:100%; border-collapse:collapse; font-size:8.6pt; margin:2mm 0 3mm}
+#s3dPrintSheet th,#s3dPrintSheet td{border:1px solid #CBD5E1; padding:1.4mm 2mm; text-align:right}
+#s3dPrintSheet th{background:#F1F5F9; font-weight:800; text-align:center}
+#s3dPrintSheet td.l{text-align:left}
+#s3dPrintSheet td.c{text-align:center}
+#s3dPrintSheet .ps-kv{display:grid; grid-template-columns:repeat(4,1fr); gap:2mm; margin:2mm 0 3mm}
+#s3dPrintSheet .ps-kv div{border:1px solid #CBD5E1; border-radius:2mm; padding:1.6mm 2mm}
+#s3dPrintSheet .ps-kv b{display:block; font-size:11pt}
+#s3dPrintSheet .ps-kv span{font-size:7.6pt; color:#64748B}
+#s3dPrintSheet h2{font-size:10.5pt; margin:5mm 0 1.5mm; padding-bottom:1mm; border-bottom:1px solid #CBD5E1}
+#s3dPrintSheet .ps-sched{display:flex; flex-direction:column; gap:1.4mm}
+#s3dPrintSheet .ps-srow{display:grid; grid-template-columns:34mm 1fr 12mm; gap:2mm; align-items:center; font-size:8.2pt; font-weight:700}
+#s3dPrintSheet .ps-bar{height:4.2mm; background:#EEF2F7; border-radius:1mm; position:relative}
+#s3dPrintSheet .ps-bar i{position:absolute; top:0; bottom:0; background:#3B82F6; border-radius:1mm}
+#s3dPrintSheet .ps-disc{font-size:7.4pt; color:#475569; border:1px dashed #CBD5E1; border-radius:2mm; padding:2mm; margin-top:3mm; line-height:1.5}
+#s3dPrintSheet .ps-foot{margin-top:4mm; font-size:7.4pt; color:#94A3B8; text-align:center}
+
+/* ---------- 반응형 ---------- */
+@media (max-width:1000px){
+  .s3d-editor-grid,.s3d-3dgrid,.s3d-est{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .s3d-hero{padding:15px 14px}
+  .s3d-hero h2{font-size:18px}
+  .s3d-sample{grid-template-columns:1fr}
+  .s3d-cmp,.s3d-cad,.s3d-files{grid-template-columns:1fr}
+  .s3d-mats{grid-template-columns:1fr 1fr}
+  .s3d-canvasbox{min-height:360px}
+  .s3d-toolbar .tb{min-height:36px; font-size:12px; padding:0 9px}
+  .s3d-toolbar select{max-width:100%; flex:1 1 100%}
+  .s3d-grow-line,.s3d-weekscale{grid-template-columns:96px 1fr 42px; font-size:11px}
+  .s3d-check-tbl .pt{font-size:11.5px}
+  .s3d-check-tbl .nm{white-space:normal}
+  .s3d-tabs-in{padding:7px 10px}
+  .s3d-tab{min-height:40px; font-size:13.5px; padding:0 12px}
+}
+
+/* ---------- AI 투시도 수정 재요청 ---------- */
+.s3d-refine{margin-top:12px; border:1.5px dashed var(--blue-line); background:linear-gradient(180deg,#F8FBFF,#FFFFFF); border-radius:14px; padding:13px 14px}
+.s3d-refine-head{font-size:13.5px; font-weight:800; color:var(--blue-dark); margin-bottom:9px; display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+
+/* ---------- 세움터 현황판 · 감리 메모 ---------- */
+.eb-sec{margin-top:16px; padding-top:14px; border-top:1px dashed #E2E8F0}
+.eb-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px}
+.eb-head h3{font-size:15px}
+.eb-badge{font-size:11px; font-weight:800; color:var(--blue-dark); background:var(--blue-soft); border:1px solid var(--blue-line); border-radius:999px; padding:2px 9px}
+.eb-note{font-size:12px; color:var(--muted); line-height:1.5; margin-bottom:10px}
+.eb-note b{color:var(--ink2)}
+.eb-sum{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px}
+.eb-chip{font-size:11.5px; font-weight:800; border-radius:999px; padding:4px 10px; border:1px solid}
+.eb-chip b{font-variant-numeric:tabular-nums}
+.eb-chip.recv{background:#EFF6FF; border-color:#BFDBFE; color:#1D4ED8}
+.eb-chip.fix{background:#FEF2F2; border-color:#FECACA; color:#DC2626}
+.eb-chip.neg{background:#FFF7ED; border-color:#FED7AA; color:#B45309}
+.eb-chip.done{background:#ECFDF5; border-color:#BBF7D0; color:#047857}
+.eb-chip.all{background:#F8FAFC; border-color:var(--line2); color:#475569}
+.eb-form{display:grid; grid-template-columns:1fr 1.3fr 140px 120px auto; gap:8px; margin-bottom:9px}
+.eb-form input,.eb-form select{min-height:42px; font-size:14px; padding:8px 10px; border-radius:10px}
+.eb-actions{display:flex; gap:7px; flex-wrap:wrap; align-items:center; margin-top:8px}
+.eb-out{font-size:12px; font-weight:700; color:#047857}
+.eb-board{display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin-top:12px}
+.eb-col{border:1px solid var(--line); border-radius:12px; background:#FBFDFF; padding:8px; min-height:84px}
+.eb-col.recv{border-top:3px solid #3B82F6}
+.eb-col.fix{border-top:3px solid #DC2626}
+.eb-col.neg{border-top:3px solid #D97706}
+.eb-col.done{border-top:3px solid #059669}
+.eb-colhead{font-size:12px; font-weight:800; color:#475569; display:flex; align-items:center; gap:6px; margin-bottom:7px}
+.eb-colhead span{font-size:10.5px; font-weight:800; background:#fff; border:1px solid var(--line); border-radius:999px; padding:0 6px; color:#64748B}
+.eb-card{background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px 9px; margin-bottom:6px; box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.eb-card b{display:block; font-size:12.5px; color:var(--ink); line-height:1.35; word-break:break-all}
+.eb-card small{display:block; font-size:11px; color:#94A3B8; font-weight:700; margin-top:2px}
+.eb-card p{font-size:11.5px; color:var(--ink2); margin-top:4px; line-height:1.4}
+.eb-cardact{display:flex; gap:4px; margin-top:6px}
+.eb-cardact select{min-height:28px; font-size:11px; font-weight:800; padding:3px 22px 3px 6px; border-radius:7px; flex:1 1 auto}
+.eb-cardact button{width:28px; height:28px; border-radius:7px; border:1px solid var(--line2); background:#fff; color:#94A3B8; font-weight:800; flex:none}
+.eb-cardact button:hover{border-color:#FECACA; color:var(--red); background:var(--red-soft)}
+.eb-empty{font-size:11.5px; color:#CBD5E1; font-weight:700; text-align:center; padding:10px 0}
+.sup-list{display:flex; flex-direction:column; gap:6px; margin-top:8px}
+.sup-row{display:grid; grid-template-columns:170px 1fr 1.1fr; gap:8px; align-items:center; border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:#fff}
+.sup-check{display:flex; align-items:center; gap:7px; font-size:13px; cursor:pointer}
+.sup-check input{width:18px; height:18px; accent-color:var(--blue); min-height:0}
+.sup-hint{font-size:11.5px; color:var(--muted); font-weight:700}
+.sup-row input[type=text]{min-height:36px; font-size:13px; padding:6px 9px; border-radius:8px}
+@media (max-width:900px){ .eb-board{grid-template-columns:1fr 1fr} .eb-form{grid-template-columns:1fr 1fr} }
+@media (max-width:700px){
+  .eb-board{grid-template-columns:1fr}
+  .eb-form{grid-template-columns:1fr 1fr}
+  .sup-row{grid-template-columns:1fr; gap:5px}
+}
