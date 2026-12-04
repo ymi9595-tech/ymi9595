@@ -222,16 +222,21 @@ function drawSiteMap() {
   const X = axis(-330, 1270, 66);
   const Y = axis(-250, 830, 70);
 
-  /* 선택 필지: (470, 245) 근처 칸을 골라 한 필지로 쓴다 */
-  let si = 0, sj = 0, best = 1e9;
-  X.cells.forEach((c, i) => {
-    Y.cells.forEach((d, j) => {
-      const cw = c[1] - c[0], ch = d[1] - d[0];
-      if (cw < 52 || ch < 56) return;
-      const dist = Math.hypot((c[0] + c[1]) / 2 - 470, (d[0] + d[1]) / 2 - 245);
-      if (dist < best) { best = dist; si = i; sj = j; }
+  /* 선택 필지: (470, 250) 근처에서 충분히 큰 칸을 골라 한 필지로 쓴다 */
+  function pickSite(minW, minH) {
+    let bi = -1, bj = -1, bd = 1e9;
+    X.cells.forEach((c, i) => {
+      Y.cells.forEach((d, j) => {
+        const cw = c[1] - c[0], ch = d[1] - d[0];
+        if (cw < minW || ch < minH) return;
+        const dist = Math.hypot((c[0] + c[1]) / 2 - 470, (d[0] + d[1]) / 2 - 250);
+        if (dist < bd) { bd = dist; bi = i; bj = j; }
+      });
     });
-  });
+    return bi >= 0 ? [bi, bj] : null;
+  }
+  const chosen = pickSite(74, 82) || pickSite(64, 70) || pickSite(46, 50) || [0, 0];
+  const si = chosen[0], sj = chosen[1];
   const site = { x0: X.cells[si][0] + 2, x1: X.cells[si][1] - 2, y0: Y.cells[sj][0] + 2, y1: Y.cells[sj][1] - 2 };
 
   let blocks = '';
@@ -280,7 +285,7 @@ function drawSiteMap() {
       '<text x="670" y="' + labelY.toFixed(1) + '" font-size="10.5" font-weight="700" letter-spacing="3" fill="' + T.label + '" text-anchor="middle">' + esc(roadLabel) + '</text>' +
     '</g>' +
     /* 파란 위치 핀 (지도 회전과 무관하게 세워 둔다) */
-    '<g transform="translate(' + pinPt[0].toFixed(1) + ' ' + pinPt[1].toFixed(1) + ') scale(1.08)" filter="url(#pinShadow)">' +
+    '<g transform="translate(' + pinPt[0].toFixed(1) + ' ' + pinPt[1].toFixed(1) + ') " filter="url(#pinShadow)">' +
       '<path d="M0 0 C-3.4 -7.5 -16 -18.5 -16 -31 A16 16 0 0 1 16 -31 C16 -18.5 3.4 -7.5 0 0 Z" fill="' + T.siteLine + '" stroke="#fff" stroke-width="2.2"/>' +
       '<circle cx="0" cy="-31" r="6.2" fill="#fff"/>' +
     '</g>' +
