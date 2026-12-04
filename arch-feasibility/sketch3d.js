@@ -3717,11 +3717,19 @@
     const main = $("mainWrap");
     const nav = $("bizNav");
     const sec = $("sec-sketch3d");
+    const sup = $("sec-supervision");
     if (!sec) return;
     const onSketch = view === "sketch";
-    if (main) main.classList.toggle("s3d-sketch-mode", onSketch);
-    if (nav) nav.hidden = onSketch;
+    const onSup = view === "supervision" && !!sup;
+    const onBiz = !onSketch && !onSup;
+    if (main) {
+      main.classList.toggle("s3d-sketch-mode", onSketch);
+      main.classList.toggle("sv-mode", onSup);
+    }
+    document.body.classList.toggle("sv-view", onSup);
+    if (nav) nav.hidden = !onBiz;
     sec.hidden = !onSketch;
+    if (sup) sup.hidden = !onSup;
     document.querySelectorAll(".s3d-tab").forEach((b) => b.classList.toggle("on", b.dataset.view === view));
     if (onSketch) {
       init();
@@ -3733,6 +3741,7 @@
       const btn = $("btnTopSketch");
       if (btn) btn.style.display = "";
     }
+    if (onSup && window.Supervision) window.Supervision.show();
     try { window.scrollTo({ top: 0 }); } catch (e) { }
   }
 
@@ -3740,7 +3749,10 @@
     document.querySelectorAll(".s3d-tab").forEach((b) => {
       if (b._bound) return;
       b._bound = true;
-      b.addEventListener("click", () => showView(b.dataset.view === "sketch" ? "sketch" : "biz"));
+      b.addEventListener("click", () => {
+        const v = b.dataset.view;
+        showView(v === "sketch" || v === "supervision" ? v : "biz");
+      });
     });
   }
 
@@ -3753,14 +3765,17 @@
 
   /* ?view=sketch 로 열면 잠금 해제 후 바로 이 탭을 보여 줍니다. */
   function autoOpenFromUrl() {
-    let want = false;
-    try { want = /(?:^|[?&])view=sketch/.test(location.search) || location.hash === "#sketch3d"; } catch (e) { want = false; }
+    let want = "";
+    try {
+      if (/(?:^|[?&])view=sketch/.test(location.search) || location.hash === "#sketch3d") want = "sketch";
+      else if (/(?:^|[?&])view=supervision/.test(location.search) || location.hash === "#supervision") want = "supervision";
+    } catch (e) { want = ""; }
     if (!want) return;
     let tries = 0;
     const t = setInterval(() => {
       const app = document.getElementById("app");
       tries++;
-      if (app && !app.hidden) { clearInterval(t); showView("sketch"); }
+      if (app && !app.hidden) { clearInterval(t); showView(want); }
       else if (tries > 40) clearInterval(t);
     }, 250);
   }

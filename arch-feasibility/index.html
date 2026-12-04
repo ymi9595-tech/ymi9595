@@ -561,6 +561,7 @@ table.ts-tbl tr.pick td{background:#F8FAFF}
 }
 </style>
 <link rel="stylesheet" href="sketch3d.css?v=20261204c">
+<link rel="stylesheet" href="supervision.css?v=20261204a">
 </head>
 <body>
 
@@ -598,6 +599,7 @@ table.ts-tbl tr.pick td{background:#F8FAFF}
     <div class="s3d-tabs-in">
       <button type="button" class="s3d-tab on" data-view="biz">📊 사업성 검토</button>
       <button type="button" class="s3d-tab" data-view="sketch">🎨 스케치·3D·AI 투시도</button>
+      <button type="button" class="s3d-tab" data-view="supervision">📋 시방·감리·준공</button>
     </div>
   </nav>
   <nav class="navbar no-print" id="bizNav">
@@ -1153,6 +1155,9 @@ table.ts-tbl tr.pick td{background:#F8FAFF}
 
     <!-- 🎨 스케치·3D·AI 투시도 -->
     <section class="s3d-section" id="sec-sketch3d" hidden></section>
+
+    <!-- 📋 시방·감리·준공 (supervision.js 가 그림) -->
+    <section class="sv-section" id="sec-supervision" hidden></section>
   </main>
 </div>
 
@@ -1164,11 +1169,13 @@ table.ts-tbl tr.pick td{background:#F8FAFF}
 </div>
 
 <div id="s3dPrintSheet"></div>
+<div id="svPrintSheet"></div>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="sketch3d.js?v=20261204c"></script>
+<script src="sketch3d.js?v=20261204d"></script>
 <script src="eais-board.js?v=20261204a"></script>
+<script src="supervision.js?v=20261204a"></script>
 <script>
 "use strict";
 /* ============================================================
