@@ -159,8 +159,12 @@
    var / function / JSONP <script> 폴링만 사용합니다. (const·let·화살표·백틱·fetch 금지) */
 (function () {
 
+  /* 폴링은 Cloudflare Worker(og-broadcast)를 거칩니다.
+     구형 안드로이드 브라우저가 script.google.com 의 302 리다이렉트에서
+     막히던 문제를 Worker가 서버 쪽에서 대신 처리해 200 + JSONP 한 번으로 돌려줍니다. */
   var CONFIG = {
-    api: "https://script.google.com/macros/s/AKfycbwIEH-Alcym_sKMDpK1xDeonXJhNWHbSu5yrGVD8laFLhccou4zwEc9bZOlRIxJePBV/exec",
+    api: "https://og-broadcast.ymi9595.workers.dev/",
+    trigger: "https://script.google.com/macros/s/AKfycbwIEH-Alcym_sKMDpK1xDeonXJhNWHbSu5yrGVD8laFLhccou4zwEc9bZOlRIxJePBV/exec",
     pollMs: 4000,
     timeoutMs: 10000
   };
