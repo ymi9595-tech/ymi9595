@@ -2366,10 +2366,9 @@ function buildSheet() {
 
   /* 배지 */
   const checks = lawChecks();
-  const badgeHtml = checks.filter(([c]) => c !== "ok").slice(0, 9).map(([c, t]) => {
-    const plain = t.replace(/<[^>]+>/g, "");
-    const short = plain.length > 34 ? plain.slice(0, 34) + "…" : plain;
-    return `<span class="${c === "bad" ? "b" : c === "warn" ? "w" : ""}">${esc(short)}</span>`;
+  const badgeHtml = checks.filter(([c]) => c !== "ok").slice(0, 10).map(([c, t]) => {
+    const plain = t.replace(/<[^>]+>/g, "").split(" — ")[0];
+    return `<span class="${c === "bad" ? "b" : c === "warn" ? "w" : ""}">${esc(plain)}</span>`;
   }).join("");
 
   const cmpRows = [
@@ -2461,7 +2460,7 @@ function buildSheet() {
       <tbody>${FIELDS.map((f) => {
         const dn = f.items.filter((_, i) => checkState(f.id + "_" + i).d).length;
         const own = f.items.map((_, i) => checkState(f.id + "_" + i).o).filter(Boolean).slice(0, 2).join(", ");
-        return `<tr><td class="l">${f.icon} ${f.short}</td><td>${dn} / ${f.items.length}</td><td class="l" style="font-size:7pt">${esc(own || f.items[0][1])}</td></tr>`;
+        return `<tr><td class="l">${f.short}</td><td>${dn} / ${f.items.length}</td><td class="l" style="font-size:7pt">${esc(own || f.items[0][1])}</td></tr>`;
       }).join("")}</tbody>
     </table>
     <div class="sheet-disc">
@@ -2479,7 +2478,7 @@ function buildSheet() {
         return `<div style="display:flex;gap:1.4mm;font-size:6.8pt;line-height:1.45"><span style="width:3.2mm;flex:none">${cs.d ? "☑" : "☐"}</span><span style="flex:1">${esc(t)}</span><span style="width:26mm;color:#64748B">${esc(cs.o)}</span></div>`;
       }).join("");
       return `<div style="border:1px solid #D5DEE9;border-radius:1mm;padding:1.6mm 2mm;break-inside:avoid">
-        <div style="font-size:7.6pt;font-weight:800;margin-bottom:.8mm">${f.icon} ${f.name}</div>
+        <div style="font-size:7.6pt;font-weight:800;margin-bottom:.8mm">${f.name}</div>
         <div style="font-size:6.4pt;color:#475569;margin-bottom:1mm">${f.guide.replace(/<[^>]+>/g, "")}</div>
         ${items}</div>`;
     }).join("");
