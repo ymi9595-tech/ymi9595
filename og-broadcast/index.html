@@ -139,7 +139,7 @@
 
   <div id="logBox">
     <div class="logTitle">최근 재생 이력</div>
-    <ul id="log"><li>아직 재생 기록이 없습니다.</li></ul>
+    <ul id="log"><li data-empty="1">아직 재생 기록이 없습니다.</li></ul>
   </div>
 
   <div id="foot">
@@ -181,6 +181,7 @@
     return true;
   };
 
+  var STORE_KEY = "ogb_lastseq";
   var pollTimer = null;
   var pollBusy = false;
   var lastSeq = -1;
@@ -197,6 +198,29 @@
   function track(id) {
     for (var i = 0; i < TRACKS.length; i++) { if (TRACKS[i].id === id) return TRACKS[i]; }
     return null;
+  }
+  function storeGet() {
+    try {
+      var v = window.localStorage.getItem(STORE_KEY);
+      if (v === null || v === undefined || v === "") { return null; }
+      var n = Number(v);
+      return isNaN(n) ? null : n;
+    } catch (e) { return null; }
+  }
+  function storeSet(v) {
+    try { window.localStorage.setItem(STORE_KEY, String(v)); } catch (e) {}
+  }
+  function stampToMs(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})$/.exec(String(s || ""));
+    if (!m) { return 0; }
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]),
+      Number(m[4]), Number(m[5]), Number(m[6])).getTime();
+  }
+  function isFresh(s) {
+    var t = stampToMs(s);
+    if (!t) { return false; }
+    var diff = (new Date()).getTime() - t;
+    return diff > -120000 && diff < 180000;
   }
   function note(text) {
     DEBUG.events.push(clock() + " " + text);
@@ -394,17 +418,31 @@
       var seq = Number(data.seq);
       if (isNaN(seq)) { seq = 0; }
       if (lastSeq < 0) {
+        var prev = storeGet();
+        var recovered = false;
+        if (prev !== null && seq > prev && isFresh(data.ts)) {
+          var r = track(String(data.track || ""));
+          if (r) { recovered = true; }
+        }
         lastSeq = seq;
         DEBUG.lastSeq = seq;
         window.OG_STATE.seq = seq;
-        note("baseline seq " + seq);
-        setState("wait", "✅ 대기 중 · 새 방송을 기다립니다",
-          detailText("지금부터 들어오는 방송만 재생합니다"));
-        addLog("<b>" + clock() + "</b> · 대기 시작 (현재 방송번호 " + seq + ")");
+        storeSet(seq);
+        if (recovered) {
+          note("recovered seq " + seq);
+          addLog("<b>" + clock() + "</b> · 꺼진 사이 들어온 방송 " + seq + "번 재생");
+          playTrack(String(data.track), "재접속 복구" + (data.ts ? " " + data.ts : ""));
+        } else {
+          note("baseline seq " + seq);
+          setState("wait", "✅ 대기 중 · 새 방송을 기다립니다",
+            detailText("지금부터 들어오는 방송만 재생합니다"));
+          addLog("<b>" + clock() + "</b> · 대기 시작 (현재 방송번호 " + seq + ")");
+        }
       } else if (seq > lastSeq) {
         lastSeq = seq;
         DEBUG.lastSeq = seq;
         window.OG_STATE.seq = seq;
+        storeSet(seq);
         var t = track(String(data.track || ""));
         if (t) {
           playTrack(t.id, "원격 지시" + (data.ts ? " " + data.ts : ""));
