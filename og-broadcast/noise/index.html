@@ -183,10 +183,11 @@
   .ti-txt { display: table-cell; vertical-align: middle; }
   .ti-name { font-size: 15px; font-weight: 800; color: #2f2a24; }
   .ti-desc { font-size: 11.5px; color: #8b7f70; margin-top: 2px; }
-  .ti-play { display: table-cell; vertical-align: middle; width: 62px; text-align: right; }
+  .ti-play { display: table-cell; vertical-align: middle; width: 78px; text-align: right; }
   .ti-play button {
     border: 0; border-radius: 10px; background: #ffe3c4; color: #b45c12;
     font-size: 12.5px; font-weight: 800; font-family: inherit; padding: 9px 8px; cursor: pointer;
+    white-space: nowrap;
   }
 
   #alertStatus { font-size: 12px; color: #8b7f70; margin-top: 8px; line-height: 1.5; word-break: break-all; }
@@ -523,7 +524,7 @@
     buildAudios();
 
     $("openRemote").href = zo.remote;
-    $("openRemote").innerHTML = zo.remoteLabel + " 열기";
+    $("openRemote").innerHTML = "방송 페이지 열기";
     $("remoteNote").innerHTML = (z === "parking")
       ? "야외주차장은 park(주차금지) · smoke(금연) 두 멘트만 있습니다."
       : "구역에 맞는 멘트만 재생됩니다. 구형폰은 http 주소로 열어야 합니다.";
@@ -909,7 +910,7 @@
     var cooling = S.coolUntil > now;
     var inGrace = S.graceUntil > now || S.playing;
 
-    if (over && !inGrace) { S.holdAcc += dt; } else { S.holdAcc = 0; }
+    if (over && !inGrace && !cooling) { S.holdAcc += dt; } else { S.holdAcc = 0; }
 
     /* 화면 */
     var pct = ((S.smooth - MIN_DB) / (MAX_DB - MIN_DB)) * 100;
