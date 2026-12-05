@@ -467,7 +467,7 @@
     th: 65, holdMs: 3000, coolMin: 3, calib: 0,
     alertOn: true, auto: false, mode: "local", trackId: "lounge",
     db: null, smooth: null, holdAcc: 0, coolUntil: 0, lastT: 0,
-    graceUntil: 0, playing: false, tickTimer: null,
+    graceUntil: 0, playing: false, tickTimer: null, fakeDb: null,
     stream: null, ac: null, analyser: null, buf: null, startAt: 0, count: 0
   };
 
@@ -876,19 +876,26 @@
   }
 
   function tick() {
-    if (!S.running || !S.analyser) { return; }
+    if (!S.running) { return; }
+    var fake = (S.fakeDb !== null && S.fakeDb !== undefined);
+    if (!S.analyser && !fake) { return; }
     var now = Date.now();
     var dt = now - S.lastT;
     S.lastT = now;
     if (dt <= 0 || dt > 1000) { dt = 100; }
     S.count++;
 
-    S.analyser.getFloatTimeDomainData(S.buf);
-    var sum = 0, i, v;
-    for (i = 0; i < S.buf.length; i++) { v = S.buf[i]; sum += v * v; }
-    var rms = Math.sqrt(sum / S.buf.length);
-    var dbfs = 20 * Math.log10(rms > 0.0000001 ? rms : 0.0000001);
-    var raw = dbfs + 100 + S.calib;
+    var raw;
+    if (fake) {
+      raw = Number(S.fakeDb);
+    } else {
+      S.analyser.getFloatTimeDomainData(S.buf);
+      var sum = 0, i, v;
+      for (i = 0; i < S.buf.length; i++) { v = S.buf[i]; sum += v * v; }
+      var rms = Math.sqrt(sum / S.buf.length);
+      var dbfs = 20 * Math.log10(rms > 0.0000001 ? rms : 0.0000001);
+      raw = dbfs + 100 + S.calib;
+    }
     if (raw < 0) { raw = 0; }
     if (raw > 130) { raw = 130; }
 
@@ -1174,6 +1181,26 @@
     setState("ok", "아직 시작 전입니다", "아래 <b>감시 시작</b>을 누르면 마이크로 소음을 재기 시작합니다.");
     logAdd("", "<b>" + clock() + "</b> · 페이지 열림 · 기본 동작은 <b>사장님 알림만</b>");
   }
+
+  /* 검증용 훅 — 마이크가 없는 환경에서 감지 로직만 시험할 때 씁니다(화면·평소 동작에 영향 없음).
+     콘솔에서 OG_NOISE_TEST.start() → OG_NOISE_TEST.feed(80) 처럼 씨면 마이크 없이도 흐름을 볼 수 있습니다. */
+  window.OG_NOISE_TEST = {
+    start: function () {
+      if (S.running) { return "already"; }
+      S.running = true; S.holdAcc = 0; S.smooth = null; S.lastT = Date.now();
+      S.startAt = Date.now(); S.count = 0; S.coolUntil = 0; S.graceUntil = 0;
+      $("startBtn").className = "on";
+      $("startBtn").innerHTML = "감시 중지";
+      if (S.tickTimer) { clearInterval(S.tickTimer); }
+      S.tickTimer = setInterval(tick, 100);
+      return "test-running";
+    },
+    feed: function (db) { S.fakeDb = db; return S.fakeDb; },
+    state: function () {
+      return { db: S.db, hold: S.holdAcc, cool: S.coolUntil - Date.now(), playing: S.playing, running: S.running, auto: S.auto, track: S.trackId };
+    },
+    clear: function () { S.fakeDb = null; return "cleared"; }
+  };
 
   boot();
 })();
