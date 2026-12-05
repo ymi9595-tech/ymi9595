@@ -683,14 +683,17 @@
     var isNtfy = /ntfy\.sh\//i.test(url);
 
     if (isNtfy) {
-      var headers = { "Title": m.short, "Priority": "high", "Tags": "warning" };
-      fetch(url, { method: "POST", body: m.long, headers: headers })
+      /* ntfy는 제목·중요도를 주소(query)로 넘길 수 있습니다. 헤더를 쓰지 않아 사전확인 없이 바로 전송됩니다. */
+      var nurl = url + (url.indexOf("?") >= 0 ? "&" : "?")
+        + "title=" + encodeURIComponent(m.short)
+        + "&priority=high&tags=warning";
+      fetch(nurl, { method: "POST", body: m.long })
         .then(function (r) {
           if (r && r.ok) { alertOk(m, "푸시 전송 완료"); }
           else { alertOk(m, "푸시 전송 요청됨 (응답 " + (r ? r.status : "?") + ")"); }
         })
         .catch(function () {
-          fetch(url, { method: "POST", body: m.long, mode: "no-cors" })
+          fetch(nurl, { method: "POST", body: m.long, mode: "no-cors" })
             .then(function () { alertOk(m, "푸시 전송 요청됨"); })
             .catch(function () { alertFail(); });
         });
