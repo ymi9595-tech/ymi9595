@@ -1,7 +1,74 @@
 {
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "note": "매일 밤 10시 결산 스케줄이 오늘 기록을 이 파일에 추가합니다. days 배열에 날짜별로 쌓입니다.",
   "days": [
+    {
+      "date": "2026-12-05",
+      "summary": "사이트 전체 12회 조회(활성 사용자 1명) · 판매 0건 · 유튜브 4채널 구독자 206명",
+      "sites": {
+        "users": 1,
+        "views": 12,
+        "items": [
+          {
+            "name": "당장 가볼까?(korea-travel)",
+            "users": 1,
+            "views": 4
+          },
+          {
+            "name": "일본 여행(japan-travel)",
+            "users": 1,
+            "views": 3
+          },
+          {
+            "name": "사주·타로(saju-tarot)",
+            "users": 1,
+            "views": 2
+          },
+          {
+            "name": "소원 카드(wish-card)",
+            "users": 1,
+            "views": 2
+          },
+          {
+            "name": "단비 놀이터(playground)",
+            "users": 1,
+            "views": 1
+          }
+        ],
+        "note": "GA4 2026-12-05 00:00~21:52 조회 — 조회수 12회·활성 사용자 1명·활성 사용자당 조회수 12.00·평균 참여 시간 11분 17초·이벤트 32건·주요 이벤트 0. 당장 가볼까?(4회·5분 28초), 일본 여행(3회·51초), 사주·타로(2회·2분 45초), 소원 카드(2회·2분 07초), 단비 놀이터(1회·6초). AI 가이드(ai-guide)는 오늘 0회. 최근 30분 실시간 활성 사용자 0명."
+      },
+      "sales": {
+        "count": 0,
+        "amount": 0,
+        "items": [],
+        "note": "오늘 판매 없음. 톡스토어 판매자센터(21:53): 판매중 30개·품절/판매대기/미답변 0개·정산예상 0원·오늘 출고 필요 0건·당월 누적 주문 0건(12월)·스토어 등급 루키. 스마트스토어 판매자센터는 로그인이 풀려 있어(네이버 커머스ID 로그인 화면) 대시보드 직접 조회 생략, ymi9595@gmail.com 최근 24시간(newer_than:1d) 메일 10통 기준 스마트스토어·톡스토어·크몽·유페이퍼·Gumroad·Payhip·Ko-fi·Adobe Stock 판매·주문 알림 0건(Google Play 영수증 15:28 1건은 본인 결제)."
+      },
+      "youtube": {
+        "items": [
+          {
+            "name": "K푸드농장레시피",
+            "subscribers": 188,
+            "views": null
+          },
+          {
+            "name": "K-Food Farm Kitchen",
+            "subscribers": 8,
+            "views": null
+          },
+          {
+            "name": "그때, 그 우리",
+            "subscribers": 5,
+            "views": null
+          },
+          {
+            "name": "Seoul Study Cafe Ambience",
+            "subscribers": 5,
+            "views": null
+          }
+        ],
+        "note": "YouTube Studio 21:56 기준 4채널 구독자 합계 206명(12-04 191명 → +15). K푸드농장레시피 188(+15, 28일 +174)·K-Food Farm Kitchen 8(변동 없음)·그때, 그 우리 5(변동 없음)·Seoul Study Cafe Ambience 5(변동 없음). 당일 채널별 합산 조회수는 Studio 기본 화면 미제공으로 null 처리. 최근 28일·48시간: K푸드농장레시피 28일 23.9만(652.2시간)·48시간 30,497회(오늘 업로드 '기사식당 돼지고기 장조림' 1,040회·평균 조회율 115.8%·좋아요 12), K-Food Farm Kitchen 28일 8.4천(16.5시간)·48시간 인기 Jeyuk Bokkeum 1.2천·Eomuk Bokkeum 1.1천·Gyeran Mari 635, 그때, 그 우리 28일 1.2천(4.0시간)·48시간 인기 삐삐편 24·싸이월드 4·네이트온 3, Seoul Study Cafe Ambience 28일 1.5천(2.5시간)·48시간 인기 Hanbok Coloring 176·88·17. 같은 계정의 한량고고(@한량샤샤) 구독자 219명(+1)은 결산 4채널 합계에서 제외."
+      }
+    },
     {
       "date": "2026-12-04",
       "summary": "사이트 전체 41회 조회(활성 사용자 4명) · 판매 0건 · 유튜브 4채널 구독자 191명",
