@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fffdf7">
+<title>스터디카페 OG · 소음 감지 알리미</title>
+<style>
+  * { -webkit-box-sizing: border-box; box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #fffdf7;
+    color: #2f2a24;
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "돋움", dotum, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    padding: 14px 12px 34px 12px;
+    line-height: 1.45;
+  }
+  #wrap { max-width: 760px; margin: 0 auto; }
+  #hd { text-align: center; padding: 2px 0 12px 0; }
+  .brand { font-size: 25px; font-weight: 800; letter-spacing: -0.5px; color: #2f2a24; }
+  .sub { font-size: 14px; color: #8b7f70; margin-top: 3px; }
+
+  /* 구역 선택 */
+  #zoneBar { display: table; width: 100%; table-layout: fixed; border-collapse: separate;
+             border-spacing: 6px 0; margin: 0 -6px 12px -6px; }
+  .zoneBtn {
+    display: table-cell; width: 50%;
+    border: 2px solid #efe4d3; background: #ffffff; color: #8b7f70;
+    border-radius: 14px; padding: 13px 6px;
+    font-size: 17px; font-weight: 800; font-family: inherit; cursor: pointer;
+  }
+  .zoneBtn.on { background: #fff4e6; border-color: #ffb46b; color: #b45c12; }
+
+  #warn { display: none; background: #fdece9; border: 2px solid #f5c2ba; color: #a93a2a;
+          border-radius: 14px; padding: 12px; font-size: 13px; margin-bottom: 12px; line-height: 1.55; }
+  #warn a { color: #a93a2a; font-weight: 800; }
+
+  /* 큰 계기판 */
+  #mainCard {
+    background: #ffffff; border: 2px solid #efe4d3; border-radius: 22px;
+    padding: 16px 16px 14px 16px; margin-bottom: 14px;
+    -webkit-box-shadow: 0 3px 0 rgba(239,228,211,0.55); box-shadow: 0 3px 0 rgba(239,228,211,0.55);
+  }
+  #mainCard.alarm { border-color: #f0b18a; background: #fffaf4; }
+  .dbRow { text-align: center; position: relative; }
+  #dbNum { font-size: 66px; font-weight: 800; letter-spacing: -2px; color: #2f9e6b; line-height: 1; }
+  #dbNum.hot { color: #e0662f; }
+  #dbNum.off { color: #c9bfae; }
+  .unit { font-size: 22px; font-weight: 800; color: #8b7f70; margin-left: 4px; }
+  .chip {
+    display: inline-block; vertical-align: top; margin-left: 8px;
+    background: #f4efe4; color: #6b6152; border-radius: 10px;
+    font-size: 12px; font-weight: 800; padding: 5px 9px;
+  }
+  #meter {
+    position: relative; height: 22px; margin: 20px 0 4px 0;
+  }
+  #meterTrack {
+    position: absolute; left: 0; right: 0; top: 0; height: 22px;
+    background: #f4f0e6; border-radius: 12px; overflow: hidden;
+  }
+  #meterFill {
+    height: 22px; width: 0%; background: #6fcf9f; border-radius: 12px;
+    -webkit-transition: width .12s linear, background .2s linear;
+    transition: width .12s linear, background .2s linear;
+  }
+  #meterFill.hot { background: #f08a4b; }
+  #thMark { position: absolute; top: -4px; height: 30px; width: 3px; left: 58%;
+            background: #c0392b; border-radius: 2px; }
+  #thLabel {
+    position: absolute; top: -16px; left: 0; -webkit-transform: translateX(-50%);
+    transform: translateX(-50%); font-size: 10.5px; font-weight: 800; color: #c0392b;
+    white-space: nowrap; background: #ffffff; padding: 0 2px;
+  }
+  #meterScale { display: table; width: 100%; font-size: 11px; color: #b3a795; }
+  #meterScale span { display: table-cell; }
+  #meterScale span:nth-child(2) { text-align: center; }
+  #meterScale span:nth-child(3) { text-align: right; }
+
+  #stateLine { font-size: 18px; font-weight: 800; color: #2f2a24; text-align: center; margin-top: 10px; }
+  #stateLine.ok { color: #2f9e6b; }
+  #stateLine.hot { color: #d9662a; }
+  #stateLine.cool { color: #3a7bd5; }
+  #stateLine.err { color: #c0392b; }
+  #detail { font-size: 12.5px; color: #8b7f70; text-align: center; margin-top: 6px; line-height: 1.55; }
+
+  .holdRow { display: table; width: 100%; margin-top: 12px; font-size: 12.5px; color: #8b7f70; }
+  .holdRow > div { display: table-cell; }
+  .holdRow .r { text-align: right; font-weight: 800; color: #6b6152; }
+  .holdBar { height: 8px; background: #f1ece1; border-radius: 6px; margin-top: 8px; overflow: hidden; }
+  .holdBar i { display: block; height: 100%; width: 0%; background: #ffb36b; border-radius: 6px;
+               -webkit-transition: width .12s linear; transition: width .12s linear; }
+
+  #startBtn {
+    display: block; width: 100%; border: 0; border-radius: 18px;
+    background: #2f9e6b; color: #ffffff;
+    font-size: 23px; font-weight: 800; font-family: inherit;
+    padding: 22px 10px; margin-top: 14px; cursor: pointer;
+    -webkit-box-shadow: 0 5px 0 #23845a; box-shadow: 0 5px 0 #23845a;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.10);
+  }
+  #startBtn.on { background: #6b6152; -webkit-box-shadow: 0 5px 0 #524a3e; box-shadow: 0 5px 0 #524a3e; }
+  #startBtn:active { margin-top: 17px; -webkit-box-shadow: 0 2px 0 #23845a; box-shadow: 0 2px 0 #23845a; }
+  #startHint { font-size: 13px; color: #8b7f70; text-align: center; margin: 10px 4px 0 4px; line-height: 1.5; }
+
+  /* 카드 그리드 */
+  .grid { display: block; }
+  .card {
+    background: #ffffff; border: 2px solid #efe4d3; border-radius: 18px;
+    padding: 14px 15px 15px 15px; margin-bottom: 12px;
+  }
+  .card.off { background: #fbf8f1; }
+  .cTitle { font-size: 16px; font-weight: 800; color: #2f2a24; margin-bottom: 2px; }
+  .cSub { font-size: 12.5px; color: #8b7f70; margin-bottom: 10px; line-height: 1.5; }
+  .bigVal { font-size: 30px; font-weight: 800; color: #d9662a; letter-spacing: -1px; }
+  .bigVal small { font-size: 14px; font-weight: 800; color: #8b7f70; margin-left: 3px; }
+
+  input[type=range] {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 30px;
+    background: transparent; margin: 2px 0 0 0;
+  }
+  input[type=range]::-webkit-slider-runnable-track { height: 10px; background: #f0e9db; border-radius: 6px; }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 28px; height: 28px; margin-top: -9px;
+    border-radius: 50%; background: #ff9c4d; border: 3px solid #ffffff;
+    -webkit-box-shadow: 0 2px 4px rgba(0,0,0,0.18); box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+  }
+  input[type=range]::-moz-range-track { height: 10px; background: #f0e9db; border-radius: 6px; }
+  input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: #ff9c4d; border: 3px solid #fff; }
+
+  .seg { display: table; width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 5px 0; margin: 0 -5px; }
+  .seg button {
+    display: table-cell; width: 25%;
+    border: 2px solid #efe4d3; background: #ffffff; color: #8b7f70;
+    border-radius: 12px; padding: 12px 2px;
+    font-size: 15px; font-weight: 800; font-family: inherit; cursor: pointer;
+  }
+  .seg button.on { background: #fff1e2; border-color: #ffb46b; color: #b45c12; }
+  .seg.two button { width: 50%; }
+
+  .sw {
+    border: 2px solid #e4d8c6; background: #f4efe4; color: #8b7f70;
+    border-radius: 12px; padding: 9px 14px; font-size: 14px; font-weight: 800;
+    font-family: inherit; cursor: pointer; min-width: 78px;
+  }
+  .sw.on { background: #2f9e6b; border-color: #2f9e6b; color: #ffffff; }
+  .sw.row { display: table; width: 100%; text-align: center; margin-top: 10px; padding: 12px; }
+
+  .field { margin-top: 10px; }
+  .field label { display: block; font-size: 12.5px; color: #8b7f70; font-weight: 800; margin-bottom: 5px; }
+  .field input[type=text], .field input[type=url] {
+    width: 100%; border: 2px solid #e8ddcb; border-radius: 12px;
+    padding: 12px 12px; font-size: 14px; font-family: inherit; color: #2f2a24;
+    background: #ffffff; -webkit-appearance: none; appearance: none;
+  }
+  .field input:focus { outline: none; border-color: #ffb46b; }
+  .row2 { display: table; width: 100%; border-collapse: separate; border-spacing: 6px 0; margin: 8px -6px 0 -6px; }
+  .row2 > div { display: table-cell; width: 50%; }
+  .btn {
+    display: block; width: 100%; border: 0; border-radius: 13px;
+    background: #ffb36b; color: #ffffff; font-size: 15px; font-weight: 800;
+    font-family: inherit; padding: 13px 8px; cursor: pointer;
+  }
+  .btn:active { background: #ef9a48; }
+  .btn.ghost { background: #ffffff; border: 2px solid #e8ddcb; color: #6b6152; }
+  .btn.ghost:active { background: #f7f1e6; }
+  .btn.green { background: #2f9e6b; }
+  .btn.green:active { background: #23845a; }
+  .btn.blue { background: #3f7fbf; }
+  .btn.wide { margin-top: 10px; }
+  .btn.pulse { -webkit-animation: pl .9s ease-in-out 3; animation: pl .9s ease-in-out 3; }
+  @-webkit-keyframes pl { 0%,100% { background:#ffb36b; } 50% { background:#e0662f; } }
+  @keyframes pl { 0%,100% { background:#ffb36b; } 50% { background:#e0662f; } }
+
+  .trackPick { margin-top: 4px; }
+  .trackItem {
+    display: table; width: 100%; border: 2px solid #f0e8da; border-radius: 13px;
+    padding: 10px 11px; margin-bottom: 6px; cursor: pointer; background: #ffffff;
+  }
+  .trackItem.on { border-color: #ffb46b; background: #fff6ec; }
+  .ti-txt { display: table-cell; vertical-align: middle; }
+  .ti-name { font-size: 15px; font-weight: 800; color: #2f2a24; }
+  .ti-desc { font-size: 11.5px; color: #8b7f70; margin-top: 2px; }
+  .ti-play { display: table-cell; vertical-align: middle; width: 62px; text-align: right; }
+  .ti-play button {
+    border: 0; border-radius: 10px; background: #ffe3c4; color: #b45c12;
+    font-size: 12.5px; font-weight: 800; font-family: inherit; padding: 9px 8px; cursor: pointer;
+  }
+
+  #alertStatus { font-size: 12px; color: #8b7f70; margin-top: 8px; line-height: 1.5; word-break: break-all; }
+  #alertStatus.ok { color: #2f7f57; }
+  #alertStatus.err { color: #c0392b; }
+
+  details { margin-top: 10px; }
+  details summary { font-size: 12.5px; font-weight: 800; color: #6b6152; cursor: pointer; }
+  details .help { font-size: 12px; color: #8b7f70; line-height: 1.7; margin-top: 8px;
+                  background: #fbf7ef; border-radius: 12px; padding: 10px 12px; }
+  details .help b { color: #5d554a; }
+  details .help ol { margin: 6px 0 0 0; padding-left: 18px; }
+  details .help li { margin-bottom: 4px; }
+
+  #logBox {
+    background: #ffffff; border: 2px solid #efe4d3; border-radius: 18px;
+    padding: 14px 15px; margin-top: 2px;
+  }
+  .logTitle { font-size: 15px; font-weight: 800; color: #6b6152; margin-bottom: 8px; }
+  #log { list-style: none; margin: 0; padding: 0; }
+  #log li {
+    background: #fdfaf3; border: 1px solid #f0e8da; border-radius: 11px;
+    padding: 9px 11px; margin-bottom: 6px; font-size: 12.5px; color: #5d554a; line-height: 1.5;
+  }
+  #log li b { color: #2f2a24; }
+  #log li.alert { background: #fdf0e7; border-color: #f4c9a8; }
+  #log li.play { background: #edf7f1; border-color: #bfe3ce; }
+  #log li.warn2 { background: #fdf1ee; border-color: #f2c9c1; }
+
+  #foot { margin-top: 20px; font-size: 11.5px; color: #a99d8c; text-align: center; line-height: 1.7; }
+  #foot a { color: #8b7f70; }
+
+  @media (min-width: 720px) {
+    body { padding-top: 22px; }
+    .brand { font-size: 30px; }
+    #dbNum { font-size: 78px; }
+    .grid { display: -ms-grid; display: grid; grid-template-columns: 1fr 1fr;
+            -webkit-column-gap: 12px; column-gap: 12px; }
+    .grid .card { margin-bottom: 12px; }
+    .grid .wide2 { grid-column: 1 / span 2; }
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+
+  <div id="hd">
+    <div class="brand">소음 감지 알리미</div>
+    <div class="sub">기준을 넘으면 먼저 사장님께 알림을 보냅니다 · 방송은 직접 누를 때만</div>
+  </div>
+
+  <div id="zoneBar">
+    <button class="zoneBtn on" type="button" data-zone="studycafe">스터디카페 OG</button>
+    <button class="zoneBtn" type="button" data-zone="parking">야외주차장</button>
+  </div>
+
+  <div id="warn"></div>
+
+  <div id="mainCard">
+    <div class="dbRow">
+      <span id="dbNum" class="off">--</span><span class="unit">dB</span>
+      <span class="chip" id="zoneChip">스터디카페 OG</span>
+    </div>
+    <div id="meter">
+      <div id="meterTrack"><div id="meterFill"></div></div>
+      <div id="thMark"><span id="thLabel">65</span></div>
+    </div>
+    <div id="meterScale"><span>40</span><span>65</span><span>90</span></div>
+
+    <div id="stateLine" class="ok">아직 시작 전입니다</div>
+    <div id="detail">아래 <b>감시 시작</b>을 누르면 마이크로 소음을 재기 시작합니다.</div>
+
+    <div class="holdRow">
+      <div>기준 초과 <b id="holdSec" style="color:#d9662a">0.0</b>초 / <span id="holdTarget">3</span>초</div>
+      <div class="r" id="coolText">쿨타임 —</div>
+    </div>
+    <div class="holdBar"><i id="holdFill"></i></div>
+
+    <button id="startBtn" type="button">감시 시작</button>
+    <div id="startHint">한 번만 누르면 됩니다. 화면을 끄면 감시가 멈추니 켜 두고 충전해 주세요.</div>
+  </div>
+
+  <div class="grid">
+
+    <!-- 1. 기준 -->
+    <div class="card">
+      <div class="cTitle">소음 기준</div>
+      <div class="cSub">이 데시벨을 넘으면 소음으로 봅니다.</div>
+      <div><span class="bigVal" id="thVal">65</span><small>dB</small></div>
+      <input type="range" id="thRange" min="40" max="90" step="1" value="65">
+      <div class="cSub" style="margin:6px 0 0 0">조용한 새벽엔 50~55, 사람 말소리는 62~70 정도로 나옵니다.</div>
+    </div>
+
+    <!-- 2. 지속 시간 -->
+    <div class="card">
+      <div class="cTitle">지속 시간</div>
+      <div class="cSub">이만큼 계속 넘어야 알림을 보냅니다. (잠깐 소리에 안 울리게)</div>
+      <div class="seg" id="holdSeg">
+        <button type="button" data-hold="2000">2초</button>
+        <button type="button" data-hold="3000" class="on">3초</button>
+        <button type="button" data-hold="5000">5초</button>
+        <button type="button" data-hold="10000">10초</button>
+      </div>
+    </div>
+
+    <!-- 3. 쿨타임 -->
+    <div class="card">
+      <div class="cTitle">쿨타임</div>
+      <div class="cSub">한 번 알린 뒤 이 시간 동안은 다시 알리지 않습니다.</div>
+      <div class="seg" id="coolSeg">
+        <button type="button" data-cool="3" class="on">3분</button>
+        <button type="button" data-cool="5">5분</button>
+        <button type="button" data-cool="10">10분</button>
+        <button type="button" data-cool="15">15분</button>
+      </div>
+      <div class="cSub" style="margin:10px 0 0 0">알림을 받고 사장님이 직접 방송을 보낼 시간을 남겨 두는 게 좋습니다.</div>
+    </div>
+
+    <!-- 4. 알림 -->
+    <div class="card" id="alertCard">
+      <div class="cTitle">사장님 알림 <span id="alertOnChip" class="chip" style="background:#e9f6ef;color:#2f7f57">켜짐</span></div>
+      <div class="cSub">문자·푸시로 이 기기에서 바로 보냅니다. (기본 동작)</div>
+      <button class="sw row on" type="button" id="alertSw">알림 보내기 · 켜짐</button>
+
+      <div class="field">
+        <label>알림 웹훅 주소 (이 기기에만 저장)</label>
+        <input type="url" id="alertUrl" placeholder="https://ntfy.sh/내토픽  또는  https://trigger.macrodroid.com/.../noise_alert" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="row2">
+        <div><button class="btn ghost" type="button" id="alertSave">주소 저장</button></div>
+        <div><button class="btn" type="button" id="alertTest">테스트 알림</button></div>
+      </div>
+      <div id="alertStatus">주소를 넣고 <b>주소 저장</b>을 눌러 주세요.</div>
+
+      <details>
+        <summary>1분 세팅 방법 보기 (문자 / 푸시)</summary>
+        <div class="help">
+          <b>① 푸시(가장 쉬움)</b>
+          <ol>
+            <li>폰에 <b>ntfy</b> 앱을 설치합니다.</li>
+            <li>앱에서 <b>+</b> → 토픽 이름을 아무거나(남에게 안 알려진 것) 정해 구독합니다.</li>
+            <li>위 칸에 <b>https://ntfy.sh/정한토픽이름</b> 을 넣고 저장합니다.</li>
+          </ol>
+          <b>② 문자(매장폰 MacroDroid)</b>
+          <ol>
+            <li>매장폰 MacroDroid에서 매크로 추가 → 트리거 <b>웹훅(Webhook)</b>, 이름을 <b>noise_alert</b>로.</li>
+            <li>동작 <b>문자 보내기</b>, 받는 번호에 사장님 번호.</li>
+            <li>문자 내용 칸에서 <b>...</b> → <b>웹훅 쿼리 매개변수</b> → <b>msg</b> 를 고릅니다.</li>
+            <li>매크로 URL(trigger.macrodroid.com/…/noise_alert)을 위 칸에 넣고 저장합니다.</li>
+          </ol>
+          주소는 공개 페이지에 적히지 않고, 이 브라우저에만 저장됩니다.
+        </div>
+      </details>
+    </div>
+
+    <!-- 5. 방송 -->
+    <div class="card off" id="autoCard">
+      <div class="cTitle">자동 정숙 방송 <span id="autoChip" class="chip">꺼짐</span></div>
+      <div class="cSub">기본은 <b>꺼짐</b>입니다. 켜면 알림과 함께 현장 방송까지 자동으로 나갑니다.</div>
+      <button class="sw row" type="button" id="autoSw">자동 방송 · 꺼짐</button>
+
+      <div class="field">
+        <label>방송 멘트</label>
+        <div class="trackPick" id="trackPick"></div>
+      </div>
+
+      <div class="field">
+        <label>방송을 내보낼 곳</label>
+        <div class="seg two" id="modeSeg">
+          <button type="button" data-mode="local" class="on">이 기기에서 재생</button>
+          <button type="button" data-mode="remote">원격 스피커</button>
+        </div>
+      </div>
+
+      <div class="field" id="keyField" style="display:none">
+        <label>원격 방송 키 (이 기기에만 저장 · 선택)</label>
+        <input type="text" id="remoteKey" placeholder="ogb-..." autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="row2">
+        <div><button class="btn ghost" type="button" id="trackTest">멘트 미리듣기</button></div>
+        <div><button class="btn blue" type="button" id="sendNow">지금 방송 보내기</button></div>
+      </div>
+
+      <details>
+        <summary>원격 스피커로 보내는 법</summary>
+        <div class="help">
+          매장의 방송용 폰·노트북에서 원격 방송 페이지를 켜 두면, 이 페이지가 <b>방송 번호</b>만 올려 줍니다.
+          그 기기가 새 번호를 보고 멘트를 재생합니다. 원격 방송 키는 사장님만 아는 값이고, 여기(이 브라우저)에만 저장됩니다.
+          <br><br><b>스터디카페 페이지:</b> http://og-broadcast.ymi9595.workers.dev/<br>
+          <b>야외주차장 페이지:</b> http://og-broadcast.ymi9595.workers.dev/parking
+        </div>
+      </details>
+    </div>
+
+    <!-- 6. 구역 바로가기 -->
+    <div class="card">
+      <div class="cTitle">구역 방송 페이지</div>
+      <div class="cSub">알림을 받은 뒤 직접 방송을 보낼 때 여십시오.</div>
+      <div class="row2">
+        <div><a class="btn ghost" id="openRemote" href="http://og-broadcast.ymi9595.workers.dev/" target="_blank" rel="noopener" style="text-decoration:none;text-align:center;display:block">방송 페이지 열기</a></div>
+        <div><button class="btn ghost" type="button" id="openCafe">무인카페 방송</button></div>
+      </div>
+      <div class="cSub" style="margin:10px 0 0 0" id="remoteNote">구형폰은 http 주소로 열어야 합니다. 이 페이지(소음 감지)는 https에서만 마이크가 열립니다.</div>
+    </div>
+
+    <!-- 7. 보정 -->
+    <div class="card">
+      <div class="cTitle">마이크 보정</div>
+      <div class="cSub">기기마다 조금씩 다릅니다. 조용한데 숫자가 높거나 낮으면 맞춰 주세요.</div>
+      <div><span class="bigVal" id="calibVal">0</span><small>dB</small></div>
+      <input type="range" id="calibRange" min="-25" max="25" step="1" value="0">
+      <div class="cSub" style="margin:6px 0 0 0">주변이 조용할 때 <b>50 안팎</b>이 되게 맞추면 됩니다. (원래 소음은 바뀌지 않고 숫자만 보정됩니다.)</div>
+    </div>
+
+  </div>
+
+  <div id="logBox">
+    <div class="logTitle">최근 기록 (알림 · 방송)</div>
+    <ul id="log"><li data-empty="1">아직 기록이 없습니다.</li></ul>
+  </div>
+
+  <div id="foot">
+    이 페이지는 매장 전용입니다. 소음 수치는 휴대폰 마이크로 재는 근사값이라 소음계와 조금 다를 수 있습니다.<br>
+    화면을 끄거나 다른 앱으로 가면 감시가 멈춥니다.
+  </div>
+
+</div>
+
+<div id="audios" style="display:none"></div>
+
+<script type="text/javascript">
+/* 스터디카페 OG · 소음 감지 알리미
+   - 기본 동작: 기준 초과 → 사장님 알림만. 현장 방송은 자동으로 나가지 않습니다.
+   - 알림 웹훅 주소·원격 방송 키는 이 브라우저(localStorage)에만 저장하고, 페이지에는 적지 않습니다.
+   - var / function 스타일(구형 브라우저에서도 문법 오류가 나지 않게). */
+(function () {
+  "use strict";
+
+  var API = "https://og-broadcast.ymi9595.workers.dev/";
+  var LS = {
+    zone: "noise_zone", th: "noise_th", hold: "noise_hold", cool: "noise_cool",
+    alertUrl: "noise_alert_url", alertOn: "noise_alert_on",
+    auto: "noise_auto", track: "noise_track", mode: "noise_mode", key: "noise_key",
+    calib: "noise_calib"
+  };
+
+  var ZONES = {
+    studycafe: {
+      name: "스터디카페 OG", short: "[스터디카페OG]",
+      tracks: [
+        { id: "lounge", name: "라운지", desc: "대화 소리 줄이기 · 장난 금지" },
+        { id: "laptop", name: "노트북존 · 2인석", desc: "다른 자리 가지 않기 · 대화하지 않기" },
+        { id: "hallway", name: "복도", desc: "장난 · 대화하지 마세요" },
+        { id: "studyroom", name: "스터디룸", desc: "큰소리 · 벽 치기 금지" }
+      ],
+      defaultTrack: "lounge",
+      remote: "http://og-broadcast.ymi9595.workers.dev/",
+      remoteLabel: "스터디카페 방송 페이지"
+    },
+    parking: {
+      name: "야외주차장", short: "[야외주차장]",
+      tracks: [
+        { id: "park", name: "외부차량 주차금지", desc: "주차장은 입주민 · 이용 고객 전용" },
+        { id: "smoke", name: "주차장 금연", desc: "주차장 안에서는 담배를 피우지 마세요" }
+      ],
+      defaultTrack: "park",
+      remote: "http://og-broadcast.ymi9595.workers.dev/parking",
+      remoteLabel: "야외주차장 방송 페이지"
+    }
+  };
+
+  var MIN_DB = 30, MAX_DB = 96;
+
+  var S = {
+    zone: "studycafe",
+    running: false,
+    th: 65, holdMs: 3000, coolMin: 3, calib: 0,
+    alertOn: true, auto: false, mode: "local", trackId: "lounge",
+    db: null, smooth: null, holdAcc: 0, coolUntil: 0, lastT: 0,
+    graceUntil: 0, playing: false, tickTimer: null,
+    stream: null, ac: null, analyser: null, buf: null, startAt: 0, count: 0
+  };
+
+  var audioEls = {};
+  var lastAlertSentAt = "";
+
+  function $(id) { return document.getElementById(id); }
+  function pad2num(n) { return (n < 10 ? "0" : "") + n; }
+  function clock() {
+    var d = new Date();
+    return pad2num(d.getHours()) + ":" + pad2num(d.getMinutes()) + ":" + pad2num(d.getSeconds());
+  }
+  function dateStr() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2num(d.getMonth() + 1) + "-" + pad2num(d.getDate());
+  }
+  function load(k, def) {
+    try {
+      var v = window.localStorage.getItem(k);
+      if (v === null || v === undefined || v === "") { return def; }
+      return v;
+    } catch (e) { return def; }
+  }
+  function save(k, v) {
+    try { window.localStorage.setItem(k, String(v)); } catch (e) {}
+  }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+  /* ── 구역 ─────────────────────────────────────────────── */
+  function zoneObj() { return ZONES[S.zone] || ZONES.studycafe; }
+
+  function applyZone(z, fromUser) {
+    if (!ZONES[z]) { z = "studycafe"; }
+    S.zone = z;
+    save(LS.zone, z);
+    var zo = ZONES[z];
+
+    var btns = document.getElementsByTagName("button");
+    var i;
+    for (i = 0; i < btns.length; i++) {
+      var dz = btns[i].getAttribute("data-zone");
+      if (dz) { btns[i].className = (dz === z) ? "zoneBtn on" : "zoneBtn"; }
+    }
+    $("zoneChip").innerHTML = zo.name;
+
+    var savedTrack = load(LS.track, "");
+    var okTrack = false;
+    for (i = 0; i < zo.tracks.length; i++) { if (zo.tracks[i].id === savedTrack) { okTrack = true; } }
+    S.trackId = okTrack ? savedTrack : zo.defaultTrack;
+    save(LS.track, S.trackId);
+
+    buildTrackPick();
+    buildAudios();
+
+    $("openRemote").href = zo.remote;
+    $("openRemote").innerHTML = zo.remoteLabel + " 열기";
+    $("remoteNote").innerHTML = (z === "parking")
+      ? "야외주차장은 park(주차금지) · smoke(금연) 두 멘트만 있습니다."
+      : "구역에 맞는 멘트만 재생됩니다. 구형폰은 http 주소로 열어야 합니다.";
+
+    if (fromUser) { note("구역을 " + zo.name + "(으)로 바꿨습니다."); }
+  }
+
+  function buildTrackPick() {
+    var box = $("trackPick");
+    box.innerHTML = "";
+    var zo = zoneObj();
+    for (var i = 0; i < zo.tracks.length; i++) {
+      (function (t) {
+        var row = document.createElement("div");
+        row.className = "trackItem" + (t.id === S.trackId ? " on" : "");
+        row.setAttribute("data-track", t.id);
+        var txt = document.createElement("div");
+        txt.className = "ti-txt";
+        txt.innerHTML = '<div class="ti-name">' + t.name + '</div><div class="ti-desc">' + t.desc + '</div>';
+        var pl = document.createElement("div");
+        pl.className = "ti-play";
+        var pb = document.createElement("button");
+        pb.type = "button";
+        pb.innerHTML = "미리듣기";
+        row.appendChild(txt); row.appendChild(pl); pl.appendChild(pb);
+
+        row.onclick = function (ev) {
+          if (ev && ev.target === pb) { return; }
+          S.trackId = t.id;
+          save(LS.track, t.id);
+          var items = box.getElementsByTagName("div");
+          for (var k = 0; k < items.length; k++) {
+            if (items[k].getAttribute("data-track")) {
+              items[k].className = "trackItem" + (items[k].getAttribute("data-track") === t.id ? " on" : "");
+            }
+          }
+        };
+        pb.onclick = function (ev) {
+          if (ev && ev.stopPropagation) { ev.stopPropagation(); }
+          S.trackId = t.id;
+          save(LS.track, t.id);
+          note(t.name + " 멘트 미리듣기");
+          if (S.mode === "local") { playLocal(t.id, "미리듣기"); }
+          else { note("원격 모드에서는 미리듣기를 이 기기에서만 들려 드립니다."); playLocal(t.id, "미리듣기"); }
+        };
+        box.appendChild(row);
+      })(zo.tracks[i]);
+    }
+  }
+
+  function buildAudios() {
+    var box = $("audios");
+    box.innerHTML = "";
+    audioEls = {};
+    var zo = zoneObj();
+    for (var i = 0; i < zo.tracks.length; i++) {
+      var t = zo.tracks[i];
+      var a = document.createElement("audio");
+      a.setAttribute("preload", "auto");
+      a.src = "../audio/" + t.id + ".mp3";
+      box.appendChild(a);
+      audioEls[t.id] = a;
+      a.onended = function () { onPlayEnd(); };
+    }
+  }
+
+  /* ── 오디오 ───────────────────────────────────────────── */
+  function stopOthers(exceptId) {
+    for (var id in audioEls) {
+      if (!audioEls.hasOwnProperty(id) || id === exceptId) { continue; }
+      try { audioEls[id].pause(); audioEls[id].currentTime = 0; } catch (e) {}
+    }
+  }
+
+  function playLocal(id, reason) {
+    var a = audioEls[id];
+    if (!a) { note("멘트 파일이 없습니다: " + id); return; }
+    stopOthers(id);
+    S.playing = true;
+    $("mainCard").className = "alarm";
+    setState("hot", "정숙 방송 재생 중", "[" + zoneObj().name + "] " + reason + " · " + clock());
+    try { a.pause(); } catch (e) {}
+    try { a.currentTime = 0; } catch (e2) {}
+    var p;
+    try { p = a.play(); } catch (e3) { onPlayEnd(); return; }
+    if (p && typeof p.then === "function") {
+      p.then(function () {
+        S.graceUntil = Date.now() + 1000 + (isFinite(a.duration) ? a.duration * 1000 : 20000);
+        logAdd("play", "<b>" + clock() + "</b> · " + trackName(id) + " 방송 재생 · " + reason);
+      }, function (err) {
+        S.playing = false;
+        S.graceUntil = Date.now() + 1500;
+        setState("err", "소리가 막혔습니다", "감시 시작을 한 번 눌러 주세요. (" + (err && err.name ? err.name : err) + ")");
+        logAdd("warn2", "<b>" + clock() + "</b> · 재생 실패 (" + (err && err.name ? err.name : err) + ")");
+      });
+    } else {
+      S.graceUntil = Date.now() + 1000 + (isFinite(a.duration) ? a.duration * 1000 : 20000);
+      logAdd("play", "<b>" + clock() + "</b> · " + trackName(id) + " 방송 재생 · " + reason);
+    }
+  }
+
+  function onPlayEnd() {
+    S.playing = false;
+    if (S.graceUntil < Date.now() + 1200) { S.graceUntil = Date.now() + 1200; }
+    $("mainCard").className = "";
+    if (S.running) { setState("ok", "듣고 있습니다", "기준 " + S.th + "dB · " + (S.holdMs / 1000) + "초 지속이면 알림"); }
+  }
+
+  function trackName(id) {
+    var zo = zoneObj();
+    for (var i = 0; i < zo.tracks.length; i++) { if (zo.tracks[i].id === id) { return zo.tracks[i].name; } }
+    return id;
+  }
+
+  function unlockAudio() {
+    for (var id in audioEls) {
+      if (!audioEls.hasOwnProperty(id)) { continue; }
+      var a = audioEls[id];
+      try {
+        var old = a.volume;
+        a.volume = 0;
+        var p = a.play();
+        if (p && typeof p.then === "function") { p.then(function () {}, function () {}); }
+        try { a.pause(); } catch (e) {}
+        try { a.currentTime = 0; } catch (e2) {}
+        a.volume = (old === 0 ? 1 : old);
+      } catch (err) {}
+    }
+  }
+
+  /* ── 알림 ─────────────────────────────────────────────── */
+  function alertUrl() { return String(load(LS.alertUrl, "") || ""); }
+
+  function setAlertStatus(msg, cls) {
+    var el = $("alertStatus");
+    el.innerHTML = msg;
+    el.className = cls || "";
+  }
+
+  function buildMsg(db, extra) {
+    var zo = zoneObj();
+    var short = zo.short + " " + clock().substr(0, 5) + " 소음 " + Math.round(db) + "dB" + (extra ? " " + extra : "");
+    var long = zo.short + " " + dateStr() + " " + clock() + "에 소음 " + Math.round(db) + "dB가 "
+      + (S.holdMs / 1000) + "초 넘게 이어졌습니다. 확인하시고 필요하면 정숙 방송을 보내 주세요. (" + trackName(S.trackId) + ")";
+    return { short: short, long: long };
+  }
+
+  function sendAlert(db, isTest) {
+    var url = alertUrl();
+    if (!url) {
+      setAlertStatus("알림 주소가 없습니다. 위 칸에 넣고 저장해 주세요.", "err");
+      logAdd("warn2", "<b>" + clock() + "</b> · 알림 주소가 없어 보내지 못했습니다");
+      return;
+    }
+    var m = isTest ? { short: zoneObj().short + " 테스트 알림", long: zoneObj().short + " 테스트 알림입니다. 이렇게 도착합니다. (" + clock() + ")" }
+                   : buildMsg(db);
+    var isNtfy = /ntfy\.sh\//i.test(url);
+
+    if (isNtfy) {
+      var headers = { "Title": m.short, "Priority": "high", "Tags": "warning" };
+      fetch(url, { method: "POST", body: m.long, headers: headers })
+        .then(function (r) {
+          if (r && r.ok) { alertOk(m, "푸시 전송 완료"); }
+          else { alertOk(m, "푸시 전송 요청됨 (응답 " + (r ? r.status : "?") + ")"); }
+        })
+        .catch(function () {
+          fetch(url, { method: "POST", body: m.long, mode: "no-cors" })
+            .then(function () { alertOk(m, "푸시 전송 요청됨"); })
+            .catch(function () { alertFail(); });
+        });
+      return;
+    }
+
+    var full = url + (url.indexOf("?") >= 0 ? "&" : "?")
+      + "zone=" + encodeURIComponent(S.zone)
+      + "&db=" + encodeURIComponent(Math.round(db))
+      + "&at=" + encodeURIComponent(dateStr() + " " + clock())
+      + "&track=" + encodeURIComponent(S.trackId)
+      + "&msg=" + encodeURIComponent(m.short)
+      + "&text=" + encodeURIComponent(m.long);
+
+    fetch(full, { mode: "cors", cache: "no-store" })
+      .then(function (r) { alertOk(m, "문자·알림 전송 완료 (HTTP " + (r ? r.status : "?") + ")"); })
+      .catch(function () {
+        fetch(full, { mode: "no-cors", cache: "no-store" })
+          .then(function () { alertOk(m, "전송 요청됨 (확인은 매장폰 발신함)"); })
+          .catch(function () { alertFail(); });
+      });
+  }
+
+  function alertOk(m, how) {
+    lastAlertSentAt = clock();
+    setAlertStatus("마지막 전송 " + lastAlertSentAt + " · " + how, "ok");
+    logAdd("alert", "<b>" + clock() + "</b> · 알림 전송 (" + how + ") · " + m.short);
+  }
+
+  function alertFail() {
+    setAlertStatus("전송에 실패했습니다. 주소와 인터넷 연결을 확인해 주세요.", "err");
+    logAdd("warn2", "<b>" + clock() + "</b> · 알림 전송 실패");
+  }
+
+  /* ── 원격 방송 ─────────────────────────────────────────── */
+  function remoteKey() { return String(load(LS.key, "") || ""); }
+
+  function triggerRemote(cb) {
+    var k = remoteKey();
+    if (!k) {
+      setState("err", "원격 방송 키가 없습니다", "방송 카드에 키를 넣고 저장해 주세요.");
+      logAdd("warn2", "<b>" + clock() + "</b> · 원격 방송 키 없음");
+      if (cb) { cb("nokey"); }
+      return;
+    }
+    var u = API + "?action=trigger&track=" + encodeURIComponent(S.trackId) + "&k=" + encodeURIComponent(k) + "&_=" + (new Date()).getTime();
+    fetch(u, { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.ok) {
+          var label = d.label ? d.label : trackName(S.trackId);
+          logAdd("play", "<b>" + clock() + "</b> · 원격 방송 지시 · " + label + " (번호 " + d.seq + ")");
+          setState("hot", "원격 방송을 보냈습니다", "[" + zoneObj().name + "] " + label + " · 방송번호 " + d.seq);
+          if (cb) { cb(null); }
+        } else {
+          setState("err", "원격 방송이 거절되었습니다", (d && d.error ? d.error : "키를 확인해 주세요."));
+          logAdd("warn2", "<b>" + clock() + "</b> · 원격 방송 실패 (" + (d && d.error ? d.error : "?") + ")");
+          if (cb) { cb("bad"); }
+        }
+      })
+      .catch(function () {
+        setState("err", "원격 방송 연결 실패", "인터넷 연결을 확인해 주세요.");
+        logAdd("warn2", "<b>" + clock() + "</b> · 원격 방송 연결 실패");
+        if (cb) { cb("net"); }
+      });
+  }
+
+  function broadcast(reason) {
+    var zo = zoneObj();
+    if (S.mode === "remote") {
+      if (!S.running) { /* 방송은 감시와 무관하게 보낼 수 있음 */ }
+      triggerRemote();
+      S.graceUntil = Date.now() + 12000;
+      return;
+    }
+    playLocal(S.trackId, reason || "직접 송출");
+    S.graceUntil = Date.now() + 1000;
+  }
+
+  /* ── 감지 ─────────────────────────────────────────────── */
+  function setState(kind, line, detail) {
+    var el = $("stateLine");
+    el.className = kind;
+    el.innerHTML = line;
+    if (detail !== undefined && detail !== null) { $("detail").innerHTML = detail; }
+  }
+
+  function showWarn(html) {
+    var w = $("warn");
+    if (!html) { w.style.display = "none"; w.innerHTML = ""; return; }
+    w.style.display = "block";
+    w.innerHTML = html;
+  }
+
+  function logAdd(kind, html) {
+    var list = $("log");
+    var li = document.createElement("li");
+    li.className = kind || "";
+    li.innerHTML = html;
+    if (list.firstChild && list.firstChild.getAttribute && list.firstChild.getAttribute("data-empty") === "1") {
+      list.removeChild(list.firstChild);
+    }
+    list.insertBefore(li, list.firstChild);
+    while (list.childNodes.length > 12) { list.removeChild(list.lastChild); }
+  }
+
+  function note(text) { logAdd("", "<b>" + clock() + "</b> · " + text); }
+
+  function startMonitor() {
+    if (S.running) { stopMonitor(); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setState("err", "이 브라우저에서는 마이크를 쓸 수 없습니다", "크롬 최신 버전으로 열어 주세요.");
+      return;
+    }
+    showWarn("");
+    setState("ok", "마이크를 여는 중입니다", "권한 창이 뜨면 <b>허용</b>을 눌러 주세요.");
+    unlockAudio();
+
+    navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 },
+      video: false
+    }).then(function (stream) {
+      S.stream = stream;
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      S.ac = new Ctx();
+      var src = S.ac.createMediaStreamSource(stream);
+      var an = S.ac.createAnalyser();
+      an.fftSize = 2048;
+      an.smoothingTimeConstant = 0.4;
+      src.connect(an);
+      S.analyser = an;
+      S.buf = new Float32Array(an.fftSize);
+      if (S.ac.state === "suspended" && S.ac.resume) { S.ac.resume(); }
+
+      S.running = true;
+      S.holdAcc = 0;
+      S.smooth = null;
+      S.lastT = Date.now();
+      S.startAt = Date.now();
+      S.count = 0;
+
+      $("startBtn").className = "on";
+      $("startBtn").innerHTML = "감시 중지";
+      setState("ok", "듣고 있습니다", "기준 " + S.th + "dB · " + (S.holdMs / 1000) + "초 지속이면 알림");
+      logAdd("", "<b>" + clock() + "</b> · 감시 시작 (" + zoneObj().name + ")");
+
+      if (S.tickTimer) { clearInterval(S.tickTimer); }
+      S.tickTimer = setInterval(tick, 100);
+      requestWakeLock();
+    }, function (err) {
+      var name = (err && err.name) ? err.name : String(err);
+      var msg = "마이크를 열 수 없습니다. (" + name + ")";
+      if (name === "NotAllowedError") { msg = "마이크 권한이 거부되었습니다. 주소창 옆 자물쇠 → 마이크 → 허용으로 바꿔 주세요."; }
+      if (name === "NotFoundError") { msg = "마이크를 찾지 못했습니다. 마이크가 있는 기기로 열어 주세요."; }
+      setState("err", "마이크를 열 수 없습니다", msg);
+      logAdd("warn2", "<b>" + clock() + "</b> · 마이크 실패 (" + name + ")");
+    });
+  }
+
+  function stopMonitor() {
+    S.running = false;
+    if (S.tickTimer) { clearInterval(S.tickTimer); S.tickTimer = null; }
+    if (S.stream) {
+      try { var tr = S.stream.getTracks(); for (var i = 0; i < tr.length; i++) { tr[i].stop(); } } catch (e) {}
+      S.stream = null;
+    }
+    if (S.ac) { try { S.ac.close(); } catch (e2) {} S.ac = null; }
+    S.analyser = null;
+    S.db = null; S.smooth = null; S.holdAcc = 0;
+    $("startBtn").className = "";
+    $("startBtn").innerHTML = "감시 시작";
+    $("dbNum").className = "off";
+    $("dbNum").innerHTML = "--";
+    $("meterFill").style.width = "0%";
+    $("holdFill").style.width = "0%";
+    $("holdSec").innerHTML = "0.0";
+    $("mainCard").className = "";
+    setState("", "감시를 멈췄습니다", "다시 시작하면 새로 듣기 시작합니다.");
+    logAdd("", "<b>" + clock() + "</b> · 감시 중지");
+  }
+
+  function tick() {
+    if (!S.running || !S.analyser) { return; }
+    var now = Date.now();
+    var dt = now - S.lastT;
+    S.lastT = now;
+    if (dt <= 0 || dt > 1000) { dt = 100; }
+    S.count++;
+
+    S.analyser.getFloatTimeDomainData(S.buf);
+    var sum = 0, i, v;
+    for (i = 0; i < S.buf.length; i++) { v = S.buf[i]; sum += v * v; }
+    var rms = Math.sqrt(sum / S.buf.length);
+    var dbfs = 20 * Math.log10(rms > 0.0000001 ? rms : 0.0000001);
+    var raw = dbfs + 100 + S.calib;
+    if (raw < 0) { raw = 0; }
+    if (raw > 130) { raw = 130; }
+
+    if (S.smooth === null) { S.smooth = raw; }
+    else if (raw > S.smooth) { S.smooth = S.smooth + (raw - S.smooth) * 0.55; }
+    else { S.smooth = S.smooth + (raw - S.smooth) * 0.14; }
+
+    S.db = S.smooth;
+
+    var over = S.smooth >= S.th;
+    var cooling = S.coolUntil > now;
+    var inGrace = S.graceUntil > now || S.playing;
+
+    if (over && !inGrace) { S.holdAcc += dt; } else { S.holdAcc = 0; }
+
+    /* 화면 */
+    var pct = ((S.smooth - MIN_DB) / (MAX_DB - MIN_DB)) * 100;
+    pct = clamp(pct, 0, 100);
+    $("dbNum").innerHTML = String(Math.round(S.smooth));
+    $("dbNum").className = over ? "hot" : "";
+    $("meterFill").style.width = pct + "%";
+    $("meterFill").className = over ? "hot" : "";
+    $("thMark").style.left = clamp(((S.th - MIN_DB) / (MAX_DB - MIN_DB)) * 100, 0, 100) + "%";
+    $("thLabel").innerHTML = S.th;
+    $("holdSec").innerHTML = (S.holdAcc / 1000).toFixed(1);
+    $("holdFill").style.width = clamp((S.holdAcc / S.holdMs) * 100, 0, 100) + "%";
+
+    if (cooling) {
+      var left = Math.ceil((S.coolUntil - now) / 1000);
+      var mm = Math.floor(left / 60), ss = left % 60;
+      $("coolText").innerHTML = "쿨타임 " + mm + ":" + pad2num(ss);
+      if (!$("mainCard").className) {
+        setState("cool", "쿨타임 · " + mm + "분 " + pad2num(ss) + "초 남음", "이 시간이 지나면 다시 알려 드립니다.");
+      }
+    } else {
+      $("coolText").innerHTML = "쿨타임 —";
+      if (!S.playing) {
+        if (over) {
+          setState("hot", "기준을 넘고 있습니다", Math.round(S.smooth) + "dB · " + (S.holdAcc / 1000).toFixed(1) + "초 / " + (S.holdMs / 1000) + "초");
+        } else {
+          setState("ok", "듣고 있습니다", "지금 " + Math.round(S.smooth) + "dB · 기준 " + S.th + "dB");
+        }
+      }
+    }
+
+    if (S.holdAcc >= S.holdMs && !cooling && !S.playing && S.graceUntil <= now) {
+      fire(S.smooth);
+    }
+    if (S.count % 50 === 0 && navigator.wakeLock && navigator.wakeLock.request && document.visibilityState === "visible") {
+      requestWakeLock();
+    }
+  }
+
+  function fire(db) {
+    var now = Date.now();
+    S.coolUntil = now + S.coolMin * 60000;
+    S.holdAcc = 0;
+    var zo = zoneObj();
+    logAdd("alert", "<b>" + clock() + "</b> · 소음 " + Math.round(db) + "dB · " + (S.holdMs / 1000) + "초 지속 → " + (S.alertOn ? "알림" : "알림 꺼짐"));
+    $("mainCard").className = "alarm";
+
+    if (S.alertOn) { sendAlert(db, false); }
+
+    if (S.auto) {
+      logAdd("play", "<b>" + clock() + "</b> · 자동 방송 시작 · " + trackName(S.trackId));
+      broadcast("자동 · 소음 " + Math.round(db) + "dB");
+    } else {
+      S.graceUntil = now + 1500;
+      setState("hot", "소음이 감지되었습니다", "[" + zo.name + "] " + Math.round(db) + "dB · 알림을 보냈습니다. 필요하면 아래 <b>지금 방송 보내기</b>를 누르세요.");
+      var b = $("sendNow");
+      b.className = "btn blue pulse";
+      setTimeout(function () { b.className = "btn blue"; }, 3200);
+      setTimeout(function () { if (!S.playing) { $("mainCard").className = ""; } }, 2500);
+    }
+  }
+
+  /* ── 화면 잠금 방지 ──────────────────────────────────── */
+  var wakeSent = null;
+  function requestWakeLock() {
+    try {
+      if (!navigator.wakeLock || !navigator.wakeLock.request) { return; }
+      navigator.wakeLock.request("screen").then(function (w) { wakeSent = w; }, function () {});
+    } catch (e) {}
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && S.running) {
+      requestWakeLock();
+      S.lastT = Date.now();
+    }
+  });
+
+  /* ── 설정 UI ──────────────────────────────────────────── */
+  function setTh(v) {
+    S.th = clamp(Math.round(v), 40, 90);
+    save(LS.th, S.th);
+    $("thVal").innerHTML = S.th;
+    $("thRange").value = S.th;
+    $("holdTarget").innerHTML = (S.holdMs / 1000);
+    $("thLabel").innerHTML = S.th;
+    $("thMark").style.left = clamp(((S.th - MIN_DB) / (MAX_DB - MIN_DB)) * 100, 0, 100) + "%";
+  }
+
+  function setHold(ms) {
+    S.holdMs = ms;
+    save(LS.hold, ms);
+    var btns = $("holdSeg").getElementsByTagName("button");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].className = (Number(btns[i].getAttribute("data-hold")) === ms) ? "on" : "";
+    }
+    $("holdTarget").innerHTML = (ms / 1000);
+    $("holdFill").style.width = "0%";
+  }
+
+  function setCool(min) {
+    S.coolMin = min;
+    save(LS.cool, min);
+    var btns = $("coolSeg").getElementsByTagName("button");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].className = (Number(btns[i].getAttribute("data-cool")) === min) ? "on" : "";
+    }
+  }
+
+  function setAlertOn(on) {
+    S.alertOn = !!on;
+    save(LS.alertOn, S.alertOn ? "1" : "0");
+    var sw = $("alertSw");
+    sw.className = "sw row" + (S.alertOn ? " on" : "");
+    sw.innerHTML = S.alertOn ? "알림 보내기 · 켜짐" : "알림 보내기 · 꺼짐";
+    var chip = $("alertOnChip");
+    chip.innerHTML = S.alertOn ? "켜짐" : "꺼짐";
+    chip.style.background = S.alertOn ? "#e9f6ef" : "#f4efe4";
+    chip.style.color = S.alertOn ? "#2f7f57" : "#8b7f70";
+  }
+
+  function setAuto(on) {
+    S.auto = !!on;
+    save(LS.auto, S.auto ? "1" : "0");
+    var sw = $("autoSw");
+    sw.className = "sw row" + (S.auto ? " on" : "");
+    sw.innerHTML = S.auto ? "자동 방송 · 켜짐" : "자동 방송 · 꺼짐";
+    var chip = $("autoChip");
+    chip.innerHTML = S.auto ? "켜짐" : "꺼짐";
+    chip.style.background = S.auto ? "#fdf0e7" : "#f4efe4";
+    chip.style.color = S.auto ? "#b45c12" : "#8b7f70";
+    $("autoCard").className = "card" + (S.auto ? "" : " off");
+  }
+
+  function setMode(m) {
+    S.mode = m;
+    save(LS.mode, m);
+    var btns = $("modeSeg").getElementsByTagName("button");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].className = (btns[i].getAttribute("data-mode") === m) ? "on" : "";
+    }
+    $("keyField").style.display = (m === "remote") ? "block" : "none";
+  }
+
+  function setCalib(v) {
+    S.calib = clamp(Math.round(v), -25, 25);
+    save(LS.calib, S.calib);
+    $("calibVal").innerHTML = (S.calib > 0 ? "+" : "") + S.calib;
+    $("calibRange").value = S.calib;
+  }
+
+  function bindAll() {
+    /* 구역 */
+    var zs = document.getElementsByTagName("button");
+    for (var i = 0; i < zs.length; i++) {
+      var z = zs[i].getAttribute("data-zone");
+      if (z) {
+        (function (zz) {
+          zs[i].onclick = function () {
+            if (S.zone === zz) { return; }
+            applyZone(zz, true);
+            try {
+              var u = new URL(window.location.href);
+              if (zz === "studycafe") { u.searchParams["delete"]("zone"); } else { u.searchParams.set("zone", zz); }
+              window.history.replaceState(null, "", u.toString());
+            } catch (e) {}
+          };
+        })(z);
+      }
+    }
+
+    $("startBtn").onclick = startMonitor;
+
+    $("thRange").oninput = function () { setTh(Number(this.value)); };
+    $("thRange").onchange = function () { setTh(Number(this.value)); };
+
+    var hb = $("holdSeg").getElementsByTagName("button");
+    for (i = 0; i < hb.length; i++) {
+      (function (b) { b.onclick = function () { setHold(Number(b.getAttribute("data-hold"))); }; })(hb[i]);
+    }
+    var cb = $("coolSeg").getElementsByTagName("button");
+    for (i = 0; i < cb.length; i++) {
+      (function (b) { b.onclick = function () { setCool(Number(b.getAttribute("data-cool"))); }; })(cb[i]);
+    }
+
+    $("alertSw").onclick = function () { setAlertOn(!S.alertOn); };
+
+    $("alertUrl").value = load(LS.alertUrl, "");
+    $("alertSave").onclick = function () {
+      var v = String($("alertUrl").value || "").replace(/^\s+|\s+$/g, "");
+      if (!v) { save(LS.alertUrl, ""); setAlertStatus("주소를 지웠습니다. 알림이 오지 않습니다.", "err"); return; }
+      if (!/^https?:\/\//i.test(v)) { v = "https://" + v; }
+      save(LS.alertUrl, v);
+      $("alertUrl").value = v;
+      setAlertStatus("저장했습니다. 이 기기에만 남습니다. <b>테스트 알림</b>으로 확인해 보세요.", "ok");
+      logAdd("", "<b>" + clock() + "</b> · 알림 주소 저장");
+    };
+    $("alertTest").onclick = function () {
+      var v = String($("alertUrl").value || "").replace(/^\s+|\s+$/g, "");
+      if (v) {
+        if (!/^https?:\/\//i.test(v)) { v = "https://" + v; }
+        save(LS.alertUrl, v); $("alertUrl").value = v;
+      }
+      setAlertStatus("보내는 중…", "");
+      sendAlert(S.th, true);
+    };
+
+    $("autoSw").onclick = function () { setAuto(!S.auto); };
+
+    var mb = $("modeSeg").getElementsByTagName("button");
+    for (i = 0; i < mb.length; i++) {
+      (function (b) { b.onclick = function () { setMode(b.getAttribute("data-mode")); }; })(mb[i]);
+    }
+
+    $("remoteKey").value = load(LS.key, "");
+    $("remoteKey").onchange = function () {
+      var v = String(this.value || "").replace(/^\s+|\s+$/g, "");
+      save(LS.key, v);
+      note(v ? "원격 방송 키를 저장했습니다." : "원격 방송 키를 지웠습니다.");
+    };
+
+    $("trackTest").onclick = function () {
+      note(trackName(S.trackId) + " 미리듣기");
+      playLocal(S.trackId, "미리듣기");
+    };
+
+    $("sendNow").onclick = function () {
+      note("정숙 방송 직접 송출 · " + trackName(S.trackId));
+      broadcast("직접 송출");
+    };
+
+    $("openCafe").onclick = function () {
+      window.open("http://og-broadcast.ymi9595.workers.dev/cafe", "_blank");
+    };
+
+    $("calibRange").oninput = function () { setCalib(Number(this.value)); };
+  }
+
+  /* ── 시작 상태 ────────────────────────────────────────── */
+  function boot() {
+    /* https 안내 */
+    if (window.location.protocol !== "https:") {
+      var httpsUrl = "https://og-broadcast.ymi9595.workers.dev/noise" + window.location.search;
+      showWarn("마이크는 <b>https</b> 주소에서만 열립니다. <a href=\"" + httpsUrl + "\">여기를 눌러 https 주소로 여십시오.</a>");
+    }
+
+    S.th = Number(load(LS.th, 65)) || 65;
+    S.holdMs = Number(load(LS.hold, 3000)) || 3000;
+    S.coolMin = Number(load(LS.cool, 3)) || 3;
+    S.calib = Number(load(LS.calib, 0)) || 0;
+    S.alertOn = load(LS.alertOn, "1") === "1";
+    S.auto = load(LS.auto, "0") === "1";
+
+    var z = load(LS.zone, "studycafe");
+    try {
+      var q = new URL(window.location.href).searchParams.get("zone");
+      if (q) { z = q; }
+    } catch (e) {}
+
+    setTh(S.th);
+    setHold(S.holdMs);
+    setCool(S.coolMin);
+    setCalib(S.calib);
+    setAlertOn(S.alertOn);
+    setAuto(S.auto);
+    setMode(load(LS.mode, "local"));
+    applyZone(ZONES[z] ? z : "studycafe", false);
+    bindAll();
+
+    setState("ok", "아직 시작 전입니다", "아래 <b>감시 시작</b>을 누르면 마이크로 소음을 재기 시작합니다.");
+    logAdd("", "<b>" + clock() + "</b> · 페이지 열림 · 기본 동작은 <b>사장님 알림만</b>");
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
