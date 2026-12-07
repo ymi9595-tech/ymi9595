@@ -1,7 +1,48 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "note": "매일 밤 10시 결산 스케줄이 오늘 기록을 이 파일에 추가합니다. days 배열에 날짜별로 쌓입니다.",
   "days": [
+    {
+      "date": "2026-12-07",
+      "summary": "사이트 GA4 오류로 미확인 · 판매 0건 · 유튜브 4채널 구독자 227명(+18)",
+      "sites": {
+        "users": null,
+        "views": null,
+        "items": [],
+        "note": "GA4(ymi9595@gmail.com, 속성 a417547833p566047898) 접속 시 '권한이 누락됨' 및 '보고서를 로드하는 중에 알 수 없는 오류가 발생했습니다' 오류로 오늘 조회수 미확인(추정치 미기재)."
+      },
+      "sales": {
+        "count": 0,
+        "amount": 0,
+        "items": [],
+        "note": "오늘 판매 없음. 톡스토어 판매자센터(21:47 확인): 판매중 30개·품절 0·판매대기 0·상품문의 미답변 0·정산예상 0원(12-07 확정 기준)·오늘 출고 필요 0건·입금대기/배송요청/배송준비/배송중/배송지연 0건·취소/반품/교환 0건·당월 누적 주문 0건·스토어 등급 루키. 스마트스토어 판매자센터는 네이버 차단 이슈로 Gmail 전용 감시 유지(판매 알림 0건). ymi9595@gmail.com 최근 24시간 메일 4건 중 주문·판매 알림 0건(Google Play CapCut 정기 결제 혜택 종료 안내 메일 1건 포함). 크몽·유페이퍼·Gumroad·Payhip·Ko-fi·Adobe Stock·KDP 판매 알림 0건."
+      },
+      "youtube": {
+        "items": [
+          {
+            "name": "K푸드농장레시피",
+            "subscribers": 209,
+            "views": null
+          },
+          {
+            "name": "K-Food Farm Kitchen",
+            "subscribers": 8,
+            "views": null
+          },
+          {
+            "name": "그때, 그 우리",
+            "subscribers": 5,
+            "views": null
+          },
+          {
+            "name": "Seoul Study Cafe Ambience",
+            "subscribers": 5,
+            "views": null
+          }
+        ],
+        "note": "YouTube Studio 21:50 기준 4채널 구독자 합계 227명(12-06 209명 → +18). K푸드농장레시피 209(+18, 28일 25만 조회·690.4시간, 최신 쇼츠 '기사식당 오징어볶음' 11시간 56분간 1.3천회·평균 조회율 109.4%·좋아요 12, 48시간 인기 중국산 배추 구별법 2.4만·김장 육수 2.4천·오징어볶음 1.3천)·K-Food Farm Kitchen 8(변동 없음, 28일 9.3천 조회·17.6시간, 최신 'Mechurial Jorim' 436회·40.5%, 48시간 인기 Mechurial Jorim 436·Gamja Jorim 164·Gyeran Mari 32)·그때, 그 우리 5(변동 없음)·Seoul Study Cafe Ambience 5(변동 없음). 채널별 당일 합산 조회수는 Studio 기본 화면 미제공으로 null 처리. 같은 계정 '라단(@라단비랩, 구 한량고고)' 구독자 220명(+1)은 결산 4채널 합계에서 제외."
+      }
+    },
     {
       "date": "2026-12-06",
       "summary": "사이트 전체 6회 조회(활성 사용자 1명) · 판매 0건 · 유튜브 4채널 구독자 209명",
