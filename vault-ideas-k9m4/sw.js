@@ -7,7 +7,7 @@
    화면 파일은 네트워크 우선이라 고친 내용이 바로 반영되고, 끊겼을 때만
    마지막으로 받은 사본을 씁니다. */
 
-var VERSION = 'v7-2026-12-03';
+var VERSION = 'v8-2026-12-08';
 var CACHE = 'danbi-idea-vault-' + VERSION;
 var DATA_RE = /(?:ideas|reports|activities)\.json$/;
 var SHELL = [
