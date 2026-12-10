@@ -1,0 +1,5 @@
+{
+  "base": "https://danbilab.github.io/stretch/poses/",
+  "note": "동작 그림 주소 매핑. base 아래 {id}_1.webp / {id}_2.webp 를 읽습니다. 파일을 이 폴더에 두고 base를 img/ 로 바꾸면 로컬 그림을 씁니다.",
+  "items": {}
+}
