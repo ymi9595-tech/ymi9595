@@ -1,6 +1,6 @@
 /* 단비랩 홈 스트레칭 · 필라테스 · 요가 — 서비스워커
    배포 위치: /pose-coach/sw.js  (index.html 과 같은 폴더) */
-const CACHE = 'danbi-pose-v1';
+const CACHE = 'danbi-pose-v2';
 const SHELL = [
   './',
   './index.html',
