@@ -4404,6 +4404,14 @@ h1.hero-t{max-width:88%}
     renderPoseList();
     const p = poseById(id);
     renderPoseGuide();
+    /* 고른 동작의 그림이 화면 밖이면 그 카드로 부드럽게 데려간다 */
+    const g = $('#poseGuide');
+    if (g && S.mode !== 'poseplay') {
+      const r = g.getBoundingClientRect();
+      if (r.top < 56 || r.bottom > (window.innerHeight || 800) - 90) {
+        try { g.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
+      }
+    }
     if (p) toast(p.name + ' 선택 · 위 그림을 보고 아래에서 방법을 고르세요');
   }
 
@@ -5400,14 +5408,14 @@ h1.hero-t{max-width:88%}
     const torso = Math.hypot(P(11).x - P(23).x, P(11).y - P(23).y) || W * 0.1;
     ctx.save();
     /* 몸통·머리 윤곽 (반투명) */
-    ctx.fillStyle = 'rgba(140,222,255,.13)';
+    ctx.fillStyle = 'rgba(140,222,255,.10)';
     ctx.beginPath();
     [11, 12, 24, 23].forEach((i, n) => { const q = P(i); n ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); });
     ctx.closePath(); ctx.fill();
     const hc = midPt(P(7), P(8));
     const nose = P(0);
     const hx = hc.x + (nose.x - hc.x) * 0.35, hy = hc.y + (nose.y - hc.y) * 0.35;
-    const hr = Math.max(10, torso * 0.30);
+    const hr = Math.max(9, Math.min(torso * 0.14, W * 0.072));
     ctx.beginPath(); ctx.arc(hx, hy, hr, 0, 7);
     ctx.fillStyle = 'rgba(150,228,255,.16)'; ctx.fill();
     ctx.setLineDash([8, 7]);
