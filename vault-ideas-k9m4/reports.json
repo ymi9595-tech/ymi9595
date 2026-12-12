@@ -1,7 +1,74 @@
 {
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-12",
   "note": "매일 밤 10시 결산 스케줄이 오늘 기록을 이 파일에 추가합니다. days 배열에 날짜별로 쌓입니다.",
   "days": [
+    {
+      "date": "2026-12-12",
+      "summary": "사이트 5회 조회(활성 사용자 1명) · 판매 0건 · 유튜브 4채널 구독자 281명(+11)",
+      "sites": {
+        "users": 1,
+        "views": 5,
+        "items": [
+          {
+            "name": "단비 놀이터(playground)",
+            "users": 1,
+            "views": 1
+          },
+          {
+            "name": "한복 컬러링(hanbok-coloring)",
+            "users": 1,
+            "views": 1
+          },
+          {
+            "name": "느린 서울 타자기(Slow Seoul Typewriter)",
+            "users": 1,
+            "views": 1
+          },
+          {
+            "name": "세계 놀이터(world-playground)",
+            "users": 1,
+            "views": 1
+          },
+          {
+            "name": "AI 가이드(ai-guide)",
+            "users": 1,
+            "views": 1
+          }
+        ],
+        "note": "GA4(속성 a417547833p566047898) 2026-12-12 00:00~21:49 '오늘' 기준 — 조회수 5회·활성 사용자 1명·활성 사용자당 조회수 5.00·평균 참여 시간 5분 55초·이벤트 22건·주요 이벤트 0. 단비 놀이터 1회(25초), 한복 컬러링 1회(1분 07초), Slow Seoul Typewriter 1회(45초), 세계 놀이터 1회(2분 08초), AI 가이드 1회(0초), AI LIFE STUDIO 0회(참여 1분 30초·이벤트 4건). 사주·타로(saju-tarot)와 당장 가볼까?(korea-travel)는 오늘 0회."
+      },
+      "sales": {
+        "count": 0,
+        "amount": 0,
+        "items": [],
+        "note": "오늘 판매 없음. 톡스토어 판매자센터(21:49 확인): 판매중 30개·품절/판매대기/반려 0·미답변 문의 0·정산예상 0원(12-12 확정 기준)·오늘 출고 필요/배송요청/배송지연 0건·당월(12월) 누적 주문 0건·스토어 등급 루키(신규 공지: 스토어보드 27.01.18 종료 예정). 스마트스토어 판매자센터는 12-04 결정('지금 네이버 안 들어가기로')에 따라 접속하지 않고 Gmail로만 확인(판매 알림 0건). ymi9595@gmail.com 최근 24시간 메일 10건 중 판매·주문 알림 0건(Canva Pro ₩9,900 자동결제 인보이스·구독 해지 완료, CapCut 3일 후 만료 안내, Mureka 환불 리마인드, Medium·Substack 알림). 크몽·유페이퍼·Gumroad·Payhip·Ko-fi·Adobe Stock·KDP 판매 알림 0건."
+      },
+      "youtube": {
+        "items": [
+          {
+            "name": "K푸드농장레시피",
+            "subscribers": 260,
+            "views": null
+          },
+          {
+            "name": "K-Food Farm Kitchen",
+            "subscribers": 11,
+            "views": null
+          },
+          {
+            "name": "그때, 그 우리",
+            "subscribers": 5,
+            "views": null
+          },
+          {
+            "name": "Seoul Study Cafe Ambience",
+            "subscribers": 5,
+            "views": null
+          }
+        ],
+        "note": "YouTube Studio 21:50~21:56 기준 4채널 구독자 합계 281명(12-10 270명 → +11). K푸드농장레시피 260(28일 +218·31.2만회·863.3h, 48시간 11,905회, 오늘 '아삭한 콩나물무침' 7시간 49분간 1.1천회·평균 조회율 103%·좋아요 8) · K-Food Farm Kitchen 11(28일 +10·구독자 10명 달성·1.1만회·21.2h, 48시간 2,530회, 오늘 'Kongnamul Muchim' 7시간 25분간 1.1천회·평균 조회율 66%·좋아요 9) · 그때, 그 우리 5(변동 0·28일 1.2천회·3.0h, 48시간 3회) · Seoul Study Cafe Ambience 5(28일 +3·1.5천회·2.5h, 48시간 1회). Studio 통계 데이터가 12/11까지 확정되어 당일(12/12) 채널별 합산 조회수 미제공으로 null 처리."
+      }
+    },
     {
       "date": "2026-12-10",
       "summary": "사이트 6회 조회(활성 사용자 1명) · 판매 0건 · 유튜브 4채널 구독자 270명(+32)",
