@@ -1,7 +1,89 @@
 {
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "note": "매일 밤 10시 결산 스케줄이 오늘 기록을 이 파일에 추가합니다. days 배열에 날짜별로 쌓입니다.",
   "days": [
+    {
+      "date": "2026-12-17",
+      "summary": "사이트 13회 조회(활성 사용자 2명·새 사용자 0명) · 판매 0건(톡스토어 카카오 추가 인증 대기) · 유튜브 4채널 구독자 286명(변동 없음·오늘 업로드 0건)",
+      "sites": {
+        "users": 2,
+        "views": 13,
+        "items": [
+          {
+            "name": "코지 서울 데스크(cozy-desk)",
+            "users": 1,
+            "views": 3
+          },
+          {
+            "name": "모던 서울 플레이북(modern-seoul)",
+            "users": 1,
+            "views": 2
+          },
+          {
+            "name": "사주·타로(saju-tarot)",
+            "users": 2,
+            "views": 2
+          },
+          {
+            "name": "월드 놀이터(world-playground)",
+            "users": 1,
+            "views": 2
+          },
+          {
+            "name": "한복 컬러링(hanbok-coloring)",
+            "users": 1,
+            "views": 1
+          },
+          {
+            "name": "한복 스튜디오(hanbok-studio)",
+            "users": 1,
+            "views": 1
+          },
+          {
+            "name": "정(korea-vibe)",
+            "users": 1,
+            "views": 1
+          },
+          {
+            "name": "단비 놀이터(playground)",
+            "users": 1,
+            "views": 1
+          }
+        ],
+        "note": "GA4(속성 a417547833p566047898) 2026-12-17 00:00~21:56 기준 — 조회수 13회·활성 사용자 2명(새 사용자 0명, 둘 다 재방문)·조회수/사용자 6.50회·평균 참여 시간 7분 25초·이벤트 35건·주요 이벤트 0·수익 ₩0·세션 3회(Direct 2·Unassigned 1)·국가 South Korea 2명. 페이지 경로 8곳: /cozy-desk/ 3회(1명·4분 14초·6), /modern-seoul/ 2회(1명·40초·4), /saju-tarot/ 2회(2명·1분 07초·10), /world-playground/ 2회(1명·4분 01초·5), /hanbok-coloring/ 1회(1명·2분 36초·3), /hanbok-studio/ 1회(1명·11초·2), /korea-vibe/ 1회(1명·7초·2), /playground/ 1회(1명·48초·3). 페이지 제목으로는 Cozy Seoul Desk 3·Modern Seoul Playbook 2·World Playground 2·단비 운세 2·단비 놀이터 1·Dress Your Hanbok 1·Hanbok Coloring Studio 1. 이벤트: page_view 13·user_engagement 12·card_open 3(2명)·save_psyche_card 2(1명)·scroll 2·session_start 2·wp_tab 1 — 이틀 연속 사주·타로의 card_open·save_psyche_card가 참여를 주도. 지시된 4개 사이트 중 사주·타로만 방문이 있었고, 단비 놀이터(playground)는 1회, AI 가이드(ai-guide)·당장 가볼까?(korea-travel)·일본 여행(japan-travel)은 오늘 0회. 오늘 조회의 8할이 새로 만든 서울·세계 테마 페이지(cozy-desk·modern-seoul·world-playground)로 몰려 12-16(28회·4명)보다 총량은 줄고 신규 페이지로 분산됨. 21:56까지 집계라 22시 이후 소폭 늘 수 있고, 28일 누적은 1,513회·175명."
+      },
+      "sales": {
+        "count": 0,
+        "amount": 0,
+        "items": [],
+        "note": "오늘 판매 0건. 톡스토어 판매자센터(21:55 접속): 카카오 간편로그인(ymi9595@naver.com)까지는 저장된 계정으로 진행되나, 그다음 biz-auth.kakao.com '안전한 카카오비즈니스 이용을 위해 추가 인증이 필요합니다' 화면에서 카카오톡 추가 인증을 요구해 대시보드 미확인 — 인증 버튼은 누르지 않고 기록. 추가 인증 후 이동 주소도 여전히 shopping-sell.kakao.com/error/deprecated로, 12-14 공지(구 도메인 27/1/1 종료)가 그대로 적용 중. 스마트스토어 판매자센터는 12-04 방침('지금 네이버 안 들어가기로')대로 미접속, Gmail 알림으로만 확인(판매·주문 알림 0건). ymi9595@gmail.com 최근 24시간 메일 11건 중 판매 알림 0건 — CLIP STUDIO 2건, Google 보안 알림 2건·인증 코드 1건, 라우드소싱 공모전 안내('2026 청년 1인가구 건강레시피북 활용 조리 영상 공모전') 1건, Medium 2건, Substack 2건, Netlify 1건. 크몽·유페이퍼·Gumroad·Payhip·Ko-fi·Adobe Stock·KDP 판매 알림 0건(최근 3일 발신자 검색에도 Ko-fi 뉴스레터 1건·개인정보보호위원회 공모전 안내 1건뿐). 12-16 ISBN 발급 완료된 유페이퍼 3권의 재판매 개시 여부는 오늘 알림이 없어 미확인."
+      },
+      "youtube": {
+        "items": [
+          {
+            "name": "K푸드농장레시피",
+            "subscribers": 265,
+            "views": null
+          },
+          {
+            "name": "K-Food Farm Kitchen",
+            "subscribers": 11,
+            "views": null
+          },
+          {
+            "name": "그때, 그 우리",
+            "subscribers": 5,
+            "views": null
+          },
+          {
+            "name": "Seoul Study Cafe Ambience",
+            "subscribers": 5,
+            "views": null
+          }
+        ],
+        "note": "YouTube Studio 21:52~21:56 기준 4채널 구독자 합계 286명(12-16 286명과 동일, 변동 없음). 오늘(12-17) 업로드는 4채널 모두 0건 — K푸드농장레시피 콘텐츠 목록상 최신은 12-16 '겨울 기침·목에 좋은 배도라지청'(618회·댓글 1·1일 전)이고, 12-01부터 매일 1편씩 올라오던 흐름이 오늘 처음 끊김(12-15 모과청 418, 12-14 양념게장 624, 12-13 소불고기 1,213, 12-12 콩나물무침 1,441, 12-11 꽁치조림 1,635). K푸드농장레시피 265(28일 +206·조회수 29.2만·시청 시간 818.8시간), 배도라지청 하루 만에 540→618회(평균 조회율 171.8%·좋아요 6·순위 8/10), 48시간 인기 김장육수 1.6천·배도라지청 627·모과청 420. K-Food Farm Kitchen 11(28일 +11·조회수 1.2만·22.1시간, 영어판 최신 배도라지청 92회·48시간 모과청 156·꽁치조림 7). 그때, 그 우리 5(28일 1.3천·2.7시간) — 최신 '삐삐' 175(21일·77.8%·좋아요 1), 48시간 네이트온 2·싸이월드 1, 오늘 업로드 없음. Seoul Study Cafe Ambience 5(28일 +3·1.5천·2.5시간) — 최신 'Hanbok Coloring ASMR Part 4/4' 1회(13일·썸네일 클릭률 1.6%), 48시간 인기 0, 오늘 업로드 없음. 채널별 당일 총 조회수는 Studio 기본 화면 미제공으로 null 처리. 같은 계정 '라단(@라단비랩)' 221명은 4채널 합계에서 제외."
+      }
+    },
     {
       "date": "2026-12-16",
       "summary": "사이트 28회 조회(활성 사용자 4명·당장 가볼까 12회) · 판매 0건(톡스토어 인증 대기) · 유튜브 4채널 구독자 286명(+1·오늘 업로드 2건)",
