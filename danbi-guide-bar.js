@@ -57,7 +57,7 @@
     {
       key: 'playground', folder: 'playground/', emoji: '🎡',
       ko: '단비 놀이터', en: 'Playground',
-      koSub: '놀이터 19개 코너', enSub: '19 corners'
+      koSub: '놀이터 21개 코너', enSub: '21 corners'
     }
   ];
 
