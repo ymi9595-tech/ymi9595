@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>나만의 아이디어 창고 · 단비랩</title>
+<title>단비랩 아이디어 창고</title>
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="매일 아침 자동으로 모은 사업 아이디어 — 분야별로 골라 보고, 별표를 누르면 실행 메모장에 담깁니다.">
@@ -856,6 +856,125 @@
     .df-acts{margin-left:0;width:100%;}
     .todo-add button{width:100%;}
   }
+
+  /* ══ C안: 큰 폴더 4개 홈 (2026-12-22) ═════════════════════ */
+  [hidden]{display:none !important;}
+  body.view-ideas .view-tabs{display:none;}
+  body.view-ideas .dday{display:none;}
+  body.view-ideas.has-dday .dday{display:block;margin-bottom:18px;}
+  body.view-ideas .head-tools .search{display:none;}
+  body.view-ideas:not(.archive-mode) #favOnly{display:none;}
+
+  .folder-home{max-width:980px;margin:0 auto;padding:6px 0 8px;}
+  .folder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
+  .folder{
+    position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+    min-height:232px;padding:26px 28px 24px;border-radius:28px;border:1px solid var(--line);
+    background:var(--paper);box-shadow:var(--shadow);cursor:pointer;text-align:left;font:inherit;color:var(--ink);
+    transition:transform .16s,box-shadow .16s;overflow:hidden;-webkit-tap-highlight-color:transparent;
+  }
+  .folder:hover{transform:translateY(-3px);box-shadow:0 3px 6px rgba(83,66,48,.06),0 18px 38px rgba(83,66,48,.10);}
+  .folder:focus-visible{outline:3px solid var(--terra);outline-offset:3px;}
+  .folder .f-top{display:flex;align-items:center;gap:10px;}
+  .folder .f-em{font-size:30px;line-height:1;}
+  .folder .f-name{font-size:19px;font-weight:700;color:#5C5145;letter-spacing:-.01em;}
+  .folder .f-num{margin-top:auto;font-family:"Noto Serif CJK KR",serif;font-size:74px;font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--ink);}
+  .folder .f-sub{margin-top:10px;font-size:14px;color:#8A7E70;letter-spacing:-.01em;}
+  .folder .f-arrow{position:absolute;right:24px;bottom:22px;font-size:20px;color:#B3A798;transition:transform .16s,color .16s;}
+  .folder:hover .f-arrow{transform:translateX(4px);color:var(--terra);}
+  .folder.f-done{background:linear-gradient(180deg,#FFFDFA 0%,#F2F8EE 100%);border-color:#DCE8D4;}
+  .folder.f-done .f-num{color:#43653C;}
+  .folder.f-new{background:linear-gradient(180deg,#FFFDFA 0%,#FBF3DC 100%);border-color:#EDE0B8;}
+  .folder.f-new .f-num{color:#85641C;}
+  .folder.f-agents{background:linear-gradient(180deg,#FFFDFA 0%,#F3EEFB 100%);border-color:#DFD5F0;}
+  .folder.f-agents .f-num{color:#584680;}
+  .folder.f-archive{background:linear-gradient(180deg,#FFFDFA 0%,#F6EFE5 100%);border-color:#E8DCCB;}
+  .folder.f-archive .f-num{color:#6B5B45;}
+
+  .home-others{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 4px 0;}
+  .ho-lab{font-size:12px;color:#A2978B;margin-right:2px;}
+  .ho-chip{
+    font:inherit;font-size:12.5px;color:#7E7469;background:transparent;cursor:pointer;
+    border:1px solid var(--line);border-radius:999px;padding:7px 12px;transition:.15s;white-space:nowrap;
+  }
+  .ho-chip:hover{background:var(--cream-2);color:var(--ink);}
+
+  /* 폴더 안쪽 */
+  .folder-view{max-width:1180px;margin:0 auto;}
+  .folder-bar{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin:2px 0 16px;}
+  .back-home{
+    display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 20px;cursor:pointer;
+    font:inherit;font-size:15.5px;font-weight:700;color:var(--ink);
+    background:var(--paper);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);
+    transition:.15s;-webkit-tap-highlight-color:transparent;
+  }
+  .back-home:hover{background:var(--cream-2);}
+  .back-home:focus-visible{outline:3px solid var(--terra);outline-offset:2px;}
+  .back-home .bh-arrow{font-size:17px;line-height:1;}
+  .fb-title{display:flex;align-items:baseline;gap:8px;min-width:0;}
+  .fb-title b{font-size:24px;font-weight:800;letter-spacing:-.02em;font-family:"Noto Serif CJK KR",serif;}
+  .fb-em{font-size:22px;line-height:1;}
+  .fb-count{font-size:14px;font-weight:700;color:#8A7E70;white-space:nowrap;}
+  .folder-search{
+    margin-left:auto;display:flex;align-items:center;gap:8px;flex:0 1 300px;min-width:200px;
+    background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:10px 16px;box-shadow:var(--shadow);
+  }
+  .folder-search span{font-size:14px;opacity:.6;}
+  .folder-search input{border:0;outline:0;background:transparent;font:inherit;font-size:14.5px;color:var(--ink);width:100%;min-width:0;padding:2px 0;}
+  .folder-search:focus-within{border-color:var(--sage);box-shadow:0 0 0 4px rgba(207,224,199,.5);}
+
+  /* 한 일·새 아이디어·에이전트: 컴팩트 카드 */
+  .simple-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+  .scard{
+    background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px 22px 18px;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;min-width:0;transition:.18s;
+  }
+  .scard:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(83,66,48,.05),0 14px 32px rgba(83,66,48,.08);}
+  .scard-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#9A8F84;min-height:20px;}
+  .scard-cat{white-space:nowrap;}
+  .scard-grade{font-size:11px;font-weight:700;letter-spacing:-.01em;color:#6B5B45;background:#F3EADA;border-radius:999px;padding:2px 9px;white-space:nowrap;}
+  .scard-src{margin-left:auto;font-size:12px;color:#9A8F84;text-decoration:none;white-space:nowrap;}
+  .scard-src:hover{color:var(--terra);}
+  .scard h3{margin:0;font-size:19.5px;line-height:1.36;font-weight:700;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;}
+  .scard-sum{margin:0;font-size:15px;line-height:1.62;color:#5F554A;word-break:keep-all;overflow-wrap:anywhere;}
+  .scard-apply{
+    margin:4px 0 0;padding:9px 13px 10px;border-radius:12px;font-size:13.5px;line-height:1.5;color:#6B5B45;
+    background:linear-gradient(180deg,#FBF6EC,#F7EEE0);border-left:3px solid var(--peach);
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .scard-apply::before{content:"→ ";font-weight:700;color:#A2562C;}
+  .summary-archive .stats{gap:20px;}
+
+  @media (max-width:900px){
+    .folder{min-height:200px;padding:22px 22px 20px;border-radius:24px;}
+    .folder .f-num{font-size:60px;}
+  }
+  @media (max-width:760px){
+    .folder-home{padding-top:0;}
+    .folder-grid{gap:14px;}
+    .folder{min-height:168px;padding:18px 16px 16px;border-radius:22px;}
+    .folder .f-em{font-size:24px;}
+    .folder .f-name{font-size:16px;}
+    .folder .f-num{font-size:46px;margin-top:14px;}
+    .folder .f-sub{font-size:12px;margin-top:6px;}
+    .folder .f-arrow{right:14px;bottom:14px;font-size:17px;}
+    .home-others{margin-top:16px;gap:6px;}
+    .ho-chip{font-size:11.5px;padding:6px 10px;}
+    .folder-bar{gap:10px;margin-bottom:12px;}
+    .back-home{min-height:46px;padding:0 16px;font-size:14.5px;}
+    .fb-title b{font-size:20px;}
+    .fb-em{font-size:19px;}
+    .folder-search{flex:1 1 100%;min-width:0;margin-left:0;}
+    .simple-cards{grid-template-columns:minmax(0,1fr);gap:12px;}
+    .scard{padding:16px 16px 14px;border-radius:18px;}
+    .scard h3{font-size:17.5px;}
+    .scard-sum{font-size:14.5px;}
+    .scard-apply{font-size:13px;}
+    body.view-ideas .head-tools{justify-content:flex-end;}
+    body.view-ideas .head-acts{flex:0 0 auto;margin-left:auto;}
+    body.view-ideas .head-acts > .share-btn,
+    body.view-ideas .head-acts > .pwa-add{flex:0 0 auto;}
+  }
 </style>
 </head>
 <body>
@@ -871,8 +990,8 @@
         </svg>
       </div>
       <div>
-        <h1>나만의 아이디어 창고</h1>
-        <p class="tag">매일 아침 자동 수집 · <b>단비랩</b> Idea Vault</p>
+        <h1>단비랩 아이디어 창고</h1>
+        <p class="tag" id="headDate">2026.12.22 기준</p>
       </div>
     </div>
     <div class="head-tools">
@@ -954,34 +1073,98 @@
 
   <div class="view" id="ideasView" role="tabpanel" aria-labelledby="tabIdeas">
 
-  <section class="summary" aria-label="요약">
-    <div class="stats">
-      <div class="stat today">
-        <span class="lab"><span class="dot-new"></span>오늘 새 아이디어</span>
-        <span class="val"><b id="statNew">–</b>건</span>
-      </div>
-      <div class="stat"><span class="lab">총 저장 아이디어</span><span class="val"><b id="statTotal">–</b>건</span></div>
-      <div class="stat"><span class="lab">별표 찜</span><span class="val"><b id="favCount">0</b>건</span></div>
+  <!-- ══ 홈: 큰 폴더 4개 (C안) ═══════════════════════════ -->
+  <section class="folder-home" id="folderHome" aria-label="아이디어 창고 폴더">
+    <div class="folder-grid">
+
+      <button class="folder f-done" type="button" data-folder="done">
+        <span class="f-top"><span class="f-em" aria-hidden="true">✅</span><span class="f-name">한 일</span></span>
+        <span class="f-num" id="fcDone">–</span>
+        <span class="f-sub">12/15~22 새로 한 것</span>
+        <span class="f-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button class="folder f-new" type="button" data-folder="new">
+        <span class="f-top"><span class="f-em" aria-hidden="true">💡</span><span class="f-name">새 아이디어</span></span>
+        <span class="f-num" id="fcNew">–</span>
+        <span class="f-sub">해 볼 만한 다음 방향</span>
+        <span class="f-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button class="folder f-agents" type="button" data-folder="agents">
+        <span class="f-top"><span class="f-em" aria-hidden="true">🤖</span><span class="f-name">에이전트 동향</span></span>
+        <span class="f-num" id="fcAgents">–</span>
+        <span class="f-sub">요즘 글로벌 AI 사례</span>
+        <span class="f-arrow" aria-hidden="true">→</span>
+      </button>
+
+      <button class="folder f-archive" type="button" data-folder="archive">
+        <span class="f-top"><span class="f-em" aria-hidden="true">📦</span><span class="f-name">지난 창고</span></span>
+        <span class="f-num" id="fcArchive">–</span>
+        <span class="f-sub">예전 수집·14개 분야</span>
+        <span class="f-arrow" aria-hidden="true">→</span>
+      </button>
+
     </div>
-    <div class="vline" aria-hidden="true"></div>
-    <div class="filters" id="filters" role="group" aria-label="카테고리 필터"></div>
+
+    <div class="home-others" aria-label="다른 도구">
+      <span class="ho-lab">다른 도구</span>
+      <button class="ho-chip" type="button" data-goview="scraps">📌 내 스크랩</button>
+      <button class="ho-chip" type="button" data-goview="todos">✅ 할 일</button>
+      <button class="ho-chip" type="button" data-goview="drawer">📋 복사 서랍</button>
+      <button class="ho-chip" type="button" data-goview="reports">📊 일일 결산</button>
+      <button class="ho-chip" type="button" data-goview="activities">🗺️ 내 활동 현황</button>
+      <button class="ho-chip" type="button" data-goview="farmcal">📅 농사달력</button>
+      <button class="ho-chip" type="button" data-goview="agroai">🌾 농업사이트·AI</button>
+      <button class="ho-chip" type="button" data-goview="selfrooms">🪞 나를 알아가는 7개의 방</button>
+    </div>
   </section>
 
-  <div class="layout">
-    <main class="cards" id="cards">
-      <div class="loading" id="loading"><span class="sp" aria-hidden="true"></span>아이디어를 불러오는 중…</div>
-    </main>
+  <!-- ══ 폴더 안쪽 ═══════════════════════════════════════ -->
+  <section class="folder-view" id="folderView" hidden aria-label="폴더 안쪽">
+    <div class="folder-bar">
+      <button class="back-home" id="backHome" type="button"><span class="bh-arrow" aria-hidden="true">←</span> 홈으로</button>
+      <div class="fb-title">
+        <span class="fb-em" id="fvEm" aria-hidden="true">✅</span>
+        <b id="fvName">한 일</b>
+        <span class="fb-count" id="fvCount">0건</span>
+      </div>
+      <label class="folder-search">
+        <span aria-hidden="true">🔍</span>
+        <input id="fvQ" type="search" placeholder="이 폴더에서 검색" aria-label="폴더 안 검색" autocomplete="off">
+      </label>
+    </div>
 
-    <aside class="memo-panel" aria-label="아이디어 실행 메모장">
-      <h2>
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.6h9.2L20 8.2v12.2H6z"/><path d="M15.2 3.6v4.6H20"/><path d="M9 12.4h8M9 16.2h5"/></svg>
-        아이디어 실행 메모장
-      </h2>
-      <p class="hint-top">별표를 누른 아이디어만 이곳에 모입니다. 적은 메모는 이 브라우저에만 저장돼요.</p>
-      <div id="memoList"></div>
-      <p class="memo-foot">메모는 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
-    </aside>
-  </div>
+    <div class="simple-cards" id="simpleCards"></div>
+
+    <!-- 📦 지난 창고: 기존 372건 화면 100% 보존 -->
+    <div id="archivePane" hidden>
+      <section class="summary summary-archive" aria-label="지난 창고 요약">
+        <div class="stats">
+          <div class="stat"><span class="lab">지난 창고</span><span class="val"><b id="statTotal">–</b>건</span></div>
+          <div class="stat"><span class="lab">별표 찜</span><span class="val"><b id="favCount">0</b>건</span></div>
+        </div>
+        <div class="vline" aria-hidden="true"></div>
+        <div class="filters" id="filters" role="group" aria-label="카테고리 필터"></div>
+      </section>
+
+      <div class="layout">
+        <main class="cards" id="cards">
+          <div class="loading" id="loading"><span class="sp" aria-hidden="true"></span>아이디어를 불러오는 중…</div>
+        </main>
+
+        <aside class="memo-panel" aria-label="아이디어 실행 메모장">
+          <h2>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.6h9.2L20 8.2v12.2H6z"/><path d="M15.2 3.6v4.6H20"/><path d="M9 12.4h8M9 16.2h5"/></svg>
+            아이디어 실행 메모장
+          </h2>
+          <p class="hint-top">별표를 누른 아이디어만 이곳에 모입니다. 적은 메모는 이 브라우저에만 저장돼요.</p>
+          <div id="memoList"></div>
+          <p class="memo-foot">메모는 이 브라우저에만 저장되고 서버로 보내지 않습니다.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
 
   </div><!-- /ideasView -->
 
@@ -1229,6 +1412,7 @@
 <div class="pwa-modal" id="pwaModal" role="dialog" aria-modal="true" aria-labelledby="pwaTitle" hidden></div>
 
 <script>
+/* ── 나만의 아이디어 창고: 큰 폴더 4개 홈(C안) + 폴더 안쪽 ──────── */
 (function () {
   'use strict';
 
@@ -1237,20 +1421,60 @@
   var memoList = document.getElementById('memoList');
   var filtersEl = document.getElementById('filters');
   var favCountEl = document.getElementById('favCount');
-  var statNewEl = document.getElementById('statNew');
   var statTotalEl = document.getElementById('statTotal');
   var footEl = document.getElementById('pageFoot');
   var toastEl = document.getElementById('toast');
   var favBtn = document.getElementById('favOnly');
-  var qInput = document.getElementById('q');
+  var headDateEl = document.getElementById('headDate');
 
+  var folderHomeEl = document.getElementById('folderHome');
+  var folderViewEl = document.getElementById('folderView');
+  var simpleCardsEl = document.getElementById('simpleCards');
+  var archivePaneEl = document.getElementById('archivePane');
+  var backHomeBtn = document.getElementById('backHome');
+  var fvEmEl = document.getElementById('fvEm');
+  var fvNameEl = document.getElementById('fvName');
+  var fvCountEl = document.getElementById('fvCount');
+  var fvQEl = document.getElementById('fvQ');
+  var fcEls = {
+    done: document.getElementById('fcDone'),
+    'new': document.getElementById('fcNew'),
+    agents: document.getElementById('fcAgents'),
+    archive: document.getElementById('fcArchive')
+  };
+
+  var FOLDER_META = {
+    done:    { em: '✅', name: '한 일',       sub: '12/15~22 새로 한 것' },
+    'new':   { em: '💡', name: '새 아이디어', sub: '해 볼 만한 다음 방향' },
+    agents:  { em: '🤖', name: '에이전트 동향', sub: '요즘 글로벌 AI 사례' },
+    archive: { em: '📦', name: '지난 창고',   sub: '예전 수집·14개 분야' }
+  };
+  var FOLDER_KEYS = ['done', 'new', 'agents', 'archive'];
+
+  function folderFromHash(h) {
+    h = String(h || '').replace('#', '').trim();
+    return FOLDER_META[h] ? h : 'home';
+  }
+
+  var FOLDER = folderFromHash(location.hash);
+  var fq = '';
   var all = [];
   var cats = [];
   var byId = {};
+  var groups = { done: [], 'new': [], agents: [], archive: [] };
   var activeCat = '전체';
   var favOnly = false;
-  var q = '';
   var toastTimer = null;
+
+  /* ── 분류: id 접두사(h/n/a + 날짜) 또는 제목 태그로 동적 판별 ── */
+  function groupOf(idea) {
+    var id = String((idea && idea.id) || '');
+    var t = String((idea && idea.title) || '');
+    if (/^h\d{8}-/.test(id) || /^\[한 일/.test(t)) return 'done';
+    if (/^n\d{8}-/.test(id) || /^\[새 아이디어/.test(t)) return 'new';
+    if (/^a\d{8}-/.test(id) || /^\[에이전트 동향/.test(t)) return 'agents';
+    return 'archive';
+  }
 
   /* ── 저장된 별표·메모 (이 브라우저에만) ─────────────── */
   function loadState() {
@@ -1283,7 +1507,7 @@
     return cat;
   }
 
-  /* ── 카드 ─────────────────────────────────────────── */
+  /* ── 📦 지난 창고 카드 (기존 그대로) ────────────────── */
   function makeCard(idea) {
     var a = document.createElement('article');
     a.className = 'card';
@@ -1468,15 +1692,15 @@
     if (ta) setTimeout(function () { ta.focus(); }, 260);
   }
 
-  /* ── 필터 · 검색 ──────────────────────────────────── */
+  /* ── 필터 · 검색 (📦 지난 창고 전용) ──────────────────── */
   function applyFilter() {
     var shown = 0;
-    all.forEach(function (idea) {
+    groups.archive.forEach(function (idea) {
       var card = cardEl(idea.id);
       if (!card) return;
       var okCat = (activeCat === '전체') || (idea.cat === activeCat);
       var okFav = !favOnly || (state.stars.indexOf(idea.id) > -1);
-      var okQ = !q || card.textContent.toLowerCase().indexOf(q) > -1;
+      var okQ = !fq || card.textContent.toLowerCase().indexOf(fq) > -1;
       var show = okCat && okFav && okQ;
       card.style.display = show ? '' : 'none';
       if (show) shown++;
@@ -1487,7 +1711,7 @@
         var d = document.createElement('div');
         d.id = 'noRes';
         d.className = 'no-results';
-        d.textContent = (favOnly && !q && activeCat === '전체')
+        d.textContent = (favOnly && !fq && activeCat === '전체')
           ? '아직 찜한 아이디어가 없어요. 카드의 별표를 눌러 보세요.'
           : '조건에 맞는 아이디어가 없어요. 검색어나 카테고리를 바꿔 보세요.';
         cardsEl.appendChild(d);
@@ -1518,20 +1742,190 @@
     });
   }
 
+  /* ── ✅ 한 일 · 💡 새 아이디어 · 🤖 에이전트: 컴팩트 카드 ──── */
+  function makeSimpleCard(idea) {
+    var a = document.createElement('article');
+    a.className = 'scard';
+    a.dataset.id = idea.id;
+
+    var meta = document.createElement('div');
+    meta.className = 'scard-meta';
+
+    var cat = document.createElement('span');
+    cat.className = 'scard-cat';
+    cat.textContent = labelFor(idea.cat);
+    meta.appendChild(cat);
+
+    if (idea.grade) {
+      var g = document.createElement('span');
+      g.className = 'scard-grade';
+      g.textContent = idea.grade;
+      meta.appendChild(g);
+    }
+
+    if (idea.source && idea.source.url) {
+      var src = document.createElement('a');
+      src.className = 'scard-src';
+      src.href = idea.source.url;
+      src.target = '_blank';
+      src.rel = 'noopener noreferrer';
+      src.textContent = '출처 ↗';
+      src.setAttribute('aria-label', (idea.source.label || '출처') + ' (새 창)');
+      meta.appendChild(src);
+    }
+
+    var h3 = document.createElement('h3');
+    h3.textContent = idea.title || '(제목 없음)';
+
+    var sum = document.createElement('p');
+    sum.className = 'scard-sum';
+    sum.textContent = idea.summary || '';
+
+    a.appendChild(meta);
+    a.appendChild(h3);
+    a.appendChild(sum);
+
+    if (idea.apply) {
+      var ap = document.createElement('p');
+      ap.className = 'scard-apply';
+      ap.textContent = idea.apply;
+      a.appendChild(ap);
+    }
+    return a;
+  }
+
+  function filterSimpleCards() {
+    var shown = 0;
+    Array.prototype.forEach.call(simpleCardsEl.querySelectorAll('.scard'), function (c) {
+      var ok = !fq || c.textContent.toLowerCase().indexOf(fq) > -1;
+      c.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    var old = document.getElementById('simpleNoRes');
+    if (shown === 0) {
+      if (!old) {
+        var d = document.createElement('div');
+        d.id = 'simpleNoRes';
+        d.className = 'no-results';
+        d.style.gridColumn = '1 / -1';
+        d.textContent = (fq ? '검색어에 맞는 항목이 없어요. 검색어를 바꿔 보세요.' : '이 폴더에는 아직 항목이 없어요.');
+        simpleCardsEl.appendChild(d);
+      } else if (fq) {
+        old.textContent = '검색어에 맞는 항목이 없어요. 검색어를 바꿔 보세요.';
+      }
+    } else if (old) {
+      old.remove();
+    }
+  }
+
+  function renderSimpleCards(folder) {
+    simpleCardsEl.textContent = '';
+    var items = (groups[folder] || []).slice().sort(function (a, b) {
+      return String(a.id).localeCompare(String(b.id));
+    });
+    var frag = document.createDocumentFragment();
+    items.forEach(function (idea) { frag.appendChild(makeSimpleCard(idea)); });
+    simpleCardsEl.appendChild(frag);
+    filterSimpleCards();
+  }
+
+  /* ── 폴더 화면 전환 ─────────────────────────────────── */
+  function renderFolderState() {
+    var isHome = FOLDER === 'home';
+    folderHomeEl.hidden = !isHome;
+    folderViewEl.hidden = isHome;
+    if (isHome) return;
+
+    var meta = FOLDER_META[FOLDER];
+    var items = groups[FOLDER] || [];
+    if (fvEmEl) fvEmEl.textContent = meta.em;
+    if (fvNameEl) fvNameEl.textContent = meta.name;
+    if (fvCountEl) fvCountEl.textContent = items.length + '건';
+    if (fvQEl) {
+      fvQEl.value = '';
+      fvQEl.placeholder = meta.name + '에서 검색';
+      fvQEl.setAttribute('aria-label', meta.name + ' 폴더 안 검색');
+    }
+    fq = '';
+    var isArchive = FOLDER === 'archive';
+    simpleCardsEl.hidden = isArchive;
+    archivePaneEl.hidden = !isArchive;
+    if (isArchive) {
+      applyFilter();
+    } else {
+      renderSimpleCards(FOLDER);
+    }
+  }
+
+  function syncBodyClass() {
+    var inIdeas = document.body.classList.contains('view-ideas');
+    document.body.classList.toggle('home-mode', inIdeas && FOLDER === 'home');
+    document.body.classList.toggle('archive-mode', inIdeas && FOLDER === 'archive');
+  }
+
+  function goFolder(key, opts) {
+    if (key !== 'home' && !FOLDER_META[key]) key = 'home';
+    FOLDER = key;
+    renderFolderState();
+    syncBodyClass();
+    if (!(opts && opts.fromHistory)) {
+      var want = key === 'home' ? '' : '#' + key;
+      try {
+        if ((location.hash || '') !== want) {
+          history.pushState({ folder: key }, '', location.pathname + location.search + want);
+        }
+      } catch (e) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  window.__vaultGoFolder = goFolder;
+  window.__vaultHash = function () { return FOLDER === 'home' ? '' : '#' + FOLDER; };
+  window.__vaultResetFolder = function () {
+    if (FOLDER !== 'home') { FOLDER = 'home'; renderFolderState(); }
+    syncBodyClass();
+  };
+  window.__vaultSync = syncBodyClass;
+
+  /* ── 이벤트 ─────────────────────────────────────────── */
+  Array.prototype.forEach.call(document.querySelectorAll('.folder'), function (b) {
+    b.addEventListener('click', function () { goFolder(b.dataset.folder); });
+  });
+  if (backHomeBtn) backHomeBtn.addEventListener('click', function () { goFolder('home'); });
+
+  if (fvQEl) {
+    fvQEl.addEventListener('input', function () {
+      fq = fvQEl.value.trim().toLowerCase();
+      if (FOLDER === 'archive') applyFilter();
+      else if (FOLDER !== 'home') filterSimpleCards();
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goview]'), function (b) {
+    b.addEventListener('click', function () {
+      if (typeof window.__setView === 'function') window.__setView(b.dataset.goview);
+    });
+  });
+
+  function syncFromLocation() {
+    var f = folderFromHash(location.hash);
+    if (f !== FOLDER) {
+      FOLDER = f;
+      renderFolderState();
+      syncBodyClass();
+    }
+  }
+  window.addEventListener('hashchange', syncFromLocation);
+  window.addEventListener('popstate', syncFromLocation);
+
   favBtn.addEventListener('click', function () {
     favOnly = !favOnly;
     favBtn.setAttribute('aria-pressed', favOnly ? 'true' : 'false');
     applyFilter();
   });
 
-  qInput.addEventListener('input', function () {
-    q = qInput.value.trim().toLowerCase();
-    applyFilter();
-  });
-
   /* ── 오류 ─────────────────────────────────────────── */
-  function showError(msg) {
-    cardsEl.textContent = '';
+  function makeErrBox(msg) {
     var box = document.createElement('div');
     box.className = 'load-err';
     var b = document.createElement('b');
@@ -1552,12 +1946,27 @@
     box.appendChild(c);
     box.appendChild(retry);
     box.appendChild(document.createElement('div'));
-    cardsEl.appendChild(box);
+    return box;
+  }
+
+  function showError(msg) {
+    cardsEl.textContent = '';
+    cardsEl.appendChild(makeErrBox(msg));
+    var oldHomeErr = document.getElementById('homeErr');
+    if (oldHomeErr) oldHomeErr.remove();
+    if (folderHomeEl) {
+      var hb = makeErrBox(msg);
+      hb.id = 'homeErr';
+      hb.style.marginTop = '18px';
+      folderHomeEl.appendChild(hb);
+    }
   }
 
   /* ── 시작 ─────────────────────────────────────────── */
   function boot(data) {
     if (!data || !Array.isArray(data.ideas)) { showError('ideas.json 형식'); return; }
+    var oldHomeErr = document.getElementById('homeErr');
+    if (oldHomeErr) oldHomeErr.remove();
 
     cats = (Array.isArray(data.categories) && data.categories.length)
       ? data.categories.filter(function (c) { return c && c.key; })
@@ -1573,23 +1982,35 @@
     sorted.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
     all = sorted;
     byId = {};
-    all.forEach(function (i) { byId[i.id] = i; });
+    groups = { done: [], 'new': [], agents: [], archive: [] };
+    all.forEach(function (i) {
+      byId[i.id] = i;
+      groups[groupOf(i)].push(i);
+    });
+
+    // 폴더별 건수 — 데이터에서 동적으로 계산
+    FOLDER_KEYS.forEach(function (k) {
+      if (fcEls[k]) fcEls[k].textContent = String(groups[k].length);
+    });
+
+    // 📦 지난 창고 카드 (기존 372건 그대로)
+    cardsEl.textContent = '';
+    var frag = document.createDocumentFragment();
+    groups.archive.forEach(function (idea) { frag.appendChild(makeCard(idea)); });
+    cardsEl.appendChild(frag);
+
+    if (statTotalEl) statTotalEl.textContent = String(groups.archive.length);
+    if (headDateEl) headDateEl.textContent = (data.updatedAt || '') + ' 기준';
+    footEl.textContent = '단비랩 Idea Vault' + (data.updatedAt ? ' · 최근 업데이트 ' + data.updatedAt : '');
 
     // 저장된 찜 중 사라진 아이디는 정리
     state.stars = state.stars.filter(function (id) { return !!byId[id]; });
 
-    cardsEl.textContent = '';
-    var frag = document.createDocumentFragment();
-    all.forEach(function (idea) { frag.appendChild(makeCard(idea)); });
-    cardsEl.appendChild(frag);
-
-    statNewEl.textContent = String(all.filter(function (i) { return i.isNew; }).length);
-    statTotalEl.textContent = String(all.length);
-    footEl.textContent = '단비랩 Idea Vault' + (data.updatedAt ? ' · 최근 업데이트 ' + data.updatedAt : '');
-
     renderChips();
     renderMemo();
     applyFilter();
+    renderFolderState();
+    syncBodyClass();
     if (typeof window.__vaultCounts === 'function') window.__vaultCounts();
   }
 
@@ -1606,6 +2027,7 @@
         return hay.indexOf(s) > -1;
       }).length;
     },
+    folderCount: function (k) { return (groups[k] || []).length; },
     get: function () {
       return { stars: state.stars.slice(), memos: Object.assign({}, state.memos) };
     },
@@ -2373,6 +2795,7 @@
       else if (up.length) ddaySubEl.textContent = '가장 가까운 마감 ' + ddText(up[0].d) + ' · ' + up[0].x.name;
       else ddaySubEl.textContent = '예정된 마감이 없어요 · 지난 마감 ' + ddays.length + '개';
     }
+    document.body.classList.toggle('has-dday', ddays.length > 0);
     ping();
   }
 
@@ -3413,9 +3836,13 @@
   };
   if (!tabs.length) return;
 
-  /* 주소 끝(#farmcal · #agroai · #selfrooms)으로 탭을 바로 열 수 있게 합니다. */
-  var HASH = { farmcal: 'farmcal', agroai: 'agroai', agriai: 'agroai', selfrooms: 'selfrooms', rooms: 'selfrooms' };
-  function nameHash(v) { return v === 'ideas' ? '' : '#' + v; }
+  /* 주소 끝(#farmcal · #agroai · #selfrooms · #done/#new/#agents/#archive)으로 바로 열기 */
+  var HASH = { farmcal: 'farmcal', agroai: 'agroai', agriai: 'agroai', selfrooms: 'selfrooms', rooms: 'selfrooms',
+               done: 'ideas', 'new': 'ideas', agents: 'ideas', archive: 'ideas', ideas: 'ideas' };
+  function nameHash(v) {
+    if (v === 'ideas') return (typeof window.__vaultHash === 'function') ? window.__vaultHash() : '';
+    return '#' + v;
+  }
 
   function set(v, focusTab) {
     if (!views[v]) v = 'ideas';
@@ -3430,6 +3857,15 @@
     });
     document.body.dataset.view = v;
     document.body.classList.toggle('view-ideas', v === 'ideas');
+    if (v !== 'ideas' && typeof window.__vaultResetFolder === 'function') window.__vaultResetFolder();
+    if (typeof window.__vaultSync === 'function') window.__vaultSync();
+    if (v === 'ideas') {
+      var hq = document.getElementById('q');
+      if (hq && hq.value) {
+        hq.value = '';
+        try { hq.dispatchEvent(new Event('input')); } catch (e) {}
+      }
+    }
     try { localStorage.setItem(KEY, v); } catch (e) {}
     try {
       var want = nameHash(v);
