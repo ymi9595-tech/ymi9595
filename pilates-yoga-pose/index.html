@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>SMART MIRROR 필라테스·요가</title>
-<link rel="icon" type="image/jpeg" href="assets/img/catcow.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0c1415">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="필라테스·요가">
 <style>
 :root{
   --ink:#04070b; --stage:#0a121a; --panel:#0d151d; --panel2:#111c26;
@@ -380,6 +388,115 @@ section.scr.on{display:block}
 .hide{display:none !important}
 .back{display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--dim);
   margin-top:calc(10px + env(safe-area-inset-top))}
+/* ---------- 홈 화면 앱 설치 ---------- */
+.ibtn{display:inline-flex; align-items:center; gap:4px; height:34px; padding:0 11px; border-radius:999px;
+  font-size:11.5px; font-weight:700; color:#04221a; white-space:nowrap; flex:0 0 auto;
+  background:linear-gradient(180deg,#6cf0c8,#39c9a4); box-shadow:0 4px 14px rgba(94,227,190,.22)}
+.ibtn:active{transform:scale(.95)}
+.ibtn i{font-style:normal; font-size:12px; line-height:1}
+.imodal{position:fixed; inset:0; z-index:9500; display:none; align-items:center; justify-content:center;
+  padding:20px; background:rgba(2,6,8,.74); backdrop-filter:blur(6px)}
+.imodal.on{display:flex; animation:fadein .22s ease}
+.ibox{position:relative; width:100%; max-width:372px; border-radius:22px; padding:20px 18px 18px;
+  background:linear-gradient(160deg,#12211f,#0b1315 55%,#070c0d);
+  border:1px solid rgba(94,227,190,.32); box-shadow:0 30px 80px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06)}
+.ibox .iclose{position:absolute; right:10px; top:10px; width:40px; height:40px; border-radius:50%;
+  display:grid; place-items:center; color:var(--dim); background:rgba(255,255,255,.05); border:1px solid var(--line); font-size:14px}
+.ihead{display:flex; align-items:center; gap:12px; padding-right:34px}
+.ihead img{width:52px; height:52px; border-radius:14px; border:1px solid rgba(94,227,190,.4); box-shadow:0 0 18px rgba(94,227,190,.2); flex:0 0 auto}
+.ihead b{display:block; font-size:15.5px; letter-spacing:-.01em}
+.ihead span{display:block; margin-top:3px; font-size:10.5px; color:var(--dim2); letter-spacing:.04em}
+.ibox ol{list-style:none; counter-reset:is; margin:16px 0 0; padding:0}
+.ibox ol li{counter-increment:is; position:relative; padding:10px 10px 10px 40px; margin-top:8px; border-radius:13px;
+  background:rgba(255,255,255,.035); border:1px solid var(--line); font-size:12px; line-height:1.6; color:#d6e6ef}
+.ibox ol li:before{content:counter(is); position:absolute; left:11px; top:11px; width:20px; height:20px; border-radius:50%;
+  display:grid; place-items:center; font-size:10.5px; font-weight:800; color:#04221a; background:rgba(94,227,190,.9)}
+.ibox ol li b{color:var(--txt)}
+.ibox ol li em{font-style:normal; color:var(--mint); font-weight:700}
+.ifoot{margin:14px 0 0; font-size:11px; line-height:1.6; color:var(--dim)}
+
+/* ---------- 전체화면(영상만 꽉 차게) ---------- */
+.fsbtn{position:absolute; right:12px; bottom:12px; z-index:9; display:inline-flex; align-items:center; gap:6px;
+  min-height:44px; padding:0 14px; border-radius:12px; font-size:12.5px; font-weight:700; color:var(--txt);
+  background:rgba(4,14,16,.74); border:1px solid rgba(94,227,190,.5); backdrop-filter:blur(8px);
+  box-shadow:0 6px 18px rgba(0,0,0,.45); letter-spacing:.01em}
+.fsbtn:active{transform:scale(.96)}
+.fsui{position:fixed; inset:0; z-index:80; display:none; pointer-events:none}
+body.sm-fullscreen .fsui{display:block}
+.fstop{position:absolute; top:calc(env(safe-area-inset-top) + 10px); left:12px; right:12px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px}
+.fstime{display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 14px; border-radius:999px;
+  background:rgba(4,10,12,.5); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(8px);
+  font-size:11.5px; color:rgba(233,242,247,.85); pointer-events:auto}
+.fstime .fsic{font-size:13px; opacity:.9}
+.fstime b{font-family:"Barlow Condensed",Pretendard,sans-serif; font-size:18px; line-height:1; letter-spacing:.03em;
+  color:#fff; font-variant-numeric:tabular-nums}
+.fsx{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:44px; min-height:44px; padding:0 15px;
+  border-radius:999px; font-size:12.5px; font-weight:700; color:#fff; letter-spacing:.01em;
+  background:rgba(4,10,12,.56); border:1px solid rgba(255,255,255,.2); backdrop-filter:blur(8px); pointer-events:auto}
+.fsx:active{transform:scale(.95)}
+.fsmini{position:absolute; left:50%; bottom:calc(env(safe-area-inset-bottom) + 26px); transform:translate(-50%, 8px);
+  display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:999px;
+  background:rgba(4,10,12,.62); border:1px solid rgba(255,255,255,.16); backdrop-filter:blur(10px);
+  opacity:0; visibility:hidden; transition:opacity .25s ease, transform .25s ease; pointer-events:none}
+.fsmini.on{opacity:1; visibility:visible; transform:translate(-50%, 0); pointer-events:auto}
+.fsmini button{width:48px; height:48px; border-radius:50%; display:grid; place-items:center; font-size:17px;
+  background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.14); color:#fff}
+.fsmini button:active{transform:scale(.94)}
+.fsmini button#fsPlay{width:58px; height:58px; font-size:20px;
+  background:linear-gradient(180deg,#6cf0c8,#39c9a4); color:#04221a; border-color:transparent;
+  box-shadow:0 8px 22px rgba(94,227,190,.3)}
+.fsmini.single #fsPrev, .fsmini.single #fsNext{display:none}
+
+body.sm-fullscreen{overflow:hidden; background:#000}
+body.sm-fullscreen #s-play{position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; z-index:9999;
+  padding:0; background:#000; display:flex}
+body.sm-fullscreen #s-play .ptop,
+body.sm-fullscreen #s-play .pmid,
+body.sm-fullscreen #s-play .pbot,
+body.sm-fullscreen #s-play .fsbtn{display:none}
+body.sm-fullscreen #s-play .pstage{position:absolute; inset:0; width:100%; height:100%; padding:0; margin:0; max-width:none;
+  display:flex; align-items:center; justify-content:center; background:#000}
+body.sm-fullscreen #s-play .pstage .stage{width:100%; height:100%; max-width:none; max-height:none; aspect-ratio:auto;
+  margin:0; border:0; border-radius:0; box-shadow:none; background:#000; isolation:auto}
+body.sm-fullscreen #s-play .pstage .stage .art{object-fit:contain; width:100%; height:100%}
+body.sm-fullscreen #s-play .pstage .stage .hud,
+body.sm-fullscreen #s-play .pstage .stage .scan,
+body.sm-fullscreen #s-play .pstage .stage .floor{display:none}
+body.sm-fullscreen #s-play .pstage .stage .sidebadge{top:calc(env(safe-area-inset-top) + 62px); bottom:auto; left:12px}
+body.sm-fullscreen nav.tabs{display:none}
+
+/* ---------- 데스크톱 플레이어 보정(영상 하단 잘림 방지) ---------- */
+@media (min-width:760px) and (min-height:561px){
+  #s-play .ptop, #s-play .pmid, #s-play .pbot{width:100%; max-width:1024px; margin-left:auto; margin-right:auto}
+  #s-play .pstage{width:100%; max-width:1024px; margin-left:auto; margin-right:auto; padding-left:0; padding-right:0}
+  #s-play .pstage .stage{width:min(100%, calc((100vh - 420px) * 16 / 9)); width:min(100%, calc((100dvh - 420px) * 16 / 9));
+    aspect-ratio:16/9; height:auto; margin:0 auto}
+  #s-play .pstage .stage .art{object-fit:contain}
+}
+
+/* ---------- 좁은 화면 헤더(브랜드·앱 설치·음성·오늘 수 한 줄 유지) ---------- */
+@media (max-width:430px){
+  header.top{gap:6px}
+  .brand{gap:7px; min-width:0}
+  .brand b{font-size:13px; letter-spacing:.13em}
+  .brand small{font-size:8.5px; letter-spacing:.08em}
+  .topr{gap:4px}
+  .vbtn{padding:0 8px; font-size:10.5px}
+  .streak{padding:5px 8px; font-size:10.5px; gap:4px}
+  .streak b{font-size:11.5px}
+  .ibtn{padding:0 9px; font-size:10.5px; gap:3px}
+}
+
+/* ---------- 가로로 누운 휴대폰(짧은 높이)에서도 조작 바가 잘리지 않게 ---------- */
+@media (min-width:760px) and (max-height:560px){
+  #s-play .ptop{padding-top:2px; padding-bottom:4px}
+  #s-play .pstage .stage{width:min(100%, calc((100vh - 216px) * 16 / 9)); width:min(100%, calc((100dvh - 216px) * 16 / 9));
+    aspect-ratio:16/9; height:auto; margin:0 auto}
+  #s-play .pmid{display:none}
+  #s-play .pbot{padding-top:6px}
+}
+
 </style>
 </head>
 <body>
@@ -395,6 +512,7 @@ section.scr.on{display:block}
       <div class="topr">
         <button class="vbtn on" id="voiceHome" aria-label="코치 음성 켜기/끄기" aria-pressed="true">🔊 음성</button>
         <div class="streak" id="streak">오늘 <b>0</b>개</div>
+        <button class="ibtn" id="installBtn" type="button" aria-label="홈 화면에 앱 설치"><i>⤓</i>앱 설치</button>
       </div>
     </header>
 
@@ -540,6 +658,19 @@ section.scr.on{display:block}
       <button class="pri" id="transNext">다음 동작</button>
     </div>
   </div>
+  <!-- 전체화면 오버레이 UI -->
+  <div class="fsui" id="fsUI" aria-hidden="true">
+    <div class="fstop">
+      <div class="fstime"><span class="fsic">⏱</span> 남은 시간 <b id="fsTime">00:00</b></div>
+      <button class="fsx" id="fsExit" type="button" aria-label="전체화면 축소">✕ 축소</button>
+    </div>
+    <div class="fsmini" id="fsMini">
+      <button id="fsPrev" type="button" aria-label="이전 동작">⏮</button>
+      <button id="fsPlay" type="button" aria-label="일시정지">❚❚</button>
+      <button id="fsNext" type="button" aria-label="다음 동작">⏭</button>
+      <button id="fsVoice" type="button" aria-label="코치 음성 켜기/끄기">🔊</button>
+    </div>
+  </div>
 </section>
 
 <nav class="tabs" id="tabs">
@@ -549,6 +680,23 @@ section.scr.on{display:block}
     <button data-tab="record"><i>◷</i>기록</button>
   </div>
 </nav>
+
+<!-- ================= 홈 화면 설치 안내 ================= -->
+<div class="imodal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="imTitle">
+  <div class="ibox">
+    <button class="iclose" id="installClose" type="button" aria-label="닫기">✕</button>
+    <div class="ihead">
+      <img src="icons/icon-192.png" alt="">
+      <div><b id="imTitle">홈 화면에 앱처럼 설치</b><span>SMART MIRROR · 필라테스·요가</span></div>
+    </div>
+    <ol>
+      <li><b>Android Chrome</b> — 오른쪽 위 <em>⋮</em> 메뉴 → <em>앱 설치</em> 또는 <em>홈 화면에 추가</em></li>
+      <li><b>iPhone Safari</b> — 아래 <em>공유</em> 버튼 → <em>홈 화면에 추가</em></li>
+      <li><b>PC Chrome · Edge</b> — 주소창 오른쪽 <em>설치</em> 아이콘 클릭</li>
+    </ol>
+    <p class="ifoot">한 번 설치하면 홈 화면 아이콘으로 전체화면 앱처럼 열려요. 운동 영상은 저장하지 않고 바로 스트리밍해요.</p>
+  </div>
+</div>
 
 <script>
 /* =====================================================================
@@ -1526,6 +1674,8 @@ function syncVoiceUI(){
     vt.classList.toggle('off', !on);
     vt.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
+  const fv = document.getElementById('fsVoice');
+  if (fv) fv.textContent = on ? '🔊' : '🔇';
 }
 function toggleVoice(){
   DB.voice = !voiceOn();
@@ -1879,6 +2029,7 @@ function openPlayer(){
   syncVoiceUI();
 }
 function closePlayer(){
+  if (document.body.classList.contains('sm-fullscreen')) exitFullscreen();
   PL.run = false;
   voStop();
   const pvClose = playerVideo(); if (pvClose) pvClose.pause();
@@ -1935,6 +2086,8 @@ function loadItem(){
   if (mv.bilateral) document.getElementById('playStage').insertAdjacentHTML('beforeend',
     '<div class="sidebadge" id="sideBadge">↔ 좌우 교대 · <b>1/2 첫 번째 쪽</b></div>' +
     '<div class="sidebanner" id="sideBanner">↔ 반대쪽으로 바꿔 주세요</div>');
+  document.getElementById('playStage').insertAdjacentHTML('beforeend',
+    '<button class="fsbtn" id="fsBtn" type="button" aria-label="전체화면으로 크게 보기">⛶ 전체화면</button>');
   const pv0 = playerVideo();
   if (pv0){
     pv0.muted = true; pv0.defaultMuted = true;
@@ -1972,6 +2125,7 @@ function updateClock(){
   }
   document.getElementById('pProg').style.width =
     Math.round(((PL.idx + Math.min(1,p)) / Math.max(1,PL.course.items.length)) * 100) + '%';
+  syncFsUI();
 }
 function tickPlayer(now){
   const dt = Math.min(0.25, (now - PL.last)/1000);
@@ -2166,6 +2320,7 @@ document.getElementById('pToggle').onclick = e => {
   const art = document.querySelector('#playStage .art');
   if (art) art.style.animationPlayState = PL.run ? 'running' : 'paused';
   syncPlayerVideo();
+  syncFsUI();
 };
 document.getElementById('pNext').onclick = () => goNext();
 document.getElementById('pPrev').onclick = () => goPrev();
@@ -2239,6 +2394,125 @@ document.querySelectorAll('#s-move .back').forEach(a=>a.onclick = () => go('home
 document.getElementById('voiceHome').onclick = toggleVoice;
 document.getElementById('vToggle').onclick = toggleVoice;
 window.addEventListener('beforeunload', ()=>{ if (PL.raf) cancelAnimationFrame(PL.raf); });
+/* =====================================================================
+   전체화면(영상만 꽉 차게 보기) — Fullscreen API + body.sm-fullscreen 오버레이
+   ===================================================================== */
+const FS = { pushed: false, hideT: null };
+function fsIsOn(){ return document.body.classList.contains('sm-fullscreen'); }
+function fsMiniEl(){ return document.getElementById('fsMini'); }
+function hideFsMini(){
+  const m = fsMiniEl(); if (m) m.classList.remove('on');
+  if (FS.hideT){ clearTimeout(FS.hideT); FS.hideT = null; }
+}
+function showFsMini(){
+  const m = fsMiniEl(); if (!m) return;
+  syncFsUI();
+  m.classList.add('on');
+  if (FS.hideT) clearTimeout(FS.hideT);
+  FS.hideT = setTimeout(hideFsMini, 3000);
+}
+function toggleFsMini(){
+  const m = fsMiniEl(); if (!m) return;
+  if (m.classList.contains('on')) hideFsMini(); else showFsMini();
+}
+function syncFsUI(){
+  const pt = document.getElementById('pTime'), ft = document.getElementById('fsTime');
+  if (ft && pt && ft.textContent !== pt.textContent) ft.textContent = pt.textContent;
+  const fp = document.getElementById('fsPlay');
+  if (fp){ const want = PL.run ? '❚❚' : '▶'; if (fp.textContent !== want) fp.textContent = want; }
+  const fv = document.getElementById('fsVoice');
+  if (fv){ const want = voiceOn() ? '🔊' : '🔇'; if (fv.textContent !== want) fv.textContent = want; }
+  const fm = fsMiniEl();
+  if (fm) fm.classList.toggle('single', !PL.course || PL.course.items.length < 2);
+}
+function enterFullscreen(){
+  if (!playEl().classList.contains('on') || fsIsOn()) return;
+  document.body.classList.add('sm-fullscreen');
+  try {
+    const de = document.documentElement;
+    const p = de.requestFullscreen ? de.requestFullscreen({ navigationUI: 'hide' })
+            : (de.webkitRequestFullscreen ? de.webkitRequestFullscreen() : null);
+    if (p && p.catch) p.catch(function(){});
+  } catch(e){}
+  try { history.pushState({ smFullscreen: true }, ''); FS.pushed = true; }
+  catch(e){ FS.pushed = false; }
+  const ui = document.getElementById('fsUI'); if (ui) ui.setAttribute('aria-hidden', 'false');
+  hideFsMini();
+  syncFsUI();
+}
+function exitFullscreen(opt){
+  if (!fsIsOn()) return;
+  document.body.classList.remove('sm-fullscreen');
+  if (FS.hideT){ clearTimeout(FS.hideT); FS.hideT = null; }
+  const ui = document.getElementById('fsUI'); if (ui) ui.setAttribute('aria-hidden', 'true');
+  hideFsMini();
+  try {
+    if (document.fullscreenElement && document.exitFullscreen){
+      const q = document.exitFullscreen(); if (q && q.catch) q.catch(function(){});
+    }
+  } catch(e){}
+  const fromPop = !!(opt && opt.fromPop);
+  const hadPush = FS.pushed;
+  FS.pushed = false;
+  if (!fromPop && hadPush){ try { history.back(); } catch(e){} }
+}
+document.getElementById('playStage').addEventListener('click', function(e){
+  if (e.target.closest('#fsBtn')){ enterFullscreen(); return; }
+  if (fsIsOn()) toggleFsMini();
+});
+document.getElementById('fsExit').onclick = function(){ exitFullscreen(); };
+document.getElementById('fsPrev').onclick = function(){ if (PL.course && PL.course.items.length > 1) goPrev(); showFsMini(); };
+document.getElementById('fsNext').onclick = function(){ if (PL.course && PL.course.items.length > 1) goNext(); showFsMini(); };
+document.getElementById('fsPlay').onclick = function(){ document.getElementById('pToggle').click(); syncFsUI(); showFsMini(); };
+document.getElementById('fsVoice').onclick = function(){ toggleVoice(); syncFsUI(); showFsMini(); };
+window.addEventListener('popstate', function(){
+  if (fsIsOn()) exitFullscreen({ fromPop: true });
+});
+function onSmFsChange(){
+  if (!document.fullscreenElement && !document.webkitFullscreenElement && fsIsOn()) exitFullscreen();
+}
+document.addEventListener('fullscreenchange', onSmFsChange);
+document.addEventListener('webkitfullscreenchange', onSmFsChange);
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && fsIsOn()) exitFullscreen();
+});
+
+/* =====================================================================
+   홈 화면 설치(PWA) — beforeinstallprompt 지원 시 바로 설치, 미지원 시 안내 모달
+   ===================================================================== */
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); installEvt = e; });
+window.addEventListener('appinstalled', function(){ installEvt = null; });
+(function(){
+  const btn = document.getElementById('installBtn');
+  const modal = document.getElementById('installModal');
+  const closeBtn = document.getElementById('installClose');
+  if (!btn || !modal) return;
+  const closeGuide = function(){ modal.classList.remove('on'); };
+  btn.onclick = function(){
+    if (installEvt){
+      const ev = installEvt; installEvt = null;
+      try {
+        ev.prompt();
+        if (ev.userChoice && ev.userChoice.catch) ev.userChoice.catch(function(){});
+      } catch(e){}
+      modal.classList.remove('on');
+    } else {
+      modal.classList.add('on');
+    }
+  };
+  if (closeBtn) closeBtn.onclick = closeGuide;
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeGuide(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && modal.classList.contains('on')) closeGuide();
+  });
+})();
+if ('serviceWorker' in navigator){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function(){});
+  });
+}
+
 renderHome();
 renderStreak();
 syncVoiceUI();

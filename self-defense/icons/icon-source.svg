@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="30%" r="82%">
+      <stop offset="0%" stop-color="#1b2825"/>
+      <stop offset="45%" stop-color="#0e1717"/>
+      <stop offset="100%" stop-color="#070b0c"/>
+    </radialGradient>
+    <linearGradient id="hex" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b4ffe6"/>
+      <stop offset="50%" stop-color="#3ef0b4"/>
+      <stop offset="100%" stop-color="#f5c36b"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff6f52"/>
+      <stop offset="55%" stop-color="#ff9b7f"/>
+      <stop offset="100%" stop-color="#ffd0b8"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b4ffe6"/>
+      <stop offset="55%" stop-color="#3ef0b4"/>
+      <stop offset="100%" stop-color="#19b48d"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe9b8"/>
+      <stop offset="100%" stop-color="#f0a94e"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="11" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowS" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+
+  <!-- full-bleed dark studio background -->
+  <rect x="0" y="0" width="512" height="512" fill="url(#bg)"/>
+
+  <!-- ambient glows -->
+  <circle cx="256" cy="256" r="164" fill="#3ef0b4" opacity="0.11" filter="url(#soft)"/>
+  <ellipse cx="256" cy="432" rx="150" ry="50" fill="#ff8164" opacity="0.14" filter="url(#soft)"/>
+
+  <!-- solid hexagonal mirror frame -->
+  <path d="M256 70 L418 164 L418 348 L256 442 L94 348 L94 164 Z"
+        fill="#0a1413" fill-opacity="0.78"
+        stroke="url(#hex)" stroke-width="17" stroke-linejoin="round"
+        filter="url(#glow)"/>
+  <!-- inner mirror rim -->
+  <path d="M256 100 L391 178 L391 334 L256 412 L121 334 L121 178 Z"
+        fill="none" stroke="url(#gold)" stroke-width="3.5" stroke-linejoin="round" opacity="0.6"/>
+
+  <!-- crossed coral / mint guard bars -->
+  <g stroke-linecap="round">
+    <line x1="172" y1="340" x2="340" y2="172" stroke="url(#coral)" stroke-width="27" filter="url(#glowS)"/>
+    <line x1="172" y1="172" x2="340" y2="340" stroke="url(#mint)" stroke-width="27" filter="url(#glowS)"/>
+  </g>
+  <!-- center gold pin -->
+  <circle cx="256" cy="256" r="15" fill="#0a1413"/>
+  <circle cx="256" cy="256" r="10" fill="url(#gold)" filter="url(#glowS)"/>
+</svg>

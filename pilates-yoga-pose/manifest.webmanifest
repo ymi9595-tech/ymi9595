@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "SMART MIRROR 필라테스·요가",
+  "short_name": "필라테스·요가",
+  "description": "다크 스튜디오의 필라테스·요가·스트레칭·생활운동 코치 — 87동작·코스·코치 음성·전체화면 재생.",
+  "lang": "ko",
+  "dir": "ltr",
+  "display": "standalone",
+  "orientation": "any",
+  "start_url": "./",
+  "scope": "./",
+  "theme_color": "#0c1415",
+  "background_color": "#0c1415",
+  "categories": ["health", "fitness", "lifestyle"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
