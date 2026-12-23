@@ -1199,3 +1199,7 @@ body[data-view="shelf"] .toast { bottom: calc(28px + env(safe-area-inset-bottom)
   .category-tabs::-webkit-scrollbar { display: none; }
   .cat-tab { min-height: 36px; padding: 0 11px; font-size: 12.5px; }
 }
+
+/* 리더 상단 버튼이 책 제목에 밀려 줄바꿈되지 않게 */
+.reader-top .top-btn { flex: 0 0 auto; white-space: nowrap; }
+.reader-title { flex: 1 1 0%; }
