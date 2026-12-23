@@ -3,7 +3,7 @@
    · 각 책(books/<id>.js)은 열 때마다 런타임 캐시에 담아, 처음 설치는 가볍고 두 번째부터는 오프라인에서도 열린다.
    · MP3 오디오북(audio/<id>/chNN.mp3)은 캐시하지 않고 그대로 스트리밍한다(처음 설치 크기 유지).
    · 외부 네트워크 요청은 전혀 하지 않는다. */
-const CACHE = 'danbi-audio-reader-v6';
+const CACHE = 'danbi-audio-reader-v7';
 const SHELL = [
   './',
   './index.html',
