@@ -2,7 +2,7 @@
    · 앱 셸(index.html·style.css·app.js·books/catalog.js·아이콘)만 미리 캐시한다.
    · 각 책(books/<id>.js)은 열 때마다 런타임 캐시에 담아, 처음 설치는 가볍고 두 번째부터는 오프라인에서도 열린다.
    · 외부 네트워크 요청은 전혀 하지 않는다. */
-const CACHE = 'danbi-audio-reader-v1';
+const CACHE = 'danbi-audio-reader-v2';
 const SHELL = [
   './',
   './index.html',
