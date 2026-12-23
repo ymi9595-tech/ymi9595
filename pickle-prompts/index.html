@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFDF8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="피클 프롬프트 100">
+<meta name="description" content="피클 잘 쓰는 프롬프트 100개를 찾아 원터치로 복사하는 개인용 도구">
+<title>피클 프롬프트 100 · 원터치 복사기</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ── 브랜드 헤더 ── -->
+  <header class="brand">
+    <img class="brand-logo" src="icons/icon-192.png" alt="" width="46" height="46">
+    <div class="brand-text">
+      <h1>피클 프롬프트 100 <span class="brand-sub">원터치 복사기</span></h1>
+      <p class="brand-tag">찾아서 <b>복사</b> → 피클에 붙여넣기</p>
+    </div>
+    <button id="btn-install" class="install-btn" type="button" aria-label="앱 설치 안내">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg>
+      <span>앱 설치</span>
+    </button>
+  </header>
+
+  <!-- ── 붙박이 도구줄: 검색 + 칩 ── -->
+  <div class="toolbar" id="toolbar">
+    <div class="search-wrap">
+      <svg class="search-ic" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="search" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+             placeholder="번호·제목·키워드 검색 (예: 환불, P054)" aria-label="프롬프트 검색">
+      <button id="search-clear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+    <nav class="chips" id="chips" aria-label="분야 고르기"></nav>
+  </div>
+
+  <main id="main">
+
+    <!-- ── 프롬프트 목록 뷰 ── -->
+    <section id="view-prompts" class="view" aria-label="프롬프트 목록">
+      <div id="hero" class="hero">
+        <div class="hero-steps">
+          <span class="hero-step"><i>1</i>찾기</span>
+          <span class="hero-arrow" aria-hidden="true">→</span>
+          <span class="hero-step"><i>2</i><b>복사</b></span>
+          <span class="hero-arrow" aria-hidden="true">→</span>
+          <span class="hero-step"><i>3</i>피클에 붙여 넣기</span>
+        </div>
+        <p class="hero-line"><b>[빈칸]</b>은 눌러서 바로 채우고, <b>★</b>는 즐겨찾기로 모아 둬요.</p>
+        <p class="hero-stats" id="hero-stats"></p>
+      </div>
+      <div id="result-bar" class="result-bar" hidden></div>
+      <div id="prompt-list" class="prompt-list"></div>
+      <div id="empty-state" class="empty" hidden></div>
+    </section>
+
+    <!-- ── 묶음 레시피 뷰 ── -->
+    <section id="view-recipes" class="view" hidden aria-label="묶음 레시피 5선"></section>
+
+    <!-- ── 처방전 뷰 ── -->
+    <section id="view-aid" class="view" hidden aria-label="막힐 때 10초 처방전"></section>
+
+  </main>
+
+  <footer class="foot">
+    <p>개인용 도구 · 서버 전송 없음 · 즐겨찾기와 최근 복사는 이 기기에만 저장됩니다.</p>
+    <p class="foot-sub">《피클 잘 쓰는 프롬프트 100》 · 원터치 복사기</p>
+  </footer>
+</div>
+
+<!-- ── 맨 위로 ── -->
+<button id="to-top" class="to-top" type="button" aria-label="맨 위로">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>
+</button>
+
+<!-- ── 토스트 ── -->
+<div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+  <span class="toast-check" aria-hidden="true">✓</span>
+  <span class="toast-text"><strong id="toast-main">복사됨! 피클에 붙여 넣기</strong><small id="toast-sub"></small></span>
+</div>
+
+<!-- ── 앱 설치 안내 시트 ── -->
+<div id="install-sheet" class="sheet-backdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="install-title">
+    <h2 id="install-title">홈 화면에 앱처럼 설치하기</h2>
+    <p class="sheet-lead">주소창 없이 전체 화면으로 열려요. 한 번 설치하면 오프라인에서도 열립니다.</p>
+    <ul class="sheet-list">
+      <li><b>안드로이드 크롬</b><span>오른쪽 위 <b>⋮</b> 메뉴 → <b>홈 화면에 추가</b>(또는 <b>앱 설치</b>)</span></li>
+      <li><b>아이폰 사파리</b><span>아래 공유 버튼 <b>⎋</b> → <b>홈 화면에 추가</b> → <b>추가</b></span></li>
+      <li><b>PC 크롬·엣지</b><span>주소창 오른쪽 <b>설치</b> 아이콘(⊕ 모니터) → <b>설치</b></span></li>
+    </ul>
+    <p class="sheet-note" id="install-status" hidden></p>
+    <button id="install-close" class="btn-primary" type="button">알겠어요</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

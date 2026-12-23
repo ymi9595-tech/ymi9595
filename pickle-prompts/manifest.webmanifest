@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "피클 프롬프트 100 · 원터치 복사기",
+  "short_name": "프롬프트 100",
+  "description": "피클 잘 쓰는 프롬프트 100개를 찾아 원터치로 복사하는 개인용 도구 — 묶음 레시피 5선·처방전 포함",
+  "lang": "ko",
+  "dir": "ltr",
+  "display": "standalone",
+  "orientation": "any",
+  "start_url": "./",
+  "scope": "./",
+  "theme_color": "#FFFDF8",
+  "background_color": "#FFFDF8",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
