@@ -1543,7 +1543,7 @@
       if (chs) {
         var d = 0;
         for (var k = 0; k < chs.length; k++) if (audioBookChapterOf(chs, k) === i) d += (chs[k][2] || 0);
-        if (d > 0) btn.appendChild(el('span', 'toc-audio', '🎧 ' + fmtTime(d)));
+        if (d > 0) btn.appendChild(el('span', 'toc-audio', '🎧 ' + fmtDurHuman(d)));
       }
       if (i === state.chapter) btn.appendChild(el('span', 'toc-now', '현재'));
       btn.addEventListener('click', function () {
