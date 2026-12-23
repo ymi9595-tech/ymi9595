@@ -31,6 +31,7 @@
   };
   var COLOR_KEYS = Object.keys(USER_COLORS);
   var RATES = [0.8, 1.0, 1.2, 1.4, 1.6];
+  var AUDIO_RATES = [0.8, 1.0, 1.2, 1.5];
   var FONT_MIN = 15, FONT_MAX = 28, FONT_DEFAULT = 18;
   var TIMER_MODES = ['off', '15', '30', '60', 'chapter'];
   var MAX_BODY_CHARS = 1500000;
@@ -59,7 +60,14 @@
     addColor: 'burgundy',
     addAutoTitle: '',
     category: 'all',
-    loading: false
+    loading: false,
+    mode: 'tts'
+  };
+
+  // MP3 오디오북 플레이어 상태 (hasAudio 책) — 화면이 꺼져도 이어지는 실제 <audio> 재생
+  var audio = {
+    id: null, chapters: null, index: 0, rate: 1.0,
+    pending: null, seeking: false, lastSave: 0, lastPosTick: 0
   };
 
   var lib = { defaults: [], userMeta: [], userBooks: {} };
@@ -192,12 +200,60 @@
     return Math.max(0, Math.min(100, pct));
   }
 
+  // ───────────── MP3 오디오북 메타 도우미 ─────────────
+  // catalog 항목: hasAudio:true, audioChapters: [[장제목, 파일명, 길이(초), 원본 장 번호], ...]
+  function hasAudio(meta) {
+    return !!(meta && meta.hasAudio && Array.isArray(meta.audioChapters) && meta.audioChapters.length);
+  }
+  function audioBookChapterOf(chs, ai) {
+    var c = chs[ai] && chs[ai][3];
+    return (typeof c === 'number' && c >= 0) ? c : ai;
+  }
+  function audioIndexForBookChapter(chs, ci) {
+    for (var i = 0; i < chs.length; i++) if (audioBookChapterOf(chs, i) === ci) return i;
+    return 0;
+  }
+  function audioTotalDuration(chs) {
+    var s = 0;
+    for (var i = 0; i < chs.length; i++) s += (chs[i][2] || 0);
+    return s;
+  }
+  function audioSavedIndex(meta, saved) {
+    var chs = meta.audioChapters || [];
+    if (!chs.length) return 0;
+    if (saved && typeof saved.ai === 'number' && saved.ai >= 0 && saved.ai < chs.length) return saved.ai;
+    if (saved && typeof saved.c === 'number') return audioIndexForBookChapter(chs, saved.c);
+    return 0;
+  }
+  function audioProgressPercent(meta, saved) {
+    var chs = meta.audioChapters || [];
+    var total = audioTotalDuration(chs);
+    if (!total) return 0;
+    var ai = audioSavedIndex(meta, saved);
+    var done = 0;
+    for (var i = 0; i < ai && i < chs.length; i++) done += (chs[i][2] || 0);
+    if (saved && typeof saved.at === 'number') done += Math.max(0, saved.at);
+    return Math.max(0, Math.min(100, Math.round((done / total) * 100)));
+  }
+  function fmtDurHuman(sec) {
+    sec = Math.max(0, Math.round(sec || 0));
+    var h = Math.floor(sec / 3600);
+    var m = Math.round((sec % 3600) / 60);
+    if (h > 0) return h + '시간' + (m > 0 ? ' ' + m + '분' : '');
+    return Math.max(1, m) + '분';
+  }
+
   function loadPos(id) {
     var raw = lsGet('bm_' + id);
     if (!raw) return null;
     try {
       var o = JSON.parse(raw);
-      if (o && isFinite(o.c) && isFinite(o.p)) return { c: parseInt(o.c, 10), p: parseInt(o.p, 10), t: o.t || 0 };
+      if (o && isFinite(o.c) && isFinite(o.p)) {
+        var rec = { c: parseInt(o.c, 10), p: parseInt(o.p, 10), t: o.t || 0 };
+        if (typeof o.at === 'number' && isFinite(o.at)) rec.at = Math.max(0, o.at);
+        if (typeof o.ai === 'number' && isFinite(o.ai)) rec.ai = parseInt(o.ai, 10);
+        return rec;
+      }
     } catch (e) {}
     return null;
   }
@@ -308,6 +364,13 @@
     var name = el('div', 'book-name', meta.title);
     if (!isDef) name.appendChild(el('span', 'badge-user', '내 책'));
     info.appendChild(name);
+    if (hasAudio(meta)) {
+      var audioLine = el('div', 'book-audio-line');
+      audioLine.appendChild(el('span', 'badge-audio', '🎧 오디오북'));
+      var aDur = meta.audioDuration || audioTotalDuration(meta.audioChapters);
+      if (aDur > 0) audioLine.appendChild(el('span', 'book-audio-dur', fmtDurHuman(aDur)));
+      info.appendChild(audioLine);
+    }
     var metaLine = el('div', 'book-meta-line');
     metaLine.appendChild(el('span', '', meta.author || '지은이 미상'));
     metaLine.appendChild(el('span', '', (meta.chapters || 0) + (meta.unit || '장')));
@@ -316,6 +379,9 @@
     var saved = loadPos(meta.id);
     var pos = clampPos(meta.id, saved ? saved.c : 0, saved ? saved.p : 0);
     var pct = saved ? progressPercent(meta.id, pos) : 0;
+    if (hasAudio(meta) && saved && (typeof saved.at === 'number' || typeof saved.ai === 'number')) {
+      pct = audioProgressPercent(meta, saved);
+    }
     var bar = el('div', 'mini-progress');
     var fill = el('span');
     fill.style.width = pct + '%';
@@ -352,7 +418,13 @@
     var ct = getCounts(meta.id).ct;
     var chTitle = ct[pos.c] || ('제' + (pos.c + 1) + '장');
     $('continue-book').textContent = '《' + meta.title + '》';
-    $('continue-pos').textContent = chTitle + ' · 문단 ' + (pos.p + 1);
+    if (hasAudio(meta) && saved && typeof saved.ai === 'number') {
+      var ach = meta.audioChapters[audioSavedIndex(meta, saved)] || [];
+      var at = Math.max(0, saved.at || 0);
+      $('continue-pos').textContent = '🎧 ' + (ach[0] || chTitle) + ' · ' + (at > 0 ? fmtTime(at) + '부터' : '처음부터');
+    } else {
+      $('continue-pos').textContent = chTitle + ' · 문단 ' + (pos.p + 1);
+    }
     banner.hidden = false;
     banner.onclick = function () {
       openReader(meta.id, { c: pos.c, p: pos.p, autoplay: true });
@@ -405,6 +477,8 @@
       var c = opts.c != null ? opts.c : (saved ? saved.c : 0);
       var p = opts.p != null ? opts.p : (saved ? saved.p : 0);
       var pos = clampPos(id, c, p);
+      var meta2 = getMeta(id);
+      var audioBook = hasAudio(meta2);
 
       state.bookId = id;
       state.chapter = pos.c;
@@ -413,6 +487,7 @@
       state.playing = false;
       state.chunks = [];
       state.chunksFor = -1;
+      state.mode = (audioBook && opts.mode !== 'tts') ? 'mp3' : 'tts';
 
       $('shelf-view').hidden = true;
       var rv = $('reader-view');
@@ -421,15 +496,31 @@
       setReaderLoading(false);
       updateTTSUI();
       applyReaderStyle();
-      renderChapter(false);
-      updatePlayUI();
 
-      if (opts.autoplay) {
-        if (state.tts) {
-          savePos();
-          startSpeechAtPara(state.para, 0);
-        } else {
-          showTTSToast();
+      if (state.mode === 'mp3') {
+        var ai = saved ? audioSavedIndex(meta2, saved) : 0;
+        if (opts.c != null && (!saved || opts.c !== saved.c)) ai = audioIndexForBookChapter(meta2.audioChapters, pos.c);
+        var at = (saved && typeof saved.at === 'number') ? saved.at : 0;
+        if (opts.at != null) at = opts.at;
+        audioSetupForBook(meta2);
+        state.chapter = audioBookChapterOf(meta2.audioChapters, ai);
+        state.para = 0;
+        audioLoadChapter(ai, { startAt: at, autoplay: !!opts.autoplay });
+        applyModeUI();
+        renderChapter(false);
+        updateAudioUI();
+      } else {
+        stopAudio();
+        applyModeUI();
+        renderChapter(false);
+        updatePlayUI();
+        if (opts.autoplay) {
+          if (state.tts) {
+            savePos();
+            startSpeechAtPara(state.para, 0);
+          } else {
+            showTTSToast();
+          }
         }
       }
     };
@@ -464,16 +555,20 @@
   function closeReader() {
     state.loading = false;
     state.playing = false;
+    if (state.mode === 'mp3') saveAudioPos();
+    stopAudio();
     stopSpeech();
     setTimer('off');
     closePanels();
     setReaderLoading(false);
+    if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'none'; } catch (e) {} }
     $('reader-view').hidden = true;
     $('shelf-view').hidden = false;
     document.body.dataset.view = 'shelf';
     state.bookId = null;
     state.chunks = [];
     state.chunksFor = -1;
+    state.mode = 'tts';
     renderShelf();
   }
 
@@ -521,6 +616,7 @@
     if (!wrap) return;
     var prev = wrap.querySelector('.is-active');
     if (prev) { prev.classList.remove('is-active'); prev.removeAttribute('aria-current'); }
+    if (state.mode === 'mp3') return; // MP3 오디오북은 장 전체를 듣는 모드 — 문단 강조 없음
     var cur = wrap.children[state.para];
     if (!cur) return;
     cur.classList.add('is-active');
@@ -585,12 +681,26 @@
 
   // ───────────── 이동 ─────────────
   function onBlockTap(i) {
+    if (state.mode === 'mp3') {
+      toast('🎧 오디오북으로 듣는 중이에요. 문단부터 읽어 드리려면 ‘음성 읽기(TTS)’로 전환해 주세요.');
+      return;
+    }
     goTo(state.chapter, i, true);
   }
 
   function goTo(c, p, play) {
     var book = getBook(state.bookId);
     if (!book) return;
+    if (state.mode === 'mp3') {
+      var metaA = getMeta(state.bookId);
+      var chsA = metaA && metaA.audioChapters;
+      if (!chsA) return;
+      var aiA = audioIndexForBookChapter(chsA, Math.max(0, Math.min(chsA.length - 1, parseInt(c, 10) || 0)));
+      var elA = audioEl();
+      var wasPlaying = !!(elA && !elA.paused && !elA.ended) || !!(audio.pending && audio.pending.play);
+      audioLoadChapter(aiA, { autoplay: wasPlaying || !!play });
+      return;
+    }
     var pos = clampPos(state.bookId, c, p);
     var chChanged = pos.c !== state.chapter;
     var paraChanged = pos.p !== state.para;
@@ -862,6 +972,386 @@
     startSpeechAtPara(state.para, state.chunkIndex);
   }
 
+  // ───────────── MP3 오디오북 플레이어 (실제 <audio> · Media Session) ─────────────
+  function audioEl() { return $('audio-el'); }
+
+  function audioSetupForBook(meta) {
+    var el = audioEl();
+    audio.id = meta.id;
+    audio.chapters = meta.audioChapters;
+    var r = parseFloat(lsGet('pref_audio_rate'));
+    audio.rate = AUDIO_RATES.indexOf(r) !== -1 ? r : 1.0;
+    if (el) {
+      try { el.playbackRate = audio.rate; el.defaultPlaybackRate = audio.rate; } catch (e) {}
+    }
+    audio.pending = null;
+    audio.seeking = false;
+    audio.lastSave = 0;
+  }
+
+  function audioLoadChapter(ai, opts) {
+    opts = opts || {};
+    var meta = getMeta(state.bookId);
+    var chs = meta && meta.audioChapters;
+    var el = audioEl();
+    if (!chs || !chs.length || !el) return;
+    ai = Math.max(0, Math.min(chs.length - 1, ai | 0));
+    audio.id = meta.id;
+    audio.chapters = chs;
+    audio.index = ai;
+    audio.pending = { seek: Math.max(0, opts.startAt || 0), play: !!opts.autoplay };
+    try { el.pause(); } catch (e) {}
+    el.src = 'audio/' + meta.id + '/' + chs[ai][1];
+    try { el.load(); } catch (e) {}
+    try { el.playbackRate = audio.rate; } catch (e) {}
+    var bc = audioBookChapterOf(chs, ai);
+    if (state.mode === 'mp3' && state.chapter !== bc) {
+      state.chapter = bc;
+      state.para = 0;
+      renderChapter(false);
+    }
+    saveAudioPos();
+    updateAudioUI();
+    updateMediaSession();
+  }
+
+  function audioPlay() {
+    var el = audioEl();
+    if (!el || !el.src) return;
+    try { el.playbackRate = audio.rate; } catch (e) {}
+    var p = null;
+    try { p = el.play(); } catch (e) {}
+    if (p && typeof p.catch === 'function') {
+      p.catch(function (err) {
+        var n = err && err.name;
+        if (n === 'NotAllowedError') toast('재생 버튼을 한 번 더 눌러 주세요.');
+        else if (n !== 'AbortError') toast('오디오를 재생하지 못했어요. 연결을 확인해 주세요.');
+      });
+    }
+  }
+
+  function audioPause() {
+    var el = audioEl();
+    if (!el) return;
+    try { el.pause(); } catch (e) {}
+    saveAudioPos();
+  }
+
+  function audioToggle() {
+    var el = audioEl();
+    if (!el) return;
+    if (el.paused || el.ended) audioPlay(); else audioPause();
+  }
+
+  function stopAudio() {
+    var el = audioEl();
+    audio.pending = null;
+    if (!el) return;
+    try { el.pause(); } catch (e) {}
+    try { el.removeAttribute('src'); el.load(); } catch (e) {}
+  }
+
+  function audioSeekTo(sec) {
+    var el = audioEl();
+    if (!el || !isFinite(el.duration) || el.duration <= 0) return;
+    sec = Math.max(0, Math.min(el.duration - 0.05, sec));
+    try { el.currentTime = sec; } catch (e) {}
+    updateAudioTimeUI();
+  }
+
+  function audioSkip(delta) {
+    var el = audioEl();
+    if (!el) return;
+    audioSeekTo((el.currentTime || 0) + delta);
+  }
+
+  function audioStepChapter(delta) {
+    var meta = getMeta(state.bookId);
+    var chs = meta && meta.audioChapters;
+    if (!chs) return;
+    var next = audio.index + delta;
+    if (next < 0 || next >= chs.length) {
+      toast(delta < 0 ? '첫 장이에요.' : '마지막 장이에요.');
+      return;
+    }
+    var el = audioEl();
+    var wasPlaying = !!(el && !el.paused && !el.ended) || !!(audio.pending && audio.pending.play);
+    audioLoadChapter(next, { autoplay: wasPlaying });
+    var ch = chs[next];
+    toast('🎧 ' + (ch[0] || ('제' + (next + 1) + '장')));
+  }
+
+  function saveAudioPos() {
+    if (!audio.id || state.mode !== 'mp3') return;
+    var el = audioEl();
+    var at = el ? Math.max(0, Math.floor(el.currentTime || 0)) : 0;
+    var rec = JSON.stringify({ c: state.chapter, p: 0, t: Date.now(), ai: audio.index, at: at });
+    lsSet('bm_' + audio.id, rec);
+    lsSet('last_book', audio.id);
+    audio.lastSave = Date.now();
+  }
+
+  function updateAudioPlayUI() {
+    var el = audioEl();
+    var playing = !!(el && !el.paused && !el.ended);
+    var iPlay = $('a-icon-play'), iPause = $('a-icon-pause'), btn = $('a-btn-play');
+    if (!btn) return;
+    if (playing) {
+      setSvgHidden(iPlay, true); setSvgHidden(iPause, false);
+      btn.classList.add('is-playing');
+      btn.setAttribute('aria-label', '일시정지');
+    } else {
+      setSvgHidden(iPlay, false); setSvgHidden(iPause, true);
+      btn.classList.remove('is-playing');
+      btn.setAttribute('aria-label', '재생');
+    }
+  }
+
+  function updateAudioTimeUI() {
+    var el = audioEl();
+    if (!el) return;
+    var dur = isFinite(el.duration) ? el.duration : 0;
+    var cur = el.currentTime || 0;
+    var seek = $('a-seek');
+    var ratio = (dur > 0) ? Math.max(0, Math.min(1, cur / dur)) : 0;
+    if (seek) {
+      if (!audio.seeking && dur > 0) seek.value = String(Math.round(ratio * 1000));
+      try { seek.style.setProperty('--seek-fill', (ratio * 100).toFixed(1) + '%'); } catch (e) {}
+    }
+    if ($('a-cur')) $('a-cur').textContent = fmtTime(cur);
+    if ($('a-dur')) $('a-dur').textContent = dur > 0 ? fmtTime(dur) : '--:--';
+  }
+
+  function updateAudioUI() {
+    var meta = state.bookId ? getMeta(state.bookId) : null;
+    var chs = meta && meta.audioChapters;
+    var n = chs ? chs.length : 0;
+    var prev = $('a-btn-prev-chapter'), next = $('a-btn-next-chapter');
+    if (prev) prev.disabled = audio.index <= 0;
+    if (next) next.disabled = audio.index >= n - 1;
+    if ($('a-rate-label')) $('a-rate-label').textContent = audio.rate.toFixed(1) + '×';
+    updateAudioPlayUI();
+    updateAudioTimeUI();
+    updateTimerUI();
+  }
+
+  function setAudioRate(r) {
+    if (AUDIO_RATES.indexOf(r) === -1) return;
+    audio.rate = r;
+    lsSet('pref_audio_rate', String(r));
+    var el = audioEl();
+    if (el) { try { el.playbackRate = r; } catch (e) {} }
+    if ($('a-rate-label')) $('a-rate-label').textContent = r.toFixed(1) + '×';
+    updatePositionState();
+  }
+
+  function cycleAudioRate() {
+    var i = AUDIO_RATES.indexOf(audio.rate);
+    var next = AUDIO_RATES[(i + 1) % AUDIO_RATES.length];
+    setAudioRate(next);
+    toast('배속 ' + next.toFixed(1) + '×');
+  }
+
+  function audioArtwork() {
+    function abs(p) { try { return new URL(p, location.href).href; } catch (e) { return p; } }
+    return [
+      { src: abs('icons/icon-512.png'), sizes: '512x512', type: 'image/png' },
+      { src: abs('icons/icon-192.png'), sizes: '192x192', type: 'image/png' }
+    ];
+  }
+
+  function updatePositionState() {
+    if (!('mediaSession' in navigator)) return;
+    var el = audioEl();
+    if (!el || typeof navigator.mediaSession.setPositionState !== 'function') return;
+    if (!isFinite(el.duration) || el.duration <= 0) return;
+    try {
+      navigator.mediaSession.setPositionState({
+        duration: el.duration,
+        playbackRate: el.playbackRate || 1,
+        position: Math.min(Math.max(0, el.currentTime || 0), el.duration)
+      });
+    } catch (e) {}
+  }
+
+  function updateMediaSession() {
+    if (!('mediaSession' in navigator)) return;
+    var meta = getMeta(state.bookId);
+    if (!meta) return;
+    var chs = meta.audioChapters || [];
+    var cur = chs[audio.index] || [];
+    var artist = (meta.author || '단비랩') + (meta.translator ? ' · ' + meta.translator : '');
+    try {
+      if (typeof window.MediaMetadata === 'function') {
+        navigator.mediaSession.metadata = new window.MediaMetadata({
+          title: cur[0] || meta.title,
+          artist: artist,
+          album: meta.title,
+          artwork: audioArtwork()
+        });
+      }
+      var el = audioEl();
+      navigator.mediaSession.playbackState = (el && !el.paused) ? 'playing' : 'paused';
+    } catch (e) {}
+    updatePositionState();
+  }
+
+  function initMediaSession() {
+    if (!('mediaSession' in navigator) || typeof navigator.mediaSession.setActionHandler !== 'function') return;
+    var ms = navigator.mediaSession;
+    function set(action, fn) {
+      try { ms.setActionHandler(action, fn); } catch (e) {}
+    }
+    set('play', function () { if (state.mode === 'mp3') audioPlay(); });
+    set('pause', function () { if (state.mode === 'mp3') audioPause(); });
+    set('stop', function () { if (state.mode === 'mp3') audioPause(); });
+    set('previoustrack', function () { if (state.mode === 'mp3') audioStepChapter(-1); });
+    set('nexttrack', function () { if (state.mode === 'mp3') audioStepChapter(1); });
+    set('seekto', function (d) { if (state.mode === 'mp3' && d && typeof d.seekTime === 'number') audioSeekTo(d.seekTime); });
+    set('seekbackward', function (d) { if (state.mode === 'mp3') audioSkip(-((d && d.seekOffset) || 15)); });
+    set('seekforward', function (d) { if (state.mode === 'mp3') audioSkip((d && d.seekOffset) || 15); });
+  }
+
+  function onAudioMeta() {
+    var el = audioEl();
+    if (!el) return;
+    if (audio.pending) {
+      var pend = audio.pending;
+      audio.pending = null;
+      var dur = isFinite(el.duration) ? el.duration : 0;
+      if (pend.seek > 0.5 && (dur <= 0 || pend.seek < dur - 1.5)) {
+        try { el.currentTime = pend.seek; } catch (e) {}
+      }
+      if (pend.play) audioPlay();
+    }
+    updateAudioTimeUI();
+    updatePositionState();
+  }
+
+  function onAudioTime() {
+    var el = audioEl();
+    if (!el) return;
+    updateAudioTimeUI();
+    var now = Date.now();
+    if (now - audio.lastPosTick > 900) { audio.lastPosTick = now; updatePositionState(); }
+    if (!el.paused && now - audio.lastSave > 3000) saveAudioPos();
+  }
+
+  function onAudioPlayState() {
+    var el = audioEl();
+    if (!el) return;
+    updateAudioPlayUI();
+    if ('mediaSession' in navigator) {
+      try { navigator.mediaSession.playbackState = el.paused ? 'paused' : 'playing'; } catch (e) {}
+    }
+    if (el.paused) saveAudioPos();
+    updatePositionState();
+  }
+
+  function onAudioEnded() {
+    var meta = getMeta(state.bookId);
+    var chs = meta && meta.audioChapters;
+    if (!chs) return;
+    if (state.timerMode === 'chapter') {
+      setTimer('off');
+      toast('이 장 끝에서 멈췄어요.');
+      updateAudioPlayUI();
+      saveAudioPos();
+      return;
+    }
+    if (audio.index + 1 < chs.length) {
+      audioLoadChapter(audio.index + 1, { autoplay: true });
+      return;
+    }
+    toast('마지막 장까지 다 들었어요.');
+    updateAudioPlayUI();
+    saveAudioPos();
+  }
+
+  function onAudioError() {
+    var el = audioEl();
+    if (!el || !el.src) return;
+    toast('오디오를 불러오지 못했어요. 연결을 확인해 주세요.');
+    updateAudioPlayUI();
+  }
+
+  function initAudio() {
+    var el = audioEl();
+    if (!el) return;
+    el.addEventListener('loadedmetadata', onAudioMeta);
+    el.addEventListener('durationchange', onAudioMeta);
+    el.addEventListener('timeupdate', onAudioTime);
+    el.addEventListener('play', onAudioPlayState);
+    el.addEventListener('pause', onAudioPlayState);
+    el.addEventListener('ended', onAudioEnded);
+    el.addEventListener('error', onAudioError);
+    el.addEventListener('ratechange', updatePositionState);
+    el.addEventListener('seeked', function () { updateAudioTimeUI(); saveAudioPos(); updatePositionState(); });
+    initMediaSession();
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && state.mode === 'mp3') saveAudioPos();
+    });
+    window.addEventListener('pagehide', function () {
+      if (state.mode === 'mp3') saveAudioPos();
+    });
+  }
+
+  function applyModeUI() {
+    var mp3 = state.mode === 'mp3';
+    var meta = state.bookId ? getMeta(state.bookId) : null;
+    var ap = $('audio-player'), tp = $('player');
+    if (ap) ap.hidden = !mp3;
+    if (tp) tp.hidden = mp3;
+    var rv = $('reader-view');
+    if (rv) rv.dataset.mode = state.mode;
+    var m3 = $('btn-mode-mp3');
+    if (m3) m3.hidden = !(meta && hasAudio(meta));
+    if (mp3) updateAudioUI(); else updatePlayerUI();
+  }
+
+  function switchMode(mode) {
+    if (!state.bookId) return;
+    var meta = getMeta(state.bookId);
+    if (!meta) return;
+    if (mode === 'mp3' && !hasAudio(meta)) return;
+    if (mode === state.mode) return;
+
+    if (state.mode === 'mp3') {
+      saveAudioPos();
+      var el = audioEl();
+      if (el) { try { el.pause(); } catch (e) {} }
+    } else {
+      stopSpeech();
+      state.playing = false;
+      updatePlayUI();
+    }
+    state.mode = mode;
+
+    if (mode === 'mp3') {
+      if (audio.id !== state.bookId) audioSetupForBook(meta);
+      state.para = 0;
+      var saved = loadPos(state.bookId);
+      var ai = audioIndexForBookChapter(meta.audioChapters, state.chapter);
+      var at = 0;
+      if (saved && saved.c === state.chapter) {
+        if (typeof saved.ai === 'number') ai = audioSavedIndex(meta, saved);
+        if (typeof saved.at === 'number') at = saved.at;
+      }
+      audioLoadChapter(ai, { startAt: at });
+      applyModeUI();
+      renderChapter(false);
+      if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = 'paused'; } catch (e) {} }
+      toast('🎧 MP3 오디오북으로 들을게요.');
+    } else {
+      state.para = 0;
+      applyModeUI();
+      updateActiveBlock(true);
+      updatePlayerUI();
+      updatePlayUI();
+      toast('음성 읽기(TTS)로 전환했어요. 문단마다 읽어 드려요.');
+    }
+  }
+
   // ───────────── 취침 타이머 ─────────────
   function setTimer(mode) {
     if (TIMER_MODES.indexOf(mode) === -1) mode = 'off';
@@ -879,7 +1369,8 @@
   function onTimerTick() {
     if (!(state.timerMode === '15' || state.timerMode === '30' || state.timerMode === '60')) return;
     if (Date.now() >= state.timerEndAt) {
-      if (state.playing) pausePlayback();
+      if (state.mode === 'mp3') audioPause();
+      else if (state.playing) pausePlayback();
       setTimer('off');
       toast('취침 타이머가 끝나서 멈췄어요.');
       return;
@@ -888,7 +1379,7 @@
   }
 
   function fmtTime(sec) {
-    sec = Math.max(0, sec);
+    sec = Math.max(0, Math.floor(sec || 0));
     var mm = Math.floor(sec / 60), ss = sec % 60;
     return (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss;
   }
@@ -898,25 +1389,28 @@
     var label = $('timer-label');
     var btn = $('btn-timer');
     if (!chip || !label || !btn) return;
+    var chipTxt = '꺼짐', labelTxt = '';
     if (state.timerMode === 'off') {
-      chip.textContent = '꺼짐';
-      label.textContent = '';
-      btn.classList.remove('is-on');
+      chipTxt = '꺼짐'; labelTxt = '';
     } else if (state.timerMode === 'chapter') {
-      chip.textContent = '이 장 끝';
-      label.textContent = '이 장 끝에서 멈춤';
-      btn.classList.add('is-on');
+      chipTxt = '이 장 끝'; labelTxt = '이 장 끝에서 멈춤';
     } else {
       var sec = Math.max(0, Math.ceil((state.timerEndAt - Date.now()) / 1000));
-      chip.textContent = fmtTime(sec);
-      label.textContent = '취침 ' + fmtTime(sec);
-      btn.classList.add('is-on');
+      chipTxt = fmtTime(sec); labelTxt = '취침 ' + fmtTime(sec);
     }
+    var on = state.timerMode !== 'off';
+    chip.textContent = chipTxt;
+    label.textContent = labelTxt;
+    btn.classList.toggle('is-on', on);
+    var achip = $('a-timer-chip-label'), alabel = $('a-timer-label'), abtn = $('a-btn-timer');
+    if (achip) achip.textContent = chipTxt;
+    if (alabel) alabel.textContent = labelTxt;
+    if (abtn) abtn.classList.toggle('is-on', on);
     var opts = document.querySelectorAll('.timer-opt');
     for (var i = 0; i < opts.length; i++) {
-      var on = opts[i].dataset.timer === state.timerMode;
-      opts[i].classList.toggle('is-active', on);
-      opts[i].setAttribute('aria-checked', on ? 'true' : 'false');
+      var onOpt = opts[i].dataset.timer === state.timerMode;
+      opts[i].classList.toggle('is-active', onOpt);
+      opts[i].setAttribute('aria-checked', onOpt ? 'true' : 'false');
     }
   }
 
@@ -1032,6 +1526,8 @@
   function buildToc() {
     var book = getBook(state.bookId);
     if (!book) return;
+    var meta = getMeta(state.bookId);
+    var chs = (meta && meta.audioChapters) || null;
     $('toc-book-name').textContent = book.title;
     var list = $('toc-list');
     list.textContent = '';
@@ -1044,10 +1540,16 @@
       txt.appendChild(el('span', 'toc-t', ch.t || ('제' + (i + 1) + '장')));
       if (ch.s) txt.appendChild(el('span', 'toc-s', ch.s));
       btn.appendChild(txt);
+      if (chs) {
+        var d = 0;
+        for (var k = 0; k < chs.length; k++) if (audioBookChapterOf(chs, k) === i) d += (chs[k][2] || 0);
+        if (d > 0) btn.appendChild(el('span', 'toc-audio', '🎧 ' + fmtTime(d)));
+      }
       if (i === state.chapter) btn.appendChild(el('span', 'toc-now', '현재'));
       btn.addEventListener('click', function () {
         closePanels();
-        goTo(i, 0, state.playing);
+        if (state.mode === 'mp3') goTo(i, 0, false);
+        else goTo(i, 0, state.playing);
       });
       list.appendChild(btn);
     });
@@ -1478,6 +1980,31 @@
     $('btn-rate').addEventListener('click', cycleRate);
     $('btn-timer').addEventListener('click', openTimer);
 
+    // MP3 오디오북 플레이어 버튼
+    if ($('a-btn-play')) $('a-btn-play').addEventListener('click', audioToggle);
+    if ($('a-btn-prev-chapter')) $('a-btn-prev-chapter').addEventListener('click', function () { audioStepChapter(-1); });
+    if ($('a-btn-next-chapter')) $('a-btn-next-chapter').addEventListener('click', function () { audioStepChapter(1); });
+    if ($('a-btn-back')) $('a-btn-back').addEventListener('click', function () { audioSkip(-15); });
+    if ($('a-btn-fwd')) $('a-btn-fwd').addEventListener('click', function () { audioSkip(15); });
+    if ($('a-btn-rate')) $('a-btn-rate').addEventListener('click', cycleAudioRate);
+    if ($('a-btn-timer')) $('a-btn-timer').addEventListener('click', openTimer);
+    if ($('a-btn-mode-tts')) $('a-btn-mode-tts').addEventListener('click', function () { switchMode('tts'); });
+    if ($('btn-mode-mp3')) $('btn-mode-mp3').addEventListener('click', function () { switchMode('mp3'); });
+    if ($('a-seek')) {
+      $('a-seek').addEventListener('input', function () {
+        audio.seeking = true;
+        var el = audioEl();
+        if (el && isFinite(el.duration) && $('a-cur')) $('a-cur').textContent = fmtTime((this.value / 1000) * el.duration);
+        try { this.style.setProperty('--seek-fill', ((this.value / 1000) * 100).toFixed(1) + '%'); } catch (e) {}
+      });
+      $('a-seek').addEventListener('change', function () {
+        var el = audioEl();
+        audio.seeking = false;
+        if (el && isFinite(el.duration) && el.duration > 0) audioSeekTo((this.value / 1000) * el.duration);
+        saveAudioPos();
+      });
+    }
+
     $('backdrop').addEventListener('click', closePanels);
     $('btn-toc-close').addEventListener('click', closePanels);
     $('btn-settings-close').addEventListener('click', closePanels);
@@ -1543,6 +2070,12 @@
       if (document.body.dataset.view !== 'reader' || state.sheet || state.drawerOpen) return;
       var tag = e.target && e.target.tagName ? e.target.tagName : '';
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (state.mode === 'mp3') {
+        if (e.key === ' ') { e.preventDefault(); audioToggle(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); audioSkip(-15); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); audioSkip(15); }
+        return;
+      }
       if (e.key === ' ') { e.preventDefault(); togglePlay(); }
       else if (e.key === 'ArrowLeft') { stepPara(-1); }
       else if (e.key === 'ArrowRight') { stepPara(1); }
@@ -1562,6 +2095,7 @@
     updateTimerUI();
     renderShelf();
     bindEvents();
+    initAudio();
     initInstall();
     initServiceWorker();
 

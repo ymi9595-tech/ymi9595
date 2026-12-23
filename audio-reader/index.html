@@ -58,7 +58,7 @@
   </main>
 
   <footer class="shelf-foot">
-    <p>기기에 있는 목소리로 읽어 드려요 · 무료 · 인터넷 없이도 들려요</p>
+    <p>기기에 있는 목소리로 읽어 드려요 · 무료 · 인터넷 없이도 들려요<br>🎧 표시된 책은 MP3 오디오북으로 스트리밍(잠금 화면에서도 재생)</p>
   </footer>
 </section>
 
@@ -132,6 +132,51 @@
       <div class="player-extras">
         <button id="btn-rate" class="chip" type="button" aria-label="배속 바꾸기">배속 <b id="rate-label">1.0×</b></button>
         <button id="btn-timer" class="chip" type="button" aria-label="취침 타이머">타이머 <b id="timer-chip-label">꺼짐</b></button>
+        <button id="btn-mode-mp3" class="chip chip-mode" type="button" aria-label="오디오북(MP3)으로 전환" hidden>🎧 오디오북</button>
+      </div>
+    </div>
+  </footer>
+
+  <audio id="audio-el" preload="metadata" playsinline></audio>
+
+  <!-- MP3 오디오북 플레이어 (잠금 화면·백그라운드 재생) -->
+  <footer id="audio-player" class="player audio-player" aria-label="MP3 오디오북 컨트롤" hidden>
+    <div class="player-inner">
+      <div class="audio-seek-row">
+        <span id="a-cur" class="audio-time">00:00</span>
+        <input id="a-seek" class="audio-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="재생 위치">
+        <span id="a-dur" class="audio-time">00:00</span>
+      </div>
+      <div class="progress-label">
+        <span id="a-pos-label">🎧 오디오북 · 스트리밍</span>
+        <span id="a-timer-label"></span>
+      </div>
+      <div class="transport" role="group" aria-label="오디오북 재생 이동">
+        <button id="a-btn-prev-chapter" class="move-btn" type="button" aria-label="이전 장">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M5.5 5h2.2v14H5.5z"/><path d="M19 5v14L9.4 12z"/></svg>
+          <span>이전 장</span>
+        </button>
+        <button id="a-btn-back" class="move-btn" type="button" aria-label="15초 뒤로">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9.5 11 14"/><path d="M6.5 9.5h7.2a5.2 5.2 0 0 1 0 10.4h-1.6"/></svg>
+          <span>15초 뒤로</span>
+        </button>
+        <button id="a-btn-play" class="play-btn" type="button" aria-label="재생">
+          <svg id="a-icon-play" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
+          <svg id="a-icon-pause" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true" hidden><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+        </button>
+        <button id="a-btn-fwd" class="move-btn" type="button" aria-label="15초 앞으로">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5l4.5 4.5L13 14"/><path d="M17.5 9.5H10.3a5.2 5.2 0 0 0 0 10.4h1.6"/></svg>
+          <span>15초 앞</span>
+        </button>
+        <button id="a-btn-next-chapter" class="move-btn" type="button" aria-label="다음 장">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.3 5h2.2v14h-2.2z"/><path d="M5 5v14l9.6-7z"/></svg>
+          <span>다음 장</span>
+        </button>
+      </div>
+      <div class="player-extras">
+        <button id="a-btn-rate" class="chip" type="button" aria-label="배속 바꾸기">배속 <b id="a-rate-label">1.0×</b></button>
+        <button id="a-btn-timer" class="chip" type="button" aria-label="취침 타이머">타이머 <b id="a-timer-chip-label">꺼짐</b></button>
+        <button id="a-btn-mode-tts" class="chip chip-mode" type="button" aria-label="음성 읽기(TTS)로 전환">음성 읽기(TTS)</button>
       </div>
     </div>
   </footer>
