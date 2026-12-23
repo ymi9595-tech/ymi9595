@@ -1,0 +1,20 @@
+{
+  "id": "/ymi9595/audio-reader/",
+  "name": "단비랩 내 책장 오디오 리더",
+  "short_name": "단비 책장",
+  "description": "내가 만든 단비랩의 책을 귀로 듣는 개인 서재. 기기에 있는 목소리로 읽어 주고, 인터넷 없이도 들려요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1c120b",
+  "theme_color": "#1c120b",
+  "categories": ["books", "education", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
