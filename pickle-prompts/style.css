@@ -313,7 +313,8 @@ main{padding:14px 0 8px}
 .sheet-lead{margin:6px 0 0;font-size:14.5px;color:var(--muted);line-height:1.55}
 .sheet-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .sheet-list li{background:#FFF9F2;border:1.5px solid #F6DFC6;border-radius:14px;padding:10px 13px;font-size:15px;line-height:1.55}
-.sheet-list b{display:block;color:var(--orange-d);font-size:13.5px;margin-bottom:1px}
+.sheet-list li > b{display:block;color:var(--orange-d);font-size:13.5px;margin-bottom:1px}
+.sheet-list li span b{color:var(--orange-d);font-weight:800}
 .sheet-note{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
 .sheet .btn-primary{margin-top:16px;height:52px}
 
