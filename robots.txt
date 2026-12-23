@@ -12,6 +12,7 @@ Disallow: /realtor-ai/
 Disallow: /pilates-yoga-pose/
 Disallow: /audio-reader/
 Disallow: /og-broadcast/
+Disallow: /self-defense/
 
 # 매장 · 농장 · 생활 도구 (개인용 — 검색 노출 금지)
 Disallow: /studycafe-og/

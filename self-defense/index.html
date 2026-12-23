@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>SMART MIRROR 실전 호신술 · 주짓수</title>
+<style>
+:root{
+  --ink:#04070b; --stage:#0a121a; --panel:#0d151d; --panel2:#111c26;
+  --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --mint:#5EE3BE; --cyan:#6BD5F2; --coral:#FF8164; --amber:#FFC98A; --violet:#9B8CFF;
+  --txt:#E9F2F7; --dim:#93A7B5; --dim2:#687b88;
+  --r:20px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0; background:var(--ink); color:var(--txt);
+  font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;}
+body{min-height:100vh; overflow-x:hidden;
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(94,227,190,.10), transparent 60%),
+    radial-gradient(90% 40% at 100% 10%, rgba(255,129,100,.05), transparent 60%),
+    linear-gradient(#05090e, #04070b 60%);}
+img{display:block}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer}
+.wrap{max-width:560px; margin:0 auto; padding:0 16px calc(104px + env(safe-area-inset-bottom));}
+@media (min-width:760px){ .wrap{max-width:1024px; padding-left:28px; padding-right:28px} }
+
+/* ---------- 공통 ---------- */
+.eyebrow{font-family:"Barlow Condensed",Pretendard,sans-serif; font-size:11px; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--dim2)}
+.h1{font-size:22px; font-weight:800; letter-spacing:-.02em; margin:4px 0 0}
+.sub{font-size:12.5px; color:var(--dim); line-height:1.55}
+.pill{display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border-radius:999px;
+  background:rgba(255,255,255,.05); border:1px solid var(--line); font-size:11.5px; color:var(--mint)}
+.pill.dim{color:var(--dim)}
+.pill.bil{background:rgba(255,129,100,.14); border-color:rgba(255,129,100,.45); color:#FFB39F}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-height:46px; padding:0 20px; border-radius:14px; font-weight:700; font-size:14.5px;
+  background:linear-gradient(180deg,#6cf0c8,#39c9a4); color:#062018;
+  box-shadow:0 8px 24px rgba(94,227,190,.22)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.06); color:var(--txt); border:1px solid var(--line2); box-shadow:none}
+.btn.wide{width:100%}
+.sec{margin-top:26px}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:10px}
+.sec-head h2{font-size:14.5px; font-weight:800; margin:0; letter-spacing:.01em}
+.linkbtn{min-height:44px; padding:0 2px; font-size:12px; color:var(--mint); display:inline-flex; align-items:center}
+
+/* ---------- 헤더 ---------- */
+header.top{display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:calc(14px + env(safe-area-inset-top)) 0 8px}
+.brand{display:flex; align-items:center; gap:9px}
+.brand .dot{width:9px; height:9px; border-radius:50%; background:var(--mint);
+  box-shadow:0 0 12px var(--mint); animation:blink 2.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
+.brand b{font-family:"Barlow Condensed",Pretendard,sans-serif; font-size:15px; letter-spacing:.20em}
+.brand small{display:block; font-size:9.5px; color:var(--dim2); letter-spacing:.14em}
+.streak{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--dim);
+  padding:7px 10px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.03)}
+.streak b{color:var(--amber); font-size:12.5px}
+.topr{display:flex; align-items:center; gap:6px}
+.vbtn{display:inline-flex; align-items:center; gap:5px; min-height:44px; padding:0 12px; border-radius:999px;
+  font-size:11.5px; color:var(--dim); border:1px solid var(--line); background:rgba(255,255,255,.03)}
+.vbtn.on{color:var(--mint); border-color:rgba(94,227,190,.35); background:rgba(94,227,190,.08)}
+
+/* ---------- 무대 ---------- */
+.stage{position:relative; border-radius:var(--r); overflow:hidden; isolation:isolate;
+  background:radial-gradient(80% 62% at 50% 20%, rgba(94,227,190,.10), rgba(94,227,190,0) 72%),
+    linear-gradient(#0b141d, #060a0f 62%, #04070a);
+  border:1px solid rgba(255,255,255,.07);
+  box-shadow:0 26px 60px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.05);
+  aspect-ratio:16/9;}
+.stage .art{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.001); transform-origin:50% 55%}
+.stage .art.flip{transform:scaleX(-1) scale(1.001)}
+.stage .art.breathe{animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1.002)}50%{transform:scale(1.02)}}
+.stage .art.breathe.flip{animation:breatheFlip 9s ease-in-out infinite}
+@keyframes breatheFlip{0%,100%{transform:scaleX(-1) scale(1.002)}50%{transform:scaleX(-1) scale(1.02)}}
+.stage .sidebadge{position:absolute; left:14px; bottom:14px; display:flex; align-items:center; gap:5px;
+  padding:6px 10px; border-radius:999px; background:rgba(5,14,20,.78); border:1px solid rgba(94,227,190,.45);
+  font-size:11.5px; font-weight:700; color:var(--mint); z-index:6; backdrop-filter:blur(6px)}
+.stage .sidebadge b{color:var(--txt); font-weight:800}
+.stage .sidebanner{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); padding:12px 18px;
+  border-radius:14px; background:rgba(5,26,20,.95); border:1.5px solid var(--mint); color:var(--txt);
+  font-size:14px; font-weight:800; white-space:nowrap; text-align:center; z-index:7; pointer-events:none;
+  opacity:0; box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.stage .sidebanner.on{opacity:1; animation:sidePop .4s ease}
+@keyframes sidePop{0%{transform:translate(-50%,-50%) scale(.86)}60%{transform:translate(-50%,-50%) scale(1.05)}100%{transform:translate(-50%,-50%) scale(1)}}
+.stage .vidtag{position:absolute; right:14px; top:14px; display:flex; align-items:center; gap:5px;
+  font-family:"Barlow Condensed",Pretendard,sans-serif; font-size:10px; letter-spacing:.14em;
+  color:#d9f7ee; padding:5px 9px; border-radius:999px; background:rgba(6,16,22,.65);
+  border:1px solid rgba(94,227,190,.28)}
+.stage .vidtag i{width:5px; height:5px; border-radius:50%; background:var(--mint); box-shadow:0 0 8px var(--mint);
+  animation:ringpulse 1.8s ease-in-out infinite}
+.stage .hud{position:absolute; inset:0; pointer-events:none}
+.stage .hud .frame{position:absolute; inset:9px; border-radius:14px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.045)}
+.stage .hud .corner{position:absolute; width:16px; height:16px; border:1.5px solid rgba(94,227,190,.5)}
+.stage .hud .c1{left:12px; top:12px; border-right:0; border-bottom:0; border-radius:6px 0 0 0}
+.stage .hud .c2{right:12px; top:12px; border-left:0; border-bottom:0; border-radius:0 6px 0 0}
+.stage .hud .c3{left:12px; bottom:12px; border-right:0; border-top:0; border-radius:0 0 0 6px}
+.stage .hud .c4{right:12px; bottom:12px; border-left:0; border-top:0; border-radius:0 0 6px 0}
+.stage .scan{position:absolute; left:0; right:0; height:120px; top:-140px;
+  background:linear-gradient(to bottom, transparent, rgba(94,227,190,.05), transparent);
+  animation:scan 7s linear infinite; pointer-events:none}
+@keyframes scan{0%{top:-140px}100%{top:100%}}
+.chip-focus{position:absolute; left:14px; top:14px; display:flex; align-items:center; gap:6px;
+  font-family:"Barlow Condensed",Pretendard,sans-serif; font-size:10px; letter-spacing:.16em;
+  color:#bfeee0; padding:5px 9px; border-radius:999px; background:rgba(6,16,22,.65);
+  border:1px solid rgba(94,227,190,.28)}
+.chip-focus i{width:5px; height:5px; border-radius:50%; background:var(--mint); box-shadow:0 0 8px var(--mint);
+  animation:ringpulse 1.8s ease-in-out infinite}
+@keyframes ringpulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- 홈 ---------- */
+.hero{margin-top:12px; max-width:760px}
+.hero .cap{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:12px}
+.hero .cap h1{font-size:19px; font-weight:800; margin:0; letter-spacing:-.01em}
+.hero .cap p{margin:5px 0 0; font-size:12px; color:var(--dim); line-height:1.5}
+.hero .cap .pill{margin-bottom:2px}
+.safety{display:flex; gap:10px; align-items:flex-start; border-radius:16px; padding:13px 14px; margin-top:16px;
+  background:linear-gradient(135deg, rgba(255,129,100,.10), rgba(94,227,190,.05));
+  border:1px solid rgba(255,201,138,.24)}
+.safety .ic{flex:0 0 auto; width:30px; height:30px; border-radius:10px; display:grid; place-items:center;
+  color:#1a1206; background:linear-gradient(180deg,#ffd49c,#f0b45a); font-weight:800; font-size:14px}
+.safety b{display:block; font-size:12.5px; color:#ffe4bf; margin-bottom:3px}
+.safety p{margin:0; font-size:11.5px; line-height:1.6; color:#d7d3c8}
+
+.courses{display:flex; gap:10px; overflow-x:auto; padding:2px 16px 6px; margin:0 -16px;
+  scroll-snap-type:x mandatory}
+.courses::-webkit-scrollbar{display:none}
+.ccard{scroll-snap-align:start; flex:0 0 236px; border-radius:18px; padding:13px 14px; text-align:left;
+  background:linear-gradient(160deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
+  border:1px solid var(--line); position:relative; overflow:hidden}
+.ccard:before{content:""; position:absolute; right:-40px; top:-50px; width:120px; height:120px;
+  border-radius:50%; background:var(--acc,#5EE3BE); opacity:.14; filter:blur(26px)}
+.ccard .k{font-family:"Barlow Condensed",sans-serif; font-size:10.5px; letter-spacing:.18em; color:var(--dim2)}
+.ccard b{display:block; font-size:14.5px; margin-top:4px}
+.ccard .m{font-size:11px; color:var(--dim); margin-top:3px}
+.ccard .bars{display:flex; gap:3px; margin-top:11px}
+.ccard .bars i{display:block; height:4px; border-radius:2px; flex:1; background:rgba(255,255,255,.1)}
+.ccard .bars i.w{background:linear-gradient(90deg,#39c9a4,#8ef0d4)}
+.ccard .bars i.m{background:linear-gradient(90deg,#ff8164,#ffb09a)}
+
+.chips{display:flex; gap:7px; overflow-x:auto; margin:0 -16px; padding:2px 16px 4px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto; min-height:44px; padding:0 14px; border-radius:999px; font-size:12px; color:var(--dim);
+  border:1px solid var(--line); background:rgba(255,255,255,.03); display:inline-flex; align-items:center; gap:5px}
+.chip.on{color:#04221a; background:linear-gradient(180deg,#6cf0c8,#3fcaa6); border-color:transparent; font-weight:700}
+
+.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px}
+@media (min-width:760px){ .grid{grid-template-columns:repeat(3,1fr)} }
+.tile{border-radius:16px; overflow:hidden; background:var(--panel); border:1px solid var(--line);
+  text-align:left; position:relative; display:block; width:100%}
+.tile .thumb{position:relative; aspect-ratio:16/10; overflow:hidden; background:#08111a}
+.tile .thumb img{width:100%; height:100%; object-fit:cover}
+.tile .meta{padding:9px 10px 11px}
+.tile .meta b{display:block; font-size:12.5px; font-weight:700; line-height:1.3}
+.tile .meta span{display:block; font-size:10.5px; color:var(--dim2); margin-top:3px}
+.tile .flag{position:absolute; right:8px; top:8px; font-size:9.5px; padding:3px 7px; border-radius:999px;
+  background:rgba(6,16,22,.72); color:#dfeef6; backdrop-filter:blur(6px)}
+.tile.done .flag{background:rgba(94,227,190,.92); color:#04221a; font-weight:700}
+
+/* ---------- 코스 목록 ---------- */
+.row{display:flex; align-items:center; gap:12px; padding:13px 14px; border-radius:16px;
+  background:linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,.012));
+  border:1px solid var(--line); margin-top:10px; text-align:left; width:100%}
+.row .ic{width:38px; height:38px; border-radius:12px; display:grid; place-items:center; font-size:12px;
+  font-weight:800; background:rgba(94,227,190,.10); color:var(--mint); flex:0 0 auto}
+.row .tx{flex:1; min-width:0}
+.row .tx b{display:block; font-size:13.5px}
+.row .tx span{display:block; font-size:11px; color:var(--dim); margin-top:2px; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis}
+.row .go{color:var(--dim2); font-size:16px}
+
+/* ---------- 동작 상세 ---------- */
+.pitem{display:flex; align-items:center; gap:11px; width:100%; text-align:left;
+  padding:9px 11px; border-radius:14px; background:var(--panel); border:1px solid var(--line);
+  margin-top:8px}
+.pitem .pth{width:72px; height:42px; border-radius:9px; overflow:hidden; flex:0 0 auto; background:#08111a}
+.pitem .pth img{width:100%; height:100%; object-fit:cover}
+.pitem .ptx{flex:1; min-width:0}
+.pitem .ptx b{display:block; font-size:12.5px}
+.pitem .ptx span{display:block; font-size:10.5px; color:var(--dim2); margin-top:2px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pitem .psec{font-family:"Barlow Condensed",sans-serif; font-size:16px; color:var(--mint); flex:0 0 auto}
+.pitem .psec i{font-size:9px; color:var(--dim2); font-style:normal; margin-left:1px}
+.detail h1{font-size:20px; margin:14px 0 0; letter-spacing:-.01em}
+.kv{display:flex; gap:7px; flex-wrap:wrap; margin-top:9px}
+.card{margin-top:14px; border-radius:16px; background:var(--panel); border:1px solid var(--line); padding:14px 15px}
+.card h3{margin:0 0 9px; font-size:12px; letter-spacing:.12em; color:var(--dim2);
+  font-family:"Barlow Condensed",sans-serif; text-transform:uppercase}
+.card p{margin:0; font-size:13px; line-height:1.68; color:#d8e5ee}
+.steps{counter-reset:s; margin:0; padding:0; list-style:none}
+.steps li{counter-increment:s; position:relative; padding-left:30px; font-size:13px; line-height:1.64;
+  color:#d8e5ee; margin-bottom:10px}
+.steps li:before{content:counter(s); position:absolute; left:0; top:1px; width:20px; height:20px;
+  border-radius:50%; display:grid; place-items:center; font-size:10.5px; font-weight:700;
+  color:#04221a; background:rgba(94,227,190,.85)}
+.steps li:last-child{margin-bottom:0}
+.dsec{margin-top:12px; border-radius:16px; background:var(--panel); border:1px solid var(--line); padding:13px 14px}
+.dsec:first-child{margin-top:0}
+.dsec h3{margin:0 0 7px; font-size:11.5px; letter-spacing:.10em; color:var(--mint);
+  font-family:"Barlow Condensed",Pretendard,sans-serif; font-weight:700}
+.dsec h3.warnh{color:#FFC98A}
+.dsec h3.memoh{color:#FFD4A8}
+.dsec p{margin:0; font-size:12.5px; line-height:1.68; color:#d8e5ee}
+.dsec.warn{background:rgba(255,201,138,.05); border-color:rgba(255,201,138,.20)}
+.dsec.memo{background:linear-gradient(135deg, rgba(94,227,190,.12), rgba(255,201,138,.07)); border-color:rgba(94,227,190,.35)}
+.dsec.memo .memoline{font-size:15px; font-weight:800; color:#fff5e7; letter-spacing:-.01em; line-height:1.5}
+.dsec .steps li{font-size:12.5px}
+
+/* ---------- 플레이어 ---------- */
+#s-play{position:fixed; inset:0; z-index:40; background:#03060a; display:none;
+  flex-direction:column; padding:calc(env(safe-area-inset-top) + 6px) 0 calc(env(safe-area-inset-bottom) + 6px); overflow:hidden}
+#s-play.on{display:flex}
+#s-play .ptop{display:flex; align-items:center; gap:8px; padding:4px 12px 7px; flex:0 0 auto}
+#s-play .ptop .pt{flex:1; min-width:0}
+#s-play .ptop .pt b{display:block; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#s-play .ptop .pt span{font-size:10.5px; color:var(--dim2)}
+.iconbtn{width:44px; height:44px; border-radius:50%; display:grid; place-items:center; flex:0 0 auto;
+  background:rgba(255,255,255,.06); border:1px solid var(--line); font-size:16px}
+.iconbtn.off{opacity:.42}
+.iconbtn:active{transform:scale(.94)}
+#s-play .pstage{flex:0 0 auto; padding:2px 12px 0}
+#s-play .pstage .stage{width:100%; aspect-ratio:16/9; margin:0}
+#s-play .pmid{flex:1; min-height:0; overflow-y:auto; padding:10px 14px 12px; -webkit-overflow-scrolling:touch}
+#s-play .pmid::-webkit-scrollbar{width:0; display:none}
+.pmini-safety{display:flex; gap:8px; align-items:flex-start; padding:9px 11px; border-radius:12px; margin-bottom:9px;
+  background:rgba(255,201,138,.07); border:1px solid rgba(255,201,138,.22); font-size:10.5px; line-height:1.55; color:#e7dbc6}
+.pmini-safety b{color:#FFD9A8; flex:0 0 auto}
+.pmemory{display:flex; align-items:center; gap:9px; padding:10px 12px; border-radius:13px; margin-bottom:9px;
+  background:linear-gradient(135deg, rgba(94,227,190,.14), rgba(255,201,138,.07)); border:1px solid rgba(94,227,190,.35)}
+.pmemory .pmk{font-family:"Barlow Condensed",Pretendard,sans-serif; font-size:10px; letter-spacing:.12em; color:var(--mint); flex:0 0 auto}
+.pmemory b{font-size:13px; color:#fff5e7; line-height:1.45}
+.pdetail-title{display:flex; align-items:baseline; justify-content:space-between; margin:12px 2px 2px}
+.pdetail-title b{font-size:12px; color:var(--txt)}
+.pdetail-title span{font-size:10px; color:var(--dim2)}
+.pmid .dsec{padding:11px 12px; margin-top:8px}
+.pmid .dsec p{font-size:12px; line-height:1.62}
+.pmid .dsec .steps li{font-size:12px; line-height:1.6; margin-bottom:7px; padding-left:27px}
+.pmid .dsec .steps li:before{width:18px; height:18px; font-size:10px}
+#s-play .pbot{flex:0 0 auto; padding:8px 14px 0; border-top:1px solid rgba(255,255,255,.06); background:rgba(3,6,10,.96)}
+.ptimer{display:flex; align-items:center; gap:12px}
+.ptimer .num{font-family:"Barlow Condensed",sans-serif; font-size:38px; line-height:.95;
+  letter-spacing:.01em; font-variant-numeric:tabular-nums}
+.ptimer .bmeta{flex:1; min-width:0}
+.ptimer .bmeta b{display:block; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ptimer .bmeta span{display:block; font-size:10.5px; color:var(--dim); margin-top:2px}
+.prog{height:3px; border-radius:2px; background:rgba(255,255,255,.1); margin-top:9px; overflow:hidden}
+.prog i{display:block; height:100%; background:linear-gradient(90deg,#39c9a4,#8ef0d4); width:0%}
+.ctrls{display:flex; align-items:center; justify-content:center; gap:12px; margin-top:9px; padding-bottom:2px}
+.ctrls .big{width:56px; height:56px; border-radius:50%; display:grid; place-items:center; font-size:20px;
+  background:linear-gradient(180deg,#6cf0c8,#39c9a4); color:#04221a; box-shadow:0 10px 30px rgba(94,227,190,.28)}
+.ctrls .sm{width:44px; height:44px; border-radius:50%; display:grid; place-items:center; font-size:15px;
+  background:rgba(255,255,255,.06); border:1px solid var(--line)}
+.speed{display:flex; gap:2px; padding:2px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid var(--line); flex:0 0 auto}
+.speed button{min-height:40px; min-width:46px; padding:0 9px; border-radius:999px; font-size:11px; color:var(--dim)}
+.speed button.on{background:rgba(94,227,190,.9); color:#04221a; font-weight:700}
+
+/* 5초 전환 */
+#trans{position:fixed; inset:0; z-index:60; display:none;
+  background:radial-gradient(80% 70% at 50% 40%, rgba(9,20,28,.97), rgba(3,6,10,.995));
+  padding:20px; text-align:center}
+#trans.on{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+#trans .k{font-family:"Barlow Condensed",sans-serif; font-size:11px; letter-spacing:.24em; color:var(--mint)}
+#trans .th{width:210px; flex:0 0 auto; aspect-ratio:16/9; border-radius:12px; overflow:hidden; position:relative;
+  border:1px solid rgba(94,227,190,.32); box-shadow:0 0 30px rgba(94,227,190,.16); background:#08111a}
+#trans .th img{width:100%; height:100%; object-fit:cover}
+#trans b{font-size:17px; letter-spacing:-.01em}
+#trans p{margin:0; font-size:11.5px; color:var(--dim); max-width:250px; line-height:1.5}
+#trans .count{width:44px; height:44px; border-radius:50%; display:grid; place-items:center;
+  font-family:"Barlow Condensed",sans-serif; font-size:19px; color:var(--mint);
+  border:1.5px solid rgba(94,227,190,.55); margin-top:2px}
+#trans .acts{display:flex; gap:8px; margin-top:4px}
+#trans .acts button{min-height:44px; padding:0 16px; border-radius:12px; font-size:12.5px; font-weight:700;
+  background:rgba(255,255,255,.08); border:1px solid var(--line2)}
+#trans .acts button.pri{background:linear-gradient(180deg,#6cf0c8,#39c9a4); color:#04221a; border-color:transparent}
+
+/* ---------- 기록 ---------- */
+.stat{display:flex; gap:10px; margin-top:12px}
+.stat .s{flex:1; border-radius:16px; padding:13px 14px; background:var(--panel); border:1px solid var(--line)}
+.stat .s em{display:block; font-style:normal; font-size:10.5px; color:var(--dim2); letter-spacing:.1em;
+  font-family:"Barlow Condensed",sans-serif}
+.stat .s b{display:block; font-family:"Barlow Condensed",sans-serif; font-size:26px; margin-top:3px}
+.stat .s b small{font-size:11px; color:var(--dim); margin-left:2px}
+.week{display:flex; gap:6px; margin-top:12px}
+.week .d{flex:1; text-align:center; border-radius:12px; padding:9px 0 8px; background:rgba(255,255,255,.035);
+  border:1px solid var(--line)}
+.week .d span{display:block; font-size:9.5px; color:var(--dim2)}
+.week .d b{display:block; font-size:11px; margin-top:3px; color:var(--dim)}
+.week .d.on b{color:var(--mint)}
+.week .d.today{border-color:rgba(255,255,255,.22)}
+.week .d.today span{color:var(--txt)}
+.week .d.on{border-color:rgba(94,227,190,.35); background:rgba(94,227,190,.08)}
+.done-row{display:flex; align-items:center; gap:10px; padding:11px 13px; border-radius:14px;
+  background:var(--panel); border:1px solid var(--line); margin-top:8px; width:100%; text-align:left}
+.done-row .ck{width:20px; height:20px; border-radius:50%; display:grid; place-items:center;
+  background:rgba(94,227,190,.9); color:#04221a; font-size:11px; font-weight:800; flex:0 0 auto}
+.done-row .tx{flex:1; min-width:0}
+.done-row .tx b{display:block; font-size:12.5px}
+.done-row .tx span{font-size:10.5px; color:var(--dim2)}
+
+/* ---------- 탭바 ---------- */
+nav.tabs{position:fixed; left:0; right:0; bottom:0; z-index:30;
+  padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top, rgba(4,7,11,.98), rgba(4,7,11,.86) 60%, rgba(4,7,11,0));
+  display:flex; justify-content:center}
+nav.tabs .in{display:flex; gap:6px; padding:6px; border-radius:18px; background:rgba(12,20,27,.92);
+  border:1px solid var(--line); backdrop-filter:blur(14px)}
+nav.tabs button{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  min-width:78px; min-height:46px; padding:5px 18px; border-radius:13px; font-size:10.5px; color:var(--dim2)}
+nav.tabs button i{font-size:14px; font-style:normal; opacity:.8}
+nav.tabs button.on{color:var(--txt); background:rgba(94,227,190,.12)}
+nav.tabs button.on i{opacity:1; color:var(--mint)}
+
+/* ---------- 화면 전환 ---------- */
+section.scr{display:none; animation:slidein .28s ease}
+section.scr.on{display:block}
+@keyframes slidein{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+.hide{display:none !important}
+.back{display:inline-flex; align-items:center; gap:6px; min-height:44px; font-size:12px; color:var(--dim);
+  margin-top:calc(10px + env(safe-area-inset-top))}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= 홈 ================= -->
+  <section class="scr on" id="s-home">
+    <header class="top">
+      <div class="brand">
+        <span class="dot"></span>
+        <div><b>SMART MIRROR</b><small>단비랩 · 실전 호신술 · 주짓수</small></div>
+      </div>
+      <div class="topr">
+        <button class="vbtn on" id="voiceHome" aria-label="코치 음성 켜기/끄기" aria-pressed="true">🔊 음성</button>
+        <div class="streak" id="streak">오늘 <b>0</b>개</div>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="stage" id="heroStage"></div>
+      <div class="cap">
+        <div>
+          <div class="eyebrow" id="heroEyebrow">TODAY'S DRILL</div>
+          <h1 id="heroName">한 손목 잡혔을 때</h1>
+          <p id="heroDesc">같은 쪽 손목 · 정면 · 60초</p>
+        </div>
+        <button class="btn" id="heroStart">시작</button>
+      </div>
+    </div>
+
+    <div class="safety">
+      <div class="ic">!</div>
+      <div>
+        <b>안전 원칙</b>
+        <p>실제 상황에서는 <strong>거리 확보 · 도움 요청 · 안전한 곳으로 이탈</strong>이 최우선입니다. 연습은 가족·지인과 아주 약하게 잡았을 때부터 천천히, 통증이 생기지 않는 범위에서만 따라 해 주세요.</p>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2>실전 코스</h2><button class="linkbtn" id="courseHint">전체 보기 ›</button></div>
+      <div class="courses" id="homeCourses"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2>상황별 동작</h2><span class="sub" id="areaCount"></span></div>
+      <div class="chips" id="areaChips"></div>
+      <div class="grid" id="areaGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= 코스 ================= -->
+  <section class="scr" id="s-course">
+    <a class="back" id="courseBack">‹ 홈으로</a>
+    <div class="sec" style="margin-top:14px">
+      <div class="sec-head"><h2>코스 전체</h2><span class="sub" id="courseCount">4개</span></div>
+      <div id="courseList"></div>
+    </div>
+  </section>
+
+  <!-- ================= 코스 소개 ================= -->
+  <section class="scr" id="s-courseinfo">
+    <a class="back" id="ciBack">‹ 코스</a>
+    <div style="margin-top:14px">
+      <div class="eyebrow" id="ciEyebrow">COURSE</div>
+      <h1 class="h1" id="ciName">손목·어깨 풀기</h1>
+      <p class="sub" id="ciDesc" style="margin-top:6px"></p>
+      <div class="kv" id="ciKv" style="margin-top:10px"></div>
+    </div>
+    <div id="ciBody"></div>
+    <button class="btn wide" id="ciStart" style="margin-top:18px">코스 시작</button>
+  </section>
+
+  <!-- ================= 동작 상세 ================= -->
+  <section class="scr detail" id="s-move">
+    <a class="back" id="mvBack">‹ 뒤로</a>
+    <div class="stage" id="moveStage" style="margin-top:6px"></div>
+    <h1 id="mvName">동작</h1>
+    <div class="kv" id="mvKv"></div>
+    <div id="mvDetails" style="margin-top:14px"></div>
+    <button class="btn wide" id="mvStart" style="margin-top:16px">이 동작 시작</button>
+  </section>
+
+  <!-- ================= 기록 ================= -->
+  <section class="scr" id="s-record">
+    <header class="top"><div><div class="eyebrow">JOURNAL</div><h1 class="h1">기록</h1></div></header>
+    <div class="stat">
+      <div class="s"><em>TODAY</em><b id="recCount">0<small>개</small></b></div>
+      <div class="s"><em>MINUTES</em><b id="recMin">0<small>분</small></b></div>
+      <div class="s"><em>STREAK</em><b id="recStreak">0<small>일</small></b></div>
+    </div>
+    <div class="week" id="recWeek"></div>
+    <div class="sec"><div class="sec-head"><h2>오늘 완료한 동작</h2><span class="sub">탭해서 지우기</span></div>
+      <div id="recList"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= 플레이어 ================= -->
+<section id="s-play">
+  <div class="ptop">
+    <button class="iconbtn" id="pClose" aria-label="플레이어 닫기">✕</button>
+    <div class="pt">
+      <b id="pCourse">손목·어깨 풀기</b>
+      <span id="pStageLine">1 / 4</span>
+    </div>
+    <div class="speed" role="group" aria-label="재생 속도">
+      <button data-sp="0.5">0.5x</button>
+      <button data-sp="1" class="on">1x</button>
+    </div>
+    <button class="iconbtn" id="vToggle" aria-label="코치 음성 켜기/끄기" aria-pressed="true">🔊</button>
+  </div>
+  <div class="pstage">
+    <div class="stage" id="playStage"></div>
+  </div>
+  <div class="pmid" id="pMid">
+    <div class="pmini-safety"><b>안전</b><span>실제 상황에선 거리 확보 · 도움 요청 · 이탈이 최우선이에요. 연습은 가족·지인과 천천히.</span></div>
+    <div class="pmemory" id="pMemory"><span class="pmk">한 줄 기억</span><b id="pMemoryText">엄지 틈으로! 팔꿈치 말고 회전</b></div>
+    <div id="pDetails"></div>
+  </div>
+  <div class="pbot">
+    <div class="ptimer">
+      <div class="num" id="pTime">01:00</div>
+      <div class="bmeta">
+        <b id="pMove">동작</b>
+        <span id="pCue">천천히 동작 따라하기</span>
+      </div>
+    </div>
+    <div class="prog"><i id="pProg"></i></div>
+    <div class="ctrls">
+      <button class="sm" id="pPrev" aria-label="이전 동작">‹</button>
+      <button class="big" id="pToggle" aria-label="일시정지">❚❚</button>
+      <button class="sm" id="pNext" aria-label="다음 동작">›</button>
+    </div>
+  </div>
+  <div id="trans">
+    <div class="k">NEXT MOVE · 5초 뒤</div>
+    <div class="th" id="transThumb"></div>
+    <b id="transName">다음 동작</b>
+    <p id="transDesc"></p>
+    <div class="count" id="transCount">5</div>
+    <div class="acts">
+      <button id="transSkip">바로 시작</button>
+      <button class="pri" id="transNext">다음 동작</button>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs" id="tabs">
+  <div class="in">
+    <button data-tab="home" class="on"><i>◎</i>홈</button>
+    <button data-tab="course"><i>≣</i>코스</button>
+    <button data-tab="record"><i>◷</i>기록</button>
+  </div>
+</nav>
+
+<script>
+/* =====================================================================
+   데이터 · 18동작 (손목·어깨 4 / 정면·벽 3 / 뒤에서 3 / 주짓수 기초·탈출 8)
+   ===================================================================== */
+const CATS = [
+  {id:'wrist', name:'손목·어깨 잡힘', desc:'한 손목 · 교차 손목 · 양손목 · 정면 어깨'},
+  {id:'front', name:'정면·벽 위협', desc:'옷깃 · 정면 밀침 · 벽 쪽 이탈'},
+  {id:'rear',  name:'뒤에서 잡힘', desc:'뒤 어깨 · 팔 껴안기 · 허리 껴안기'},
+  {id:'bjj',   name:'주짓수 기초·탈출', desc:'새우빼기 · 브릿지 & 롤 · 마운트·사이드 탈출 · 가드 · 백 방어 · 스탠드업'}
+];
+
+const M = [
+  {id:'wristSameSide', cat:'wrist', name:'한 손목 잡혔을 때 (같은 쪽)', time:60, focus:'손목', bilateral:true,
+   target:'같은 쪽 손목 · 정면', art:'assets/img/wristSameSide.webp', video:'sd/wristSameSide.mp4',
+   situation:'상대가 정면에서 오른손으로 내 왼손목을 잡았을 때 씁니다. 손목 하나만 잡혀 있고 상대가 아직 가까이 붙지 않은 순간에, 회전으로 빠져나와 곧바로 거리를 벌리는 기본 동작입니다.',
+   grip:'상대는 정면에 서서 오른손으로 내 왼손목을 허리~가슴 높이에서 잡고 있고, 내 오른손은 턱 앞 가드로 비어 있습니다. 잡힌 부위는 왼손목 둘레이며, 상대 엄지와 검지 사이에 좁은 틈이 생깁니다.',
+   steps:[
+    '잡힌 왼팔의 팔꿈치를 옆구리 가까이 당겨 상대 손과 내 몸 사이를 좁힙니다. 두 발은 어깨너비로 두고 무릎을 살짝 굽힙니다.',
+    '왼손바닥을 위로 돌리며, 엄지가 상대 엄지 쪽을 향하도록 손목을 천천히 회전시킵니다.',
+    '상대 엄지와 검지 사이의 좁은 틈을 통과하듯, 왼손을 내 몸 쪽으로 빠르지 않게 빼올립니다.',
+    '빼낸 왼손을 바로 턱 앞 가드로 올리고, 오른발을 반 걸음 뒤로 옮겨 팔 길이 이상 거리를 확보합니다. 시선은 계속 상대를 향합니다.'
+   ],
+   mistakes:'힘으로 위아래로 세게 당기면 상대가 더 꽉 쥡니다. 손목을 돌리지 않고 팔 전체를 뒤로 빼려는 것도 흔한 실수입니다. 상대 팔을 비틀거나 꺾으려 하지 말고, 연습은 가족·지인이 아주 가볍게 잡았을 때부터 천천히 시작하세요.',
+   memory:'엄지 틈으로! 팔꿈치 말고 회전'
+  },
+  {id:'wristCross', cat:'wrist', name:'교차 손목 잡혔을 때 (대각선)', time:60, focus:'손목', bilateral:true,
+   target:'교차 손목 · 대각선', art:'assets/img/wristCross.webp', video:'sd/wristCross.mp4',
+   situation:'상대가 정면에서 팔을 교차해 내 오른손목을 오른손으로 잡았을 때 씁니다. 같은 쪽 손목 잡힘보다 손이 몸 앞쪽으로 꼬여 있어, 손바닥 회전과 팔꿈치 당김을 함께 써야 빠집니다.',
+   grip:'상대 오른손이 내 오른손목을 가슴 높이에서 잡고 있고, 두 팔이 몸 중앙에서 살짝 엇갈립니다. 내 왼손은 턱 앞 가드로 비어 있습니다.',
+   steps:[
+    '오른팔의 힘을 빼고 팔꿈치를 옆구리 쪽으로 천천히 당깁니다. 손목을 억지로 뒤로 빼지 않습니다.',
+    '오른손바닥이 몸 안쪽(왼쪽)을 향하도록 손목을 안쪽으로 돌립니다. 상대 엄지가 헐거워지는 방향입니다.',
+    '상대 엄지와 검지 사이의 틈을 따라, 오른손을 가슴 앞쪽 위로 빠져나오게 합니다.',
+    '빼낸 오른손을 바로 턱 앞으로 올려 양손 가드를 만들고, 반 보 뒤로 이동해 거리를 벌립니다.'
+   ],
+   mistakes:'손목을 바깥으로 꺾으며 버티면 오히려 잡힌 부위가 아플 수 있습니다. 팔을 뒤로만 당기지 말고 “손바닥을 안쪽으로 돌린 뒤 팔꿈치를 당긴다”는 순서를 지키세요. 상대 손목을 꺾는 동작은 연습에서도 넣지 않습니다.',
+   memory:'손바닥 안쪽으로, 팔꿈치부터 당겨'
+  },
+  {id:'wristBoth', cat:'wrist', name:'양손목 잡혔을 때', time:60, focus:'양손목', bilateral:false,
+   target:'양손목 · 정면', art:'assets/img/wristBoth.webp', video:'sd/wristBoth.mp4',
+   situation:'상대가 정면에서 양손으로 내 양손목을 동시에 잡았을 때 씁니다. 한 손씩 따로 버티면 빠지지 않으므로, 무게중심을 낮추고 양손을 함께 회전해 틈을 만듭니다.',
+   grip:'상대는 정면에 서서 양손으로 내 양손목을 가슴~허리 높이에서 각각 잡고 있습니다. 내 손바닥은 아래를 향하고, 양 엄지와 검지 사이에 틈이 있습니다.',
+   steps:[
+    '두 발을 어깨너비로 두고 무릎을 굽혀 엉덩이를 살짝 아래로 내립니다. 배에 힘을 주고 어깨는 힘을 뺍니다.',
+    '양손바닥을 아래로 유지한 채, 양손목을 엄지와 검지 사이 틈 방향으로 동시에 바깥 회전시킵니다.',
+    '틈이 벌어지면 두 손을 함께 몸 위쪽 가슴 쪽으로 끌어올려 빠져나옵니다.',
+    '손이 풀리자마자 양손을 턱 앞 가드로 세우고, 한 걸음 뒤로 물러나 팔 길이 이상 거리를 확보합니다.'
+   ],
+   mistakes:'한 손만 먼저 빼려고 비틀면 반대쪽이 더 단단히 잡힙니다. 두 팔에 힘을 주고 서로 반대로 버티지 말고, 무게중심을 낮춘 상태에서 양손을 같은 방향으로 회전하세요. 손목이 약한 사람은 연습 강도를 낮춥니다.',
+   memory:'낮춰서, 양손 동시에 엄지 틈으로'
+  },
+  {id:'shoulderGrabFront', cat:'wrist', name:'정면 어깨 잡혔을 때', time:60, focus:'어깨', bilateral:true,
+   target:'어깨 · 정면', art:'assets/img/shoulderGrabFront.webp', video:'sd/shoulderGrabFront.mp4',
+   situation:'상대가 정면에서 한쪽 어깨를 밀듯 잡고 대화를 걸거나 길을 막을 때 씁니다. 어깨를 당겨 떼려 하면 힘싸움이 되므로, 반대쪽 팔로 상대 팔을 감아 돌리며 옆 공간으로 이탈합니다.',
+   grip:'상대는 정면에서 오른손으로 내 왼쪽 어깨 앞쪽을 잡고 있습니다. 내 왼팔은 몸 옆에 내려가 있고, 오른손은 가드로 올릴 수 있습니다.',
+   steps:[
+    '무릎을 살짝 굽혀 중심을 낮추고, 잡히지 않은 오른팔을 위로 들어 올립니다.',
+    '오른팔을 상대 오른팔 위로 크게 감아 내리듯 원을 그리며, 상대 손이 내 어깨에서 미끄러지게 합니다.',
+    '동시에 몸통을 오른쪽으로 돌리며, 오른발로 반 보 옆으로 이동합니다.',
+    '이동한 자리에서 몸을 상대 쪽으로 돌려 양손 가드를 올리고, 상대와의 거리를 확인합니다.'
+   ],
+   mistakes:'잡힌 어깨를 그대로 뒤로 빼려 하면 상대 손이 더 깊게 들어옵니다. 상대 팔을 세게 치거나 꺾지 말고, 큰 원을 그리듯 감아 돌리세요. 어깨가 좋지 않으면 원을 작게 합니다.',
+   memory:'큰 원으로 감고, 반 보 옆으로'
+  },
+  {id:'collarGrab', cat:'front', name:'멱살(옷깃) 잡혔을 때', time:60, focus:'옷깃', bilateral:true,
+   target:'옷깃 · 정면', art:'assets/img/collarGrab.webp', video:'sd/collarGrab.mp4',
+   situation:'상대가 정면에서 내 옷깃이나 멱살을 잡았을 때 씁니다. 목을 보호하는 턱 당기기와, 상대 손을 내 몸에 고정한 채 상체를 회전해 떼어내는 동작입니다.',
+   grip:'상대 오른손이 내 왼쪽 옷깃 앞부분을 잡고 있고, 주먹은 내 가슴 위쪽에 닿아 있습니다. 내 양손은 비어 있습니다.',
+   steps:[
+    '턱을 살짝 아래로 당겨 목을 보호하고, 양손을 상대 손등 위에 포개어 단단히 누릅니다.',
+    '상대 손을 내 가슴 쪽에 고정한 상태로, 무릎을 굽혀 중심을 낮춥니다.',
+    '상체를 크게 한쪽(오른쪽)으로 회전하며, 그 회전에 맞춰 반 보 뒤로 물러납니다. 상대 손이 옷깃에서 미끄러져 풀립니다.',
+    '옷깃이 풀리면 바로 양손 가드를 올리고, 상대를 바라본 채 거리를 유지합니다.'
+   ],
+   mistakes:'상대 손을 바깥으로 세게 떼어내려 하면 오히려 목이 당겨질 수 있습니다. 상대 손등을 누르지 않고 내 몸만 뒤로 빼는 것도 흔한 실수입니다. 누른 손 위로 상체 회전을 더하는 순서를 지키고, 목이 불편하면 연습을 바로 멈추세요.',
+   memory:'턱 당기고, 손등 누르고, 크게 회전'
+  },
+  {id:'frontPush', cat:'front', name:'정면으로 밀칠 때', time:60, focus:'거리', bilateral:false,
+   target:'정면 밀침 · 거리 유지', art:'assets/img/frontPush.webp', video:'sd/frontPush.mp4',
+   situation:'상대가 정면에서 양손을 앞세워 밀거나 다가올 때 씁니다. 정면으로 맞서 버티지 않고, 한 발 뒤로 빠지며 힘을 옆으로 흘려 거리를 유지하는 동작입니다.',
+   grip:'직접 잡힌 부위는 없지만, 상대의 양손이 내 가슴·어깨 쪽으로 뻗어 다가오고 있습니다. 내 양손바닥으로 상대 손과 내 몸 사이에 공간을 만듭니다.',
+   steps:[
+    '한 발을 뒤로 빼고 무릎을 굽혀 무게중심을 낮춥니다. 상체는 살짝 옆으로 열어 상대 방향을 비켜 줍니다.',
+    '양 손바닥을 가슴 높이로 내밀어, 상대 손이나 어깨에 가볍게 대고 팔 길이만큼 거리를 유지합니다.',
+    '상대가 계속 밀고 들어오면, 뒤로 선 발로 바닥을 밀며 몸을 옆으로 돌려 상대 힘을 옆 공간으로 흘립니다.',
+    '상대가 멈추면 손바닥을 내려 공격하지 말고 그 자리에서 가드를 유지하며 천천히 뒷걸음으로 거리를 벌립니다.'
+   ],
+   mistakes:'두 발을 나란히 두고 앞으로 버티면 밀릴 수 있습니다. 상대를 세게 밀어 넘어뜨리려 하지 말고, 방어의 목적은 “거리 유지와 이탈”입니다. 손바닥에 힘을 너무 주지 말고 팔 길이를 유지하세요.',
+   memory:'한 발 뒤로, 옆으로 흘리고, 손바닥 거리'
+  },
+  {id:'wallCornered', cat:'front', name:'벽 쪽으로 몰렸을 때', time:60, focus:'이탈', bilateral:true,
+   target:'벽 · 옆 틈 이탈', art:'assets/img/wallCornered.webp', video:'sd/wallCornered.mp4',
+   situation:'등 뒤가 벽이라 뒤로 물러날 공간이 없을 때 씁니다. 뒤로 도망치려 하지 말고, 가드를 유지한 채 벽을 따라 옆으로 빠져나와 상대와의 사이를 벌립니다.',
+   grip:'직접 잡힌 부위는 없지만, 상대가 정면 몇 걸음 앞에 서서 다가오고 있고 등 뒤에는 벽이 있습니다. 내 양손은 턱 앞 가드로 비어 있습니다.',
+   steps:[
+    '무릎을 굽혀 중심을 낮추고, 양손을 턱과 가슴 앞에 올려 가드를 만듭니다. 시선은 상대에게 고정합니다.',
+    '벽에서 등을 살짝 떼고, 상대와 가깝지 않은 쪽 옆 틈을 확인합니다.',
+    '가드를 유지한 채, 벽을 따라 작은 옆걸음으로 두세 걸음 이동합니다. 발이 엇갈리지 않게 조심합니다.',
+    '벽에서 충분히 벗어나면 그대로 옆 공간으로 이동하며 거리를 벌리고, 필요하면 주변에 도움을 요청합니다.'
+   ],
+   mistakes:'상대를 향해 밀치며 정면으로 나가려 하면 길이 막힙니다. 벽에 등을 붙인 채 제자리에서 버티지 말고, 무조건 옆 공간을 먼저 확보하세요. 실제 상황에서는 큰 소리로 도움을 요청하고 사람이 있는 방향으로 이동하는 것이 우선입니다.',
+   memory:'벽 따라 옆으로, 가드는 그대로'
+  },
+  {id:'rearShoulder', cat:'rear', name:'뒤에서 어깨 잡혔을 때', time:60, focus:'어깨', bilateral:true,
+   target:'어깨 · 뒤', art:'assets/img/rearShoulder.webp', video:'sd/rearShoulder.mp4',
+   situation:'상대가 뒤에서 내 어깨를 한 손으로 잡았을 때 씁니다. 어깨를 앞으로 빼며 도망치려 하면 상대 팔에 걸리므로, 중심을 낮추고 팔을 안쪽으로 돌리며 몸 전체를 돌려 마주 봅니다.',
+   grip:'상대 오른손이 뒤에서 내 오른쪽 어깨 위를 잡고 있습니다. 내 등은 상대를 향하고, 양팔은 몸 앞쪽에 비어 있습니다.',
+   steps:[
+    '무릎을 굽혀 엉덩이를 살짝 아래로 내리고, 배에 힘을 주어 중심을 낮춥니다.',
+    '잡힌 오른팔의 팔꿈치를 몸 안쪽으로 당기며, 오른팔을 안쪽으로 천천히 회전시킵니다.',
+    '그 회전에 맞춰 왼발을 축으로 몸 전체를 돌려 상대와 마주 봅니다. 상대 손은 어깨 위에서 미끄러져 내려갑니다.',
+    '마주 선 상태에서 한 걸음 옆으로 이동하고, 양손 가드를 올려 상대를 계속 바라봅니다.'
+   ],
+   mistakes:'잡힌 어깨만 앞으로 빼려 하면 상대 팔에 목이 걸릴 수 있습니다. 팔만 돌리지 말고 몸 전체가 함께 돌아야 합니다. 목이 조이거나 어깨가 아프면 연습을 멈추고 천천히 다시 합니다.',
+   memory:'무릎 굽히고, 팔 안쪽 회전, 몸 돌아서기'
+  },
+  {id:'rearBearHugArms', cat:'rear', name:'뒤에서 팔 위까지 껴안겼을 때', time:60, focus:'상체', bilateral:false,
+   target:'팔·상체 · 뒤', art:'assets/img/rearBearHugArms.webp', video:'sd/rearBearHugArms.mp4',
+   situation:'상대가 뒤에서 내 팔 위까지 양팔로 껴안아 팔이 몸에 눌린 상태일 때 씁니다. 팔을 위로 빼려 하면 더 조여지므로, 엉덩이를 뒤로 빼고 팔꿈치를 아래로 내려 작은 틈을 만든 뒤 옆으로 빠져나옵니다.',
+   grip:'상대는 내 등 뒤에 서서 양팔을 내 겨드랑이 아래·상체 위로 감고 있으며, 내 팔은 몸에 붙어 있습니다. 상대 얼굴은 내 뒤통수 쪽에 있습니다.',
+   steps:[
+    '엉덩이를 살짝 뒤로 빼고 상체를 앞으로 숙여, 상대 팔과 내 몸 사이에 작은 공간을 만듭니다.',
+    '양팔꿈치를 아래로 내리며 허리 옆쪽 틈을 넓힙니다. 한 손을 옆구리 쪽으로 빼낼 수 있는지 확인합니다.',
+    '한쪽 어깨를 회전시켜 몸을 옆으로 돌리며, 그 틈으로 빠져나옵니다.',
+    '빠져나온 즉시 양손 가드를 올리고, 옆으로 두세 걸음 이동해 상대와 거리를 벌립니다.'
+   ],
+   mistakes:'상대를 뒤로 밀어내거나 팔을 위로 세게 빼려 하면 더 단단히 조여질 수 있습니다. 팔을 억지로 빼지 말고 엉덩이를 뒤로 빼서 틈부터 만드세요. 실제 상황에서는 머리 뒤로 젖히기 같은 위험한 동작보다 몸을 낮추고 빠져나가는 것이 우선입니다.',
+   memory:'엉덩이 뒤로, 팔꿈치 아래로, 옆으로'
+  },
+  {id:'rearBearHugWaist', cat:'rear', name:'뒤에서 허리 아래 껴안겼을 때', time:60, focus:'허리', bilateral:false,
+   target:'허리 아래 · 뒤', art:'assets/img/rearBearHugWaist.webp', video:'sd/rearBearHugWaist.mp4',
+   situation:'상대가 뒤에서 양팔로 내 허리 아래를 감쌌을 때 씁니다. 허리를 위로 펴며 버티면 상대 손이 더 조여지므로, 무릎을 굽혀 중심을 낮추고 상대 손을 눌러 틈을 벌린 뒤 앞쪽 옆으로 이탈합니다.',
+   grip:'상대는 내 등 뒤에서 양팔을 허리 아래·배 앞쪽으로 감고 있으며, 상대 양손이 내 배 앞에서 만나 있습니다. 내 양팔은 위쪽으로 비교적 자유롭습니다.',
+   steps:[
+    '무릎을 굽혀 엉덩이를 아래로 내리고, 상체를 살짝 앞으로 기울여 중심을 낮춥니다.',
+    '양손으로 상대 손등을 눌러 내 몸 쪽으로 당기며, 허리 앞쪽 틈을 넓힙니다.',
+    '그 틈을 이용해 몸을 한쪽으로 돌리며 옆으로 빠져나옵니다.',
+    '상대와 마주 서게 되면 양손 가드를 올리고, 앞쪽 옆 공간으로 몇 걸음 이동해 거리를 벌립니다.'
+   ],
+   mistakes:'허리를 위로 펴며 상대 팔을 버티면 상대가 더 조입니다. 손을 억지로 떼어내려 하지 말고, 상대 손을 눌러 틈을 만든 뒤 몸을 돌리세요. 허리가 불편하거나 상대가 강하게 조이면 연습을 멈추고 가볍게 다시 합니다.',
+   memory:'무릎 굽혀 손 누르고, 옆으로 빠져나오기'
+  },
+  {id:'bjjShrimping', cat:'bjj', name:'새우빼기 (힙 이스케이프)', time:60, focus:'새우빼기', bilateral:true,
+   target:'바닥 누워 · 엉덩이 빼기', art:'assets/img/bjjShrimping.webp', video:'sd/bjjShrimping.mp4', gripLabel:'내 자세 · 상대 위치',
+   situation:'바닥에 누워 상대가 옆이나 무릎 위에 가까이 붙어 압박을 시작할 때 씁니다. 등을 바닥에 대고 한쪽 발로 바닥을 밀어 엉덩이를 뒤·옆으로 빼며, 상대와 내 몸 사이에 팔·무릎을 넣을 공간을 만드는 주짓수의 가장 기본 움직임입니다.',
+   grip:'내 등과 어깨는 매트에 대고, 상대는 내 옆구리 쪽에 무릎을 대고 상체를 숙여 압박을 준비합니다. 한쪽 발바닥은 바닥에 디디고 반대쪽 다리는 살짝 굽혀 듭니다. 양손은 가슴 앞에 모아 프레임을 만들 준비를 합니다.',
+   steps:[
+    '한쪽 발바닥을 바닥에 안정적으로 디디고, 반대쪽 다리는 무릎을 굽혀 살짝 들어 올립니다. 턱은 살짝 당겨 목을 보호합니다.',
+    '디딘 발로 바닥을 밀면서 엉덩이를 상대 쪽에서 멀어지는 방향(뒤·옆)으로 천천히 들어 올립니다. 어깨는 한쪽씩 번갈아 매트에서 떼면서 이동합니다.',
+    '엉덩이가 빠지면 그 틈으로 양손(또는 팔꿈치)을 가슴 앞에 세워 상대 목·어깨와 내 몸 사이에 프레임을 만듭니다.',
+    '발을 다시 디디고 같은 방법으로 엉덩이를 한 번 더 빼서, 상대와의 거리를 팔 길이만큼 벌립니다. 시선은 계속 상대를 향합니다.'
+   ],
+   mistakes:'어깨와 등을 바닥에 붙인 채 엉덩이만 위아래로 들썩이면 거리가 벌어지지 않습니다. 엉덩이를 옆으로 빼는 길이 아니라 위로만 드는 것도 흔한 실수입니다. 목이 불편하면 바로 멈추고, 뒤꿈치로 바닥을 세게 차지 말고 천천히 밀어 주세요.',
+   memory:'발로 바닥 밀고, 엉덩이를 옆으로 빼기'
+  },
+  {id:'bjjBridgeRoll', cat:'bjj', name:'브릿지 & 롤 (우파 마운트 탈출)', time:60, focus:'브릿지&롤', bilateral:true,
+   target:'마운트 아래 · 브릿지', art:'assets/img/bjjBridgeRoll.webp', video:'sd/bjjBridgeRoll.mp4', gripLabel:'내 자세 · 상대 위치',
+   situation:'상대가 내 배 위에 올라타 양 무릎으로 옆구리를 막고 있는 마운트 상태에서 씁니다. 상대 한쪽 손·발을 막아 고정하고, 엉덩이를 높이 들어 올렸다가 어깨 너머로 비틀며 뒤집어 위아래를 바꾸는 기초 탈출입니다.',
+   grip:'내 등은 매트에 대고 상대는 내 배·허리 위에 무릎을 대고 앉아 양손을 바닥에 짚거나 내 가슴을 누르고 있습니다. 내 양발은 상대 발과 가까이 디뎌 있고, 한쪽 팔은 상대 손목을 잡아 내 몸 앞에 고정합니다.',
+   steps:[
+    '한 팔로 상대 반대쪽 손목(또는 팔)을 잡아 내 가슴 위에 눌러 고정하고, 그쪽 발은 상대 발 밖으로 살짝 내밀어 상대가 그 손·발로 버티지 못하게 합니다.',
+    '양 발바닥을 바닥에 딛고 무릎을 굽힌 채, 엉덩이를 위로 높이 들어 올립니다. 어깨는 바닥에 대고 배와 허리에 힘을 줍니다.',
+    '엉덩이를 든 상태에서 상대가 고정한 쪽 반대 방향(어깨 너머)으로 허리와 다리를 비틀어 돌리며 상대를 옆으로 넘깁니다.',
+    '상대가 넘어가면 바로 등을 떼고 몸을 돌려 가드나 무릎 위 자세로 올라가 상대를 마주 봅니다.'
+   ],
+   mistakes:'고정한 팔·발을 잡지 않으면 상대가 손을 짚어 버텨서 전혀 뒤집히지 않습니다. 엉덩이를 높이 들지 않고 다리만 옆으로 돌리면 힘이 전달되지 않습니다. 목으로 버티지 말고, 상대 머리를 바닥에 세게 부딪히지 않도록 천천히 넘깁니다.',
+   memory:'한쪽 손·발 묶고, 엉덩이 높이, 어깨 너머로'
+  },
+  {id:'bjjElbowEscape', cat:'bjj', name:'엘보우-니 탈출 (마운트 → 가드)', time:60, focus:'엘보우-니', bilateral:true,
+   target:'마운트 아래 · 가드 회복', art:'assets/img/bjjElbowEscape.webp', video:'sd/bjjElbowEscape.mp4', gripLabel:'내 자세 · 상대 위치',
+   situation:'마운트에 올라탄 상대가 완전히 자리를 잡기 전, 내 팔 하나와 무릎을 상대 다리 사이로 끼워 넣어 가드 자세를 되찾을 때 씁니다. 브릿지로 틈을 만든 뒤 팔꿈치와 무릎을 붙여 다리를 빠져나가는 방법입니다.',
+   grip:'내 등은 매트에 있고 상대는 내 배 위에 앉아 있습니다. 상대 오른쪽 다리 옆에 내 왼쪽 팔꿈치와 왼쪽 무릎을 나란히 붙여 둘 준비를 하고, 오른손은 상대 왼쪽 무릎이나 허벅지를 막아 상대가 몸을 내리지 못하게 합니다.',
+   steps:[
+    '오른손으로 상대 왼쪽 무릎·허벅지를 밀어 막고, 상대가 내 몸 위로 체중을 싣지 못하게 합니다.',
+    '엉덩이를 살짝 들어 브릿지하며 몸을 왼쪽으로 틀어, 상대 오른쪽 다리 옆에 틈을 만듭니다.',
+    '왼쪽 팔꿈치와 왼쪽 무릎을 최대한 붙인 채, 그 틈으로 왼쪽 다리를 끌어 넣어 상대 오른쪽 다리 안쪽(가드 안)에 걸칩니다.',
+    '양다리를 상대 허리 쪽으로 모아 가드를 회복하고, 양손으로 상대 소매·허리를 잡아 자세를 잡습니다.'
+   ],
+   mistakes:'팔꿈치와 무릎이 떨어져 있으면 다리가 상대 다리를 넘지 못합니다. 상대를 위로 밀기만 하면 체중에 눌려 오히려 마운트가 깊어집니다. 머리로 상대 배를 밀지 말고, 다리를 끌어 넣은 뒤에는 바로 상대 자세를 무너뜨릴 준비를 하세요.',
+   memory:'팔꿈치-무릎 붙이고, 다리 끌어 넣어 가드'
+  },
+  {id:'bjjSideControlEsc', cat:'bjj', name:'사이드 컨트롤 탈출', time:60, focus:'사이드 탈출', bilateral:true,
+   target:'옆에서 누를 때 · 가드 회복', art:'assets/img/bjjSideControlEsc.webp', video:'sd/bjjSideControlEsc.mp4', gripLabel:'내 자세 · 상대 위치',
+   situation:'상대가 내 옆구리에 가슴을 대고 옆으로 누르는 사이드 컨트롤 상태에서 씁니다. 목·엉덩이가 상대 몸에 막히지 않도록 손과 팔꿈치로 프레임을 세우고, 새우빼기로 엉덩이를 빼면서 무릎을 끼워 넣어 가드를 회복합니다.',
+   grip:'내 등은 매트에 대고 상대는 내 오른쪽 옆구리에 가슴을 대고 무릎을 꿇어 옆으로 누르고 있습니다. 상대 몸은 내 목·엉덩이 쪽으로 가까이 붙어 있고, 내 양손은 상대 가슴·어깨 앞에 프레임을 세울 자리입니다.',
+   steps:[
+    '턱을 당기고, 위쪽 손은 상대 목·어깨를 밀어내지 않으면서 턱 앞에 대고, 아래쪽 손·팔꿈치로 상대 골반(허리)을 밀어 내 몸과 상대 사이에 프레임을 세웁니다.',
+    '상대에게서 멀어지는 쪽 발로 바닥을 밀며 엉덩이를 뒤·옆으로 빼, 상대 몸과 거리를 조금 벌립니다.',
+    '엉덩이를 빼면서 상대 쪽 다리 앞으로 가까운 쪽 무릎을 집어 넣어, 상대 골반 아래에 다리를 걸칩니다.',
+    '다리를 상대 배 쪽으로 밀어 올리며 몸을 정면으로 돌려 가드를 회복하고, 양손으로 상대 소매와 허리를 잡습니다.'
+   ],
+   mistakes:'손으로 상대 목을 세게 밀거나 턱을 들면 목이 불편해집니다. 프레임을 세우지 않고 몸만 먼저 빠지려 하면 상대가 그대로 누릅니다. 팔을 펴서 버티지 말고 팔꿈치를 몸 가까이에 둔 채 엉덩이부터 빼세요.',
+   memory:'프레임 세우고, 엉덩이 빼고, 무릎 끼우기'
+  },
+  {id:'bjjClosedGuard', cat:'bjj', name:'클로즈드 가드 기본 유지', time:60, focus:'클로즈드 가드', bilateral:false,
+   target:'가드 · 상대 컨트롤', art:'assets/img/bjjClosedGuard.webp', video:'sd/bjjClosedGuard.mp4', gripLabel:'내 자세 · 상대 위치',
+   situation:'바닥에 누워 상대가 내 다리 사이에 무릎을 대고 있을 때, 양다리로 상대 허리를 감싸 상대를 가까이 컨트롤하는 기본 방어 자세입니다. 상대가 일어서거나 자세를 세우지 못하게 막으면서 안전한 상태를 만듭니다.',
+   grip:'내 등은 매트에 대고 상대는 내 다리 사이에 무릎을 꿇고 상체를 세워 앉아 있습니다. 내 양다리는 상대 허리 뒤에서 발끝이 교차하도록 감싸고, 양손은 상대 소매·팔꿈치 가까이를 잡아 상대 상체를 내 쪽으로 당깁니다.',
+   steps:[
+    '양다리를 상대 허리 뒤로 감고, 발끝이 허리 뒤에서 살짝 겹치도록 모읍니다. 무릎은 상대 겨드랑이에 가볍게 붙입니다.',
+    '양손으로 상대 소매나 팔꿈치 가까이를 잡고, 양팔을 굽혀 상대 상체를 내 쪽으로 천천히 당깁니다.',
+    '상대가 일어서려 하면 다리의 힘으로 상대 허리를 내 쪽으로 끌어당기고, 엉덩이는 살짝 들어 상대가 무게를 싣지 못하게 합니다.',
+    '시선은 상대 가슴·어깨를 향하고, 상대가 손을 바닥에 짚으려 하면 다시 몸을 뒤로 돌려 바닥에서 멀어지게 합니다.'
+   ],
+   mistakes:'다리만 감고 손으로 아무것도 잡지 않으면 상대가 자세를 세우고 서 버립니다. 다리를 있는 힘껏 조이면 금방 지치고, 상대가 반대로 몸을 펴면 이어지지 않습니다. 호흡을 고르고 다리·손의 힘을 번갈아 쓰세요.',
+   memory:'다리로 감고, 손으로 당겨 상대 자세 무너뜨리기'
+  },
+  {id:'bjjGuardBreak', cat:'bjj', name:'클로즈드 가드 열기 (기초)', time:60, focus:'가드 열기', bilateral:false,
+   target:'가드 안에서 · 열기', art:'assets/img/bjjGuardBreak.webp', video:'sd/bjjGuardBreak.mp4', gripLabel:'내 자세 · 상대 위치',
+   situation:'내가 상대의 클로즈드 가드 안에 무릎을 대고 있을 때, 안전하게 가드를 열고 나오는 기초 동작입니다. 허리를 세우고 상대 골반을 단단히 고정한 뒤, 한쪽 무릎을 상대 다리 사이 중앙으로 넣어 가드를 엽니다.',
+   grip:'상대는 바닥에 누워 양다리로 내 허리를 감고 있고, 상대 양손은 내 소매를 잡거나 자유롭습니다. 나는 무릎을 꿇고 앉아 상체를 세우며, 양손으로 상대 골반(허리뼈 양옆)을 잡을 자리입니다.',
+   steps:[
+    '무릎을 꿇고 앉아 등을 곧게 세우고, 한 손은 상대 골반을, 다른 손은 상대 허리 아래를 잡아 상대 엉덩이가 들리지 않게 고정합니다.',
+    '상대를 향해 팔을 뻗어 내 몸을 살짝 뒤로 두고, 상체를 세운 채 상대 허리를 누릅니다.',
+    '한쪽 무릎을 상대 다리 사이 중앙(사타구니 쪽)으로 천천히 밀어 넣으며, 상대의 발목 교차를 풉니다.',
+    '가드가 열리면 그 다리를 옆으로 내려 상대 허벅지 옆에 두고, 상대 다리를 눌러 내리는 자세(오픈 가드)로 넘어갑니다.'
+   ],
+   mistakes:'등을 굽히고 고개를 숙이면 상대가 그 틈으로 상체를 일으켜 공격 자세를 잡습니다. 상대 골반을 잡지 않고 몸만 뒤로 빼면 상대가 따라와 가드가 열리지 않습니다. 무릎을 세게 내리치지 말고, 상대 다리를 비틀지 않도록 천천히 엽니다.',
+   memory:'허리 세우고, 골반 고정, 무릎 중앙으로'
+  },
+  {id:'bjjBackDefense', cat:'bjj', name:'백 컨트롤 방어·탈출 기초', time:60, focus:'백 방어', bilateral:true,
+   target:'등 뒤 · 턱 당기고 빠지기', art:'assets/img/bjjBackDefense.webp', video:'sd/bjjBackDefense.mp4', gripLabel:'내 자세 · 상대 위치',
+   situation:'상대가 등 뒤에 붙어 등을 마주 보고 앉거나 누운 백 컨트롤 자세에서, 목을 보호하고 자리를 빠져나오는 기초 방어입니다. 턱을 당기고 양손으로 상대 손을 막으면서 등을 매트 쪽으로 미끄러뜨려 빠져나옵니다.',
+   grip:'상대는 내 등 뒤에 앉아 양다리를 내 허리 옆으로 감고 있고, 상대 팔은 내 가슴·목 쪽으로 감기려 합니다. 내 턱은 당겨지고 양손은 가슴 앞에서 상대 손을 잡거나 막을 자리이며, 등의 일부는 매트에 닿아 있습니다.',
+   steps:[
+    '턱을 단단히 당겨 목을 보호하고, 양손으로 상대 손·팔을 잡아 내 목·가슴 앞으로 오지 못하게 막습니다.',
+    '상체를 상대와 살짝 붙인 채, 등을 매트 쪽으로 천천히 미끄러뜨려 엉덩이를 바닥 쪽으로 내립니다.',
+    '상대 다리 걸기를 한쪽으로 풀기 위해 몸을 옆으로 틀며, 상대 발을 한쪽으로 밀어내고 어깨 한쪽을 매트에 붙입니다.',
+    '그 틈으로 몸을 돌려 상대와 마주 보는 가드 자세로 빠져나와, 양손으로 상대 소매·허리를 잡습니다.'
+   ],
+   mistakes:'고개를 들고 턱을 내밀면 상대 팔이 목 쪽으로 들어오기 쉽습니다. 상대 손과 싸우기만 하며 제자리에 있으면 빠져나오기 어렵습니다. 상대 팔을 세게 비틀거나 목을 뒤로 젖히지 말고, 불편하면 바로 멈추세요.',
+   memory:'턱 당기고, 손 막고, 등을 매트로 미끄러져'
+  },
+  {id:'bjjTechStandup', cat:'bjj', name:'테크니컬 스탠드업 (안전하게 일어서기)', time:60, focus:'테크니컬 스탠드업', bilateral:true,
+   target:'바닥 앉은 상태 · 일어서기', art:'assets/img/bjjTechStandup.webp', video:'sd/bjjTechStandup.mp4', gripLabel:'내 자세 · 상대 위치',
+   situation:'바닥에 앉아 있고 상대가 서서 내 앞에 있을 때, 상대와 거리를 유지하며 안전하게 일어서는 기본 동작입니다. 한 손은 얼굴 앞 가드, 한 손은 바닥을 짚고 엉덩이를 띄워 발을 몸 아래로 빼며 일어섭니다.',
+   grip:'나는 바닥에 앉아 상대와 마주 보고 있고, 상대는 내 앞에 서 있습니다. 한 손은 얼굴 앞에 가드로 두고, 다른 손은 엉덩이 옆 매트에 짚을 자리입니다. 양발은 몸 앞쪽에 디딜 자리를 잡습니다.',
+   steps:[
+    '상대를 바라보며 한 손은 얼굴 앞에 가드로 들고, 다른 손은 엉덩이 옆 바닥에 짚어 몸을 받칩니다.',
+    '짚은 손과 양발로 바닥을 밀며 엉덩이를 살짝 들어 올려, 무게를 뒤꿈치 쪽으로 옮깁니다.',
+    '한 발을 몸 아래(엉덩이 가까이)로 빼 넣어 디디고, 이어서 다른 발도 디뎌 깊게 웅크린 자세를 만듭니다.',
+    '시선은 상대에게 두고, 두 발로 바닥을 밀며 천천히 일어나 양손 가드를 올린 채 거리를 확인합니다.'
+   ],
+   mistakes:'상대에게 등을 보이거나 바닥을 짚은 손을 놓고 일어서면 균형이 무너집니다. 엉덩이를 들지 않고 그냥 일어서려 하면 발이 뒤로 빠져 쉽게 일어나지 못합니다. 일어난 뒤에는 바로 뒤로 물러나 팔 길이 이상 거리를 확보하세요.',
+   memory:'한 손 가드, 한 손 바닥, 엉덩이 띄워 발 빼고'
+  }
+];
+
+const COURSES = [
+  {id:'courseGrab', short:'손목', name:'손목·어깨 풀기', tag:'손목·어깨 4동작', acc:'#5EE3BE',
+   desc:'정면에서 손목과 어깨를 잡혔을 때 쓰는 네 가지 기본 이탈 동작을 차례로 익힙니다. 같은 쪽 손목, 교차 손목, 양손목, 정면 어깨 잡힘을 1분씩 천천히 따라 하며 손목 회전과 옆 공간으로의 이동 감각을 만듭니다.',
+   plan:['wristSameSide','wristCross','wristBoth','shoulderGrabFront']},
+  {id:'courseFront', short:'정면', name:'정면·벽 이탈', tag:'옷깃·밀침·벽 3동작', acc:'#FFC98A',
+   desc:'정면에서 옷깃을 잡히거나 밀려오거나 벽 쪽으로 몰렸을 때의 이탈 동작입니다. 턱을 보호하고 상대 손을 고정한 회전, 한 발 뒤로 빠지며 힘 흘리기, 벽을 따라 옆 틈으로 빠져나가기를 차례로 연습합니다.',
+   plan:['collarGrab','frontPush','wallCornered']},
+  {id:'courseRear', short:'뒤', name:'뒤에서 잡힘 탈출', tag:'어깨·팔·허리 3동작', acc:'#9B8CFF',
+   desc:'뒤에서 어깨를 잡히거나 팔·허리 아래를 껴안겼을 때의 탈출 동작입니다. 무릎을 굽혀 중심을 낮추고, 팔을 안쪽으로 돌리거나 상대 손을 눌러 작은 틈을 만든 뒤 옆으로 빠져나와 거리를 확보합니다.',
+   plan:['rearShoulder','rearBearHugArms','rearBearHugWaist']},
+  {id:'courseAll', short:'기본', name:'실전 호신술 기본 10동작', tag:'기본 10동작 · 10분', acc:'#6BD5F2',
+   desc:'손목·어깨 잡힘 4동작, 정면·벽 위협 3동작, 뒤에서 잡힘 3동작을 한 번에 이어서 연습하는 기본 전체 코스입니다. 실제 상황에서는 거리 확보·도움 요청·이탈이 최우선이라는 점을 기억하고, 모든 동작은 가볍고 천천히 따라 해 주세요.',
+   plan:['wristSameSide','wristCross','wristBoth','shoulderGrabFront','collarGrab','frontPush','wallCornered','rearShoulder','rearBearHugArms','rearBearHugWaist']},
+  {id:'courseBjjBasic', short:'탈출', name:'주짓수 탈출 기초 4분', tag:'탈출 4동작', acc:'#FF8164',
+   desc:'바닥에서 바로 쓰는 주짓수 탈출 네 가지를 차례로 익힙니다. 새우빼기, 브릿지 & 롤, 엘보우-니 탈출, 사이드 컨트롤 탈출을 1분씩 천천히 따라 하며, 엉덩이를 빼고 가드를 되찾는 감각을 만듭니다.',
+   plan:['bjjShrimping','bjjBridgeRoll','bjjElbowEscape','bjjSideControlEsc']},
+  {id:'courseBjjAll', short:'주짓수', name:'주짓수 기초·방어 전체 8분', tag:'주짓수 8동작', acc:'#7EE0A8',
+   desc:'주짓수 탈출 4동작에 클로즈드 가드 유지, 가드 열기, 백 컨트롤 방어, 테크니컬 스탠드업까지 더해 주짓수 기초·방어 8동작을 차례로 연습하는 전체 코스입니다. 모든 동작은 상대와 아주 약하게, 통증 없는 범위에서 천천히 따라 해 주세요.',
+   plan:['bjjShrimping','bjjBridgeRoll','bjjElbowEscape','bjjSideControlEsc','bjjClosedGuard','bjjGuardBreak','bjjBackDefense','bjjTechStandup']}
+];
+
+const MOVES = {}; M.forEach(m => MOVES[m.id] = m);
+COURSES.forEach(c => {
+  c.items = c.plan.map(id => ({id, sec: MOVES[id].time}));
+  c.total = c.items.reduce((s,p)=>s+p.sec,0) + 5*(c.items.length-1);
+});
+
+/* =====================================================================
+   상태 저장 — localStorage (danbi_selfdefense_v1_ 접두사, 항목별 분리)
+   ===================================================================== */
+const LS_P = 'danbi_selfdefense_v1_';
+const K_VOICE = LS_P + 'voice';
+const K_SPEED = LS_P + 'speed';
+const doneKey = id => LS_P + 'done_' + id;
+const pad2 = n => String(n).padStart(2,'0');
+const dayKey = d => d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const todayKey = () => dayKey(new Date());
+const fmtTime = s => pad2(Math.floor(Math.max(0,s)/60))+':'+pad2(Math.floor(Math.max(0,s)%60));
+function getLS(k, def){ try { const v = localStorage.getItem(k); return v === null ? def : v; } catch(e){ return def; } }
+function setLS(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+function delLS(k){ try { localStorage.removeItem(k); } catch(e){} }
+function localISO(d){ d = d || new Date();
+  return dayKey(d)+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes())+':'+pad2(d.getSeconds()); }
+function doneTS(id){ return getLS(doneKey(id), null); }
+function isDoneToday(id){ const v = doneTS(id); return !!v && v.slice(0,10) === todayKey(); }
+function recordDone(id){ setLS(doneKey(id), localISO()); }
+function clearDone(id){ delLS(doneKey(id)); }
+function allDoneEntries(){
+  const out = [];
+  M.forEach(m => { const v = doneTS(m.id); if (v) out.push({id:m.id, ts:v}); });
+  out.sort((a,b)=> b.ts.localeCompare(a.ts));
+  return out;
+}
+function todayEntries(){ const k = todayKey(); return allDoneEntries().filter(x => x.ts.slice(0,10) === k); }
+function hasDoneOn(k){ return M.some(m => { const v = doneTS(m.id); return v && v.slice(0,10) === k; }); }
+function streakDays(){
+  let n = 0; const d = new Date();
+  for (let i=0;i<120;i++){
+    const k = dayKey(d);
+    if (hasDoneOn(k)) n++;
+    else if (i>0) break;
+    d.setDate(d.getDate()-1);
+  }
+  return n;
+}
+
+/* =====================================================================
+   코치 음성 — assets/audio/<key>.mp3 · 켜기/끄기 (danbi_selfdefense_v1_voice)
+   ===================================================================== */
+const VOICE_BASE = 'assets/audio/';
+const VOICE_LINES = {
+  c_next: '잘하셨어요. 잠시 호흡을 고르고, 다음 동작으로 넘어갑니다.',
+  c_switch: '이제 반대쪽으로 천천히 바꿔 볼게요.',
+  c_done: '오늘 호신술 연습을 모두 마쳤어요. 정말 수고하셨습니다. 실제 상황에서는 거리 확보와 도움 요청, 안전한 곳으로 이탈이 가장 먼저라는 점을 꼭 기억하세요.',
+  m_wristSameSide: '한 손목 잡혔을 때, 같은 쪽 편입니다. 팔꿈치를 몸 가까이 당기고, 손바닥을 위로 돌려 엄지와 검지 사이 틈으로 손목을 빼내 턱 앞 가드로 올리세요.',
+  m_wristCross: '교차 손목 잡혔을 때입니다. 손바닥을 안쪽으로 돌리며 팔꿈치를 옆구리로 당겨, 엄지 쪽 틈으로 손목을 빼내고 바로 가드를 올리세요.',
+  m_wristBoth: '양손목 잡혔을 때입니다. 무릎을 굽혀 중심을 낮추고, 양손목을 엄지 틈 위로 동시에 회전시키며 빼낸 뒤 한 걸음 뒤로 물러나세요.',
+  m_shoulderGrabFront: '정면 어깨 잡혔을 때입니다. 반대쪽 팔로 상대 팔을 크게 감아 돌리며 몸을 옆으로 틀어, 반 보 옆으로 빠져나와 가드를 올리세요.',
+  m_collarGrab: '옷깃 잡혔을 때입니다. 턱을 당겨 목을 보호하고, 양손으로 상대 손등을 눌러 고정한 뒤, 상체를 크게 돌리며 반 보 뒤로 물러나세요.',
+  m_frontPush: '정면으로 밀칠 때입니다. 한 발 뒤로 빼며 중심을 낮추고, 상대 힘을 옆으로 흘리며 양 손바닥으로 거리를 유지하세요.',
+  m_wallCornered: '벽 쪽으로 몰렸을 때입니다. 중심을 낮추고 가드를 올린 채, 시선은 상대에게 두고 벽을 따라 옆 틈으로 미끄러져 나오세요.',
+  m_rearShoulder: '뒤에서 어깨 잡혔을 때입니다. 무릎을 굽혀 중심을 낮추고, 잡힌 팔을 안쪽으로 돌리며 몸을 돌려 상대와 마주 보세요.',
+  m_rearBearHugArms: '뒤에서 팔 위까지 껴안겼을 때입니다. 엉덩이를 뒤로 빼고 팔꿈치를 아래로 내려 틈을 만든 뒤, 옆으로 빠져나와 거리를 확보하세요.',
+  m_rearBearHugWaist: '뒤에서 허리를 껴안겼을 때입니다. 무릎을 굽혀 중심을 낮추고, 상대 손을 눌러 틈을 벌린 뒤 옆으로 빠져나와 앞으로 이탈하세요.',
+  m_bjjShrimping: '새우빼기, 힙 이스케이프입니다. 한쪽 발로 바닥을 밀어 엉덩이를 옆으로 빼고, 그 틈에 양손 프레임을 세워 상대와 거리를 만드세요.',
+  m_bjjBridgeRoll: '브릿지 앤 롤입니다. 상대 한쪽 손과 발을 붙잡아 버티지 못하게 하고, 엉덩이를 높이 들어 어깨 너머로 천천히 뒤집으세요.',
+  m_bjjElbowEscape: '엘보우 니 탈출입니다. 한 손으로 상대 무릎을 막고, 팔꿈치와 무릎을 붙여 다리를 끌어 넣어 가드를 회복하세요.',
+  m_bjjSideControlEsc: '사이드 컨트롤 탈출입니다. 턱 앞과 골반에 프레임을 세우고, 엉덩이를 빼며 무릎을 끼워 넣어 가드를 회복하세요.',
+  m_bjjClosedGuard: '클로즈드 가드 기본 유지입니다. 양다리로 상대 허리를 감고, 양손으로 소매를 잡아 상대 상체를 내 쪽으로 당기며 자세를 무너뜨리세요.',
+  m_bjjGuardBreak: '클로즈드 가드 열기입니다. 등을 곧게 세우고 양손으로 상대 골반을 고정한 뒤, 한쪽 무릎을 중앙으로 넣어 천천히 가드를 여세요.',
+  m_bjjBackDefense: '백 컨트롤 방어입니다. 턱을 당겨 목을 보호하고 양손으로 상대 손을 막으면서, 등을 매트 쪽으로 슬며시 미끄러뜨려 빠져나오세요.',
+  m_bjjTechStandup: '테크니컬 스탠드업입니다. 한 손은 얼굴 앞 가드, 한 손은 바닥을 짚고 엉덩이를 띄워 발을 몸 아래로 빼며 안전하게 일어서세요.'
+};
+
+const VO = { el:null, playing:false, curKey:null, queue:[], failed:{} };
+function voiceOn(){ return getLS(K_VOICE, '1') !== '0'; }
+function voText(key){ return (VOICE_LINES[key] || '').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); }
+function voSynthSay(key, done){
+  let called = false;
+  const fin = () => { if (called) return; called = true; if (done) done(); };
+  const text = voText(key);
+  if (!('speechSynthesis' in window) || !text){ fin(); return; }
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR'; u.rate = 0.82; u.pitch = 0.95; u.volume = 1;
+    const vs = (speechSynthesis.getVoices ? speechSynthesis.getVoices() : []) || [];
+    const ko = vs.find(v => /^ko/i.test(v.lang)) || vs.find(v => /ko/i.test(v.lang));
+    if (ko) u.voice = ko;
+    u.onend = fin; u.onerror = fin;
+    speechSynthesis.speak(u);
+  } catch(e){ fin(); }
+}
+function voEl(){
+  if (!VO.el){ const a = document.createElement('audio'); a.preload = 'auto'; VO.el = a; }
+  return VO.el;
+}
+function voPump(){
+  if (VO.playing) return;
+  if (!voiceOn() || !VO.queue.length) return;
+  const key = VO.queue.shift();
+  VO.curKey = key; VO.playing = true;
+  const finish = () => { VO.playing = false; VO.curKey = null; voPump(); };
+  if (VO.failed[key] || !voText(key)){ voSynthSay(key, finish); return; }
+  const a = voEl();
+  try { a.pause(); } catch(e){}
+  a.onended = finish;
+  a.onerror = () => { VO.failed[key] = true; voSynthSay(key, finish); };
+  a.src = VOICE_BASE + key + '.mp3';
+  try { a.currentTime = 0; } catch(e){}
+  a.volume = 1;
+  let pr = null;
+  try { pr = a.play(); } catch(e){ VO.failed[key] = true; voSynthSay(key, finish); return; }
+  if (pr && pr.catch) pr.catch(() => {
+    if (VO.curKey !== key) return;
+    VO.failed[key] = true;
+    voSynthSay(key, finish);
+  });
+}
+function voSay(key, opts){
+  opts = opts || {};
+  if (!voiceOn() || !VOICE_LINES[key]) return;
+  if (opts.interrupt) voStop();
+  if (opts.onlyIfIdle && (VO.playing || VO.queue.length)) return;
+  VO.queue.push(key);
+  voPump();
+}
+function voStop(){
+  VO.queue = [];
+  if (VO.el){ try { VO.el.pause(); VO.el.onended = null; VO.el.onerror = null; } catch(e){} }
+  VO.playing = false; VO.curKey = null;
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch(e){}
+}
+function syncVoiceUI(){
+  const on = voiceOn();
+  const hb = document.getElementById('voiceHome');
+  if (hb){
+    hb.classList.toggle('on', on);
+    hb.textContent = (on ? '🔊' : '🔇') + ' 음성';
+    hb.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  const vt = document.getElementById('vToggle');
+  if (vt){
+    vt.textContent = on ? '🔊' : '🔇';
+    vt.classList.toggle('off', !on);
+    vt.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
+function toggleVoice(){
+  const on = !voiceOn();
+  setLS(K_VOICE, on ? '1' : '0');
+  if (!on) voStop();
+  syncVoiceUI();
+}
+
+/* =====================================================================
+   속도 — 1x = 0.6배, 0.5x = 0.35배 (danbi_selfdefense_v1_speed)
+   ===================================================================== */
+const SLOW_RATE = { '1':0.6, '0.5':0.35 };
+const PREVIEW_RATE = 0.6;
+function savedSpeed(){ return getLS(K_SPEED, '1') === '0.5' ? '0.5' : '1'; }
+function saveSpeed(sp){ setLS(K_SPEED, sp === '0.5' ? '0.5' : '1'); }
+
+/* =====================================================================
+   무대 렌더 (2인 시범 동영상 인라인 + HUD)
+   ===================================================================== */
+const ART_DATA = {
+  wristSameSide:'assets/img/wristSameSide.webp',
+  wristCross:'assets/img/wristCross.webp',
+  wristBoth:'assets/img/wristBoth.webp',
+  shoulderGrabFront:'assets/img/shoulderGrabFront.webp',
+  collarGrab:'assets/img/collarGrab.webp',
+  frontPush:'assets/img/frontPush.webp',
+  wallCornered:'assets/img/wallCornered.webp',
+  rearShoulder:'assets/img/rearShoulder.webp',
+  rearBearHugArms:'assets/img/rearBearHugArms.webp',
+  rearBearHugWaist:'assets/img/rearBearHugWaist.webp',
+  bjjShrimping:'assets/img/bjjShrimping.webp',
+  bjjBridgeRoll:'assets/img/bjjBridgeRoll.webp',
+  bjjElbowEscape:'assets/img/bjjElbowEscape.webp',
+  bjjSideControlEsc:'assets/img/bjjSideControlEsc.webp',
+  bjjClosedGuard:'assets/img/bjjClosedGuard.webp',
+  bjjGuardBreak:'assets/img/bjjGuardBreak.webp',
+  bjjBackDefense:'assets/img/bjjBackDefense.webp',
+  bjjTechStandup:'assets/img/bjjTechStandup.webp'
+};
+const VIDEO_DATA = {
+  'sd/wristSameSide.mp4':'assets/video/wristSameSide.mp4',
+  'sd/wristCross.mp4':'assets/video/wristCross.mp4',
+  'sd/wristBoth.mp4':'assets/video/wristBoth.mp4',
+  'sd/shoulderGrabFront.mp4':'assets/video/shoulderGrabFront.mp4',
+  'sd/collarGrab.mp4':'assets/video/collarGrab.mp4',
+  'sd/frontPush.mp4':'assets/video/frontPush.mp4',
+  'sd/wallCornered.mp4':'assets/video/wallCornered.mp4',
+  'sd/rearShoulder.mp4':'assets/video/rearShoulder.mp4',
+  'sd/rearBearHugArms.mp4':'assets/video/rearBearHugArms.mp4',
+  'sd/rearBearHugWaist.mp4':'assets/video/rearBearHugWaist.mp4',
+  'sd/bjjShrimping.mp4':'assets/video/bjjShrimping.mp4',
+  'sd/bjjBridgeRoll.mp4':'assets/video/bjjBridgeRoll.mp4',
+  'sd/bjjElbowEscape.mp4':'assets/video/bjjElbowEscape.mp4',
+  'sd/bjjSideControlEsc.mp4':'assets/video/bjjSideControlEsc.mp4',
+  'sd/bjjClosedGuard.mp4':'assets/video/bjjClosedGuard.mp4',
+  'sd/bjjGuardBreak.mp4':'assets/video/bjjGuardBreak.mp4',
+  'sd/bjjBackDefense.mp4':'assets/video/bjjBackDefense.mp4',
+  'sd/bjjTechStandup.mp4':'assets/video/bjjTechStandup.mp4'
+};
+function videoSrc(p){ return VIDEO_DATA[p] || p; }
+
+function stageHTML(mv, opts){
+  opts = opts || {};
+  const isVid = !!mv.video;
+  const art = isVid
+    ? `<video class="art vid${opts.live ? ' live' : ''}" src="${videoSrc(mv.video)}"${mv.art ? ` poster="${mv.art}"` : ''} muted loop playsinline preload="auto" autoplay aria-label="${mv.name} 2인 시범 동영상"></video>`
+    : mv.art
+    ? `<img class="art${opts.live ? ' breathe' : ''}" src="${mv.art}" alt="${mv.name} 2인 시범 일러스트" loading="${opts.eager?'eager':'lazy'}">`
+    : `<div class="ready"><b>${mv.focus} 동작</b></div>`;
+  let hud = `<div class="hud">
+    <div class="frame"></div>
+    <span class="corner c1"></span><span class="corner c2"></span>
+    <span class="corner c3"></span><span class="corner c4"></span>
+    <div class="chip-focus"><i></i>FOCUS · ${mv.focus}</div>`;
+  if (isVid) hud += `<div class="vidtag"><i></i>2-PERSON DEMO</div>`;
+  hud += `</div>`;
+  return art + hud + '<div class="scan"></div>';
+}
+
+function wakeStageVideo(root){
+  (root || document).querySelectorAll('video.art').forEach(v => {
+    v.muted = true; v.defaultMuted = true;
+    const applyRate = () => { try { v.playbackRate = PREVIEW_RATE; } catch(e){} };
+    applyRate(); v.addEventListener('loadedmetadata', applyRate);
+    const p = v.play(); if (p && p.catch) p.catch(()=>{});
+  });
+}
+function playerVideo(){ return document.querySelector('#playStage video.art'); }
+function syncPlayerVideo(){
+  const v = playerVideo();
+  if (!v) return;
+  v.muted = true; v.defaultMuted = true;
+  try { v.playbackRate = PL.rate || SLOW_RATE[String(PL.speed)] || SLOW_RATE['1']; } catch(e){}
+  if (PL.run && !PL.trans){ const p = v.play(); if (p && p.catch) p.catch(()=>{}); }
+  else v.pause();
+}
+
+/* =====================================================================
+   상세 설명 (5가지) — 상세 화면과 플레이어 양쪽에서 사용
+   ===================================================================== */
+function detailHTML(mv){
+  return `
+    <div class="dsec">
+      <h3>상황</h3>
+      <p>${mv.situation}</p>
+    </div>
+    <div class="dsec">
+      <h3>${mv.gripLabel || '상대 위치 · 잡힌 부위'}</h3>
+      <p>${mv.grip}</p>
+    </div>
+    <div class="dsec">
+      <h3>1·2·3단계 따라하기</h3>
+      <ol class="steps">${mv.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+    </div>
+    <div class="dsec warn">
+      <h3 class="warnh">자주 하는 실수 · 안전 주의</h3>
+      <p>${mv.mistakes}</p>
+    </div>`;
+}
+
+/* =====================================================================
+   화면 전환
+   ===================================================================== */
+const state = {screen:'home', course:null, move:null, cat:'wrist', from:'home'};
+const SCREENS = ['home','course','courseinfo','move','record'];
+function go(name, data){
+  if (data) Object.assign(state, data);
+  if (state.screen === 'play') closePlayer();
+  state.screen = name;
+  if (name !== 'home') document.querySelectorAll('#heroStage video').forEach(v => v.pause());
+  if (name !== 'move') document.querySelectorAll('#moveStage video').forEach(v => v.pause());
+  SCREENS.forEach(s => {
+    const el = document.getElementById('s-'+s);
+    if (el) el.classList.toggle('on', s === name);
+  });
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  window.scrollTo({top:0});
+  if (name === 'home') renderHome();
+  if (name === 'course') renderCourseList();
+  if (name === 'courseinfo') renderCourseInfo();
+  if (name === 'move') renderMove();
+  if (name === 'record') renderRecord();
+}
+
+/* =====================================================================
+   홈
+   ===================================================================== */
+const FEATURED = ['wristSameSide','collarGrab','bjjShrimping','rearShoulder','frontPush','bjjClosedGuard','wristBoth','wallCornered','bjjBridgeRoll','bjjTechStandup'];
+function featuredMove(){
+  return MOVES[FEATURED[new Date().getDate() % FEATURED.length]];
+}
+function tileHTML(m){
+  const done = isDoneToday(m.id);
+  return `<button class="tile${done?' done':''}" data-move="${m.id}">
+    <div class="thumb"><img src="${m.art}" alt="${m.name} 2인 시범" loading="lazy"></div>
+    <div class="meta"><b>${m.name}</b><span>${m.target}</span></div>
+    <span class="flag">${done ? '완료' : m.time+'초'}</span>
+  </button>`;
+}
+function bindTiles(root){
+  root.querySelectorAll('[data-move]').forEach(b => {
+    b.onclick = () => go('move', {move:b.dataset.move, from:'home'});
+  });
+}
+function renderStreak(){
+  const n = todayEntries().length;
+  const el = document.getElementById('streak');
+  if (el) el.innerHTML = `오늘 <b>${n}</b>개`;
+}
+function renderHome(){
+  const mv = featuredMove();
+  document.getElementById('heroStage').innerHTML = stageHTML(mv, {live:true, eager:true});
+  wakeStageVideo(document.getElementById('heroStage'));
+  document.getElementById('heroEyebrow').textContent = "TODAY'S DRILL · 2-PERSON DEMO";
+  document.getElementById('heroName').textContent = mv.name;
+  document.getElementById('heroDesc').textContent = mv.target + ' · ' + mv.time + '초';
+  document.getElementById('heroStart').onclick = () => go('move', {move:mv.id, from:'home'});
+
+  const ch = document.getElementById('homeCourses');
+  ch.innerHTML = COURSES.map(c => {
+    const m = Math.floor(c.total/60), s = c.total%60;
+    const bars = c.items.map(()=> '<i class="m"></i>').join('');
+    return `<button class="ccard" data-course="${c.id}" style="--acc:${c.acc}">
+      <div class="k">${c.short} · ${m}분 ${s ? s+'초' : ''}</div>
+      <b>${c.name}</b>
+      <div class="m">${c.items.length}동작 · ${c.tag}</div>
+      <div class="bars">${bars}</div>
+    </button>`;
+  }).join('');
+  ch.querySelectorAll('[data-course]').forEach(b => {
+    b.onclick = () => go('courseinfo', {course:b.dataset.course});
+  });
+
+  const chips = document.getElementById('areaChips');
+  chips.innerHTML = CATS.map(c => {
+    const n = M.filter(m=>m.cat===c.id).length;
+    return `<button class="chip${c.id===state.cat?' on':''}" data-cat="${c.id}">${c.name} ${n}</button>`;
+  }).join('');
+  chips.querySelectorAll('[data-cat]').forEach(b => {
+    b.onclick = () => { state.cat = b.dataset.cat; renderHome(); };
+  });
+  const list = M.filter(m => m.cat === state.cat);
+  document.getElementById('areaCount').textContent = list.length + '동작 · 모든 동작 2인 시범';
+  const grid = document.getElementById('areaGrid');
+  grid.innerHTML = list.map(tileHTML).join('');
+  bindTiles(grid);
+  renderStreak();
+}
+
+/* =====================================================================
+   코스 목록 · 코스 소개
+   ===================================================================== */
+function renderCourseList(){
+  document.getElementById('courseCount').textContent = COURSES.length + '개';
+  document.getElementById('courseList').innerHTML = COURSES.map(c => {
+    const m = Math.floor(c.total/60), s = c.total%60;
+    return `<button class="row" data-course="${c.id}">
+      <div class="ic">${c.short}</div>
+      <div class="tx"><b>${c.name}</b><span>${c.items.length}동작 · ${m}분 ${s?s+'초':''} · ${c.tag}</span></div>
+      <div class="go">›</div>
+    </button>`;
+  }).join('');
+  document.querySelectorAll('#courseList [data-course]').forEach(b => {
+    b.onclick = () => go('courseinfo', {course:b.dataset.course});
+  });
+}
+function renderCourseInfo(){
+  const c = COURSES.find(x=>x.id===state.course) || COURSES[0];
+  document.getElementById('ciName').textContent = c.name;
+  document.getElementById('ciDesc').textContent = c.desc;
+  const m = Math.floor(c.total/60), sec = c.total%60;
+  document.getElementById('ciKv').innerHTML =
+    `<span class="pill">${m}분 ${sec? sec+'초':''}</span>
+     <span class="pill dim">${c.items.length}동작</span>
+     <span class="pill dim">${c.tag}</span>`;
+  document.getElementById('ciBody').innerHTML = `<div class="sec">
+    <div class="sec-head"><h2>코스 순서</h2><span class="sub">동작을 누르면 자세히 볼 수 있어요</span></div>
+    ${c.items.map((it, idx) => {
+      const mv = MOVES[it.id];
+      return `<button class="pitem" data-move="${mv.id}">
+        <div class="pth"><img src="${mv.art}" alt=""></div>
+        <div class="ptx"><b>${idx+1}. ${mv.name}</b><span>${mv.target}${mv.bilateral?' · ↔ 좌우 교대':''}</span></div>
+        <div class="psec">${it.sec}<i>초</i></div>
+      </button>`;
+    }).join('')}
+  </div>`;
+  document.querySelectorAll('#ciBody [data-move]').forEach(b => {
+    b.onclick = () => go('move', {move:b.dataset.move, from:'courseinfo'});
+  });
+  document.getElementById('ciStart').onclick = () => startCourse(c.id);
+}
+
+/* =====================================================================
+   동작 상세
+   ===================================================================== */
+function renderMove(){
+  const mv = MOVES[state.move] || M[0];
+  document.getElementById('moveStage').innerHTML = stageHTML(mv, {live:true, eager:true});
+  wakeStageVideo(document.getElementById('moveStage'));
+  document.getElementById('mvName').textContent = mv.name;
+  const cat = CATS.find(c=>c.id===mv.cat);
+  document.getElementById('mvKv').innerHTML =
+    `<span class="pill">${mv.time}초</span>
+     <span class="pill dim">${cat ? cat.name : ''}</span>
+     ${mv.bilateral ? `<span class="pill bil">↔ 50%에서 반대쪽 · 좌우 교대</span>` : `<span class="pill dim">양손·중앙 동작</span>`}
+     <span class="pill dim">2인 시범</span>`;
+  document.getElementById('mvDetails').innerHTML =
+    `<div class="dsec memo"><h3 class="memoh">한 줄 기억 포인트</h3><p class="memoline">${mv.memory}</p></div>` +
+    detailHTML(mv) +
+    `<div class="safety" style="margin-top:12px"><div class="ic">!</div><div><b>연습 전 안전 원칙</b><p>실제 상황에서는 거리 확보·도움 요청·이탈이 최우선입니다. 연습은 가족·지인과 아주 약하게 잡은 상태에서 천천히, 통증이 생기면 바로 멈추세요.</p></div></div>`;
+  document.getElementById('mvStart').onclick = () => startSingle(mv.id);
+}
+
+/* =====================================================================
+   플레이어
+   ===================================================================== */
+const PL = {
+  course:null, idx:0, left:0, run:false, speed:'1', rate:0.6, trans:false, transLeft:0,
+  raf:null, last:0, midVoiceDone:false, side:1, switchDone:false, swVoiceDone:false, swBanT:null
+};
+const playEl = () => document.getElementById('s-play');
+
+function applySavedSpeed(){
+  PL.speed = savedSpeed();
+  PL.rate = SLOW_RATE[PL.speed] || SLOW_RATE['1'];
+  document.querySelectorAll('.speed button').forEach(b => b.classList.toggle('on', b.dataset.sp === PL.speed));
+}
+function startCourse(id){
+  const c = COURSES.find(x=>x.id===id);
+  if (!c) return;
+  PL.course = c; PL.idx = 0; PL.trans = false;
+  applySavedSpeed();
+  openPlayer();
+  loadItem();
+  PL.run = true;
+  document.getElementById('pToggle').textContent = '❚❚';
+  syncPlayerVideo();
+  voStop(); voSay('m_' + curItem().id);
+}
+function startSingle(id){
+  const mv = MOVES[id]; if (!mv) return;
+  PL.course = {id:'single', name:mv.name, items:[{id, sec:mv.time}]};
+  PL.idx = 0; PL.trans = false;
+  applySavedSpeed();
+  openPlayer(); loadItem(); PL.run = true;
+  document.getElementById('pToggle').textContent = '❚❚';
+  syncPlayerVideo();
+  voStop(); voSay('m_' + id);
+}
+function openPlayer(){
+  document.querySelectorAll('#heroStage video, #moveStage video').forEach(v => v.pause());
+  playEl().classList.add('on');
+  state.screen = 'play';
+  document.getElementById('pCourse').textContent = PL.course.name;
+  document.querySelectorAll('.speed button').forEach(b => b.classList.toggle('on', b.dataset.sp === PL.speed));
+  if (!PL.raf){ PL.last = performance.now(); PL.raf = requestAnimationFrame(tickPlayer); }
+  syncVoiceUI();
+}
+function closePlayer(){
+  PL.run = false;
+  voStop();
+  const pvClose = playerVideo(); if (pvClose) pvClose.pause();
+  if (PL.raf){ cancelAnimationFrame(PL.raf); PL.raf = null; }
+  playEl().classList.remove('on');
+  document.getElementById('trans').classList.remove('on');
+  PL.trans = false;
+  if (PL.swBanT){ clearTimeout(PL.swBanT); PL.swBanT = null; }
+  if (state.screen === 'play') state.screen = 'home';
+}
+function curItem(){ return PL.course.items[PL.idx]; }
+function loadItem(){
+  const it = curItem(); if (!it) return;
+  const mv = MOVES[it.id];
+  PL.left = it.sec;
+  PL.midVoiceDone = false;
+  document.getElementById('pMove').textContent = mv.name;
+  document.getElementById('pStageLine').textContent = `${PL.idx+1} / ${PL.course.items.length} · ${mv.target}`;
+  document.getElementById('pProg').style.width = Math.round(PL.idx / Math.max(1, PL.course.items.length) * 100) + '%';
+  document.getElementById('pMemoryText').textContent = mv.memory;
+  document.getElementById('pDetails').innerHTML = `<div class="pdetail-title"><b>${mv.name}</b><span>${mv.target}</span></div>` + detailHTML(mv);
+  document.getElementById('pMid').scrollTop = 0;
+  document.getElementById('playStage').innerHTML = stageHTML(mv, {eager:true});
+  PL.side = 1; PL.switchDone = false; PL.swVoiceDone = false;
+  if (PL.swBanT){ clearTimeout(PL.swBanT); PL.swBanT = null; }
+  if (mv.bilateral){
+    document.getElementById('playStage').insertAdjacentHTML('beforeend',
+      '<div class="sidebadge" id="sideBadge">↔ 좌우 교대 · <b>1/2 첫 번째 쪽</b></div>' +
+      '<div class="sidebanner" id="sideBanner">↔ 반대쪽으로 바꿔 주세요</div>');
+  }
+  const pv0 = playerVideo();
+  if (pv0){
+    pv0.muted = true; pv0.defaultMuted = true;
+    const applyRate = () => { try { pv0.playbackRate = PL.rate; } catch(e){} };
+    applyRate(); pv0.addEventListener('loadedmetadata', applyRate);
+  }
+  bindTrans();
+  updateClock();
+}
+function bindTrans(){
+  const skip = document.getElementById('transSkip');
+  const next = document.getElementById('transNext');
+  if (skip) skip.onclick = () => goNext(true);
+  if (next) next.onclick = () => goNext(true);
+}
+function updateClock(){
+  document.getElementById('pTime').textContent = fmtTime(Math.ceil(PL.left));
+  const it = curItem(); if (!it) return;
+  const mv = MOVES[it.id];
+  const total = it.sec;
+  const p = 1 - PL.left / total;
+  const vp = mv.video ? videoPhase() : null;
+  let cue;
+  if (mv.bilateral && PL.switchDone) cue = '반대쪽으로 천천히 이어서';
+  else if (vp) cue = vp.half === 'in' ? '영상에 맞춰 천천히 방어·이탈' : '천천히 처음 자세로 복귀';
+  else cue = p < .4 ? '영상에 맞춰 천천히' : '천천히 처음 자세로';
+  document.getElementById('pCue').textContent = cue;
+  document.getElementById('pProg').style.width =
+    Math.round(((PL.idx + Math.min(1,p)) / Math.max(1,PL.course.items.length)) * 100) + '%';
+}
+function tickPlayer(now){
+  const dt = Math.min(0.25, (now - PL.last)/1000);
+  PL.last = now;
+  if (!PL.course){ PL.raf = null; return; }
+  if (PL.trans){
+    PL.transLeft -= dt;
+    const c = document.getElementById('transCount');
+    if (c) c.textContent = Math.max(0, Math.ceil(PL.transLeft));
+    if (PL.transLeft <= 0) goNext();
+  } else if (PL.run){
+    PL.left -= dt;
+    if (PL.left <= 0){
+      recordDone(curItem().id);
+      chime();
+      showTransition();
+    } else {
+      maybeSwitchSide(); maybeSwitchVoice(); maybeMidVoice(); updateClock();
+    }
+  }
+  PL.raf = requestAnimationFrame(tickPlayer);
+}
+
+/* 동작별 음성: 시작 시 1회 + 경과 40% 이후 영상이 새 사이클(0.0~0.8초)에 진입할 때 1회 = 총 2회.
+   편측(bilateral) 동작은 50% 지점의 반대쪽 전환(c_switch)과 겹치지 않도록 중간 재생을 건너뛴다. */
+const MID_VOICE = { minSec:20, gate:0.4, artGate:0.475, winEnd:0.8, minLeft:10 };
+function fireMidVoice(){
+  if (!voiceOn()){ PL.midVoiceDone = true; return; }
+  if (VO.playing || VO.queue.length) return;
+  PL.midVoiceDone = true;
+  voSay('m_' + curItem().id);
+}
+function maybeMidVoice(){
+  if (PL.midVoiceDone) return;
+  const it = curItem(); if (!it) return;
+  const mv = MOVES[it.id];
+  if (mv && mv.bilateral){ PL.midVoiceDone = true; return; }
+  const total = it.sec;
+  if (!(total >= MID_VOICE.minSec)){ PL.midVoiceDone = true; return; }
+  if (PL.left < MID_VOICE.minLeft) return;
+  const elapsed = total - PL.left;
+  const v = playerVideo();
+  if (v && isFinite(v.duration) && v.duration > 0){
+    if (elapsed < total * MID_VOICE.gate) return;
+    const t = ((v.currentTime % v.duration) + v.duration) % v.duration;
+    if (t <= MID_VOICE.winEnd) fireMidVoice();
+  } else {
+    if (elapsed >= total * MID_VOICE.artGate) fireMidVoice();
+  }
+}
+function maybeSwitchSide(){
+  const it = curItem(); if (!it) return;
+  const mv = MOVES[it.id];
+  if (!mv || !mv.bilateral || PL.switchDone) return;
+  if (PL.left > it.sec * 0.5) return;
+  PL.switchDone = true; PL.side = 2;
+  const art = document.querySelector('#playStage .art');
+  if (art) art.classList.add('flip');
+  const badge = document.getElementById('sideBadge');
+  if (badge) badge.innerHTML = '↔ 좌우 교대 · <b>2/2 반대쪽</b>';
+  const ban = document.getElementById('sideBanner');
+  if (ban){
+    ban.classList.add('on');
+    if (PL.swBanT) clearTimeout(PL.swBanT);
+    PL.swBanT = setTimeout(() => { ban.classList.remove('on'); PL.swBanT = null; }, 3200);
+  }
+}
+function maybeSwitchVoice(){
+  if (PL.swVoiceDone) return;
+  const it = curItem(); if (!it) return;
+  const mv = MOVES[it.id];
+  if (!mv || !mv.bilateral || !PL.switchDone) return;
+  if (PL.left < 5 || !voiceOn()){ PL.swVoiceDone = true; return; }
+  if (VO.playing || VO.queue.length) return;
+  PL.swVoiceDone = true;
+  voSay('c_switch');
+}
+function videoPhase(){
+  const v = playerVideo();
+  if (!v || !isFinite(v.duration) || v.duration <= 0) return null;
+  const d = v.duration;
+  const t = ((v.currentTime % d) + d) % d;
+  const u = t / d;
+  return {u:u, half: u < 0.5 ? 'in' : 'out'};
+}
+function showTransition(){
+  const isLast = PL.idx >= PL.course.items.length - 1;
+  if (isLast){ finishCourse(); return; }
+  const nx = PL.course.items[PL.idx + 1];
+  const mv = MOVES[nx.id];
+  PL.trans = true; PL.transLeft = 5;
+  voStop(); voSay('c_next');
+  const box = document.getElementById('trans');
+  const th = document.getElementById('transThumb');
+  document.getElementById('transName').textContent = mv.name;
+  document.getElementById('transDesc').textContent = mv.target + ' · ' + nx.sec + '초';
+  document.getElementById('transCount').textContent = '5';
+  th.innerHTML = `<img src="${mv.art}" alt="">`;
+  const pv1 = playerVideo(); if (pv1) pv1.pause();
+  box.classList.add('on');
+  document.getElementById('pTime').textContent = fmtTime(nx.sec);
+  document.getElementById('pMove').textContent = mv.name;
+}
+function goNext(hard){
+  PL.trans = false;
+  const box = document.getElementById('trans');
+  if (box) box.classList.remove('on');
+  if (PL.idx >= PL.course.items.length - 1){ finishCourse(); return; }
+  PL.idx++;
+  loadItem();
+  PL.run = true;
+  document.getElementById('pToggle').textContent = '❚❚';
+  syncPlayerVideo();
+  if (hard) voStop();
+  voSay('m_' + curItem().id);
+}
+function goPrev(){
+  PL.trans = false;
+  const box = document.getElementById('trans');
+  if (box) box.classList.remove('on');
+  PL.idx = Math.max(0, PL.idx - 1);
+  loadItem(); PL.run = true;
+  document.getElementById('pToggle').textContent = '❚❚';
+  syncPlayerVideo();
+  voStop(); voSay('m_' + curItem().id);
+}
+function finishCourse(){
+  PL.run = false;
+  closePlayer();
+  voSay('c_done');
+  go('record');
+}
+function chime(){
+  try {
+    if (!(window.AudioContext || window.webkitAudioContext)) return;
+    const AC = new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = 'sine'; o.frequency.value = 880;
+    g.gain.value = .04; o.connect(g); g.connect(AC.destination);
+    const t = AC.currentTime;
+    g.gain.exponentialRampToValueAtTime(.0001, t + .25);
+    o.start(t); o.stop(t + .3);
+  } catch(e){}
+}
+
+/* 플레이어 컨트롤 */
+document.getElementById('pClose').onclick = () => { closePlayer(); go('home'); };
+document.getElementById('pToggle').onclick = e => {
+  if (PL.trans) return;
+  PL.run = !PL.run;
+  if (!PL.run) voStop();
+  e.currentTarget.textContent = PL.run ? '❚❚' : '▶';
+  syncPlayerVideo();
+};
+document.getElementById('pNext').onclick = () => goNext();
+document.getElementById('pPrev').onclick = () => goPrev();
+document.querySelectorAll('.speed button').forEach(b => {
+  b.onclick = () => {
+    PL.speed = b.dataset.sp === '0.5' ? '0.5' : '1';
+    PL.rate = SLOW_RATE[PL.speed] || SLOW_RATE['1'];
+    saveSpeed(PL.speed);
+    document.querySelectorAll('.speed button').forEach(x => x.classList.toggle('on', x === b));
+    syncPlayerVideo();
+  };
+});
+
+/* =====================================================================
+   기록 화면
+   ===================================================================== */
+function renderRecord(){
+  const items = todayEntries();
+  const secs = items.length * 60;
+  document.getElementById('recCount').innerHTML = items.length + '<small>개</small>';
+  document.getElementById('recMin').innerHTML = Math.round(secs/60) + '<small>분</small>';
+  document.getElementById('recStreak').innerHTML = streakDays() + '<small>일</small>';
+  const DOW = ['일','월','화','수','목','금','토'];
+  const week = [];
+  const d = new Date();
+  for (let i=6;i>=0;i--){
+    const x = new Date(d); x.setDate(d.getDate()-i);
+    const k = dayKey(x);
+    week.push({label:DOW[x.getDay()], day:x.getDate(), on:hasDoneOn(k), today:k===todayKey()});
+  }
+  document.getElementById('recWeek').innerHTML = week.map(w =>
+    `<div class="d${w.on?' on':''}${w.today?' today':''}"><span>${w.label}</span><b>${w.day}</b></div>`).join('');
+  const list = document.getElementById('recList');
+  if (!items.length){
+    list.innerHTML = `<div class="card"><p style="color:var(--dim)">아직 완료한 동작이 없어요. 오늘의 동작 하나를 1분 천천히 따라 해 보세요.</p></div>`;
+  } else {
+    list.innerHTML = items.map(it => {
+      const mv = MOVES[it.id]; if (!mv) return '';
+      return `<button class="done-row" data-del="${it.id}">
+        <span class="ck">✓</span>
+        <div class="tx"><b>${mv.name}</b><span>${mv.target} · ${mv.time}초</span></div>
+        <span style="color:var(--dim2);font-size:12px">✕</span>
+      </button>`;
+    }).join('');
+    list.querySelectorAll('[data-del]').forEach(row => {
+      row.onclick = () => { clearDone(row.dataset.del); renderRecord(); renderStreak(); };
+    });
+  }
+}
+
+/* =====================================================================
+   시작
+   ===================================================================== */
+document.querySelectorAll('nav.tabs button').forEach(b => {
+  b.onclick = () => go(b.dataset.tab);
+});
+document.getElementById('courseBack').onclick = () => go('home');
+document.getElementById('ciBack').onclick = () => go('course');
+document.getElementById('courseHint').onclick = () => go('course');
+document.getElementById('mvBack').onclick = () => go(state.from === 'courseinfo' ? 'courseinfo' : 'home');
+document.getElementById('voiceHome').onclick = toggleVoice;
+document.getElementById('vToggle').onclick = toggleVoice;
+window.addEventListener('beforeunload', () => { if (PL.raf) cancelAnimationFrame(PL.raf); });
+
+renderHome();
+renderStreak();
+syncVoiceUI();
+applySavedSpeed();
+</script>
+</body>
+</html>
