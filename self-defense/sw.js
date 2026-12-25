@@ -3,7 +3,7 @@
    - 운동 자산(MP4 · JPG/WebP · MP3)은 절대 프리캐시하지 않고, fetch에서도 가로채지 않는다.
      → 브라우저가 네트워크에서 Range(206) 스트리밍으로 바로 재생한다.
    - scope: ./ 로 좁혀 상위(루트) 서비스 워커와 간섭하지 않는다. */
-const VERSION = 'sm-selfdefense-shell-v3-20261225';
+const VERSION = 'sm-selfdefense-shell-v4-20261225';
 const SHELL = [
   './',
   './index.html',
