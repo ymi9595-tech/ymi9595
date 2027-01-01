@@ -663,7 +663,7 @@ table.ts-tbl tr.pick td{background:#F8FAFF}
       </div>
       <p class="sec-note" style="padding-left:4px">요약은 <b id="summaryPlan">A안</b> 기준입니다 · 최대 건축면적·연면적은 법정 한도 · 세부는 아래 카드에서 직접 수정할 수 있습니다.</p>
       <div class="lawbar">
-        <span class="lawbadge" id="lawDateBadge" data-law-date="2026-12-04">법령·세율 기준일: 2026-12-04</span>
+        <span class="lawbadge" id="lawDateBadge" data-law-date="2027-01-01">법령·세율 기준일: 2027-01-01</span>
         <a href="https://www.moleg.go.kr/" target="_blank" rel="noopener noreferrer">법제처 ↗</a>
         <a href="https://www.law.go.kr/" target="_blank" rel="noopener noreferrer">국가법령정보센터 ↗</a>
         <a href="https://www.law.go.kr/법령/건축법" target="_blank" rel="noopener noreferrer">건축법 ↗</a>
@@ -847,7 +847,7 @@ table.ts-tbl tr.pick td{background:#F8FAFF}
               </div>
             </div>
           </div>
-          <p class="sec-note">지하층은 지상 매스 아래 지반에 묻힌 형태로 표시됩니다. 정북일조 후퇴가 켜져 있으면 10m 초과 층은 북측으로 후퇴해 그려집니다.</p>
+          <p class="sec-note">지하층은 지상 매스 아래 지반에 묻힌 형태로 표시됩니다. 정북일조 후퇴가 켜져 있으면 10m를 초과하는 층이 북측으로 후퇴해 그려집니다(건축법 §61① 2026.11.12 시행: 10m 이하 1.5m · 10m 초과~17m 이하 5m · 17m 초과 높이의 1/2, 조례 범위 내).</p>
           <div class="legend" id="d3legend"></div>
         </div>
       </div>
@@ -957,7 +957,7 @@ table.ts-tbl tr.pick td{background:#F8FAFF}
         <div class="ts-card" id="tsName"></div>
         <div class="ts-card ts-full" id="tsGift"></div>
       </div>
-      <p class="sec-note">※ 기준일 <b>2026-12-04</b> 세법·세율로 계산한 개략치입니다. 입력값(토지비·공사비·임대수익·전용면적·주용도·VAT 설정)이 바뀌면 자동으로 다시 계산됩니다. <b>실제 신고 전 세무사 최종 확인</b>이 필요합니다.</p>
+      <p class="sec-note">※ 기준일 <b>2027-01-01</b> 세법·세율로 계산한 개략치입니다. 입력값(토지비·공사비·임대수익·전용면적·주용도·VAT 설정)이 바뀌면 자동으로 다시 계산됩니다. <b>실제 신고 전 세무사 최종 확인</b>이 필요합니다.</p>
     </section>
 
     <!-- 공정 타임라인 -->
@@ -1004,7 +1004,7 @@ table.ts-tbl tr.pick td{background:#F8FAFF}
       <p class="sec-note">검색어는 자동으로 복사됩니다. 열린 사이트의 검색창에서 Ctrl+V로 붙여넣으면 바로 결과를 볼 수 있습니다.</p>
       <div class="memo">
         <div class="field"><label>질의 메모 <span class="tip">담당자 의견 · 회신 번호</span></label>
-          <textarea id="qMemo" placeholder="예: ○○시청 건축과 000 담당 — 10m 초과분만 후퇴 적용, 회신번호 2AA-0000"></textarea>
+          <textarea id="qMemo" placeholder="예: ○○시청 건축과 000 담당 — 정북일조 10~17m 5m 적용 확인, 회신번호 2AA-0000"></textarea>
         </div>
         <div class="memo-foot"><span>입력 즉시 이 브라우저에 저장됩니다</span><span id="qMemoState">자동 저장</span></div>
       </div>
@@ -1045,7 +1045,7 @@ table.ts-tbl tr.pick td{background:#F8FAFF}
         </div>
         <button class="btn btn-primary" id="btnAddLog">로그 추가</button>
         <div class="field lf-wide"><label>통화 · 협의 메모</label>
-          <textarea id="logMemo" placeholder="예: ○○시청 건축과 — 정북일조는 10m 초과분만 적용된다고 구두 확인, 서면 회신 요청"></textarea>
+          <textarea id="logMemo" placeholder="예: ○○시청 건축과 — 정북일조 10~17m 5m·17m 초과 1/2 적용 구두 확인, 서면 회신 요청"></textarea>
         </div>
       </div>
       <div class="log-sum" id="logSum"></div>
@@ -1389,8 +1389,9 @@ const QA = [
       + "· 도로점용이 필요하면 도로점용허가(점용료) 절차를 함께 진행합니다." },
   { id: "q6", cat: "인허가·협의", kw: "정북일조 사선 후퇴 셋백 일조권 반려", title: "정북일조 사선 초과 반려",
     body: "<div class='qbox'>증상 — 북측 이격이 부족하다는 보완 요구</div>"
-      + "· 높이 10m 초과 구간은 북측으로 <b>높이의 1/2</b>을 띄워야 합니다(건축법 시행령 제86조).<br>"
+      + "· 전용·일반주거지역은 정북방향 인접 대지경계선에서 <b>높이 10m 이하 부분 1.5m · 10m 초과~17m 이하 부분 5m · 17m 초과 부분 높이의 1/2</b> 이상 띄워야 합니다(건축법 제61조제1항, 2026. 11. 12. 시행 · 조례가 범위 안에서 거리를 정함).<br>"
       + "· <b>10m 초과 상층부만 셋백</b>하거나 층수를 조정해 기준을 맞추는 방법이 가장 많이 쓰입니다.<br>"
+      + "· 10m 이하 부분도 1.5m 이격 대상이며, 정북방향 인접 대지가 전용·일반주거지역이 아니면 적용되지 않습니다.<br>"
       + "· 대지 경계선 기준(도로 포함 여부 등)을 허가과에 서면으로 확인해 두세요." },
   { id: "q7", cat: "인허가·협의", kw: "주차 부족 부설주차장 300m 기계식 완화", title: "주차대수 부족 보완",
     body: "<div class='qbox'>증상 — 법정 주차대수를 대지 안에 다 넣을 수 없음</div>"
@@ -1471,9 +1472,18 @@ function autoPark(use, gfaAbove) {
   return Math.ceil(gfaAbove / p.unit);
 }
 
+function isSunZone(zoneId) {
+  /* 건축법 §61① 일조 높이 제한: 전용주거·일반주거지역만 적용(준주거지역 제외) */
+  return ["rz1", "rz2", "rz3", "rz4", "rz5"].includes(zoneId || state.zone);
+}
+
 function setbackM(height) {
-  /* 건축법 §61 — 주거지역 10m 초과 시 높이의 1/2 이격 (개략) */
-  return height > 10 ? height / 2 : 0;
+  /* 건축법 §61① (2026.11.12 개정 시행) — 전용·일반주거지역 북측 이격, 조례가 범위 안에서 정함
+     높이 10m 이하 1.5m / 10m 초과~17m 이하 5m / 17m 초과 높이의 1/2 */
+  if (height <= 0) return 0;
+  if (height <= 10) return 1.5;
+  if (height <= 17) return 5;
+  return height / 2;
 }
 
 function calc(plan) {
@@ -1495,7 +1505,7 @@ function calc(plan) {
   const farActual = area > 0 ? (gfaAbove / area) * 100 : 0;
   const common = clamp(state.commonRate, 0, 80) / 100;
   const effArea = gfaAbove * (1 - common);
-  const sb = state.setbackOn ? setbackM(height) : 0;
+  const sb = (state.setbackOn && isSunZone(state.zone)) ? setbackM(height) : 0;
   return { area, cov, far, bld, byFloors, farCap, gfaAbove, gfaBelow, total, limited, park, cost, costVat,
     height, okFloors, farActual, effArea, effPyeong: effArea / PYEONG, sb };
 }
@@ -1677,7 +1687,7 @@ function renderPlanMini(letter) {
   const b = planBadges(p);
   const warn = b.map(([cls, t]) => `<div class="warn ${cls === "bad" ? "bad" : ""}">${cls === "bad" ? "⛔" : "⚠"} ${t}</div>`);
   if (!b.length && r.bld > 0) warn.push(`<div class="warn ok">✓ 법정 한도 안에서 계획 가능</div>`);
-  if (r.sb > 0) warn.push(`<div class="warn info">↩ 정북일조: 높이 ${nf(r.height, 1)}m → 북측 ${nf(r.sb, 1)}m 후퇴 대상</div>`);
+  if (r.sb > 0) warn.push(`<div class="warn info">↩ 정북일조: 높이 ${nf(r.height, 1)}m → 북측 ${nf(r.sb, 1)}m 이격 대상</div>`);
   $("mini" + letter).innerHTML = `
     <div class="mini"><div class="m-label">계획 건축면적</div><div class="m-value">${nf(r.bld, 1)}<small>㎡</small></div></div>
     <div class="mini"><div class="m-label">지상 연면적</div><div class="m-value">${nf(r.gfaAbove, 1)}<small>㎡</small></div></div>
@@ -1786,13 +1796,15 @@ function lawChecks() {
     [["📖 건축법 제48조", L("건축법", "제48조")], ["건축사법", L("건축사법")]]);
 
   /* 배치 · 일조 · 주차 */
-  if (r.height > 10) {
-    if (z.resi) add("warn", `<b>☀️ 정북일조 사선</b> — 주거지역 · H ${nf(r.height, 1)}m → 북측 ${nf(r.sb, 1)}m 후퇴(10m 초과분)`,
+  if (isSunZone(state.zone) && r.height > 0) {
+    const rule = r.height > 17 ? "17m 초과 부분 높이의 1/2" : r.height > 10 ? "10m 초과~17m 이하 5m" : "10m 이하 1.5m";
+    add("warn", `<b>☀️ 정북일조</b> — ${z.name} · H ${nf(r.height, 1)}m → 북측 ${nf(r.sb, 1)}m 이격(건축법 §61①: ${rule} · 조례 범위 내)`,
       [["📖 건축법 제61조", L("건축법", "제61조")], ["📖 안성시 건축 조례", AS_BLD]]);
-    else add("warn", `<b>☀️ 높이 ${nf(r.height, 1)}m</b> — 10m 초과: 가로구역 높이제한·사선 확인`,
+  } else if (r.height > 10) {
+    add("warn", `<b>☀️ 높이 ${nf(r.height, 1)}m</b> — 10m 초과: 가로구역 높이제한·사선 확인(정북일조는 전용·일반주거지역만)`,
       [["📖 건축법 제60조", L("건축법", "제60조")], ["건축법 제61조", L("건축법", "제61조")]]);
   } else {
-    add("ok", `<b>☀️ 높이 ${nf(r.height, 1)}m</b> — 10m 이하(정북일조 대상 아님)`,
+    add("ok", `<b>☀️ 높이 ${nf(r.height, 1)}m</b> — 정북일조 대상 아님(전용·일반주거지역만 적용)`,
       [["📖 건축법 제61조", L("건축법", "제61조")]]);
   }
 
@@ -1829,9 +1841,14 @@ function renderLaw() {
   $("lawHeadBadge").textContent = bad ? `확인필요 ${bad + warn}건` : warn ? `확인 ${warn}건` : `적합 ${ok}건`;
 
   const p = activePlan(); const r = p.r || calc(p);
-  $("setbackNote").textContent = r.sb > 0
-    ? `정북일조: 높이 ${nf(r.height, 1)}m → 북측 ${nf(r.sb, 1)}m 후퇴(개략). 10m 초과 층부터 적용되며, 실제 값은 정북 방향 대지경계선 기준으로 확인해야 합니다.`
-    : "정북일조 사선 대상이 아닙니다(높이 10m 이하).";
+  const sunRule = r.height > 17 ? "17m 초과 부분 높이의 1/2" : r.height > 10 ? "10m 초과~17m 이하 5m" : "10m 이하 1.5m";
+  $("setbackNote").textContent = !isSunZone(state.zone)
+    ? "정북일조(건축법 §61①, 2026.11.12 시행)는 전용·일반주거지역만 적용됩니다. 현재 용도지역은 대상이 아닙니다."
+    : !state.setbackOn
+      ? "정북일조 후퇴 반영이 꺼져 있습니다(법 §61①: 10m 이하 1.5m · 10m 초과~17m 이하 5m · 17m 초과 높이의 1/2 · 조례 범위 내)."
+      : r.height > 0
+        ? `정북일조(건축법 §61①, 2026.11.12 시행): 높이 ${nf(r.height, 1)}m → 북측 ${nf(r.sb, 1)}m 이격(개략 · ${sunRule}). 10m 이하 부분도 1.5m 이격 대상이며, 조례가 범위 안에서 거리를 정합니다. 실제 값은 정북 방향 대지경계선 기준으로 확인하세요.`
+        : "정북일조: 층수가 없어 대상이 없습니다.";
 
   const jn = $("jimokNote");
   if (state.jimok === "farm") {
@@ -2000,7 +2017,7 @@ function renderDiagrams() {
     legs.push(`<span><i style="background:${USES[p.use].color};border:1px solid ${USES[p.use].stroke}"></i>${USES[p.use].label}</span>`);
   }
   if (p.basement > 0) legs.push(`<span><i style="background:#CBD5E1;border:1px solid #94A3B8"></i>지하 주차·기계</span>`);
-  if (p.r.sb > 0 && state.setbackOn) legs.push(`<span><i style="background:#FEF2F2;border:1px solid #DC2626"></i>정북 후퇴부</span>`);
+  if (p.r.sb > 0 && state.setbackOn && p.r.height > 10) legs.push(`<span><i style="background:#FEF2F2;border:1px solid #DC2626"></i>정북 후퇴부</span>`);
   $("sectionLegend").innerHTML = legs.join("");
 }
 
@@ -2232,7 +2249,7 @@ function draw3D() {
     if (activePlan().basement > 0) items2.push(`<span><i style="background:#94A3B8;border:1px solid #64748B"></i>지하층</span>`);
     items2.push(`<span><i style="background:#C9D6E2;border:1px solid #64748B"></i>주차 ${nf(activePlan().parkingCount || 0, 0)}대</span>`);
     items2.push(`<span><i style="background:#DDE4EC;border:1px solid #CBD5E1"></i>도로</span>`);
-    if (state.setbackOn && (activePlan().r ? activePlan().r.sb : 0) > 0) items2.push(`<span><i style="background:#FECACA;border:1px solid #DC2626"></i>정북 후퇴</span>`);
+    if (state.setbackOn && activePlan().r && activePlan().r.sb > 0 && activePlan().r.height > 10) items2.push(`<span><i style="background:#FECACA;border:1px solid #DC2626"></i>정북 후퇴</span>`);
     lg.innerHTML = items2.join("");
   }
 }
