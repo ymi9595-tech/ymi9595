@@ -1,7 +1,99 @@
 {
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "note": "매일 밤 10시 결산 스케줄이 오늘 기록을 이 파일에 추가합니다. days 배열에 날짜별로 쌓입니다.",
   "days": [
+    {
+      "date": "2027-01-02",
+      "summary": "사이트 15회 조회(활성 사용자 10명·전일 28회 대비 -46.4%·놀이터 5·일본 여행 3·한국 운세 카드·한글 이름·5일 미션·서울 컬러 등 1회씩 10개 페이지) · 판매 0건(오늘 메일 2건뿐·톡스토어 43건 유지) · 유튜브 4채널 구독자 293명(변동 없음·겨울 채소 보관법 588→1.3천 회·K-Food 영문 쇼츠 6→300회·오늘 새 업로드 없음)",
+      "sites": {
+        "users": 10,
+        "views": 15,
+        "items": [
+          {
+            "name": "단비 놀이터(playground)",
+            "users": 3,
+            "views": 5
+          },
+          {
+            "name": "일본 여행(japan-travel)",
+            "users": 1,
+            "views": 3
+          },
+          {
+            "name": "1분 한국 운세 카드(fortune-card)",
+            "users": 1,
+            "views": 1
+          },
+          {
+            "name": "한복 컬러링(hanbok-coloring)",
+            "users": 1,
+            "views": 1
+          },
+          {
+            "name": "한글 이름 엽서(hangul-name)",
+            "users": 1,
+            "views": 1
+          },
+          {
+            "name": "한국 5일 여정 미션(korea-5day-mission)",
+            "users": 1,
+            "views": 1
+          },
+          {
+            "name": "한국 운세 카드(korean-fortune)",
+            "users": 1,
+            "views": 1
+          },
+          {
+            "name": "사주·타로(saju-tarot)",
+            "users": 1,
+            "views": 1
+          },
+          {
+            "name": "서울 컬러 스튜디오(seoul-palette)",
+            "users": 1,
+            "views": 1
+          },
+          {
+            "name": "당장 가볼까?(korea-travel)",
+            "users": 1,
+            "views": 0
+          }
+        ],
+        "note": "GA4(속성 a417547833p566047898) 2027-01-02 00:00~21:50 기준 — 조회수 15회(전일 28회 대비 -46.4%)·활성 사용자 10명(전일 9명, +11.1%)·새 사용자 9명(전일 5명)·조회수/사용자 1.50회(전일 3.11회)·평균 참여 시간 1분 41초(전일 3분 42초)·이벤트 46건(전일 81건, -43.2%)·주요 이벤트 0·수익 ₩0·세션 채널 Direct 7·Referral 4·Unassigned 1·신규 사용자 채널 Direct 7·Referral 2·국가 China 4·South Korea 4·Malaysia 1·Vietnam 1. 10개 페이지: /playground/ 5회(3명·44초·이벤트 17 — 표시 제목 3종: 'Danbi K-Culture Playground · 단비 놀이터 — free corners of Korea' 4회, '단비 놀이터 · Danbi K-Culture Playground — 한국의 무료 코너들' 1회, '단비 K-Culture Playground · 단비 전시 — free Corners of Korea' 0회·1명·2분 2초), /japan-travel/ 3회(1명·6분 20초·5 — '당장 가볼까? · 일본 여행 코스 — 다섯 도시, 여덟 가지 테마'), /fortune-card/ 1회(1명·0초·3 — '1-Minute Korean Fortune Card — draw one, save the picture · Danbi Playground'), /hanbok-coloring/ 1회(1명·0초·3 — 'Hanbok Coloring Studio · Danbi Lab'), /hangul-name/ 1회(1명·0초·3 — 'Your Name in Hangul — a postcard from Seoul · Danbi Lab'), /korea-5day-mission/ 1회(1명·0초·3 — 'Korea 5-Day Journey Mission — 6 stops a day · Danbi Lab'), /korean-fortune/ 1회(1명·0초·4 — 'Today's Korean Fortune Card — Danbi Lab'), /saju-tarot/ 1회(1명·6분 18초·4 — '단비 운세 — 오늘의 운세·사주·타로 무료로 보기'), /seoul-palette/ 1회(1명·0초·3 — 'Seoul Color Studio — Danbi Lab'), /korea-travel/ 0회(1명·2분 04초·1 — 'Traditional & five-day markets · Go Now?'). 지정 4곳 기준: 단비 놀이터 5회(3명)·사주·타로 1회(1명)·AI 가이드(ai-guide) 0회·당장 가볼까?(korea-travel) 페이지뷰 0회(1명 2분 4초 체류). 그 밖의 사이트(코지 서울 데스크·월드 놀이터·K푸드 영문 카드·베트남 여행·정 korea-vibe·한국 부적·이야기 자판기·한복 고증 컬러링·아이디어 창고 vault-ideas-k9m4·스케치 스튜디오·스터디카페 OG·무인카페 OG·안성 건축사사무소·카탈로그 catalog 등)는 0회. 이벤트 구성: page_view 15·session_start 11·first_visit 9·user_engagement 7·scroll 2·card_open 1·save_card 1."
+      },
+      "sales": {
+        "count": 0,
+        "amount": 0,
+        "items": [],
+        "note": "오늘 판매 0건. ymi9595@gmail.com 오늘(2027-01-02 00:00~21:45) 받은 메일 2건(스팸 0건) — Substack 공유 자료 1건(09:30)·Medium Daily Digest 1건(07:10). 주문·결제·판매·정산·승인 알림 0건. 톡스토어 판매자센터(21:49 확인) 판매중 43건(전일 43건 → 변동 없음)·품절 0건·오늘 주문건수 0·오늘 주문금액 0원·오늘 유입수 0·입금대기·배송요청·배송준비중·배송중·배송지연 0건·취소·교환·반품 0건·오늘출발 0건·미답변 문의 0건·긴급알림 0건·정산 예정 0원(2027.1.2 확정)·스토어 등급 루키. 스마트스토어 판매자센터는 직접 접속하지 않고(네이버 차단 결정, 2026-12-04) Gmail 알림 기준 0건으로 기록. 크몽·Gumroad·Payhip·Ko-fi·Adobe Stock·KDP는 오늘 새 판매·정산 알림 메일 없음. [오늘 완료] 아이디어 창고 1/2 신규 아이디어 14건 반영·배포(551→565) · 핀터레스트 4건 게시(누적 146→150핀) · 미등록 아카이브 4종 '참고자료 팩' 개별 패키징·재검수·수정 재빌드 및 새 표지 전달 · 포스타입 초안 03·04번 3종 완성·전달 · 안성 무인카페 OG 당근 새해 무료 소식 발행."
+      },
+      "youtube": {
+        "items": [
+          {
+            "name": "K푸드농장레시피",
+            "subscribers": 272,
+            "views": null
+          },
+          {
+            "name": "K-Food Farm Kitchen",
+            "subscribers": 11,
+            "views": null
+          },
+          {
+            "name": "그때, 그 우리",
+            "subscribers": 5,
+            "views": null
+          },
+          {
+            "name": "Seoul Study Cafe Ambience",
+            "subscribers": 5,
+            "views": null
+          }
+        ],
+        "note": "YouTube Studio 21:47~21:52 기준 4채널 구독자 합계 293명(전일 293명 → 변동 없음). K푸드농장레시피 272명(변동 없음, 지난 28일 +88·조회수 12.9만·시청 시간 363.7시간). 최신 Shorts '겨울 채소 시금치·무·배추, 시들지 않고 아삭하게 오래 두는 보관법 3가지! #Shorts' — 2027-01-01 공개, 처음 1일 1시간 시점 조회수 1,299회(1.3천)·평균 조회율 120.7%·좋아요 4·댓글 1·조회수 순위 1/10(전일 22:04 588회 → +711). 최근 편: 생강 보관법 226(전일 207), 겨울 과일 보관법 150(148), 겨울 딸기 보관법 561(560), 유자청 하나로 3가지 457(431). 48시간 인기 콘텐츠: 겨울 채소 보관법 1.3천·김장육수 265·생강 보관법 87. K-Food Farm Kitchen 11명(변동 없음, 지난 28일 +3·4.4천 조회·7.0시간) — 2027-01-01 공개 최신 Shorts 'How to Store Winter Veggies (Spinach, Radish & Napa Cabbage) So They Stay Crisp! #Shorts' 처음 1일 11분 시점 조회수 300·평균 조회율 106.5%·좋아요 2·댓글 1·순위 7/10(전일 6회 → 300). 최근 편 Korean Pear & Bellflower Root Syrup 98·Winter Quince Tea 172·Kongnamul Muchim 1.2천·Kkongchi Jorim 1.3천. 48시간 인기: Winter Veggies 300·Anchovy & Kelp Stock 1·Winter Quince Tea 1. 그때, 그 우리 5명(변동 없음, 지난 28일 162회·1.8시간 — 전일 170회·2.0시간) — 최신 Shorts '삐삐 울리면 공중전화로 달려가던 그 시절' 180회·평균 조회율 81.5%·좋아요 1·조회수 순위 2/10(게시 37일 1시간), 최근 편 마인크래프트 46·카세트 13·떡볶이 27·오락실 286. 48시간 인기: 네이트온 vs 카카오톡 5·3·나이트클럽 1. Seoul Study Cafe Ambience 5명(변동 없음, 지난 28일 26회·0.0시간 — 전일 50회·0.0시간, 영상 23(비공개 3 포함)·Shorts 0) — 최신 영상 'Hanbok Coloring ASMR — Part 4/4' 2회·썸네일 클릭률 1.4%·평균 시청 지속 0:06·조회수 순위 4/10, 48시간 인기 'Hanbok Coloring ASMR — Part 2/4' 1회. 오늘(2027-01-02) 4채널 모두 새 업로드 없음. 채널별 당일 조회수는 Studio 기본 화면에 없어 null 처리(추정 없음). 같은 계정 '라단(@라단비랩)' 220명은 4채널 합계에서 제외."
+      }
+    },
     {
       "date": "2027-01-01",
       "summary": "사이트 28회 조회(활성 사용자 9명·전일 9회 대비 +211.1%·놀이터 7·사주·타로 5·AI 가이드 3·한국 여행 3·베트남 1 등 10개 페이지) · 판매 0건(유페이퍼 ISBN 21권 발급·베스티아리 유페이퍼 1240295·크몽 #1033493 제출·무하 안전판 1240286·#1033134 제출) · 유튜브 4채널 구독자 293명(변동 없음·겨울 채소 보관법 쇼츠 588회·K-Food 영문 쇼츠 6회)",
